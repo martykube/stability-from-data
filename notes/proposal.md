@@ -1,116 +1,84 @@
-# Proposal: Fixed points and their stability from data, then and now
+# Proposal: Unstable fixed points and their stability from data
 
-*Working title:* **"Recovering unstable fixed points and their eigenvalues from time series: a benchmark of local and learned-model methods, 30 years after a saddle-focus analysis"**
+*Working title:* **"How well can we recover unstable fixed points and their eigenvalues from time series? A ground-truth benchmark of local and learned-model methods"**
 
-Target journal: *Chaos, Solitons & Fractals* (same venue as Kube, Pride & Hudson 1993, 3(5):495–507).
-Alternates: *Chaos* (AIP), *Physical Review E*, *Physica D*, *Nonlinear Dynamics*.
+Target journal: *Chaos, Solitons & Fractals*. Alternates: *Chaos* (AIP), *Physical Review E*, *Physica D*, *Nonlinear Dynamics*.
 
-Status: draft plan, 2026-12-14. Literature search is a first pass (web search, not a database search). Claims about gaps are "not found yet", not "doesn't exist".
+Status: plan, 2026-12-14. Fresh-eyes paper: modern methods only, no retrospective. Literature: web search plus a first Google Scholar pass (see `lit-scholar-2026-12-14.md`).
 
 ---
 
-## 1. The pitch, in one paragraph
+## 1. Pitch
 
-You have a time series and, sometimes, a model. Where are the system's unstable fixed points, and what are their eigenvalues? The 1993 paper answered this for one experiment with a local method: delay embedding, a fixed point constrained to the diagonal, and a local linear fit. Today the same question shows up under new names. People studying tipping points estimate a dominant eigenvalue as it heads to zero. Climate scientists fit linear inverse models to ENSO data and read off decay rates and periods. ML researchers find the fixed points of trained networks. Weather scientists ask whether GraphCast's linearization is physical, and recent work says it isn't. What's missing is a common, honest benchmark: many systems whose fixed points and Jacobians are known analytically, with noise and sampling like an experiment, scoring both direct local methods and "fit a global model, then linearize" methods, with calibrated error bars. **Your pitch fits exactly: take a system with an analytic model, simulate or measure data, estimate the fixed point and eigenvalues from data alone, and compare with the analytic answer.**
+Given a time series, and sometimes a model: where are the system's unstable fixed points, and what are their eigenvalues? Dynamics live and die near these points. They organize chaos (a Shilnikov saddle focus), set when oscillations start, and decide whether a learned model behaves like the real system when pushed off its training data. **The core test:** take systems with known equations, estimate the fixed points and eigenvalues from data alone, and score the estimates against the analytic answer. Then do the same on a circuit we build, whose model comes from its component values, and on climate data with a published reduced model.
 
-## 2. Is anyone interested? (relevance)
+## 2. Why now (relevance)
 
-Short answer: **the 1993 method itself had little uptake (8 citations on Scholar), but the problem is active in four communities, and they don't talk to each other much.** That gap is the opportunity.
+The question is active in several communities that rarely cite each other:
+- **Climate tipping and resilience:** estimating the leading eigenvalue from data (Boers 2021; Morr et al. 2024; Weinans et al. 2021 compare multivariate resilience indicators).
+- **Ecology:** S-map Jacobians from short, noisy series (Deyle et al. 2016; Kawatsu 2024 on S-map bias).
+- **ML dynamical-systems reconstruction:** fixed points of trained RNNs and PLRNNs (Sussillo & Barak 2013; Durstewitz 2017; Eisenmann et al. 2023 find all fixed points and cycles of a PLRNN), reservoir models of Lorenz (Kobayashi et al. 2021), and evidence that low forecast error doesn't imply right Jacobians (2024; Jacobian matching 2025–26).
+- **AI weather:** the question there is whether learned models' local linear response is physical. Pangu passes idealized dynamical tests (Hakim & Masanam 2024), while GraphCast's tangent linear and adjoint are unphysical (Tian et al. 2026, GRL).
 
-| Community | How they ask the question | Representative work |
-|---|---|---|
-| Nonlinear time-series analysis (classic) | Locate fixed points and periodic orbits in embedded data; local Jacobians | Broomhead & King; So, Ott, Sauer, Gluckman, Grebogi & Schiff (UPOs from experimental data, 1996–97) |
-| Ecology / empirical dynamic modeling | S-map local Jacobians and eigenvalues from short, noisy series | Deyle et al. 2016 (Proc R Soc B); Kawatsu 2024 (S-map Jacobian bias); 2025 S-map vs DMD comparison |
-| Climate: tipping points | Critical slowing down = leading eigenvalue → 0, estimated from data | Boers 2021 (AMOC restoring rate); Ben-Yami et al. 2024 (uncertainties too large to predict tipping); local-Jacobian estimators for multi-D systems (arXiv 2308.16773) |
-| Climate: ENSO / LIM | Fit dx/dt = Ax to data; eigenmodes = decay rates + periods | Penland & Sardeshmukh 1995; Vimont et al. 2022 (cyclostationary LIM) |
-| ML-learned dynamics | Fit a neural ODE, reservoir computer or SINDy model; find fixed points by Newton; compare Jacobians | Sussillo & Barak 2013; Kobayashi et al. 2021 (reservoir model of Lorenz reproduces fixed points and eigenvalues); "When are dynamical systems learned from time series statistically accurate?" (2024: low test error ≠ right Jacobian); Jacobian-matching training (2025–26) |
-| AI weather models | Is the learned model's linear response physical? | Hakim & Masanam 2024 (Pangu passes idealized dynamical tests); Tian et al. 2026 GRL (GraphCast tangent-linear and adjoint sensitivities are unphysical); long-rollout stability benchmark (2026) |
-| Atmosphere regimes | Blocking as an unstable fixed point (saddle) of the midlatitude flow | Faranda et al. (blocking as a saddle point in reanalysis data) |
+## 3. Gap (after the first Scholar pass)
 
-**The weather tie-in is real and current.** The central question in AI weather, "does a model with good forecast scores have the right local dynamics?", is the 1993 question asked of a 37-million-parameter network. Our benchmark can test it on systems where the truth is known, which you can't do with the real atmosphere.
+- **Most stability-from-data work is about stable equilibria jostled by noise** (tipping, resilience, LIM/ENSO). Estimating **unstable** fixed points that a chaotic or oscillating trajectory only passes near is a different, harder regime. It gets less attention, and the methods are scattered.
+- **Benchmarks exist for neighboring targets, not this one.** Kaptanoglu et al. 2023 benchmark SINDy on the dysts chaos database (scored on coefficients and forecasts), Weinans et al. 2021 compare resilience indicators (stable equilibria), and the DSR community scores attractor geometry. We found no cross-family benchmark scored on fixed-point location, eigenvalues and stability type against exact truth.
+- **Calibration is almost never checked:** do the reported intervals contain the true eigenvalue at their stated rate?
+- **"Good forecasts, wrong local dynamics"** has been shown for statistics and Lyapunov spectra. We found no systematic study for fixed-point eigenvalues.
 
-## 3. Research questions
+Claims are "not found in a first pass". Before writing the intro, run a deeper check: forward citations of Kaptanoglu 2023, Kobayashi 2021, Weinans 2021, Barter 2021 and Eisenmann 2023.
 
-- **RQ1. Local methods, done right.** Modernize the 1993 method and measure it: automated fixed-point search (affine fixed-point iteration in place of the hand-steered 1-D search), total least squares or noise-corrected regression in place of ordinary least squares, Gavish–Donoho rank selection in place of the 2× rule, and bootstrap error bars. Where does it work and where does it fail? Variables: noise level, sampling rate, saddle index ν = Re λ_c/|λ_r|, ratio of time scales, data length. Already known from the Rössler bench: the complex pair comes out accurate, |λ_r| is biased high, and E(x_s) has 49 local minima.
-- **RQ2. Global learned models, then linearize.** Fit E-SINDy, a neural ODE and a reservoir computer to the same data. Find fixed points by Newton and eigenvalues by autodiff. Compare with RQ1 and the truth. **Hypothesis:** forecast skill and local-stability accuracy are only weakly correlated, the low-dimensional analogue of the GraphCast tangent-linear result.
-- **RQ3. Calibration.** Do the error bars cover the truth at the nominal rate (e.g. 90 % intervals contain the true eigenvalue about 90 % of the time)? Few papers in any of the communities above check this.
-- **RQ4. Real data.** (a) An electronic circuit with a known saddle focus. (b) ENSO, a climate system with a published analytic reduced model.
+## 4. Research questions
 
-## 4. Data
+- **RQ1. Local estimators.** Locally weighted linear and affine regression in a delay or state embedding (S-map style), local DMD with total least squares, an affine fixed-point iteration (fit z' = Az + c, take z* = (I − A)⁻¹c, recentre, iterate), and the diagonal constraint for delay coordinates. Where do they work? Variables: noise, sampling rate relative to the rotation rate, data length, how closely the trajectory approaches the point, saddle index ν = Re λ_c/|λ_r|, and time-scale separation.
+- **RQ2. Global learned models, then linearize.** E-SINDy and weak SINDy, a neural ODE, a reservoir computer and a PLRNN. Fit, then Newton for fixed points and autodiff for Jacobians. **Hypothesis:** forecast skill and fixed-point/eigenvalue accuracy are only weakly correlated.
+- **RQ3. Uncertainty.** Bootstrap (local methods), ensembles (SINDy, neural ODE), and coverage of nominal 90 % intervals. Which eigenvalue is systematically biased, and why? Candidates: curvature and errors-in-variables pulling the stable real eigenvalue.
+- **RQ4. Real data.** (a) A circuit with an analytic model. (b) ENSO, against the recharge-oscillator model.
 
-**Simulated, known answers (the backbone).**
-- `dysts` (Gilpin, NeurIPS 2021): 130+ published chaotic ODEs with code. We compute fixed points and Jacobians symbolically or numerically, which gives exact ground truth. Select the systems with a saddle focus (the 1993 case), plus saddles and spirals.
-- Hand-picked: Rössler (already built), a jerk/ACT system tuned to ν ≈ 0.8–1.2 (the experiment's regime), Lorenz-63, and a Shilnikov homoclinic system.
-- Weather/climate toys: Lorenz-96 (the standard AI-weather testbed), the ENSO recharge oscillator (Jin 1997; analytic eigenvalues are a damped or unstable oscillation), and a low-order blocking model (Charney–DeVore type, with known unstable steady states).
-- A "1993 replica": a model tuned to the H2O2 experiment's numbers (saddle focus, Im λ_c ≈ 430–470 rad/s, ν ≈ 0.8–1.2, 1 kHz sampling), so the old results can be re-judged.
+## 5. Data
+
+**Simulated, exact truth.**
+- `dysts` (130+ published chaotic ODEs): compute every fixed point and Jacobian numerically to machine precision, then select systems with saddle foci, saddles and spirals.
+- Hand-picked: Rössler, a jerk/ACT system with tunable ν (to cross the Shilnikov threshold ν = 1), Lorenz-63, and a Shilnikov homoclinic system.
+- Weather/climate toys: Lorenz-96 (the standard AI-weather testbed), the ENSO recharge oscillator (Jin 1997), and a low-order blocking model (Charney–DeVore type, with known unstable steady states).
+- Protocol: observe the full state or a single variable (delay embedding); measurement noise 0–5 %; sampling 5–100 samples per rotation; lengths 10²–10⁵ rotations; multiple seeds.
 
 **Experimental.**
-- **Build a circuit.** A Chua or jerk circuit has an analytic model from its component values, a saddle focus, and costs about $30 in parts. You're already set up for soldering, so this gives us experimental data with a model to compare against. That's exactly your pitch, done end to end. Recommended.
-- **Public circuit data:** Zenodo records from Minati and colleagues, single-transistor chaotic oscillators with SPICE models (e.g. 10.5281/zenodo.14586009, 10.5281/zenodo.22857591).
-- **Electrochemical:** no public repository found. Ask István Kiss (Saint Louis University, former Hudson-group member) for archived data. Sheldon Pride may know whether the H2O2 data survive (unlikely).
-- **Climate, real:** Niño 3.4 SST plus warm water volume (NOAA, public, monthly since 1980). Compare our eigenvalue estimates with the recharge-oscillator and LIM literature.
+- **A circuit we build** (jerk or Chua type, saddle focus, about $30 in parts). Model from measured component values, logged with a USB oscilloscope or ADC. Repeat at several component settings to move ν across 1.
+- Public circuit data on Zenodo (Minati et al., single-transistor oscillators with SPICE models): 10.5281/zenodo.14586009, 10.5281/zenodo.22857591.
+- **Climate:** Niño 3.4 SST plus warm water volume (NOAA, monthly since 1980), compared with recharge-oscillator and LIM eigenvalues in the literature.
+- Optional: ask István Kiss (Saint Louis University) for electrochemical oscillator data.
 
-## 5. Methods to compare
+## 6. Metrics
 
-| Family | Methods |
-|---|---|
-| Local (1993 line) | Broomhead–King + diagonal constraint (1993, automated); modern affine fixed-point iteration + TLS + bootstrap; S-map Jacobian; windowed DMD/HAVOK |
-| Global equation discovery | E-SINDy / weak SINDy, with ensemble-based uncertainty |
-| Global learned surrogates | Neural ODE (diffrax/torchdiffeq); reservoir computer; optional time-series foundation model as an "AI weather model" stand-in |
-| Then, for every global model | Newton for fixed points, autodiff for the Jacobian, eigenvalues with bootstrap/ensemble spread |
+Fixed-point location error; eigenvalue error (relative; λ_r, Re λ_c and Im λ_c separately); stability-type accuracy; interval coverage; failure rate (no convergence or wrong basin); forecast skill (for RQ2); wall-clock cost.
 
-Metrics: fixed-point location error; eigenvalue error (relative, separately for λ_r, Re λ_c, Im λ_c); stability-type classification accuracy; interval coverage; failure rate; plus forecast skill, to test RQ2's hypothesis.
+## 7. Paper outline (~20–25 pp)
 
-## 6. Paper outline (CSF format, ~20–25 pages)
+1. Introduction: fixed points organize dynamics; why estimating them from data matters now (tipping, learned models, AI weather).
+2. Background: fixed points of flows and delay maps; local and global estimation families.
+3. Methods: local estimators (incl. affine iteration and the diagonal constraint); global models + linearization; uncertainty.
+4. Benchmark: systems, ground truth, observation protocol, metrics. Open-source release.
+5. Results I: local estimators. Accuracy maps; the biased eigenvalue and a correction.
+6. Results II: learned models. Forecast skill versus fixed-point accuracy.
+7. Results III: the circuit and ENSO.
+8. Discussion: practical guidance; what this implies for validating AI weather and climate emulators.
 
-1. Introduction: one question, four communities; the 1993 saddle-focus analysis; AI weather models and the "right answer for the right reason" problem.
-2. Background: fixed points of flows and delay maps (the diagonal constraint); classic local methods; learned-model linearization.
-3. The 1993 method, revisited: what it did, three weak spots, and the modernized version (affine iteration, TLS, rank selection, bootstrap).
-4. Benchmark: systems, ground truth, noise and sampling protocol, metrics. Released as open code.
-5. Results I: local methods. Accuracy maps against noise, sampling and ν; why |λ_r| is biased (curvature + errors-in-variables) and a correction.
-6. Results II: learned models. Forecast skill versus Jacobian accuracy.
-7. Results III: experiments. The circuit (truth from components); ENSO (comparison with the recharge oscillator and LIM).
-8. Re-judging 1993: the H2O2 replica; which 1993 conclusions survive (Im λ_c trend, saddle-focus type) and which don't (|λ_r| magnitude); the saddle-index crossing of 1 near the visual change.
-9. Discussion: guidance for practitioners; implications for validating AI weather and climate emulators.
+## 8. Plan (part-time; the mini PC is enough)
 
-## 7. What's new, honestly
-
-- A cross-community benchmark with **exact ground truth** and **calibration checks** for fixed-point stability from data. Not found in this first search; needs a proper Scopus/Scholar check before we claim it.
-- A direct test of "good forecasts ≠ good local dynamics" on systems where the truth is known.
-- A bias analysis and correction for the stable real eigenvalue, the number every method we've tried gets wrong.
-- A worked experimental case with an independent analytic answer (the circuit).
-- The 30-year retrospective makes a good story, but **it isn't the contribution.** Reviewers will want items 1–4.
-
-## 8. Plan and effort (part-time, mini PC is enough)
-
-| Phase | Work | Rough time |
+| Phase | Work | Time |
 |---|---|---|
-| 0 | Buy and read the 1993 paper; proper literature search (Scholar forward citations of Broomhead–King, So et al., Kobayashi 2021, Tian 2026) | 1 week |
-| 1 | Benchmark harness: dysts systems + truth, noise and sampling protocol | 1–2 weeks |
-| 2 | Local methods (1993 automated + modern), accuracy maps | 2–3 weeks |
-| 3 | Global models (E-SINDy, neural ODE, reservoir) | 2–3 weeks |
-| 4 | Circuit build + data; ENSO data | 2 weeks (parallel) |
-| 5 | Write; contact Sheldon Pride (and ask John Hudson's view if possible); submit | 3–4 weeks |
-
-About 3 months part-time. No GPU needed; the largest models are small neural ODEs.
+| 0 | Deeper novelty check; read the closest 8–10 papers; fix scope | 1 week |
+| 1 | Benchmark harness: dysts + fixed-point truth, observation protocol | 1–2 weeks |
+| 2 | Local estimators + accuracy maps | 2–3 weeks |
+| 3 | Global models + linearization | 2–3 weeks |
+| 4 | Circuit design, build, data (in parallel with 2–3); ENSO data | 2–3 weeks |
+| 5 | Write and submit | 3–4 weeks |
 
 ## 9. Risks
 
-- **Novelty:** someone may have already published this benchmark (most likely candidates: the S-map/ecology or tipping-point community). Mitigation: the Phase 0 search, then narrow to the saddle-focus and learned-model angle if needed.
-- **ENSO is noisy and short** (~45 years monthly). It may only support "consistent with", not a sharp test. It's a supporting example, not the core.
-- **Journal fit:** CSF publishes a lot of ML-plus-chaos work and is the natural home. If reviewers find it too applied, *Chaos* (AIP) is the alternate.
-- **Scope creep:** probing a real AI weather model (GraphCast tangent linear) would be a different, bigger paper. Cite it and keep it as future work.
-
-## 10. Sources (first pass)
-
-- Kube, Pride & Hudson (1993), Chaos Solitons Fractals 3(5):495, doi:10.1016/0960-0779(93)90001-H
-- So et al., Extracting unstable periodic orbits from chaotic time series data: https://data.zhenzhi.com/details/1/894984010 ; Detecting UPOs in chaotic experimental data: https://www.researchgate.net/publication/13229890_Detecting_Unstable_Periodic_Orbits_in_Chaotic_Experimental_Data
-- Deyle et al. 2016, S-map Jacobians: https://pmc.ncbi.nlm.nih.gov/articles/PMC4721089 ; Kawatsu 2024: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11288672/ ; S-map vs DMD (2025): https://arxiv.org/pdf/2506.23946
-- Local Jacobian near tipping (2023): https://arxiv.org/pdf/2308.16773 ; Ben-Yami et al. 2024: https://publications.pik-potsdam.de/pubman/item/item_30214_1/component/file_30215/Ben-Yami_2024_sciadv.adl4841.pdf
-- Penland & Sardeshmukh 1995: https://psl.noaa.gov/psd1/pubs/1995/details/penland_01abs.html ; Vimont et al. 2022: https://atmos.uw.edu/~david/Vimont_etal_2022.pdf
-- Sussillo & Barak 2013: https://barak.net.technion.ac.il/files/2012/11/sussillo_barak-neco.pdf ; Kobayashi et al. 2021: https://arxiv.org/abs/2102.13475
-- Learned dynamics, statistical accuracy and Jacobians (2024): https://arxiv.org/html/2411.06311v2 ; Jacobian matching (2026): https://arxiv.org/pdf/2606.01596
-- Hakim & Masanam 2024: https://arxiv.org/abs/2309.10867 ; Tian et al. 2026 GRL: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2025GL119402 ; long-rollout benchmark: https://arxiv.org/html/2605.30184
-- Faranda et al., blocking as an unstable fixed point: https://hal.archives-ouvertes.fr/hal-01136648/file/Farandaetal_Blocking_rev1409.pdf
-- Gilpin, dysts: https://arxiv.org/pdf/2110.05266 ; E-SINDy: https://arxiv.org/pdf/2111.10992
-- Circuit data (Zenodo): https://zenodo.org/records/14586009 , https://zenodo.org/records/22857591
+- Novelty: a close benchmark may exist (most likely in DSR, tipping or ecology). Fallback: narrow to unstable saddle foci in chaos plus calibration.
+- ENSO is short and noisy, so it can only support "consistent with". It's a supporting example.
+- Learned-model training cost on 100+ systems: subsample to ~20–30 representative systems for RQ2.
+- Scope creep: probing a real AI weather model is a separate paper.
