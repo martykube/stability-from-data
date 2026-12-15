@@ -17,4 +17,6 @@
 - Some held-out systems are close relatives of development ones (e.g. UnifiedChaotic and Lorenz, ChuaCubic and Chua, the Sprott family).
 - 52 points is small: small gains will have wide intervals.
 
-**Stronger test, proposed:** new parameter values for the benchmark systems, or systems outside dysts, with truth computed only after the freeze. The jerk circuit is the independent physical test.
+**Stronger test, agreed with Marty 2026-12-15:** `bench/truth/fresh_params.py`. All 90 systems at new parameter values (each parameter x U(0.9, 1.1), fixed seed). The rule for accepting a draw uses the trajectory only. The script refuses to run until the methods are frozen; only a plumbing check on 16 development systems with a throwaway seed has been run. Truth is computed after the freeze. This is new data and new answers, but the same equations, so report it alongside the held-out systems.
+
+The jerk circuit is the independent physical test.
