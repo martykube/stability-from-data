@@ -8,11 +8,12 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 
-def transform(Z, n_rand=50, kappa=1.0, seed=0):
+def transform(Z, n_rand=50, kappa=1.0, seed=0, lag=1):
+    """lag: steps per map iteration. For a flow the map is the time-(lag*h) map, applied at every sample."""
     rng = np.random.default_rng(seed); N, d = Z.shape
-    D = np.diff(Z, axis=0); m = N - d - 1
-    A = np.stack([D[j:j + m] for j in range(d)], axis=2)
-    B = np.stack([D[j + 1:j + 1 + m] for j in range(d)], axis=2)
+    D = Z[lag:] - Z[:-lag]; m = N - (d + 1) * lag
+    A = np.stack([D[j * lag:j * lag + m] for j in range(d)], axis=2)
+    B = np.stack([D[(j + 1) * lag:(j + 1) * lag + m] for j in range(d)], axis=2)
     sd = Z.std(0); sv = np.linalg.svd(A / sd[None, :, None], compute_uv=False)
     ok = sv[:, -1] > 1e-6 * np.maximum(sv[:, 0], 1e-300)
     idx = np.flatnonzero(ok); S0 = B[ok] @ np.linalg.inv(A[ok])
@@ -22,7 +23,7 @@ def transform(Z, n_rand=50, kappa=1.0, seed=0):
         S = S0 + np.einsum('ijk,nk->nij', R, D[idx] / sd)
         M = np.eye(d) - S
         good = np.abs(np.linalg.det(M)) > 1e-9
-        zh = np.linalg.solve(M[good], (Z[idx + 1][good] - np.einsum('nij,nj->ni', S[good], Z[idx][good]))[..., None])[..., 0]
+        zh = np.linalg.solve(M[good], (Z[idx + lag][good] - np.einsum('nij,nj->ni', S[good], Z[idx][good]))[..., None])[..., 0]
         out.append(zh); src.append(np.flatnonzero(good))
     return np.concatenate(out), np.concatenate(src), idx, S0
 

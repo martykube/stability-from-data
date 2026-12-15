@@ -59,3 +59,15 @@
 - Adaptive k.
 - Recall after rejection.
 - Phase 3.
+
+## Correction: the pooled 74 % is inflated by exactly quadratic systems
+
+`bench/quadratic_check.py`, output `results/quadratic-check.txt`. 44 of 90 systems (79 of 144 fixed points) have exactly quadratic vector fields; a local quadratic fit has no truncation bias there.
+
+| Class (noise 0, k120) | Fixed points | Affine | Quadratic fit (LQN) |
+|---|---|---|---|
+| Quadratic | 79 | 30 % | 90 % |
+| Cubic | 33 | 20 % | 54 % |
+| Non-polynomial / higher | 32 | 33 % | 54 % |
+
+Gain: +56 pp [42, 69] quadratic; +29 pp [17, 42] not quadratic (bootstrap over systems). The effect is real but about half as large outside the favourable class. The same home advantage applies to any polynomial regression (SINDy, Kobayashi's cubic step). The algorithm is now called **Local Quadratic Newton (LQN)**.

@@ -1,0 +1,25 @@
+quadratic                  44
+non-polynomial / higher    26
+cubic                      20
+cls
+quadratic                  79
+cubic                      33
+non-polynomial / higher    32
+estimator                      sg-ols-gauss-k120  sg-quad-gauss-k120  sg-quad-gauss-k240
+noise cls                                                                               
+0.00  cubic                                0.197               0.535               0.505
+      non-polynomial / higher              0.333               0.542               0.432
+      quadratic                            0.297               0.901               0.911
+0.01  cubic                                0.076               0.126               0.076
+      non-polynomial / higher              0.130               0.047               0.083
+      quadratic                            0.175               0.114               0.278
+estimator                      sg-ols-gauss-k120  sg-quad-gauss-k120  sg-quad-gauss-k240
+noise cls                                                                               
+0.00  cubic                                0.401               0.068               0.087
+      non-polynomial / higher              0.171               0.076               0.114
+      quadratic                            0.209               0.003               0.004
+0.01  cubic                                0.396               0.524               0.427
+      non-polynomial / higher              0.306               0.624               0.590
+      quadratic                            0.227               0.303               0.170
+quadratic 44 systems; gain at zero noise 0.56 [0.424 0.693]
+not quadratic 46 systems; gain at zero noise 0.293 [0.173 0.423]
