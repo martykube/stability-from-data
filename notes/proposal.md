@@ -8,6 +8,22 @@ Status: plan, 2026-12-14. Fresh-eyes paper: modern methods only, no retrospectiv
 
 ---
 
+## 0. The arc: crawl, walk, run
+
+Marty's framing (2026-12-14). Each stage earns trust in the method before the next, harder one, and each step loses some ground truth:
+
+| Stage | Data | Truth | What it proves |
+|---|---|---|---|
+| **Crawl** | Simulated systems (dysts, Rössler, jerk, Lorenz-96, ENSO toy models) | Exact | The methods work and where they break: noise, sampling, data length, saddle index |
+| **Walk** | The Chaotic Jerk Circuit: real noise, drift and ADC, 5 boards | Known from part values, ±0.7 % after self-calibration | The methods survive real measurements, and their error bars are honest |
+| **Run** | Gnarly real data: weather/climate (ENSO, Niño 3.4 + warm water volume) and physiology (EKG, e.g. PhysioNet) | None, or a published reduced model | What the methods say when nobody knows the answer |
+
+The rule: we don't trust a "run" result unless the same method, with the same settings, passed crawl and walk. That ordering is the paper's argument, not just the work plan.
+
+Scope: crawl + walk are the core of the first paper (§4–§7). Run starts in that paper as a demonstration (ENSO), and is the natural follow-on: weather and EKG application papers built on the benchmark.
+
+---
+
 ## 1. Pitch
 
 Given a time series, and sometimes a model: where are the system's unstable fixed points, and what are their eigenvalues? Dynamics live and die near these points. They organize chaos (a Shilnikov saddle focus), set when oscillations start, and decide whether a learned model behaves like the real system when pushed off its training data. **The core test:** take systems with known equations, estimate the fixed points and eigenvalues from data alone, and score the estimates against the analytic answer. Then do the same on a circuit we build, whose model comes from its component values, and on climate data with a published reduced model.
