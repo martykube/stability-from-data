@@ -1,0 +1,91 @@
+system,cls
+ACTAttractor,cubic
+ArecchiFeedbackLaser,cubic
+Arneodo,cubic
+ArneodoVolterra,quadratic
+Blasius,non-polynomial / higher
+BlasiusHuppertStone,non-polynomial / higher
+Bouali,cubic
+BurkeShaw,quadratic
+Chen,quadratic
+Chua,non-polynomial / higher
+ChuaCubic,cubic
+CoevolvingPredatorPrey,non-polynomial / higher
+ConsecutiveAutocatalator,cubic
+Coullet,cubic
+Dadras,quadratic
+DengLoladze,non-polynomial / higher
+DoubleScrollJerk,non-polynomial / higher
+DynamicHallInstability,non-polynomial / higher
+DynasticCycle,non-polynomial / higher
+Finance,quadratic
+GaspardNicolis,cubic
+GeneRegulatoryMotif,non-polynomial / higher
+GenesioTesi,quadratic
+GilpinSpiral,non-polynomial / higher
+Gissinger,quadratic
+GlycolyticOscillation,non-polynomial / higher
+GuckenheimerHolmes,cubic
+HastingsPowell,non-polynomial / higher
+HideSkeldonAcheson,quadratic
+HindmarshRose,cubic
+HyperQi,quadratic
+HyperYan,quadratic
+InertialFitzHughNagumo,cubic
+InjectedLaser,cubic
+IntraguildPredation,non-polynomial / higher
+IteratedPrisonersDilemma,cubic
+KawczynskiStrizhak,cubic
+KeynesianGrowthCycle,quadratic
+Langford,non-polynomial / higher
+LarterBreakspear,non-polynomial / higher
+Laser,cubic
+Liu,quadratic
+LiuChen,quadratic
+Lorenz84,quadratic
+LorenzCoupled,quadratic
+LorenzStenflo,quadratic
+McCannYodzis,non-polynomial / higher
+MooreSpiegel,cubic
+NewtonLiepnik,quadratic
+PanXuZhou,quadratic
+ParallelAutocatalator,cubic
+PehlivanWei,quadratic
+PendularCavity,non-polynomial / higher
+PikovskyRabinovich,cubic
+Qi,cubic
+QiChen,quadratic
+Rabinovich,quadratic
+RayleighBenard,quadratic
+RosslerPrototype4,quadratic
+Rucklidge,quadratic
+Sakarya,quadratic
+SaltonSea,non-polynomial / higher
+SanUmSrisuchinwong,non-polynomial / higher
+SaturableAbsorberLaser,non-polynomial / higher
+ShenLarter,non-polynomial / higher
+ShimizuMorioka,quadratic
+SprottB,quadratic
+SprottF,quadratic
+SprottG,quadratic
+SprottH,quadratic
+SprottJ,quadratic
+SprottK,quadratic
+SprottM,quadratic
+SprottN,quadratic
+SprottP,quadratic
+SprottQ,quadratic
+SprottR,quadratic
+SprottS,quadratic
+StokesDrop,cubic
+StretchTwistFold,quadratic
+SugunaSinha,non-polynomial / higher
+ThreeWaveDecay,non-polynomial / higher
+TimmermannJin,non-polynomial / higher
+Tsucs2,quadratic
+UnifiedChaotic,quadratic
+UpadhyayRai,non-polynomial / higher
+WangSun,quadratic
+WienBridge,non-polynomial / higher
+WillamowskiRossler,quadratic
+ZhouChen,quadratic

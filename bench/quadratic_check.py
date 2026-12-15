@@ -14,7 +14,7 @@ for s in sorted(d.system.unique()):
         P = np.stack([np.prod(Z[:, list(c)], axis=1) if c else np.ones(len(Z)) for k in range(deg + 1) for c in itertools.combinations_with_replacement(range(n), k)], 1)
         R = D - P @ np.linalg.lstsq(P, D, rcond=None)[0]
         if np.abs(R).max() < 1e-6: cls[s] = lab; break
-d['cls'] = d.system.map(cls); print(pd.Series(cls).value_counts().to_string())
+pd.Series(cls, name='cls').rename_axis('system').to_csv(os.path.join(H, '..', 'results', 'system-class.csv')); d['cls'] = d.system.map(cls); print(pd.Series(cls).value_counts().to_string())
 print(d.drop_duplicates(['system', 'fp']).cls.value_counts().to_string())
 e = d[d.estimator.isin(['sg-ols-gauss-k120', 'sg-quad-gauss-k120', 'sg-quad-gauss-k240'])]
 print(e.pivot_table(index=['noise', 'cls'], columns='estimator', values='good').round(3).to_string())

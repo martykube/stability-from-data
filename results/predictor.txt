@@ -1,0 +1,37 @@
+3050 rows; 0 failed datasets
+       candidates   real   good
+noise                          
+0.00          522  0.772  0.531
+0.01         2528  0.275  0.016
+
+single-feature AUC for good (0.5 = useless)
+                   all  noise 0  noise 1%
+support          0.940    0.829     0.891
+radius           0.583    0.532     0.674
+nearest          0.453    0.426     0.394
+thin             0.527    0.613     0.819
+smallest_spread  0.538    0.577     0.858
+noise_to_spread  0.072    0.481     0.140
+centroid         0.285    0.307     0.180
+resid            0.055    0.260     0.207
+boot_eig         0.011    0.018     0.040
+boot_loc         0.024    0.070     0.087
+k60_shift        0.022    0.029     0.088
+k240_shift       0.016    0.029     0.035
+lam_window       0.251    0.251     0.142
+
+logistic: AUC all 0.992 | noise 0.0: 0.982 | noise 0.01: 0.978 | cubic: 0.975 | quadratic: 0.995 | non-polynomial / higher: 0.994
+  accept p>=0.5, noise 0.0: accepted 275/522, good among accepted 0.935, good ones kept 0.928
+  accept p>=0.5, noise 0.01: accepted 15/2528, good among accepted 0.600, good ones kept 0.225
+  accept p>=0.8, noise 0.0: accepted 250/522, good among accepted 0.972, good ones kept 0.877
+  accept p>=0.8, noise 0.01: accepted 5/2528, good among accepted 0.800, good ones kept 0.100
+
+forest: AUC all 0.991 | noise 0.0: 0.983 | noise 0.01: 0.965 | cubic: 0.974 | quadratic: 0.993 | non-polynomial / higher: 0.993
+  accept p>=0.5, noise 0.0: accepted 278/522, good among accepted 0.942, good ones kept 0.946
+  accept p>=0.5, noise 0.01: accepted 1/2528, good among accepted 1.000, good ones kept 0.025
+  accept p>=0.8, noise 0.0: accepted 229/522, good among accepted 0.987, good ones kept 0.816
+  accept p>=0.8, noise 0.01: accepted 0/2528, good among accepted nan, good ones kept 0.000
+
+simple rule: support>=3 and boot_eig<.1 and k240_shift<.1
+  noise 0.0: accepted 266/522, good among accepted 0.932, good ones kept 0.895
+  noise 0.01: accepted 19/2528, good among accepted 0.579, good ones kept 0.275
