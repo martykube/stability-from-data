@@ -4,7 +4,7 @@ One dataset per (system, noise, spp, seed); each estimator runs find_all() once 
 of that system in the benchmark set is matched to the nearest estimate. Eigenvalues are matched one-to-one
 by minimum total distance (Hungarian), so a wrong-type estimate isn't flattered by sorting.
 Output: results/sweep1.csv (one row per truth fixed point x condition x estimator).
-Run: .venv/bin/python bench/sweep.py [--quick]
+Run: .venv/bin/python bench/sweep.py [sweep1|sweep2] [--quick]
 """
 import csv, os, sys, time, traceback, warnings, multiprocessing as mp
 import numpy as np
@@ -15,16 +15,24 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from protocol import observe
 from estimators.local import Local, LocalMap
 
-NOISE = [0.0, 0.01]
-SPP = [50, 200]
-SEEDS = [0]
-N_PERIODS = 300
-ESTIMATORS = {
-    'naive-ols':        lambda ds, spp: Local(ds.t, ds.Y, k=60, theiler=0, spp=spp),
-    'theiler-ols-gauss': lambda ds, spp: Local(ds.t, ds.Y, k=60, weight='gauss', spp=spp),
-    'map-T16':          lambda ds, spp: LocalMap(ds.t, ds.Y, tau_steps=max(1, spp // 16), k=60, spp=spp),
-    'map-T8':           lambda ds, spp: LocalMap(ds.t, ds.Y, tau_steps=max(1, spp // 8), k=60, spp=spp),
+CONFIGS = {
+    'sweep1': dict(NOISE=[0.0, 0.01], SPP=[50, 200], SEEDS=[0], ESTIMATORS={
+        'naive-ols':         lambda ds, spp: Local(ds.t, ds.Y, k=60, theiler=0, spp=spp),
+        'theiler-ols-gauss': lambda ds, spp: Local(ds.t, ds.Y, k=60, weight='gauss', spp=spp),
+        'map-T16':           lambda ds, spp: LocalMap(ds.t, ds.Y, tau_steps=max(1, spp // 16), k=60, spp=spp),
+        'map-T8':            lambda ds, spp: LocalMap(ds.t, ds.Y, tau_steps=max(1, spp // 8), k=60, spp=spp)}),
+    'sweep2': dict(NOISE=[0.0, 0.003, 0.01, 0.03], SPP=[25, 50, 100, 200], SEEDS=[0, 1], ESTIMATORS={
+        'naive-ols':           lambda ds, spp: Local(ds.t, ds.Y, k=60, theiler=0, spp=spp),
+        'sg-ols-gauss-k30':    lambda ds, spp: Local(ds.t, ds.Y, k=30, weight='gauss', deriv='sg', spp=spp),
+        'sg-ols-gauss-k60':    lambda ds, spp: Local(ds.t, ds.Y, k=60, weight='gauss', deriv='sg', spp=spp),
+        'sg-ols-gauss-k120':   lambda ds, spp: Local(ds.t, ds.Y, k=120, weight='gauss', deriv='sg', spp=spp),
+        'sg-tls-gauss-k60':    lambda ds, spp: Local(ds.t, ds.Y, k=60, weight='gauss', fit='tls', deriv='sg', spp=spp),
+        'map-T32':             lambda ds, spp: LocalMap(ds.t, ds.Y, tau_steps=max(1, spp // 32), k=60, spp=spp),
+        'map-T16':             lambda ds, spp: LocalMap(ds.t, ds.Y, tau_steps=max(1, spp // 16), k=60, spp=spp)}),
 }
+CFG = next((a for a in sys.argv[1:] if a in CONFIGS), 'sweep1')
+NOISE, SPP, SEEDS, ESTIMATORS = (CONFIGS[CFG][k] for k in ('NOISE', 'SPP', 'SEEDS', 'ESTIMATORS'))
+N_PERIODS = 300
 FOUND = 0.2          # location error (attractor std units) below which a fixed point counts as found
 
 
@@ -86,7 +94,7 @@ if __name__ == '__main__':
     if '--quick' in sys.argv: systems = systems[:6]
     jobs = [(s, by[s], n, spp, seed) for s in systems for n in NOISE for spp in SPP for seed in SEEDS]
     os.makedirs(os.path.join(H, '..', 'results'), exist_ok=True)
-    path = os.path.join(H, '..', 'results', 'sweep1' + ('-quick' if '--quick' in sys.argv else '') + '.csv')
+    path = os.path.join(H, '..', 'results', CFG + ('-quick' if '--quick' in sys.argv else '') + '.csv')
     cols = ['system', 'fp', 'kind', 'dim', 'dist', 'nu', 'noise', 'spp', 'seed', 'estimator', 'n_found', 'found', 'loc_err',
             'eig_rel_max', 'eig_rel_median', 'real_rel', 'cplx_rel', 'type_ok', 'secs', 'error']
     t0 = time.time(); n = 0

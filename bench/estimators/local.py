@@ -16,8 +16,12 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 
-def derivative(t, Y, order=2):
+def derivative(t, Y, order=2, spp=None):
     h = np.median(np.diff(t))
+    if order == 'sg':                                  # Savitzky-Golay: cubic fit over ~1/8 period
+        from scipy.signal import savgol_filter
+        w = max(7, (spp or 50) // 8) | 1
+        return Y, savgol_filter(Y, w, 3, deriv=1, delta=h, axis=0), h
     if order == 4:
         d = (-Y[4:] + 8 * Y[3:-1] - 8 * Y[1:-3] + Y[:-4]) / (12 * h)
         return Y[2:-2], d, h
@@ -32,7 +36,7 @@ def embed(y, m, lag):
 
 class Local:
     def __init__(self, t, Y, k=60, theiler=None, fit='ols', weight='knn', deriv=2, spp=None):
-        self.P, self.D, self.h = derivative(t, np.asarray(Y, float), deriv)
+        self.P, self.D, self.h = derivative(t, np.asarray(Y, float), deriv, spp)
         self.s = self.P.std(0)
         self.Z = self.P / self.s
         self.tree = cKDTree(self.Z)
@@ -71,7 +75,8 @@ class Local:
         V = Vt.T; n = X.shape[1]
         V12, V22 = V[:n, n:], V[n:, n:]
         B = -V12 @ np.linalg.inv(V22)                 # (D sc / s) ~ (X / s) B
-        A = (np.diag(self.s) @ B @ np.diag(1.0 / self.s)).T / sc   # back to physical units: dD/dX
+        # D_s = diag(sc/s) A diag(s) X_s  and  D_s ~ X_s B  =>  A = diag(s/sc) B^T diag(1/s)
+        A = np.diag(self.s / sc) @ B.T @ np.diag(1.0 / self.s)
         b = md - A @ mx
         return A, b
 
