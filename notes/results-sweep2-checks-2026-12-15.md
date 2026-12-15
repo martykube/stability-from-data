@@ -7,7 +7,7 @@ Intervals are bootstrap 95 % over systems, because points in one system and the 
    - Dividing by a small real eigenvalue could have produced it. In absolute error the real eigenvalue is still worse in 62-71 % of estimates (59-69 % in relative error), and every interval excludes 50 %.
    - It depends on the eigenvalue ratio: where the real eigenvalue is under half the size of the complex pair, it is worse in relative but not in absolute error (k120, k60, naive-ols).
    - Scope: 115 3-D saddle-foci where both were scored, not all 123. The mechanism is still untested.
-2. **The k tradeoff survives resampling.** k120 minus k30 in "all eigenvalues < 10 %": -6 points without noise, +6 to +9 at 0.3-1 %, +3 at 3 %. The 0.3 % interval only just excludes zero. k = 120 was the largest size tried, so the optimum under noise may be larger.
+2. **The k tradeoff survives resampling.** k120 minus k30 in "all eigenvalues < 10 %": -6 points without noise, +6 to +9 at 0.3-1 %, +3 at 3 %. The 0.3 % interval touches zero, so that one is suggestive only. k = 120 was the largest size tried, so the optimum under noise may be larger.
 3. **Distance to the attractor does matter, and interacts with noise.**
    - Without noise, the farthest points (0.15-0.5 std) do worst.
    - With 1 % noise, the closest points (<= 0.05 std) collapse for small neighbourhoods: k30 gets 8 % within 25 %, against 38 % at 0.05-0.15 std. k120 holds at 38 % vs 61 %.
