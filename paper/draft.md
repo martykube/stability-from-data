@@ -216,11 +216,13 @@ Plan:
 - **Breakdown regime:** where each local method breaks down.
 - **The biased eigenvalue:** its mechanism, and a correction.
 
-*Preliminary (smoke test, not for the paper as is):* with the baseline of §3.1, full-state observation and 300 periods:
-- **Rössler, inner saddle focus:** the complex pair is recovered to 0.5 % without noise and 1–4 % with 1 % noise. The stable real eigenvalue is off by 32–48 % in all four settings: too large in magnitude in three, too small in one. That matches the bias hypothesis of RQ3.
-- **Lorenz $C^-$:** 3–10 % eigenvalue errors at 50 samples per period.
-  - At 200 samples per period, the naive nearest-neighbour set (all from one pass) sends the iteration to the symmetric partner $C^+$ without noise. With 1 % noise it fails outright.
-  - That motivates neighbourhoods drawn across passes.
+*Preliminary results (sweep 2, 2026-12-15; two seeds, untuned estimators; see `notes/results-sweep2-2026-12-15.md` and `results/fig-sweep2.png`):*
+
+1. **Local estimators recover the full spectrum for a minority of fixed points.** Across the 144 benchmark points, at most 38 % have every eigenvalue within 10 % without noise, 17 % at 1 % noise, and 8 % at 3 %.
+2. **Neighbourhood size trades curvature bias against noise variance.** Small neighbourhoods win on clean data (38 % vs 29 %), large ones under noise (17 % vs 10 % at 1 %). This motivates an adaptive choice.
+3. **Fine sampling amplifies noise through finite differences.** Savitzky–Golay derivatives largely remove the effect.
+4. **For saddle-foci, the real eigenvalue is consistently harder than the complex pair.** Its median error is 1.6–2.0× the complex pair's at every noise level, the same in both seeds. ⟨Mechanism to test: thin neighbourhoods along the fast stable direction, plus curvature.⟩
+5. **Error rises with stiffness**, the spread of eigenvalue magnitudes.
 
 ## 6. Results II: learned global models [TBD]
 
