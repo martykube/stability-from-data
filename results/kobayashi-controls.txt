@@ -1,0 +1,27 @@
+7 cubic smoothed w 9 | O loc 0.0031 max 0.0183 | C+ loc 0.0007 max 0.0857 | C- loc 0.0006 max 0.0860
+7 cubic smoothed w 15 | O loc 0.0011 max 0.0149 | C+ loc 0.0004 max 0.0551 | C- loc 0.0005 max 0.0537
+7 cubic smoothed w 21 | O loc 0.0018 max 0.0172 | C+ loc 0.0012 max 0.0437 | C- loc 0.0012 max 0.0426
+7 cubic smoothed w 31 | O loc 0.0027 max 0.0391 | C+ loc 0.0055 max 0.0150 | C- loc 0.0052 max 0.0154
+7 LQN smoothed w 15 k 120 | O loc 0.2381 max 6.5857 | C+ fail | C- loc 3.7477 max 197.5736
+7 LQN smoothed w 15 k 1000 | O loc 0.1427 max 5.4734 | C+ loc 0.0134 max 0.6726 | C- loc 0.0177 max 0.7554
+7 LQN smoothed w 15 k 4000 | O loc 0.0364 max 1.4699 | C+ loc 0.0016 max 0.4188 | C- loc 0.0025 max 0.4487
+7 LQN smoothed w 21 k 1000 | O loc 0.0851 max 1.4332 | C+ loc 0.0106 max 0.6102 | C- loc 0.0089 max 0.6080
+7 LQN smoothed w 21 k 4000 | O loc 0.0480 max 1.5558 | C+ loc 0.0009 max 0.3584 | C- loc 0.0017 max 0.3838
+8 cubic smoothed w 9 | O loc 0.0015 max 0.0167 | C+ loc 0.0006 max 0.0869 | C- loc 0.0005 max 0.0889
+8 cubic smoothed w 15 | O loc 0.0012 max 0.0133 | C+ loc 0.0004 max 0.0555 | C- loc 0.0003 max 0.0573
+8 cubic smoothed w 21 | O loc 0.0019 max 0.0158 | C+ loc 0.0011 max 0.0446 | C- loc 0.0011 max 0.0457
+8 cubic smoothed w 31 | O loc 0.0017 max 0.0412 | C+ loc 0.0054 max 0.0168 | C- loc 0.0052 max 0.0175
+8 LQN smoothed w 15 k 120 | O loc 0.2761 max 5.3739 | C+ loc 2.1342 max 36.2218 | C- loc 4.5509 max 2.5709
+8 LQN smoothed w 15 k 1000 | O loc 3.4494 max 1.3146 | C+ loc 0.0163 max 0.6177 | C- loc 0.0111 max 0.6737
+8 LQN smoothed w 15 k 4000 | O loc 0.0165 max 1.7706 | C+ loc 0.0036 max 0.4351 | C- loc 0.0056 max 0.5036
+8 LQN smoothed w 21 k 1000 | O loc 3.4396 max 3.9725 | C+ loc 0.0137 max 0.5620 | C- loc 0.0078 max 0.5665
+8 LQN smoothed w 21 k 4000 | O loc 0.0172 max 1.9143 | C+ loc 0.0028 max 0.3621 | C- loc 0.0048 max 0.4294
+9 cubic smoothed w 9 | O loc 0.0032 max 0.0204 | C+ loc 0.0007 max 0.0896 | C- loc 0.0007 max 0.0914
+9 cubic smoothed w 15 | O loc 0.0013 max 0.0172 | C+ loc 0.0005 max 0.0579 | C- loc 0.0005 max 0.0602
+9 cubic smoothed w 21 | O loc 0.0007 max 0.0196 | C+ loc 0.0012 max 0.0470 | C- loc 0.0013 max 0.0489
+9 cubic smoothed w 31 | O loc 0.0010 max 0.0434 | C+ loc 0.0054 max 0.0184 | C- loc 0.0054 max 0.0196
+9 LQN smoothed w 15 k 120 | O loc 0.2885 max 6.6388 | C+ loc 2.3396 max 18.9247 | C- loc 3.1897 max 1.4239
+9 LQN smoothed w 15 k 1000 | O loc 0.0878 max 0.4548 | C+ loc 0.0161 max 0.6318 | C- loc 0.0025 max 0.5983
+9 LQN smoothed w 15 k 4000 | O loc 3.4360 max 3.9613 | C+ loc 0.0032 max 0.4107 | C- loc 0.0053 max 0.4772
+9 LQN smoothed w 21 k 1000 | O loc 0.0134 max 0.3395 | C+ loc 0.0138 max 0.5613 | C- loc 0.0048 max 0.5347
+9 LQN smoothed w 21 k 4000 | O loc 0.1516 max 0.7251 | C+ loc 0.0027 max 0.3382 | C- loc 0.0038 max 0.3978
