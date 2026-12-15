@@ -1,0 +1,266 @@
+# How well can we recover unstable fixed points and their eigenvalues from time series? A ground-truth benchmark, from simulation to an open circuit
+
+*Working draft, 2026-12-14. Target: Chaos, Solitons & Fractals.*
+*Status tags: **[draft]** prose written, numbers from work done so far; **[outline]** structure only; **[TBD]** waiting on results. Numbers marked ⟨…⟩ are placeholders.*
+
+Marty Kube, Beaver Creek Consulting ⟨affiliation and co-authors to confirm⟩
+
+---
+
+## Abstract [outline]
+
+- **Problem:** unstable fixed points organize chaotic dynamics, but estimating their location and eigenvalues from data has no common yardstick.
+- **What we built:** a benchmark scored against exact truth. It has three tiers:
+  - 144 saddles and saddle-foci in 90 published chaotic flows;
+  - an open-hardware chaotic circuit whose fixed point and eigenvalues follow from its component values, with a stated uncertainty;
+  - ⟨a real-data demonstration (ENSO)⟩.
+- **What we compare:** local estimators, and learned global models that are linearized after fitting.
+- **Headline findings [TBD]:** where each family works; which eigenvalue is biased and why; whether reported uncertainty is calibrated; whether forecast skill predicts fixed-point accuracy.
+- **Release:** code, data and hardware designs.
+
+## 1. Introduction [draft]
+
+Fixed points are where a flow's local linearization is the whole story. In a chaotic attractor they are unstable: the trajectory never sits on them, but it passes near them over and over. Their eigenvalues set how the trajectory spirals in and out (a Shilnikov saddle focus), when oscillations are born, and how a perturbation grows.
+
+Knowing them from data, rather than from equations, matters in several places at once:
+- **Climate tipping and resilience:** the leading eigenvalue of a stable state is estimated from noisy records (Boers 2021; Morr et al. 2024; Weinans et al. 2021).
+- **Ecology:** S-map Jacobians are estimated from short series (Deyle et al. 2016).
+- **Machine-learned dynamical systems:** the fixed points of a trained model are found and read as statements about the system it imitates (Sussillo & Barak 2013; Durstewitz 2017; Eisenmann et al. 2023; Kobayashi et al. 2021).
+- **AI weather models:** the question there is whether a model's local linear response is physical. Pangu passes idealized dynamical tests (Hakim & Masanam 2024); GraphCast's tangent-linear and adjoint are not physical (Tian et al. 2026).
+
+These communities rarely compare methods against a known answer. The stability-from-data literature is dominated by stable equilibria jostled by noise. Unstable fixed points that a chaotic trajectory only passes near are a harder regime. Its methods are scattered across fields, and we found no benchmark that scores them on fixed-point location, eigenvalues and stability type against exact truth (§2.3).
+
+We build that benchmark in three steps, each with less ground truth than the last:
+
+1. **Crawl (simulation):** published chaotic flows with exact truth, where we control noise, sampling and record length.
+2. **Walk (a controlled real system):** an open-hardware chaotic circuit. Its fixed point and eigenvalues follow from measured component values, and we state their uncertainty. Real noise, drift and quantization, but a known answer.
+3. **Run (real data):** systems where nobody knows the answer.
+
+The ordering is the argument. A run-stage claim is trusted only if the same method, with the same settings, passed crawl and walk.
+
+**Contributions [outline]:**
+- the benchmark (systems, truth, protocol, metrics), released;
+- the open circuit as a reusable physical ground truth;
+- a cross-family comparison;
+- a calibration study of reported uncertainty;
+- ⟨the bias finding and its correction⟩;
+- ⟨forecast skill vs local accuracy⟩.
+
+## 2. Background [draft, partial]
+
+### 2.1 Fixed points of flows and what data can see
+
+For $\dot{\mathbf x} = \mathbf f(\mathbf x)$, a fixed point $\mathbf x^*$ has $\mathbf f(\mathbf x^*) = 0$, and the Jacobian $J = D\mathbf f(\mathbf x^*)$ has eigenvalues $\lambda_i$.
+- **Invariance:** eigenvalues are unchanged by a smooth change of coordinates. That includes a delay embedding of a generic scalar observable, so a single measured variable in principle carries the full spectrum. The fixed point's location, in contrast, is the observed function of $\mathbf x^*$.
+- **Saddle focus in 3-D:** a complex pair $\lambda_c$ and a real $\lambda_r$ of opposite sign. We report $\nu = |\mathrm{Re}\,\lambda_c| / |\lambda_r|$.
+- **The data:** the trajectory visits only a neighbourhood of $\mathbf x^*$, and only along the directions the attractor occupies. How close it comes, and how long it lingers, bounds what any method can recover (§4.2).
+
+### 2.2 Estimator families [outline]
+
+- **Local:** fit a linear or affine model to points near the fixed point.
+  - locally weighted regression (S-map);
+  - local DMD with total least squares;
+  - affine fixed-point iteration (§3.1);
+  - delay coordinates, with the diagonal constraint.
+- **Global:** fit a model to the whole record, find its fixed points (Newton), and linearize (autodiff).
+  - E-SINDy and weak SINDy;
+  - neural ODE;
+  - reservoir computer;
+  - PLRNN.
+- **Uncertainty:** bootstrap for local methods; ensembles for global ones.
+
+### 2.3 Related work [draft, to finish in Phase 0]
+
+| Area | Work | Why it is not this benchmark |
+|---|---|---|
+| Benchmarks | Kaptanoglu et al. (2023) | Uses the dysts chaos database to benchmark sparse identification, scored on coefficients and forecasts, not fixed-point stability. |
+| Method comparisons | Weinans et al. (2021); Williamson & Lenton (2015); Barter et al. (2021) | Compare leading-eigenvalue and Jacobian methods for stable equilibria under noise. |
+| Learned models | Kobayashi et al. (2021) | Analyse the fixed points of a reservoir model of Lorenz, one system and no uncertainty. |
+| Learned models | Eisenmann et al. (2023) | Find all fixed points and cycles of PLRNNs, with evaluation centred on attractor geometry. |
+| Uncertainty | Cenci et al. (2018) | Quantify S-map Jacobian uncertainty in ecology. |
+
+- **To do:** forward citations of Kaptanoglu 2023, Weinans 2021, Kobayashi 2021, Eisenmann 2023 and Barter 2021. Read Bohner & Sahani (2018) and Eisen et al. (2026).
+
+## 3. Methods [outline, one estimator drafted]
+
+### 3.1 Affine fixed-point iteration (baseline) [draft]
+
+1. Start from a guess $\mathbf c$.
+2. Take the $k$ samples nearest $\mathbf c$, with derivatives from central differences.
+3. Fit $\dot{\mathbf x} \approx A\mathbf x + \mathbf b$ by least squares.
+4. Set $\mathbf c \leftarrow -A^{-1}\mathbf b$ and repeat until it stops moving.
+5. Report $\mathbf c$ and $\mathrm{eig}(A)$.
+
+This is the simplest consistent local estimator, and every other local method is measured against it. Known weaknesses, already visible in the smoke test (§5):
+- **Errors in variables:** the noise sits in the regressors, which biases the fit.
+- **Curvature:** the local fit picks up nonlinearity, more the wider the neighbourhood.
+- **Nearest neighbours from one pass:** at fine sampling, the nearest neighbours all come from a single pass of the trajectory, which makes the fit ill-conditioned.
+
+### 3.2 Other local estimators [outline]
+- S-map
+- local DMD/TLS
+- the delay-coordinate variant with the diagonal constraint
+- neighbourhoods drawn across passes
+
+### 3.3 Global models and linearization [outline]
+- the four model families
+- the shared fixed-point search and Jacobian
+- the forecast-skill metric
+
+### 3.4 Uncertainty [outline]
+- bootstrap and ensembles
+- coverage of nominal 90 % intervals
+
+## 4. The benchmark [draft]
+
+### 4.1 Simulated systems and exact truth [draft]
+
+**Source:** the dysts collection of published chaotic flows (v1.0).
+- 222 systems in all.
+- 43 periodically forced systems are excluded: they have no fixed points.
+- 4 failed numerically, leaving 175 autonomous flows.
+
+**Finding the fixed points**, for each flow:
+1. Integrate onto the attractor.
+2. Start a root finder from the origin, the attractor mean, 120 attractor samples, and 80 points in the attractor's bounding box enlarged 2×.
+3. Accept roots with scaled residual below $10^{-8}$.
+4. Deduplicate.
+5. Compute eigenvalues from the Jacobian.
+
+**Jacobian check:** we check each system's analytic Jacobian against central differences.
+- For three systems (DengLoladze, DoubleScrollJerk, DynasticCycle) the library's analytic Jacobian disagrees at one fixed point each.
+- There we use finite differences.
+- DoubleScrollJerk is non-smooth, so the disagreement there may be the finite difference's fault; we check it by hand.
+
+**Result** ⟨add a figure: fixed points per system, and the distance distribution⟩:
+- Fixed points per system range from 0 (23 systems) to 202. Systems with continua of equilibria give dozens of points, all non-hyperbolic.
+- Across all systems: 392 saddle-foci, 113 saddles, 321 non-hyperbolic points, and a few stable or unstable nodes and foci.
+
+**Benchmark set:** the hyperbolic saddles and saddle-foci that the attractor comes within 0.5 attractor standard deviations of, in systems with 1–8 fixed points, all of them hyperbolic.
+- **144 fixed points in 90 systems:** 123 saddle-foci and 21 saddles.
+- 108 of them have $\nu < 1$.
+- Hand-picked additions: ⟨a jerk/ACT system with tunable $\nu$ crossing 1; Lorenz-96; the ENSO recharge oscillator; a Charney–DeVore blocking model⟩.
+
+### 4.2 Observation protocol [draft]
+
+Each dataset is one integration of the flow, with knobs set per dataset:
+- **Observation:** the full state, or one variable for delay embedding.
+- **Measurement noise:** 0–5 % of each channel's standard deviation.
+- **Sampling:** 5–100 samples per characteristic period.
+- **Length:** $10^2$–$10^5$ periods.
+- **Seeds:** several, perturbing the initial condition.
+
+The first 20 periods are discarded as transient. Times are in the flow's own units, so eigenvalues compare directly.
+
+**Distance to attractor:** each truth record carries the distance from the fixed point to the nearest attractor sample. This is the "how close does the data come" covariate for RQ1.
+
+### 4.3 Metrics [draft]
+
+- **Location error:** distance to the true fixed point, in units of attractor standard deviation per channel.
+- **Eigenvalue error:** relative error per eigenvalue, matched by decreasing real part. Reported separately for $\lambda_r$, $\mathrm{Re}\,\lambda_c$ and $\mathrm{Im}\,\lambda_c$.
+- **Stability-type accuracy:** whether the signs of the real parts are right.
+- **Interval coverage.**
+- **Failure rate:** no convergence, or convergence to the wrong fixed point.
+- **Forecast skill (RQ2).**
+- **Cost.**
+
+### 4.4 The circuit: a physical system with known truth [draft]
+
+**Equation.** The circuit realizes the piecewise-linear jerk system
+$$\dddot x = -A\,\ddot x - \dot x + |x| - 1$$
+in time units of $RC = 100\,\mathrm{k\Omega} \times 47\,\mathrm{nF} = 4.7$ ms. It uses three inverting integrators and a precision half-wave rectifier, with $|x| = 2\max(x,0) - x$, which keeps the circuit exactly piecewise-linear.
+
+**Fixed points:** $x^* = \pm 1$, $\dot x = \ddot x = 0$.
+- The attractor winds around $x^* = -1$.
+- There the characteristic polynomial is $\lambda^3 + A\lambda^2 + \lambda + 1 = 0$.
+- At $A = 0.625$ (mux channel 4) the roots, in units of $1/RC$, are $\lambda_{c} = 0.110 \pm 1.083i$ and $\lambda_r = -0.844$, giving $\nu = 0.13$ and a rotation of about 37 Hz.
+- An 8-channel multiplexer selects $A$ from 0.571 to 0.833 through 0.1 % resistors, so the eigenvalues can be swept unattended.
+
+**Truth with error bars.**
+- **Part tolerances:** resistors are 0.1 % thin film and capacitors 1 % C0G. We propagate per-integrator time constants by Monte Carlo. With nominal 1 % capacitors, the 95 % band on $\mathrm{Re}\,\lambda_c$ is ±2.3–3.4 %. $\mathrm{Re}\,\lambda_c$ is the most sensitive quantity: about 2 %/% to $C_3$, $R_6$ and $R_2$.
+- **On-board calibration:** analog switches disconnect the feedback and let each integrator ramp on a 2.5 V reference. The ramp slopes give each time constant independently of the chaotic data. Calibrated this way, the truth band narrows to about ±0.7 %.
+- **ADC errors:** gain and offset errors in the ADC are a change of coordinates, which leaves the eigenvalues unchanged. Only the time base matters, and that comes from a crystal (tens of ppm).
+
+**Hardware.**
+- 4-layer board, 100 × 70 mm; 5 boards assembled.
+- Op-amps: OPA4171.
+- The −3.9 V rail comes from an on-board charge pump; the whole board is powered over USB.
+- Data acquisition: a Raspberry Pi Pico 2 samples the three integrator outputs through level shifters. Its ADC runs round-robin at 480 kS/s and is block-averaged to 5 kS/s per channel. Switch changes are timestamped to the sample.
+
+**Simulation check.** A SPICE simulation of the full netlist (behavioural op-amps, real diode models) reproduces the chaotic attractor, peak spacing 29.5 ms. A Monte Carlo of 150 virtual boards puts 95–97 % of them chaotic on the main settings, with no escapes.
+
+**Bench protocol.**
+- 10 calibration ramps per board.
+- Runs: 5 per setting × 8 settings × 5 boards, each 60 s at 5 kS/s (about 2,200 rotations).
+- Design files, firmware and capture software are released under CERN-OHL-S and MIT.
+
+⟨Figure: board photo or render, and the one-signal/two-views figure.⟩
+
+## 5. Results I: local estimators [TBD]
+
+Plan:
+- **Accuracy maps:** error against noise × samples per period × record length × distance to attractor × $\nu$.
+- **Breakdown regime:** where each local method breaks down.
+- **The biased eigenvalue:** its mechanism, and a correction.
+
+*Preliminary (smoke test, not for the paper as is):* with the baseline of §3.1, full-state observation and 300 periods:
+- **Rössler, inner saddle focus:** the complex pair is recovered to 0.5 % without noise and 1–4 % with 1 % noise. The stable real eigenvalue is off by 32–48 % in all four settings: too large in magnitude in three, too small in one. That matches the bias hypothesis of RQ3.
+- **Lorenz $C^-$:** 3–10 % eigenvalue errors at 50 samples per period.
+  - At 200 samples per period, the naive nearest-neighbour set (all from one pass) sends the iteration to the symmetric partner $C^+$ without noise. With 1 % noise it fails outright.
+  - That motivates neighbourhoods drawn across passes.
+
+## 6. Results II: learned global models [TBD]
+
+Plan:
+- **Skill vs accuracy:** forecast skill against fixed-point and eigenvalue accuracy, over many trained models.
+- **Hypothesis:** the two are only weakly correlated.
+- **Failure modes:** spurious fixed points, missed ones, and right location with wrong stability.
+
+## 7. Results III: the circuit, and real data [TBD]
+
+### 7.1 The circuit [TBD]
+
+Each method gets the same data as on the simulated systems, X alone or (X, YM, Z), and is scored against the calibrated truth band, by board and by setting. The key questions:
+- Do the simulation conclusions survive real noise, drift and quantization?
+- Do the intervals still cover?
+
+### 7.2 Real data: ENSO [TBD]
+
+Niño 3.4 SST plus warm-water volume (monthly, since 1980), compared with recharge-oscillator and LIM eigenvalues in the literature. EKG and weather applications are left for follow-on work (§8).
+
+## 8. Discussion [outline]
+
+- **Practical guidance:** which method, at what noise and sampling, and how much data.
+- **What the bias means:** for published stability estimates.
+- **Validating learned emulators:** fixed-point checks as a test for weather and climate emulators.
+- **Limitations:**
+  - low dimension: mostly 3-D, few 4–10-D;
+  - hyperbolic points only;
+  - one circuit topology.
+- **The run stage:** EKG and weather applications built on this benchmark.
+
+## Data and code availability [draft]
+
+- **Code:** benchmark code, truth tables and estimators in ⟨repository⟩.
+- **Circuit:** KiCad design, Gerbers, BOM, firmware and capture software under CERN-OHL-S-2.0 and MIT.
+- **Data:** circuit recordings in ⟨Zenodo DOI⟩.
+
+## References [to complete in Phase 0; check every entry]
+
+- Barter, E. et al. (2021). A closed form for Jacobian reconstruction from time series. *Proc. R. Soc. A.*
+- Boers, N. (2021). Observation-based early-warning signals for a collapse of the Atlantic Meridional Overturning Circulation. *Nat. Clim. Change.*
+- Bohner, G. & Sahani, M. (2018). Empirical fixed point bifurcation analysis.
+- Cenci, S. et al. (2018). Regularized S-map for inference and forecasting.
+- Deyle, E. R. et al. (2016). Tracking and forecasting ecosystem interactions in real time. *Proc. R. Soc. B.*
+- Durstewitz, D. (2017). A state space approach for piecewise-linear recurrent neural networks. *PLoS Comput. Biol.*
+- Eisenmann, L. et al. (2023). Bifurcations and loss jumps in RNN training. *NeurIPS.*
+- Gilpin, W. (2021). Chaos as an interpretable benchmark for forecasting and data-driven modelling. *NeurIPS Datasets and Benchmarks.* (dysts)
+- Hakim, G. & Masanam, S. (2024). Dynamical tests of a deep-learning weather prediction model.
+- Kaptanoglu, A. A. et al. (2023). Benchmarking sparse system identification with low-dimensional chaos. *Nonlinear Dyn.*
+- Kobayashi, M. U. et al. (2021). Dynamical system analysis of a data-driven model constructed by reservoir computing. *Phys. Rev. E.*
+- Morr, A. et al. (2024). Anticipating critical transitions in multidimensional systems driven by time- and state-dependent noise. *Phys. Rev. Research.*
+- Sussillo, D. & Barak, O. (2013). Opening the black box: low-dimensional dynamics in high-dimensional recurrent neural networks. *Neural Comput.*
+- Tian, ⟨…⟩ et al. (2026). ⟨GraphCast tangent-linear / adjoint⟩. *Geophys. Res. Lett.*
+- Weinans, E. et al. (2021). Evaluating the performance of multivariate indicators of resilience loss. *Sci. Rep.*
+- Williamson, M. S. & Lenton, T. M. (2015). Detection of bifurcations in noisy coupled systems from multiple time series. *Chaos.*
+- ⟨Jin 1997, recharge oscillator; Shilnikov; Sprott jerk circuits; Lorenz 1996; Charney & DeVore 1979⟩
