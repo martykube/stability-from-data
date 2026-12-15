@@ -3,7 +3,7 @@
 *Working draft, 2026-12-14. Target: Chaos, Solitons & Fractals.*
 *Status tags: **[draft]** prose written, numbers from work done so far; **[outline]** structure only; **[TBD]** waiting on results. Numbers marked ⟨…⟩ are placeholders.*
 
-Marty Kube, Beaver Creek Consulting ⟨affiliation and co-authors to confirm⟩
+Marty Kube, Beaver Creek Consulting, Reston, Virginia, USA (corresponding author) ⟨co-authors to confirm⟩
 
 ---
 
