@@ -1,0 +1,24 @@
+full   noise 0.0: 59 systems, 92 points | candidates/run 2.7 | found anywhere 0.98, in top 3 0.91, as A 0.93 | real share A/B/C 0.97/0.39/0.04 | A&real: type right 0.97
+         rates "good": n 101, median worst error 0.000, within 10% 0.87, within 40% 0.98, type right 1.00
+         rates "rough": n 6, median worst error 0.462, within 10% 0.00, within 40% 0.33, type right 1.00
+         rates "not reliable": n 6, median worst error 59.420, within 10% 0.00, within 40% 0.00, type right 0.50
+full   noise 0.01: 59 systems, 92 points | candidates/run 24.2 | found anywhere 0.72, in top 3 0.60, as A 0.52 | real share A/B/C 0.88/0.10/0.02 | A&real: type right 0.90
+         rates "good": n 8, median worst error 0.072, within 10% 0.62, within 40% 1.00, type right 1.00
+         rates "rough": n 22, median worst error 0.294, within 10% 0.00, within 40% 0.68, type right 1.00
+         rates "not reliable": n 29, median worst error 0.978, within 10% 0.00, within 40% 0.17, type right 0.79
+full   noise 0.03: 59 systems, 92 points | candidates/run 29.1 | found anywhere 0.59, in top 3 0.46, as A 0.38 | real share A/B/C 0.83/0.14/0.01 | A&real: type right 0.95
+         rates "good": n 2, median worst error 0.129, within 10% 0.50, within 40% 1.00, type right 1.00
+         rates "rough": n 12, median worst error 0.381, within 10% 0.25, within 40% 0.58, type right 1.00
+         rates "not reliable": n 24, median worst error 0.890, within 10% 0.00, within 40% 0.21, type right 0.92
+scalar noise 0.0: 55 systems, 86 points | candidates/run 2.9 | found anywhere 0.53, in top 3 0.51, as A 0.40 | real share A/B/C 0.71/0.31/0.13 | A&real: type right 0.91
+         rates "good": n 28, median worst error 0.243, within 10% 0.32, within 40% 0.64, type right 0.96
+         rates "rough": n 13, median worst error 0.845, within 10% 0.00, within 40% 0.15, type right 0.92
+         rates "not reliable": n 6, median worst error 1.338, within 10% 0.00, within 40% 0.00, type right 0.67
+scalar noise 0.01: 55 systems, 86 points | candidates/run 3.5 | found anywhere 0.43, in top 3 0.41, as A 0.27 | real share A/B/C 0.78/0.27/0.12 | A&real: type right 0.81
+         rates "good": n 1, median worst error 0.101, within 10% 0.00, within 40% 1.00, type right 1.00
+         rates "rough": n 15, median worst error 0.356, within 10% 0.07, within 40% 0.53, type right 1.00
+         rates "not reliable": n 16, median worst error 1.684, within 10% 0.00, within 40% 0.00, type right 0.62
+scalar noise 0.03: 55 systems, 86 points | candidates/run 3.3 | found anywhere 0.40, in top 3 0.38, as A 0.19 | real share A/B/C 0.74/0.37/0.15 | A&real: type right 0.78
+         rates "good": n 0, median worst error nan, within 10% nan, within 40% nan, type right nan
+         rates "rough": n 7, median worst error 0.479, within 10% 0.14, within 40% 0.43, type right 0.86
+         rates "not reliable": n 16, median worst error 1.114, within 10% 0.00, within 40% 0.00, type right 0.75
