@@ -1,0 +1,91 @@
+system,cls,split
+ACTAttractor,cubic,dev
+ArecchiFeedbackLaser,cubic,test
+Arneodo,cubic,dev
+ArneodoVolterra,quadratic,test
+Blasius,non-polynomial / higher,dev
+BlasiusHuppertStone,non-polynomial / higher,test
+Bouali,cubic,dev
+BurkeShaw,quadratic,dev
+Chen,quadratic,dev
+Chua,non-polynomial / higher,dev
+ChuaCubic,cubic,test
+CoevolvingPredatorPrey,non-polynomial / higher,dev
+ConsecutiveAutocatalator,cubic,test
+Coullet,cubic,dev
+Dadras,quadratic,test
+DengLoladze,non-polynomial / higher,dev
+DoubleScrollJerk,non-polynomial / higher,test
+DynamicHallInstability,non-polynomial / higher,dev
+DynasticCycle,non-polynomial / higher,dev
+Finance,quadratic,dev
+GaspardNicolis,cubic,dev
+GeneRegulatoryMotif,non-polynomial / higher,dev
+GenesioTesi,quadratic,dev
+GilpinSpiral,non-polynomial / higher,dev
+Gissinger,quadratic,dev
+GlycolyticOscillation,non-polynomial / higher,dev
+GuckenheimerHolmes,cubic,test
+HastingsPowell,non-polynomial / higher,dev
+HideSkeldonAcheson,quadratic,dev
+HindmarshRose,cubic,dev
+HyperQi,quadratic,dev
+HyperYan,quadratic,test
+InertialFitzHughNagumo,cubic,dev
+InjectedLaser,cubic,dev
+IntraguildPredation,non-polynomial / higher,test
+IteratedPrisonersDilemma,cubic,test
+KawczynskiStrizhak,cubic,dev
+KeynesianGrowthCycle,quadratic,test
+Langford,non-polynomial / higher,test
+LarterBreakspear,non-polynomial / higher,dev
+Laser,cubic,dev
+Liu,quadratic,dev
+LiuChen,quadratic,dev
+Lorenz84,quadratic,dev
+LorenzCoupled,quadratic,dev
+LorenzStenflo,quadratic,dev
+McCannYodzis,non-polynomial / higher,test
+MooreSpiegel,cubic,test
+NewtonLiepnik,quadratic,dev
+PanXuZhou,quadratic,dev
+ParallelAutocatalator,cubic,dev
+PehlivanWei,quadratic,test
+PendularCavity,non-polynomial / higher,test
+PikovskyRabinovich,cubic,dev
+Qi,cubic,dev
+QiChen,quadratic,test
+Rabinovich,quadratic,dev
+RayleighBenard,quadratic,dev
+RosslerPrototype4,quadratic,dev
+Rucklidge,quadratic,dev
+Sakarya,quadratic,test
+SaltonSea,non-polynomial / higher,dev
+SanUmSrisuchinwong,non-polynomial / higher,test
+SaturableAbsorberLaser,non-polynomial / higher,dev
+ShenLarter,non-polynomial / higher,dev
+ShimizuMorioka,quadratic,dev
+SprottB,quadratic,test
+SprottF,quadratic,test
+SprottG,quadratic,test
+SprottH,quadratic,test
+SprottJ,quadratic,dev
+SprottK,quadratic,dev
+SprottM,quadratic,test
+SprottN,quadratic,dev
+SprottP,quadratic,dev
+SprottQ,quadratic,test
+SprottR,quadratic,dev
+SprottS,quadratic,dev
+StokesDrop,cubic,test
+StretchTwistFold,quadratic,dev
+SugunaSinha,non-polynomial / higher,test
+ThreeWaveDecay,non-polynomial / higher,dev
+TimmermannJin,non-polynomial / higher,dev
+Tsucs2,quadratic,test
+UnifiedChaotic,quadratic,test
+UpadhyayRai,non-polynomial / higher,dev
+WangSun,quadratic,dev
+WienBridge,non-polynomial / higher,test
+WillamowskiRossler,quadratic,dev
+ZhouChen,quadratic,dev

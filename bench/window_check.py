@@ -10,6 +10,8 @@ from estimators.local import Local
 from predictor import quad
 H = os.path.dirname(os.path.abspath(__file__)); warnings.filterwarnings('ignore')
 B = pd.read_csv(os.path.join(H, 'truth', 'benchmark_set.csv'))
+if os.environ.get('SFD_FINAL') != '1':
+    from protocol import held_out; B = B[~B.system.isin(held_out())]
 def one(a):
     s, noise = a; ds = observe(s, noise=noise, samples_per_period=100, n_periods=300, seed=0); e = Local(ds.t, ds.Y, k=120, weight='gauss', deriv='sg', spp=100); R = []
     for r in B[B.system == s].itertuples():

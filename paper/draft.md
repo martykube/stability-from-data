@@ -216,6 +216,8 @@ Plan:
 - **Breakdown regime:** where each local method breaks down.
 - **The biased eigenvalue:** its mechanism, and a correction.
 
+*All scores below are DEVELOPMENT scores: the same 90 systems were used to design and to score the methods. Final numbers come from the held-out systems and the circuit (`notes/evaluation-plan.md`).*
+
 *Preliminary results (sweep 2, 2026-12-15; two seeds, untuned estimators; see `notes/results-sweep2-2026-12-15.md` and `results/fig-sweep2.png`):*
 
 1. **Local estimators recover the full spectrum for a minority of fixed points.** Across the 144 benchmark points, at most 38 % have every eigenvalue within 10 % without noise, 17 % at 1 % noise, and 8 % at 3 %.

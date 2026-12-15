@@ -23,6 +23,11 @@ def truth(name):
     return _truth[name]
 
 
+def held_out():
+    import csv
+    with open(os.path.join(os.path.dirname(TRUTH), 'split.csv')) as f: return {r['system'] for r in csv.DictReader(f) if r['split'] == 'test'}
+
+
 @dataclass
 class Dataset:
     name: str
@@ -40,6 +45,8 @@ class Dataset:
 
 
 def observe(name, observe='full', noise=0.0, samples_per_period=50, n_periods=200, seed=0, transient_periods=20):
+    if name in held_out() and os.environ.get('SFD_FINAL') != '1':
+        raise PermissionError(f'{name} is in the held-out test set (bench/truth/split.csv); set SFD_FINAL=1 only for the final scoring')
     import dysts.flows as F
     m = getattr(F, name)()
     rng = np.random.default_rng(seed)

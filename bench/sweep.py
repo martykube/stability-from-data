@@ -102,7 +102,8 @@ def job(args):
 
 if __name__ == '__main__':
     by = bench_points()
-    systems = sorted(by)
+    from protocol import held_out
+    systems = sorted(s for s in by if os.environ.get('SFD_FINAL') == '1' or s not in held_out())
     if '--quick' in sys.argv: systems = systems[:6]
     jobs = [(s, by[s], n, spp, seed) for s in systems for n in NOISE for spp in SPP for seed in SEEDS]
     os.makedirs(os.path.join(H, '..', 'results'), exist_ok=True)

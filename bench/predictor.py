@@ -77,7 +77,7 @@ def fit():
 
 if __name__ == '__main__':
     if '--fit' in sys.argv: fit(); sys.exit()
-    S = sorted(pd.read_csv(os.path.join(H, 'truth', 'benchmark_set.csv')).system.unique()); jobs = [(s, z, sd) for s in S for z in (0., .01) for sd in (0, 1)]
+    from protocol import held_out; S = sorted(s for s in pd.read_csv(os.path.join(H, 'truth', 'benchmark_set.csv')).system.unique() if os.environ.get('SFD_FINAL') == '1' or s not in held_out()); jobs = [(s, z, sd) for s in S for z in (0., .01) for sd in (0, 1)]
     if '--quick' in sys.argv: jobs = [(s, z, 0) for s in ('Rossler', 'Lorenz', 'Chua', 'Rucklidge') for z in (0., .01)]; OUT = OUT.replace('.csv', '-quick.csv')
     t = time.time(); R = []
     with mp.Pool(8) as p:

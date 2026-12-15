@@ -32,6 +32,7 @@ def one(args):
 
 if __name__ == '__main__':
     bs = [r for r in csv.DictReader(open(os.path.join(H, 'truth', 'benchmark_set.csv'))) if r['kind'] == 'saddle-focus' and r['dim'] == '3']
+    from protocol import held_out; bs = [r for r in bs if r['system'] not in held_out()]
     with mp.Pool(8) as p: res = [r for r in p.map(one, [(r['system'], int(r['fp'])) for r in bs]) if r]
     m = pd.DataFrame(res)
     d = pd.read_csv(os.path.join(H, '..', 'results', 'sweep2.csv'))
