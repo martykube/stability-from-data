@@ -46,3 +46,20 @@
 - Add estimators: weak/integral form, the So et al. transform, Kawatsu weighting.
 - Single-variable delay embedding sweep.
 - Phase 3: learned global models (SINDy, reservoir, neural ODE) on the same conditions. Test Kobayashi et al.'s claim that global models beat direct estimation.
+
+## Mechanism test for finding 4 (`bench/mechanism.py`, `results/mechanism.csv`)
+
+**Setup:** 102 3-D saddle-foci; noise 0, 100 samples per period, seed 0; sg-ols-gauss-k30. Neighbourhoods are taken around the true fixed point and projected onto the true eigenvectors. "Thinness" = spread along the real eigenvector ÷ spread in the complex plane.
+
+**Results:**
+- Neighbourhoods *are* thin along the real direction (median ratio 0.47).
+- Thinness correlates with the real-eigenvalue error (Spearman −0.22, p = 0.03).
+- But it does **not** explain the asymmetry, log(real error / complex error): ρ = −0.07, p = 0.46.
+- Nor does the eigenvalue ratio |λr|/|Re λc|: ρ = −0.02, p = 0.81.
+
+**Verdict:** the thin-neighbourhood hypothesis is at most a minor contributor. The asymmetry is robust, but its cause is still open. Next candidates:
+1. Curvature along the real direction, i.e. a second-order term the affine fit absorbs. Test by fitting a quadratic local model and comparing.
+2. A time-scale effect: the derivative smoothing window vs 1/|λr|.
+3. Error in eigenvector alignment rather than in the eigenvalues themselves.
+
+*Note (2026-12-15): a parallel resumed session is adding `notes/results-sweep2-checks-2026-12-15.md`. Per that session, the real-eigenvalue gap also holds in absolute error, distance to the attractor interacts with noise (which qualifies my finding 5), and the runs return spurious fixed points that the scores don't count. The next sweep will add a false-positive metric.*
