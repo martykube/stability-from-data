@@ -63,6 +63,14 @@ class Local:
         X, Dd = self.P[i], self.D[i]
         w = np.ones(len(i)) if self.weight == 'knn' else np.exp(-(d / (0.5 * d.max() + 1e-12)) ** 2)
         sw = np.sqrt(w)[:, None]
+        if self.fit == 'quad':
+            Xc = X - c
+            n = X.shape[1]; iu = np.triu_indices(n)
+            Q = np.einsum('ki,kj->kij', Xc / self.s, Xc / self.s)[:, iu[0], iu[1]]
+            M = np.c_[np.ones(len(i)), Xc, Q] * sw
+            coef, *_ = np.linalg.lstsq(M, Dd * sw, rcond=None)
+            A = coef[1:n + 1].T
+            return A, coef[0] - A @ c
         if self.fit == 'ols':
             M = np.c_[X, np.ones(len(i))] * sw
             coef, *_ = np.linalg.lstsq(M, Dd * sw, rcond=None)
@@ -96,14 +104,18 @@ class Local:
         return c, np.linalg.eigvals(A)
 
     def find_all(self, n_starts=40, seed=0, merge=0.05):
+        """Distinct fixed points reached from n_starts random data points: list of (x, eigenvalues, support),
+        support = number of starts that converged there (a cheap plausibility score for rejecting spurious ones)."""
         rng = np.random.default_rng(seed)
         out = []
         for j in rng.choice(len(self.P), n_starts, replace=False):
             r = self.iterate(self.P[j])
             if r is None: continue
-            if any(np.linalg.norm((r[0] - c) / self.s) < merge for c, _ in out): continue
-            out.append(r)
-        return out
+            for q in out:
+                if np.linalg.norm((r[0] - q[0]) / self.s) < merge: q[2] += 1; break
+            else:
+                out.append([r[0], r[1], 1])
+        return [tuple(q) for q in out]
 
 
 class LocalMap(Local):

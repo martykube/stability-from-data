@@ -29,6 +29,11 @@ CONFIGS = {
         'sg-tls-gauss-k60':    lambda ds, spp: Local(ds.t, ds.Y, k=60, weight='gauss', fit='tls', deriv='sg', spp=spp),
         'map-T32':             lambda ds, spp: LocalMap(ds.t, ds.Y, tau_steps=max(1, spp // 32), k=60, spp=spp),
         'map-T16':             lambda ds, spp: LocalMap(ds.t, ds.Y, tau_steps=max(1, spp // 16), k=60, spp=spp)}),
+    'sweep3': dict(NOISE=[0.0, 0.01], SPP=[50, 100], SEEDS=[0, 1, 2], ESTIMATORS={
+        'sg-ols-gauss-k120':   lambda ds, spp: Local(ds.t, ds.Y, k=120, weight='gauss', deriv='sg', spp=spp),
+        'sg-ols-gauss-k240':   lambda ds, spp: Local(ds.t, ds.Y, k=240, weight='gauss', deriv='sg', spp=spp),
+        'sg-quad-gauss-k120':  lambda ds, spp: Local(ds.t, ds.Y, k=120, weight='gauss', fit='quad', deriv='sg', spp=spp),
+        'sg-quad-gauss-k240':  lambda ds, spp: Local(ds.t, ds.Y, k=240, weight='gauss', fit='quad', deriv='sg', spp=spp)}),
 }
 CFG = next((a for a in sys.argv[1:] if a in CONFIGS), 'sweep1')
 NOISE, SPP, SEEDS, ESTIMATORS = (CONFIGS[CFG][k] for k in ('NOISE', 'SPP', 'SEEDS', 'ESTIMATORS'))
@@ -66,14 +71,21 @@ def job(args):
         else:
             err = ''
         secs = time.time() - t0
+        allx = [np.asarray(q['y']) for q in ds.fixed_points]
+        sd = ds.Y.std(0)
+        def is_true(c): return any(np.linalg.norm((c - x) / sd) < FOUND for x in allx)
+        n_true = sum(is_true(r[0]) for r in sols); n_spur = len(sols) - n_true
+        n_spur_s3 = sum(1 for r in sols if len(r) > 2 and r[2] >= 3 and not is_true(r[0]))
+        n_true_s3 = sum(1 for r in sols if len(r) > 2 and r[2] >= 3 and is_true(r[0]))
         for p in pts:
             fp = int(p['fp']); tr = ds.fixed_points[fp]
             ty = np.asarray(tr['y']); te = np.asarray(tr['eig'], complex)
             row = dict(system=system, fp=fp, kind=p['kind'], dim=p['dim'], dist=p['dist'], nu=p['nu'],
-                       noise=noise, spp=spp, seed=seed, estimator=ename, n_found=len(sols), secs=round(secs, 2), error=err)
+                       noise=noise, spp=spp, seed=seed, estimator=ename, n_found=len(sols), secs=round(secs, 2), error=err,
+                       n_true=n_true, n_spurious=n_spur, n_true_support3=n_true_s3, n_spurious_support3=n_spur_s3)
             if sols:
                 s = ds.Y.std(0)
-                c, ev = min(sols, key=lambda r: np.linalg.norm((r[0] - ty) / s))
+                c, ev = min(sols, key=lambda r: np.linalg.norm((r[0] - ty) / s))[:2]
                 loc = float(np.linalg.norm((c - ty) / s))
                 tm, em = match_eigs(te, ev)
                 rel = np.abs(em - tm) / np.maximum(np.abs(tm), 1e-12)
@@ -96,7 +108,8 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(H, '..', 'results'), exist_ok=True)
     path = os.path.join(H, '..', 'results', CFG + ('-quick' if '--quick' in sys.argv else '') + '.csv')
     cols = ['system', 'fp', 'kind', 'dim', 'dist', 'nu', 'noise', 'spp', 'seed', 'estimator', 'n_found', 'found', 'loc_err',
-            'eig_rel_max', 'eig_rel_median', 'real_rel', 'cplx_rel', 'type_ok', 'secs', 'error']
+            'eig_rel_max', 'eig_rel_median', 'real_rel', 'cplx_rel', 'type_ok', 'secs', 'error',
+            'n_true', 'n_spurious', 'n_true_support3', 'n_spurious_support3']
     t0 = time.time(); n = 0
     with open(path, 'w', newline='') as f, mp.Pool(8, maxtasksperchild=2) as pool:
         w = csv.DictWriter(f, cols); w.writeheader()
