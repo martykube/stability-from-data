@@ -79,7 +79,19 @@ For $\dot{\mathbf x} = \mathbf f(\mathbf x)$, a fixed point $\mathbf x^*$ has $\
 | Learned models | Eisenmann et al. (2023) | Find all fixed points and cycles of PLRNNs, with evaluation centred on attractor geometry. |
 | Uncertainty | Cenci et al. (2018) | Quantify S-map Jacobian uncertainty in ecology. |
 
-- **To do:** forward citations of Kaptanoglu 2023, Weinans 2021, Kobayashi 2021, Eisenmann 2023 and Barter 2021. Read Bohner & Sahani (2018) and Eisen et al. (2026).
+**Estimating unstable fixed points and orbits from chaotic data is an old problem.** We benchmark the existing methods; we don't claim to have invented local estimation.
+- Lathrop & Kostelich (1989) characterized an experimental attractor by its unstable periodic orbits.
+- So et al. (1996, 1997) transform the data with locally estimated dynamics so that it concentrates on unstable periodic orbits, and they recover those orbits' linear stability from experimental series. They checked significance against surrogate data.
+
+**Closest claim to test.** Kobayashi et al. (2021) report that a reservoir-computing model of Lorenz and Rössler reconstructs unstable fixed points and their eigenvalues *more precisely than computing them directly from the training data*. That is a direct claim about global vs local estimation, which our RQ1 vs RQ2 comparison tests across 90 systems and a physical circuit.
+
+**Bias of local Jacobians.** Kawatsu (2024) shows that S-map Jacobians are systematically biased because local neighbourhoods are stretched unevenly by the dynamics, and proposes a manifold-distance weighting. This bears directly on the eigenvalue bias in §5.
+
+**Learned models.** Forecast skill does not guarantee correct invariants: Park et al. (2024) show that generalization does not preserve Lyapunov exponents and that Jacobian matching helps. Learned models can also get the stability wrong where data near the fixed point are sparse (arXiv:2212.03771).
+
+**Experimental circuits.** We found no study that estimates saddle-focus eigenvalues from measured circuit data and scores them against the values implied by the components.
+
+Details are in `notes/lit-phase0-2026-12-14.md`. **Still to do:** full reads of So et al., Kobayashi et al., Kawatsu, Bohner & Sahani, and Weinans et al.; and "cited by" lists from Google Scholar.
 
 ## 3. Methods [outline, one estimator drafted]
 
@@ -97,7 +109,8 @@ This is the simplest consistent local estimator, and every other local method is
 - **Nearest neighbours from one pass:** at fine sampling, the nearest neighbours all come from a single pass of the trajectory, which makes the fit ill-conditioned.
 
 ### 3.2 Other local estimators [outline]
-- S-map
+- the So et al. (1996/97) local-dynamics transform
+- S-map, plus Kawatsu's (2024) manifold-distance weighting
 - local DMD/TLS
 - the delay-coordinate variant with the diagonal constraint
 - neighbourhoods drawn across passes
@@ -249,18 +262,23 @@ Niño 3.4 SST plus warm-water volume (monthly, since 1980), compared with rechar
 
 - Barter, E. et al. (2021). A closed form for Jacobian reconstruction from time series. *Proc. R. Soc. A.*
 - Boers, N. (2021). Observation-based early-warning signals for a collapse of the Atlantic Meridional Overturning Circulation. *Nat. Clim. Change.*
-- Bohner, G. & Sahani, M. (2018). Empirical fixed point bifurcation analysis.
+- Bohner, G. & Sahani, M. (2018). Empirical fixed point bifurcation analysis. arXiv:1807.01486.
 - Cenci, S. et al. (2018). Regularized S-map for inference and forecasting.
 - Deyle, E. R. et al. (2016). Tracking and forecasting ecosystem interactions in real time. *Proc. R. Soc. B.*
 - Durstewitz, D. (2017). A state space approach for piecewise-linear recurrent neural networks. *PLoS Comput. Biol.*
 - Eisenmann, L. et al. (2023). Bifurcations and loss jumps in RNN training. *NeurIPS.*
 - Gilpin, W. (2021). Chaos as an interpretable benchmark for forecasting and data-driven modelling. *NeurIPS Datasets and Benchmarks.* (dysts)
-- Hakim, G. & Masanam, S. (2024). Dynamical tests of a deep-learning weather prediction model.
-- Kaptanoglu, A. A. et al. (2023). Benchmarking sparse system identification with low-dimensional chaos. *Nonlinear Dyn.*
-- Kobayashi, M. U. et al. (2021). Dynamical system analysis of a data-driven model constructed by reservoir computing. *Phys. Rev. E.*
+- Hakim, G. & Masanam, S. (2024). Dynamical tests of a deep-learning weather prediction model. arXiv:2309.10867.
+- Kaptanoglu, A. A., Zhang, L., Nicolaou, Z. G., Fasel, U. & Brunton, S. L. (2023). Benchmarking sparse system identification with low-dimensional chaos. *Nonlinear Dyn.* doi:10.1007/s11071-023-08525-4.
+- Kobayashi, M. U., Nakai, K., Saiki, Y. & Tsutsumi, N. (2021). Dynamical system analysis of a data-driven model constructed by reservoir computing. *Phys. Rev. E* 104, 044215.
 - Morr, A. et al. (2024). Anticipating critical transitions in multidimensional systems driven by time- and state-dependent noise. *Phys. Rev. Research.*
 - Sussillo, D. & Barak, O. (2013). Opening the black box: low-dimensional dynamics in high-dimensional recurrent neural networks. *Neural Comput.*
-- Tian, ⟨…⟩ et al. (2026). ⟨GraphCast tangent-linear / adjoint⟩. *Geophys. Res. Lett.*
+- Tian, X., Holdaway, D. & Kleist, D. (2026). Evaluating machine learning weather models for data assimilation: fundamental limitations in tangent linear and adjoint properties. *Geophys. Res. Lett.* 53(2). doi:10.1029/2025GL119402.
 - Weinans, E. et al. (2021). Evaluating the performance of multivariate indicators of resilience loss. *Sci. Rep.*
 - Williamson, M. S. & Lenton, T. M. (2015). Detection of bifurcations in noisy coupled systems from multiple time series. *Chaos.*
+- Kawatsu, K. (2024). Local-manifold-distance-based regression: an estimation method for quantifying dynamic biological interactions with empirical time series. *R. Soc. Open Sci.* doi:10.1098/rsos.231795.
+- Lathrop, D. P. & Kostelich, E. J. (1989). Characterization of an experimental strange attractor by periodic orbits. *Phys. Rev. A* 40, 4028. [verify]
+- Park, J., Yang, N. T. & Chandramoorthy, N. (2024). When are dynamical systems learned from time series data statistically accurate? *NeurIPS.*
+- So, P., Ott, E., Schiff, S. J., Kaplan, D. T., Sauer, T. & Grebogi, C. (1996). Detecting unstable periodic orbits in chaotic experimental data. *Phys. Rev. Lett.* 76, 4705.
+- So, P., Ott, E., Sauer, T., Gluckman, B. J., Grebogi, C. & Schiff, S. J. (1997). Extracting unstable periodic orbits from chaotic time series data. *Phys. Rev. E* 55, 5398.
 - ⟨Jin 1997, recharge oscillator; Shilnikov; Sprott jerk circuits; Lorenz 1996; Charney & DeVore 1979⟩
