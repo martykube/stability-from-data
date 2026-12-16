@@ -28,3 +28,14 @@ Circuit late: write everything else and slot it in; hold the draft date unless b
 ## Scope locked (Marty, 2026-12-15 evening)
 
 Simulations -> jerk board + Lorenz board -> a few wild data sets. Periodic, steady and trending records are OUT of scope: the scanner only labels them "not our case" and stops (needed because it currently gives false A grades on them: results/easy-cases.txt). Changes from here only to fix issues that show up.
+
+## Wild-type data: four checks (agreed with Marty, 2026-12-15)
+
+Label: "wild type" (Marty's). Three data sets: ENSO, human ECG, Santa Fe laser. The 1993 copper data is unlikely to be recovered (Marty, 2026-12-16); use it only if it turns up. Only for wild-type data; simulations and circuits have answer keys.
+
+1. **Surrogates.** Phase-randomized (IAAFT) copies of each record, same settings. Compare how often a candidate is graded good with the real record.
+2. **Split record.** Both halves separately; agree within stated error bars.
+3. **Predict, then look.** Estimate from the first part, predict growth rate and frequency of later close passes, score on the held-back part against a simple baseline.
+4. **Outside knowledge.** Write down the published value and its source before running.
+
+Exact thresholds must be written here before the Jan 8 freeze, tested on development systems only.

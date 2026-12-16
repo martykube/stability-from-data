@@ -18,11 +18,21 @@ Marty Kube, Beaver Creek Consulting, Reston, Virginia, USA (corresponding author
 - **Headline findings [TBD]:** where each family works; which eigenvalue is biased and why; whether reported uncertainty is calibrated; whether forecast skill predicts fixed-point accuracy.
 - **Release:** code, data and hardware designs.
 
-## 1. Introduction [draft]
+## 1. Introduction [draft, reframed 2026-12-15 from Marty's dictation, notes/motivation-dictated-2026-12-15.md]
 
-Fixed points are where a flow's local linearization is the whole story. In a chaotic attractor they are unstable: the trajectory never sits on them, but it passes near them over and over. Their eigenvalues set how the trajectory spirals in and out (a Shilnikov saddle focus), when oscillations are born, and how a perturbation grows.
+### 1.1 The problem
 
-Knowing them from data, rather than from equations, matters in several places at once:
+You have a record of one quantity over time. It is irregular, it never quite repeats, and you do not have the equations. What can you say about the system that made it?
+
+Sometimes the eye gets there first. The trajectory comes in slowly, settles, and then spirals out with growing swings. Somewhere in that quiet stretch is a fixed point: a state where the system would stay if it were placed there exactly, and which it leaves because the state is unstable. The speed and frequency of the spiral are set by the eigenvalues at that point. This paper asks how far that judgment by eye can be turned into a measurement, with an error bar, and when the record cannot support one.
+
+### 1.2 Why it is useful
+
+Fixed points and their eigenvalues are among the most basic facts about a dynamical system, and the eigenvalues do not depend on the coordinates used to measure it.
+
+**They constrain models.** An experimenter who knows that a system has a fixed point with a given stability has a strict test for any proposed equations: the model must have that fixed point, with those eigenvalues. Matching the look of a time series is a much weaker test.
+
+The same knowledge is wanted in several fields:
 - **Climate tipping and resilience:** the leading eigenvalue of a stable state is estimated from noisy records (Boers 2021; Morr et al. 2024; Weinans et al. 2021).
 - **Ecology:** S-map Jacobians are estimated from short series (Deyle et al. 2016).
 - **Machine-learned dynamical systems:** the fixed points of a trained model are found and read as statements about the system it imitates (Sussillo & Barak 2013; Durstewitz 2017; Eisenmann et al. 2023; Kobayashi et al. 2021).
@@ -30,17 +40,23 @@ Knowing them from data, rather than from equations, matters in several places at
 
 These communities rarely compare methods against a known answer. The stability-from-data literature is dominated by stable equilibria jostled by noise. Unstable fixed points that a chaotic trajectory only passes near are a harder regime. Its methods are scattered across fields, and we found no benchmark that scores them on fixed-point location, eigenvalues and stability type against exact truth (§2.3).
 
-We build that benchmark in three steps, each with less ground truth than the last:
+### 1.3 How to approach it with the tools we have
+
+We split the problem in two. A light global scan of the reconstructed phase space proposes candidate regions. A careful local analysis then estimates the fixed point and its eigenvalues in each one, or reports that the data do not support an estimate. Most of this paper is about the second step.
+
+The mathematics is not new. We re-implement competitive published methods, add a local quadratic Newton method (LQN), and compare them under criteria and data sets fixed in advance. We expect the best choice to depend on noise, record length and the type of fixed point, so the goal is guidance on which tool to use when, not a single winner.
+
+The comparison has three steps, each with less ground truth than the last:
 
 1. **Crawl (simulation):** published chaotic flows with exact truth, where we control noise, sampling and record length.
-2. **Walk (a controlled real system):** an open-hardware chaotic circuit. Its fixed point and eigenvalues follow from measured component values, and we state their uncertainty. Real noise, drift and quantization, but a known answer.
-3. **Run (real data):** systems where nobody knows the answer.
+2. **Walk (controlled real systems):** two open-hardware chaotic circuits, built to be clean and well characterized. Their fixed points and eigenvalues are known independently of the methods under test, with a stated uncertainty.
+3. **Run (wild-type data):** records as nature supplies them, with no equations and no answer key. We borrow the term *wild type* from genetics. Here we can only make predictions that could fail, and check whether they do (§7.2).
 
 The ordering is the argument. A run-stage claim is trusted only if the same method, with the same settings, passed crawl and walk.
 
 **Contributions [outline]:**
 - the benchmark (systems, truth, protocol, metrics), released;
-- the open circuit as a reusable physical ground truth;
+- two open circuits as reusable physical ground truth;
 - a cross-family comparison;
 - a calibration study of reported uncertainty;
 - ⟨the bias finding and its correction⟩;
@@ -244,7 +260,15 @@ Each method gets the same data as on the simulated systems, X alone or (X, YM, Z
 - Do the simulation conclusions survive real noise, drift and quantization?
 - Do the intervals still cover?
 
-### 7.2 Real data: ENSO [TBD]
+### 7.2 Wild-type data [TBD]
+
+There is no answer key, so each claim faces four checks, fixed before the final run:
+1. **Surrogates:** the method should find nothing in scrambled records that keep the spectrum but not the dynamics.
+2. **Split record:** estimates from the two halves should agree within their error bars.
+3. **Predict, then look:** a fixed point and eigenvalues estimated from one part predict the growth rate and frequency of later close passes in the held-back part.
+4. **Outside knowledge:** comparison with independent published evidence about the system.
+
+Data: ENSO; a human ECG; the Santa Fe laser record. "The data cannot say" is a valid result.
 
 Niño 3.4 SST plus warm-water volume (monthly, since 1980), compared with recharge-oscillator and LIM eigenvalues in the literature. EKG and weather applications are left for follow-on work (§8).
 
