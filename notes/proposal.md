@@ -8,6 +8,12 @@ Status: plan, 2026-12-14. Fresh-eyes paper: modern methods only, no retrospectiv
 
 ---
 
+## Thesis (Marty, 2026-12-15)
+
+> Given an aperiodic time series, a dynamical-systems analysis can find the underlying system's fixed points and characterize their stability locally, and can say when the data do not support an answer.
+
+(The last clause is our addition: it is what the trust grades and the wild data test.)
+
 ## 0. The arc: crawl, walk, run
 
 Marty's framing (2026-12-14). Each stage earns trust in the method before the next, harder one, and each step loses some ground truth:

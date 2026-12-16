@@ -1,0 +1,12 @@
+A 0.605 distinct peaks 113 noise 0.0: x*=-1 nearest 0.78: found by 27/40, worst eig err 0.000 | x*=+1 nearest 0.76: found by 13/40, worst eig err 0.000
+A 0.605 distinct peaks 113 noise 0.003: x*=-1 nearest 0.77: found by 27/40, worst eig err 0.028 | x*=+1 nearest 0.76: found by 13/40, worst eig err 0.057
+A 0.605 distinct peaks 113 noise 0.01: x*=-1 nearest 0.77: found by 27/40, worst eig err 0.060 | x*=+1 nearest 0.75: not found
+A 0.625 distinct peaks 72 noise 0.0: x*=-1 nearest 0.87: found by 27/40, worst eig err 0.000 | x*=+1 nearest 0.84: found by 13/40, worst eig err 0.000
+A 0.625 distinct peaks 72 noise 0.003: x*=-1 nearest 0.87: not found | x*=+1 nearest 0.84: not found
+A 0.625 distinct peaks 72 noise 0.01: x*=-1 nearest 0.85: not found | x*=+1 nearest 0.82: not found
+A 0.7 distinct peaks 2 noise 0.0: x*=-1 nearest 1.20: found by 32/40, worst eig err 0.000 | x*=+1 nearest 1.10: found by 8/40, worst eig err 0.000
+A 0.7 distinct peaks 2 noise 0.003: x*=-1 nearest 1.19: not found | x*=+1 nearest 1.10: not found
+A 0.7 distinct peaks 2 noise 0.01: x*=-1 nearest 1.18: not found | x*=+1 nearest 1.08: not found
+A 0.833 distinct peaks 1 noise 0.0: x*=-1 nearest 1.37: found by 28/40, worst eig err 0.000 | x*=+1 nearest 1.49: found by 12/40, worst eig err 0.000
+A 0.833 distinct peaks 1 noise 0.003: x*=-1 nearest 1.36: not found | x*=+1 nearest 1.48: not found
+A 0.833 distinct peaks 1 noise 0.01: x*=-1 nearest 1.34: not found | x*=+1 nearest 1.45: not found

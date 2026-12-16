@@ -14,7 +14,7 @@ New ideas go in a "next paper" list.
 
 **Wild-data rule:** settings frozen beforehand. "No fixed point found" and "rates not reliable" are valid results.
 
-## Schedule (proposed; first draft Fri 2027-01-29)
+## Schedule (first draft Fri 2027-01-29, confirmed by Marty 2026-12-15)
 
 | By | Done |
 |---|---|
