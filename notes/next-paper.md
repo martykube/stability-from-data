@@ -1,0 +1,11 @@
+# Next time (not this paper)
+
+Parking lot. Nothing here gets worked on before the first draft (2027-01-29).
+
+- **Unstable periodic orbits:** find the longer loops as well as the fixed points (So et al. 1997, section III). With enough of them, estimate dimension, Lyapunov exponents and entropy, which links our local results to the global picture.
+- **Periodic systems:** stability of a limit cycle. For now the scanner only labels these records "not our case".
+- **Full Shilnikov analysis:** this paper only reports near-returns.
+- **Adjustable noise on the circuit boards.** For now, add noise to clean recordings afterwards.
+- **More learned models** (neural ODEs and others) and **Lorenz-96**.
+- **More wild-type data:** weather, longer ECG studies, the 1993 copper data if it ever turns up.
+- **Lorenz board,** if working boards miss the Jan 18 cutoff.
