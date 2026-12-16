@@ -188,7 +188,7 @@ The first 20 periods are discarded as transient. Times are in the flow's own uni
 ### 4.3 Metrics [draft]
 
 - **Location error:** distance to the true fixed point, in units of attractor standard deviation per channel.
-- **Eigenvalue error:** relative error per eigenvalue, matched by decreasing real part. Reported separately for $\lambda_r$, $\mathrm{Re}\,\lambda_c$ and $\mathrm{Im}\,\lambda_c$.
+- **Eigenvalue error:** relative error per eigenvalue, paired one-to-one so that the sum of squared distances is smallest. Reported separately for $\lambda_r$, $\mathrm{Re}\,\lambda_c$ and $\mathrm{Im}\,\lambda_c$.
 - **Stability-type accuracy:** whether the signs of the real parts are right.
 - **Interval coverage.**
 - **Failure rate:** no convergence, or convergence to the wrong fixed point.

@@ -7,7 +7,8 @@ Options:
              (the naive k-NN takes a whole segment of a single pass at fine sampling)
   fit      : 'ols' (least squares) or 'tls' (total least squares: noise in Y as well as in dY/dt)
   weight   : 'knn' (k nearest, equal weights) or 'gauss' (S-map-like kernel, bandwidth = k-th distance / 2)
-  deriv    : 2 or 4 (order of the central-difference derivative)
+  deriv    : 2 or 4 (order of the central-difference derivative); 'sg' smooths the velocity only and leaves the
+             positions raw; 'both' takes position and velocity from the same sliding cubic (window samples wide)
 Delay embedding of a scalar series: embed(y, m, lag) -> vectors (y_t, y_{t-lag}, ...), whose fixed point is
 (y*, y*, ...); the flow eigenvalues are invariant, so the same estimator applies.
 find_all() runs the iteration from many starts and returns the distinct fixed points it converges to.
@@ -16,11 +17,15 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 
-def derivative(t, Y, order=2, spp=None):
+def derivative(t, Y, order=2, spp=None, window=None):
     h = np.median(np.diff(t))
+    if order == 'both':                                # one sliding cubic gives position AND velocity; ends dropped
+        from scipy.signal import savgol_filter
+        w = window or max(7, (spp or 50) // 8) | 1; e = w // 2
+        return tuple(savgol_filter(Y, w, 3, deriv=j, delta=h, axis=0)[e:-e] for j in (0, 1)) + (h,)
     if order == 'sg':                                  # Savitzky-Golay: cubic fit over ~1/8 period
         from scipy.signal import savgol_filter
-        w = max(7, (spp or 50) // 8) | 1
+        w = window or max(7, (spp or 50) // 8) | 1
         return Y, savgol_filter(Y, w, 3, deriv=1, delta=h, axis=0), h
     if order == 4:
         d = (-Y[4:] + 8 * Y[3:-1] - 8 * Y[1:-3] + Y[:-4]) / (12 * h)
@@ -35,8 +40,9 @@ def embed(y, m, lag):
 
 
 class Local:
-    def __init__(self, t, Y, k=60, theiler=None, fit='ols', weight='knn', deriv=2, spp=None):
-        self.P, self.D, self.h = derivative(t, np.asarray(Y, float), deriv, spp)
+    def __init__(self, t, Y, k=60, theiler=None, fit='ols', weight='knn', deriv=2, spp=None, window=None, settle='strict'):
+        self.settle = settle
+        self.P, self.D, self.h = derivative(t, np.asarray(Y, float), deriv, spp, window)
         self.s = self.P.std(0)
         self.Z = self.P / self.s
         self.tree = cKDTree(self.Z)
@@ -49,14 +55,16 @@ class Local:
         if not self.theiler:
             d, i = self.tree.query(z, self.k)
             return d, i
-        d, i = self.tree.query(z, min(len(self.Z), self.k * 40))
-        keep, taken = [], []
-        for dd, ii in zip(d, i):                      # one representative per pass
-            if all(abs(ii - j) > self.theiler for j in taken):
-                keep.append((dd, ii)); taken.append(ii)
-                if len(keep) == self.k: break
-        keep = np.array(keep)
-        return keep[:, 0], keep[:, 1].astype(int)
+        m = min(len(self.Z), self.k * 40)
+        while True:                                   # one representative per pass; look further out if we come up short
+            d, i = self.tree.query(z, m)
+            keep, blocked = [], np.zeros(len(self.Z), bool)
+            for r, ii in enumerate(i):
+                if not blocked[ii]:
+                    keep.append(r); blocked[max(0, ii - self.theiler):ii + self.theiler + 1] = True
+                    if len(keep) == self.k: break
+            if len(keep) == self.k or m == len(self.Z): return d[keep], i[keep]
+            m = min(len(self.Z), 4 * m)
 
     def fit_affine(self, c):
         d, i = self.neighbours(c)
@@ -88,19 +96,32 @@ class Local:
         b = md - A @ mx
         return A, b
 
+    def settle_or_not(self, path, tol):
+        """path: every guess, in order. Returns the answer, or None if the search never settled.
+        strict: the last step must be under tol. hover: or the last 10 guesses all stay within 0.05 std of their mean,
+        which is then the answer (with noise the neighbours keep swapping, so the guess can jitter for ever).
+        none: accept the last guess whatever it did. That was an unintended bug until 2026-12-16; kept to measure its effect."""
+        step = np.linalg.norm((path[-1] - path[-2]) / self.s)
+        if step < tol or self.settle == 'none': return path[-1]
+        if self.settle == 'hover' and len(path) > 10:
+            tail = np.array(path[-10:]); m = tail.mean(0)
+            if np.linalg.norm((tail - m) / self.s, axis=1).max() < 0.05: return m
+        return None
+
     def iterate(self, c0, iters=30, tol=1e-6):
-        c = np.asarray(c0, float)
+        path = [np.asarray(c0, float)]
         for _ in range(iters):
-            A, b = self.fit_affine(c)
+            A, b = self.fit_affine(path[-1])
             try: cn = np.linalg.solve(A, -b)
             except np.linalg.LinAlgError: return None
             if not np.all(np.isfinite(cn)): return None
-            if np.linalg.norm((cn - c) / self.s) < tol: c = cn; break
-            c = cn
-        else:
-            if np.linalg.norm((cn - c) / self.s) > 1e-3: return None
+            path.append(cn)
+            if np.linalg.norm((cn - path[-2]) / self.s) < tol: break
+            if self.settle != 'none' and np.linalg.norm((cn - self.P.mean(0)) / self.s) > 50: return None    # ran off
+        c = self.settle_or_not(path, tol)
         # must land inside the data: a fixed point the data never visits isn't estimable
-        if self.tree.query(c / self.s)[0] > 1.0: return None
+        if c is None or self.tree.query(c / self.s)[0] > 1.0: return None
+        if c is not path[-1]: A, _ = self.fit_affine(c)
         return c, np.linalg.eigvals(A)
 
     def find_all(self, n_starts=40, seed=0, merge=0.05):
@@ -147,10 +168,10 @@ class LocalMap(Local):
             try: cn = np.linalg.solve(np.eye(n) - M, b)
             except np.linalg.LinAlgError: return None
             if not np.all(np.isfinite(cn)): return None
-            if np.linalg.norm((cn - c) / self.s) < tol: c = cn; break
-            c = cn
+            step = np.linalg.norm((cn - c) / self.s); c = cn
+            if step < tol: break
         else:
-            if np.linalg.norm((cn - c) / self.s) > 1e-3: return None
+            if step > 1e-3: return None
         if self.tree.query(c / self.s)[0] > 1.0: return None
         mu = np.linalg.eigvals(M).astype(complex)
         return c, np.log(mu) / self.tau

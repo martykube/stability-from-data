@@ -19,7 +19,7 @@ def period_samples(Y):
     return float(np.clip(best[1], 8, len(Y) / 10))
 
 def match(a, b):
-    C = np.abs(a[:, None] - b[None]); i, j = linear_sum_assignment(C); return b[j][np.argsort(i)]
+    C = np.abs(a[:, None] - b[None])**2; i, j = linear_sum_assignment(C); return b[j][np.argsort(i)]
 
 def kind(e):
     u = int((e.real > 0).sum()); c = bool((abs(e.imag) > 1e-9 * abs(e).max()).any())
@@ -29,6 +29,22 @@ def returns(est, c):
     """passes near c: how often, how close, how long. Radius 0.5 std, or 1.5x the closest approach if the data stays further out"""
     d = np.linalg.norm((est.P - c) / est.s, axis=1); r = float(max(.5, 1.5 * d.min())); ins = d < r; e = np.flatnonzero(np.diff(np.r_[0, ins.astype(int), 0])); a, b = e[::2], e[1::2]
     m = np.array([d[i:j].min() for i, j in zip(a, b)]); return dict(radius=r, visits=len(m), closest=float(d.min()), median_closest=float(np.median(m)) if len(m) else None, median_stay=float(np.median(b - a) * est.h) if len(m) else None)
+
+def vote(landings, s, radius):
+    """Landings -> [(mean point, votes)]: repeatedly take the landing with the most others within radius (std), and pool them."""
+    P = np.array(landings, float).reshape(-1, len(s)) / s; out = []
+    while len(P):
+        n = np.array([(np.linalg.norm(P - p, axis=1) < radius) for p in P]); g = n[n.sum(1).argmax()]
+        out.append((P[g].mean(0) * s, int(g.sum()))); P = P[~g]
+    return out
+
+def find_candidates(Y, dt, window, k, gap, n_starts=60, seed=0, radius=.2, settle='strict', eig=False):
+    """The patch detector on its own: raw record in, places to look out, most votes first. See notebooks/patch_detector.ipynb."""
+    est = Local(np.arange(len(Y)) * dt, Y, k=k, theiler=gap, weight='gauss', fit='quad', deriv='both', window=window, settle=settle)
+    picks = np.random.default_rng(seed).choice(len(est.P), n_starts, replace=False)
+    r = [est.iterate(est.P[i]) for i in picks]
+    C = vote([q[0] for q in r if q is not None], est.s, radius)
+    return [(p, v, np.linalg.eigvals(est.fit_affine(p)[0])) for p, v in C] if eig else C
 
 def scan(Y, dt, diagonal=False, n_starts=80, k=120, merge=.2, seed=0):
     Y = np.asarray(Y, float); sd = Y.std(0); T = period_samples(Y)

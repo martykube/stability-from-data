@@ -81,3 +81,11 @@ Part of the pipeline (Marty, 2026-12-16): `./check.sh` must pass before any eval
 
 Phone video or photos only; no editing or production before the paper. Files go in /data/marty/circuit-media/{jerk,lorenz}, not in git.
 Shot list for each board: (1) unboxing; (2) bare board, both sides, sharp and well lit (the solder-side photo is needed before power anyway); (3) soldering; (4) FIRST POWER, start filming before switching on; (5) first chaotic trace on a screen; (6) anything that goes wrong.
+
+### Terse paper, deep backup (Marty, 2026-12-16)
+
+The paper stays terse, in the journal's style. The repository carries everything needed to reproduce it. The reader to write for: the graduate student who has to reproduce this, and that student's AI assistant.
+- Every number and figure in the paper gets one line in `REPRODUCE.md`: the command, the settings, the data, the expected value, the run time.
+- Every method and every processing step (patch detector, scoring) gets a notebook that shows what worked, what didn't, and what we changed.
+- Mistakes we found stay on the record, with what they did to the results.
+- A short `AGENTS.md` tells an AI assistant where things are, what to run first (`./check.sh`), and the rules (held-out systems).

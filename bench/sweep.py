@@ -34,6 +34,11 @@ CONFIGS = {
         'sg-ols-gauss-k240':   lambda ds, spp: Local(ds.t, ds.Y, k=240, weight='gauss', deriv='sg', spp=spp),
         'sg-quad-gauss-k120':  lambda ds, spp: Local(ds.t, ds.Y, k=120, weight='gauss', fit='quad', deriv='sg', spp=spp),
         'sg-quad-gauss-k240':  lambda ds, spp: Local(ds.t, ds.Y, k=240, weight='gauss', fit='quad', deriv='sg', spp=spp)}),
+    # smooth the positions as well as the velocity? what counts as settled? (2026-12-16)
+    'smoothing': dict(NOISE=[0.0, 0.01, 0.03], SPP=[100], SEEDS=[0, 1], ESTIMATORS={
+        f'{d}-w{w}-k{k}-{e}': (lambda ds, spp, d=d, w=w, k=k, e=e: Local(ds.t, ds.Y, k=k, weight='gauss', fit='quad', deriv=d, spp=spp, window=w, settle=e))
+        for d, w, k, e in (('sg', 13, 120, 'none'), ('sg', 13, 120, 'strict'), ('sg', 13, 120, 'hover'), ('both', 13, 120, 'strict'), ('both', 13, 120, 'hover'),
+                           ('both', 13, 480, 'strict'), ('both', 13, 480, 'hover'), ('both', 7, 480, 'hover'))}),
 }
 CFG = next((a for a in sys.argv[1:] if a in CONFIGS), 'sweep1')
 NOISE, SPP, SEEDS, ESTIMATORS = (CONFIGS[CFG][k] for k in ('NOISE', 'SPP', 'SEEDS', 'ESTIMATORS'))
@@ -50,7 +55,7 @@ def bench_points():
 
 def match_eigs(te, ee):
     te, ee = np.asarray(te, complex), np.asarray(ee, complex)
-    C = np.abs(te[:, None] - ee[None, :])
+    C = np.abs(te[:, None] - ee[None, :])**2       # squared: plain distances can tie (see scoring.py)
     i, j = linear_sum_assignment(C)
     return te[i], ee[j]
 
