@@ -9,3 +9,12 @@ To test before the Jan 8 freeze (development systems only): how to pick the repr
 - Far from the point this gives a spoke across the loops, not a ball.
 - First look, Rossler only (results/neighbour-rule.txt): plain nearest fails at 1% noise; 1/4 and 1/2 turn are close to each other; no spacing rescues the real eigenvalue, and the full search rarely settles.
 - Straight vs curved fit, clean Rossler (results/linear-vs-quad.txt): curved locates ~70x closer; real eigenvalue -8.1 straight, -4.6 curved, true -5.69.
+
+## Wording and points to carry into the paper
+
+- Marty: "At each step we recenter the coordinates on the current estimate"; "solve the linearized equations for the next estimate of the fixed point"; a local fit captures local dynamics.
+- Say the estimate "converges", never "looks stable": the fixed point itself is unstable.
+- State which is which: map x = F(x), unstable if |eigenvalue| > 1; flow v(x) = 0, unstable if the real part > 0.
+- Satellite picture: position arrow plus velocity arrow; in phase space each point has exactly one velocity arrow. Kinematics describes, dynamics is the rule, and the rule is what we fit, locally.
+- Low-dimensional assumption and the easy-to-hard wild-type ladder: now in the draft.
+- Read so far: LQN page through the fit and eigenvalues. Still to go: the scan table, So '97, Kobayashi (reservoir), Ch 6.
