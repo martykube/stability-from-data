@@ -9,3 +9,4 @@ Parking lot. Nothing here gets worked on before the first draft (2027-01-29).
 - **More learned models** (neural ODEs and others) and **Lorenz-96**.
 - **More wild-type data:** weather, longer ECG studies, the 1993 copper data if it ever turns up.
 - **Lorenz board,** if working boards miss the Jan 18 cutoff.
+- **Rossler board (Marty, 2026-12-16).** Completes the pair Kobayashi et al. use (Lorenz and Rossler). Only one product term (x z), so one multiplier instead of two; much of the Lorenz board should carry over. Also links to Marty's 1993 work, which used Rossler data.
