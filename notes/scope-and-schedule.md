@@ -39,3 +39,10 @@ Label: "wild type" (Marty's). Three data sets: ENSO, human ECG, Santa Fe laser. 
 4. **Outside knowledge.** Write down the published value and its source before running.
 
 Exact thresholds must be written here before the Jan 8 freeze, tested on development systems only.
+
+### Easy-to-hard ladder (Marty, 2026-12-16)
+
+Marty: include a low-dimensional wild-type set so there is some success to show, and also see where the method fails. Same three data sets, no additions. To avoid cherry-picking: write the selection reason and a predicted outcome for each BEFORE running LQN on it, then report all three.
+- Laser: predicted success. Check the published attractor dimension and record length first (from memory: Lorenz-like, dimension about 2; unverified).
+- ECG: uncertain. ENSO: predicted failure or "cannot say".
+- Success is hoped for, not assumed. If the laser fails, that is reported, and the two circuits are the real-world successes.

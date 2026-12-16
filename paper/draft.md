@@ -46,6 +46,8 @@ We split the problem in two. A light global scan of the reconstructed phase spac
 
 The mathematics is not new. We re-implement competitive published methods, add a local quadratic Newton method (LQN), and compare them under criteria and data sets fixed in advance. We expect the best choice to depend on noise, record length and the type of fixed point, so the goal is guidance on which tool to use when, not a single winner.
 
+We assume the observed behaviour is low-dimensional. The limit is data, not the mathematics: the number of close visits falls roughly exponentially with the dimension of the attractor, so a local fit soon runs out of neighbours. What matters is the dimension of the attractor, not the number of variables in the underlying system.
+
 The comparison has three steps, each with less ground truth than the last:
 
 1. **Crawl (simulation):** published chaotic flows with exact truth, where we control noise, sampling and record length.
@@ -268,7 +270,9 @@ There is no answer key, so each claim faces four checks, fixed before the final 
 3. **Predict, then look:** a fixed point and eigenvalues estimated from one part predict the growth rate and frequency of later close passes in the held-back part.
 4. **Outside knowledge:** comparison with independent published evidence about the system.
 
-Data: ENSO; a human ECG; the Santa Fe laser record. "The data cannot say" is a valid result.
+Data: the Santa Fe laser record, a human ECG and ENSO, chosen to run from likely easy to likely hard. The choice and our prediction for each were written down before the method was run on any of them, and all three are reported whatever happens. "The data cannot say" is a valid result.
+
+⟨Predictions, to be fixed before the freeze: laser = should work (low-dimensional, Lorenz-like; check the published dimension); ECG = uncertain; ENSO = likely to fail (short, noisy, few visits).⟩
 
 Niño 3.4 SST plus warm-water volume (monthly, since 1980), compared with recharge-oscillator and LIM eigenvalues in the literature. EKG and weather applications are left for follow-on work (§8).
 
