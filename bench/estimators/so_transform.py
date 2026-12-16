@@ -1,5 +1,5 @@
-"""PROVISIONAL So et al. (PRL 76, 4705; PRE 55, 5398) fixed-point transform, written from the known idea, NOT yet
-checked against the papers. For a map z -> F(z) in d dimensions, at each n:
+"""PROVISIONAL So et al. (PRL 76, 4705; PRE 55, 5398) fixed-point transform, first written from the known idea;
+COMPARED with both papers 2026-12-16, differences NOT yet fixed: see notes/so-kobayashi-vs-papers-2026-12-16.md. For a map z -> F(z) in d dimensions, at each n:
   S_n = [dz_{n+1} ... dz_{n+d}] [dz_n ... dz_{n+d-1}]^-1  + kappa * R.(z_{n+1} - z_n),  R a random tensor
   zhat_n = (I - S_n)^-1 (z_{n+1} - S_n z_n)
 Points in the linear neighbourhood of a fixed point map onto it for every R, so zhat piles up there; averaging
