@@ -63,3 +63,14 @@ A theoretical limit on any method stays in next-paper.md.
 - Fixed k in a longer record shrinks the patch and can make noise errors worse. The k rule should look at patch size against noise, not a count alone.
 - The sign of the smoothing bias depends on the smoother: -4.6 (benchmark) vs -7.4 (both smoothed), same window, no noise. Extrapolating the trend as the window shrinks may be a correction.
 - Every window tried can be biased the same way, so "vary the window" gives a range that still misses the truth. Look at the trend, not only the spread.
+
+### Notebook + cross-check for every method (Marty, 2026-12-16)
+
+Each method (LQN, So, Kobayashi, and any later mix or new idea) gets a notebook that ties to the paper text, and is written as a separate code line from the evaluation code in `bench/`. Checks, in order:
+1. By hand: an example with an answer we can work out or that was published.
+2. Notebook vs evaluation code: same data in, same answer out. LQN done: `bench/crosscheck_notebook.py`.
+3. Known truth: a few simulated development systems, clean and noisy.
+4. Bench data: the jerk board, once it arrives and after the freeze.
+Order: finish LQN (Marty reviewing), then So, then Kobayashi. No wild-type data in any notebook until its predictions are written down.
+Equal tuning effort: same development systems, same number of settings tried, all logged.
+Limit: both LQN code lines were written by the same author, so agreement catches coding slips, not shared wrong ideas. Checks 1 and 3 cover those.
