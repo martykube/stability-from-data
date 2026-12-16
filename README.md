@@ -8,6 +8,9 @@ circuit, and ENSO data. Target: Chaos, Solitons & Fractals.
 - `bench/`: benchmark code (systems, truth, observation protocol, estimators)
 - `data/`: experimental and climate data (large files not committed)
 - `paper/`: manuscript
+- `notebooks/`: `lqn_step_by_step.ipynb`, the LQN method built one equation at a time, and how it can mislead
+
+To run the notebook: `pip install jupyterlab numpy scipy matplotlib`, then `jupyter lab notebooks/lqn_step_by_step.ipynb`.
 
 ## Hardware lives in its own repo
 

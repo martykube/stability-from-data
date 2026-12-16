@@ -56,3 +56,10 @@ Marty: finding the fixed point should be the goal we can reach; measuring stabil
 3. Confidence per eigenvalue: resample whole VISITS (not samples) for scatter; vary window and k to expose bias, which resampling alone cannot see (smoothing bias gives a tight interval around a wrong value).
 4. Calibrate on development systems: a 90% interval should contain the truth about 90% of the time. Freeze by Jan 8.
 A theoretical limit on any method stays in next-paper.md.
+
+### Estimator fixes found while building the notebook (2026-12-16), development systems only, before Jan 8
+
+- `bench/estimators/local.py` with deriv='sg' smooths the velocity but returns RAW positions. On Rossler at 1% noise, k=480, window 13, smoothing both moved the fast eigenvalue from -3.0 to -6.4 (true -5.69); window 9 cubic gave -4.7. Test smoothing both across development systems.
+- Fixed k in a longer record shrinks the patch and can make noise errors worse. The k rule should look at patch size against noise, not a count alone.
+- The sign of the smoothing bias depends on the smoother: -4.6 (benchmark) vs -7.4 (both smoothed), same window, no noise. Extrapolating the trend as the window shrinks may be a correction.
+- Every window tried can be biased the same way, so "vary the window" gives a range that still misses the truth. Look at the trend, not only the spread.
