@@ -1,0 +1,32 @@
+
+noise 0%, 120 points    visits  reach(std) | fit at the true point: growth err, freq err, real err | search from (3,-3,1): settles, distance
+  gap 0.000 turn              9     0.52    |  0.0008     0.0%    22.0%      |   67%   0.0009
+  gap 0.050 turn             26     0.57    |  0.0035     0.2%     6.1%      |   33%   0.0032
+  gap 0.125 turn             40     0.64    |  0.0014     0.1%    25.1%      |   67%   0.0029
+  gap 0.250 turn             59     0.74    |  0.0000     0.0%    18.8%      |  100%   0.0001
+  gap 0.500 turn            113     0.83    |  0.0001     0.0%    17.9%      |  100%   0.0000
+  gap 1.000 turn             76     0.82    |  0.0014     0.9%    91.3%      |   33%   0.0042
+
+noise 0%, 480 points    visits  reach(std) | fit at the true point: growth err, freq err, real err | search from (3,-3,1): settles, distance
+  gap 0.000 turn             22     0.54    |  0.0030     0.1%    25.0%      |   83%   0.0052
+  gap 0.050 turn             58     0.73    |  0.0000     0.0%    15.0%      |  100%   0.0006
+  gap 0.125 turn             82     0.94    |  0.0000     0.0%    17.3%      |   33%   0.2574
+  gap 0.250 turn            112     1.30    |  0.0000     0.0%    14.4%      |  100%   0.0001
+  gap 0.500 turn            394     1.62    |  0.0000     0.0%     8.2%      |  100%   0.0010
+  gap 1.000 turn            202     1.62    |  0.0007     0.5%    39.0%      |   67%   0.0020
+
+noise 1%, 120 points    visits  reach(std) | fit at the true point: growth err, freq err, real err | search from (3,-3,1): settles, distance
+  gap 0.000 turn             16     0.52    |  2.9465   100.0%   102.2%      |    0%   nan
+  gap 0.050 turn             30     0.57    |  0.4341    72.2%    66.9%      |    0%   nan
+  gap 0.125 turn             45     0.65    |  0.0540     7.6%    22.8%      |    0%   nan
+  gap 0.250 turn             60     0.73    |  0.0109     2.8%    70.5%      |    0%   nan
+  gap 0.500 turn            116     0.83    |  0.0140     3.8%    83.2%      |    0%   nan
+  gap 1.000 turn             76     0.82    |  0.5495    53.9%    99.9%      |    0%   nan
+
+noise 1%, 480 points    visits  reach(std) | fit at the true point: growth err, freq err, real err | search from (3,-3,1): settles, distance
+  gap 0.000 turn             26     0.54    |  1.0591   100.0%    55.0%      |    0%   nan
+  gap 0.050 turn             66     0.74    |  0.0069     2.6%    36.0%      |   17%   0.0279
+  gap 0.125 turn             83     0.96    |  0.0029     2.0%    36.8%      |    0%   nan
+  gap 0.250 turn            123     1.31    |  0.0024     1.9%    47.5%      |   17%   0.0095
+  gap 0.500 turn            393     1.62    |  0.0029     2.3%    27.2%      |    0%   nan
+  gap 1.000 turn            204     1.62    |  0.0543     6.8%    44.1%      |    0%   nan
