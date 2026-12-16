@@ -76,3 +76,8 @@ Equal tuning effort: same development systems, same number of settings tried, al
 Limit: both LQN code lines were written by the same author, so agreement catches coding slips, not shared wrong ideas. Checks 1 and 3 cover those.
 
 Part of the pipeline (Marty, 2026-12-16): `./check.sh` must pass before any evaluation run, including the Jan 8 freeze and the Jan 15 final run. New methods join by adding `bench/crosscheck_<method>.py` and a notebook; the script picks them up.
+
+### Collect media as we go (Marty, 2026-12-16)
+
+Phone video or photos only; no editing or production before the paper. Files go in /data/marty/circuit-media/{jerk,lorenz}, not in git.
+Shot list for each board: (1) unboxing; (2) bare board, both sides, sharp and well lit (the solder-side photo is needed before power anyway); (3) soldering; (4) FIRST POWER, start filming before switching on; (5) first chaotic trace on a screen; (6) anything that goes wrong.
