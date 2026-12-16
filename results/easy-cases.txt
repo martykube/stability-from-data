@@ -1,0 +1,18 @@
+
+periodic, no noise (true: focus at 0, 0.5+-0.866i, -1): 0 candidates, grades {'A': 0, 'B': 0, 'C': 0}
+
+periodic, 1% noise: 50 candidates, grades {'A': 0, 'B': 7, 'C': 43}
+   B [-1.532  0.737 -1.431] support 4/80 saddle-focus rates not reliable ['1.89+0.73i', '1.89-0.73i', '-4.05+0.00i']
+   B [-2.263 -0.498 -0.59 ] support 3/80 saddle-focus rates not reliable ['0.53+5.92i', '0.53-5.92i', '-23.24+0.00i']
+
+steady, sensor noise only: 46 candidates, grades {'A': 1, 'B': 9, 'C': 36}
+   A [1.004 1.    1.038] support 8/80 saddle-focus rates not reliable ['7.95+10.59i', '7.95-10.59i', '-21.84+0.00i']
+   B [0.968 1.01  1.015] support 5/80 saddle rates not reliable ['12.06+0.00i', '-8.70+0.00i', '-14.60+0.00i']
+
+steady, kicked by random forcing (true: at 0, -0.1+-1i, -0.5): 41 candidates, grades {'A': 0, 'B': 6, 'C': 35}
+   B [0.005 0.014 0.112] support 4/80 saddle-focus rates not reliable ['0.10+1.46i', '0.10-1.46i', '-3.84+0.00i']
+   B [-0.002 -0.018  0.126] support 2/80 saddle-focus rates not reliable ['0.04+0.00i', '-0.24+0.60i', '-0.24-0.60i']
+
+linear trend + noise: 37 candidates, grades {'A': 2, 'B': 10, 'C': 25}
+   A [-0.152 -0.298  0.162] support 7/80 saddle rates not reliable ['0.35+0.00i', '0.01+0.00i', '-0.83+0.00i']
+   A [-0.078 -0.13   0.11 ] support 6/80 unstable focus rates not reliable ['0.22+0.49i', '0.22-0.49i', '0.03+0.00i']

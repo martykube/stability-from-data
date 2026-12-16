@@ -24,3 +24,7 @@ New ideas go in a "next paper" list.
 | Fri Jan 29 | Complete first draft |
 
 Circuit late: write everything else and slot it in; hold the draft date unless boards arrive after Jan 15.
+
+## Scope locked (Marty, 2026-12-15 evening)
+
+Simulations -> jerk board + Lorenz board -> a few wild data sets. Periodic, steady and trending records are OUT of scope: the scanner only labels them "not our case" and stops (needed because it currently gives false A grades on them: results/easy-cases.txt). Changes from here only to fix issues that show up.
