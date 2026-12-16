@@ -14,3 +14,4 @@ Parking lot. Nothing here gets worked on before the first draft (2027-01-29).
 - **Stubborn eigenvalues** (Marty, 2026-12-16): what is the limit on recovering a strongly contracting eigenvalue from data? The trajectory spends almost no time off the sheet, so noise and smoothing hide that direction. Is there a bound, given noise, sampling rate and record length, below which no method can do it? This paper only reports where we fail; the bound is the next one.
 
 - **Online edition** (Marty, 2026-12-16): after the traditional paper, maybe a web version where the text, figures and running notebooks are one thing. The paper comes first. The notebooks already in the repo are the starting material.
+  - With short videos: a common person's explanation of local stability analysis (Marty). Possible pieces: the satellite picture (position arrow, velocity arrow), runners in lanes, the guess walking in to the fixed point, and the circuits running on a scope.
