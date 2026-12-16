@@ -74,3 +74,5 @@ Each method (LQN, So, Kobayashi, and any later mix or new idea) gets a notebook 
 Order: finish LQN (Marty reviewing), then So, then Kobayashi. No wild-type data in any notebook until its predictions are written down.
 Equal tuning effort: same development systems, same number of settings tried, all logged.
 Limit: both LQN code lines were written by the same author, so agreement catches coding slips, not shared wrong ideas. Checks 1 and 3 cover those.
+
+Part of the pipeline (Marty, 2026-12-16): `./check.sh` must pass before any evaluation run, including the Jan 8 freeze and the Jan 15 final run. New methods join by adding `bench/crosscheck_<method>.py` and a notebook; the script picks them up.
