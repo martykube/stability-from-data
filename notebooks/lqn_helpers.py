@@ -34,6 +34,17 @@ def rossler_signal(loops=300):
     return simulate(f, (1, 1, 0), (loops + 20) * 100 * H, H)[2000:]
 
 
+LORENZ_POINT = np.array([72**0.5, 72**0.5, 27.0])
+LORENZ_EIG = np.linalg.eigvals(np.array([[-10, 10, 0], [1, -1, -72**0.5], [72**0.5, 72**0.5, -8 / 3]]))
+
+
+def lorenz_data():
+    """Clean Lorenz record with exact velocities."""
+    f = lambda s: np.array([10 * (s[1] - s[0]), s[0] * (28 - s[2]) - s[1], s[0] * s[1] - 8 / 3 * s[2]])
+    X = simulate(f, (1, 1, 20), 300, 0.01)[2000:]
+    return X, f(X.T).T
+
+
 def add_noise(Y, level, rng):
     return Y + level * Y.std(0) * rng.standard_normal(Y.shape)
 

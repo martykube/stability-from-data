@@ -30,12 +30,11 @@ def search(e, c, tol=1e-4, rounds=30):
 
 if __name__ == '__main__':
     g = notebook_functions(); X, V = hp.brusselator_data(); cases = [('Brusselator', X, V, [1.5, 2.4], 20, 0), ('Brusselator', X, V, [.5, 4.], 20, 0)]
-    sig = hp.rossler_signal(); lor = lambda s: np.array([10 * (s[1] - s[0]), s[0] * (28 - s[2]) - s[1], s[0] * s[1] - 8 / 3 * s[2]])
-    L = hp.simulate(lor, (1, 1, 20), 300, .01)[2000:]
+    sig = hp.rossler_signal()
     for lab, level in (('clean', 0), ('1% noise', .01)):
         P, D = hp.smooth(hp.add_noise(sig, level, np.random.default_rng(0)), 9)
         for k in (120, 480): cases.append((f'Rossler {lab}', P, D, [3., -3., 1.], k, 26))
-    cases.append(('Lorenz clean', L, lor(L.T).T, [7., 7., 25.], 120, 20))
+    cases.append(('Lorenz clean', *hp.lorenz_data(), [7., 7., 25.], 120, 20))
     bad = 0
     for name, X, V, c, k, gap in cases:
         nb = g['lqn'](X, V, c, k, gap); e = production(X, V, k, gap); pr = search(e, c)
