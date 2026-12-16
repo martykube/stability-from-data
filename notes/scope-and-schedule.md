@@ -46,3 +46,13 @@ Marty: include a low-dimensional wild-type set so there is some success to show,
 - Laser: predicted success. Check the published attractor dimension and record length first (from memory: Lorenz-like, dimension about 2; unverified).
 - ECG: uncertain. ENSO: predicted failure or "cannot say".
 - Success is hoped for, not assumed. If the laser fails, that is reported, and the two circuits are the real-world successes.
+
+### Goal order: where first, how unstable second (Marty, 2026-12-16)
+
+Marty: finding the fixed point should be the goal we can reach; measuring stability is hard. So quantify why it is hard, say which time series we expect to work, and report a confidence on the eigenvalues during the fit. Sharpens the existing uncertainty/calibration contribution; not new scope.
+
+1. Report in tiers: location; unstable or not; then each eigenvalue with its own interval, or "not supported".
+2. Why it is hard, as measurable ratios: (a) contraction time vs smoothing window and sample spacing; (b) spread of the data off the sheet vs noise; (c) number of independent visits; (d) curvature across the neighbourhood.
+3. Confidence per eigenvalue: resample whole VISITS (not samples) for scatter; vary window and k to expose bias, which resampling alone cannot see (smoothing bias gives a tight interval around a wrong value).
+4. Calibrate on development systems: a 90% interval should contain the truth about 90% of the time. Freeze by Jan 8.
+A theoretical limit on any method stays in next-paper.md.
