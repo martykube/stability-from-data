@@ -10,7 +10,7 @@ Core transform and S from successive differences: our code matches PRL Eq. 4 and
 | Delay structure | PRE II E: only one row of the Jacobian is unknown in delay coordinates | Full matrix | Use the known structure for single-signal runs |
 | Randomization size | PRL: kappa 5 to 15; PRE: R chosen so its term is comparable to the Jacobian | kappa 1, scaled by std | Tune on development systems |
 | Number of random matrices | 32 to 10,000 | 50 | Test convergence |
-| Stability | Average S (kappa 0) over points whose transform lands in the peak | Median S over points that START near the peak | Compare both |
+| Stability | Average S (kappa 0) over points whose transform lands in the peak | Median S over points that START near the peak | Settled: theirs is better (results-so-ikeda-2026-12-16.md) |
 | Significance | Peak height against about 20 surrogates | None | Add: same surrogates as wild-type check 1 |
 | Second order | PRE II G: quadratic version, 1-D map example | None | Cite as a precursor of LQN. Implementing it is optional |
 

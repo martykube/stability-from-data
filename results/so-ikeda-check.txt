@@ -1,0 +1,9 @@
+n   1024 state     k=40: unstable eigenvalue median -2.188 (true -2.390) spread -2.31..-2.04  residual 0.0071  radius 0.160
+n   1024 2 delays  k=40: unstable eigenvalue median -1.952 (true -2.390) spread -2.76..-1.34  residual 0.1221  radius 0.113
+n   1024 3 delays  k=40: unstable eigenvalue median -2.175 (true -2.390) spread -2.53..-1.19  residual 0.0884  radius 0.169
+n  10000 state     k=40: unstable eigenvalue median -2.374 (true -2.390) spread -2.38..-2.36  residual 0.0002  radius 0.048
+n  10000 2 delays  k=40: unstable eigenvalue median -2.161 (true -2.390) spread -2.78..-0.81  residual 0.0611  radius 0.039
+n  10000 3 delays  k=40: unstable eigenvalue median -2.053 (true -2.390) spread -2.87..-1.53  residual 0.0526  radius 0.070
+n 200000 state     k=40: unstable eigenvalue median -2.389 (true -2.390) spread -2.39..-2.39  residual 0.0000  radius 0.009
+n 200000 2 delays  k=40: unstable eigenvalue median -1.974 (true -2.390) spread -3.13..0.75  residual 0.0387  radius 0.007
+n 200000 3 delays  k=40: unstable eigenvalue median -4.880 (true -2.390) spread -6.25..-2.50  residual 0.0001  radius 0.016
