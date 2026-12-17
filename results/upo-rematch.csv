@@ -1,0 +1,2209 @@
+system,noise,seed,method,point,found,growth,unstable,truly_unstable,chance,false
+ACTAttractor,0.0,3,upo location,0,True,False,True,True,0.35,0
+ACTAttractor,0.0,3,upo location,1,True,False,True,True,0.238,0
+ACTAttractor,0.0,3,upo location,2,True,False,True,True,0.26,0
+ACTAttractor,0.0,3,upo growth,0,False,False,False,True,0.43,3
+ACTAttractor,0.0,3,upo growth,1,True,False,True,True,0.31,0
+ACTAttractor,0.0,3,upo growth,2,False,False,False,True,0.33,0
+ACTAttractor,0.0,3,LQN full state,0,True,True,True,True,0.35,0
+ACTAttractor,0.0,3,LQN full state,1,True,False,True,True,0.238,0
+ACTAttractor,0.0,3,LQN full state,2,True,False,True,True,0.26,0
+ACTAttractor,0.0,3,So full state .6,0,True,False,True,True,0.136,0
+ACTAttractor,0.0,3,So full state .6,1,False,False,False,True,0.088,0
+ACTAttractor,0.0,3,So full state .6,2,False,False,False,True,0.09,0
+ACTAttractor,0.0,4,upo location,0,True,False,True,True,0.33,0
+ACTAttractor,0.0,4,upo location,1,True,False,True,True,0.262,0
+ACTAttractor,0.0,4,upo location,2,True,False,True,True,0.248,0
+ACTAttractor,0.0,4,upo growth,0,True,True,True,True,0.478,4
+ACTAttractor,0.0,4,upo growth,1,False,False,False,True,0.41,0
+ACTAttractor,0.0,4,upo growth,2,False,False,False,True,0.412,0
+ACTAttractor,0.0,4,LQN full state,0,True,True,True,True,0.33,0
+ACTAttractor,0.0,4,LQN full state,1,True,False,True,True,0.262,0
+ACTAttractor,0.0,4,LQN full state,2,True,False,True,True,0.248,0
+ACTAttractor,0.0,4,So full state .6,0,True,False,True,True,0.12,0
+ACTAttractor,0.0,4,So full state .6,1,False,False,False,True,0.094,0
+ACTAttractor,0.0,4,So full state .6,2,False,False,False,True,0.074,0
+ACTAttractor,0.01,3,upo location,0,True,False,True,True,0.346,0
+ACTAttractor,0.01,3,upo location,1,True,False,True,True,0.24,0
+ACTAttractor,0.01,3,upo location,2,True,False,True,True,0.256,0
+ACTAttractor,0.01,3,upo growth,0,True,True,True,True,0.426,2
+ACTAttractor,0.01,3,upo growth,1,True,False,True,True,0.314,0
+ACTAttractor,0.01,3,upo growth,2,False,False,False,True,0.33,0
+ACTAttractor,0.01,3,LQN full state,0,True,True,True,True,0.346,0
+ACTAttractor,0.01,3,LQN full state,1,True,True,True,True,0.24,0
+ACTAttractor,0.01,3,LQN full state,2,True,False,True,True,0.256,0
+ACTAttractor,0.01,3,So full state .6,0,True,False,True,True,0.24,0
+ACTAttractor,0.01,3,So full state .6,1,True,False,True,True,0.178,0
+ACTAttractor,0.01,3,So full state .6,2,False,False,False,True,0.18,0
+ACTAttractor,0.01,4,upo location,0,True,False,True,True,0.326,0
+ACTAttractor,0.01,4,upo location,1,True,False,True,True,0.266,0
+ACTAttractor,0.01,4,upo location,2,True,False,True,True,0.242,0
+ACTAttractor,0.01,4,upo growth,0,True,True,True,True,0.468,3
+ACTAttractor,0.01,4,upo growth,1,True,False,True,True,0.414,0
+ACTAttractor,0.01,4,upo growth,2,False,False,False,True,0.4,0
+ACTAttractor,0.01,4,LQN full state,0,True,True,True,True,0.326,0
+ACTAttractor,0.01,4,LQN full state,1,True,False,True,True,0.266,0
+ACTAttractor,0.01,4,LQN full state,2,True,False,True,True,0.242,0
+ACTAttractor,0.01,4,So full state .6,0,True,False,True,True,0.234,0
+ACTAttractor,0.01,4,So full state .6,1,True,False,True,True,0.174,0
+ACTAttractor,0.01,4,So full state .6,2,False,False,False,True,0.168,0
+ACTAttractor,0.03,3,upo location,0,True,False,True,True,0.354,0
+ACTAttractor,0.03,3,upo location,1,True,False,True,True,0.242,0
+ACTAttractor,0.03,3,upo location,2,True,False,True,True,0.262,0
+ACTAttractor,0.03,3,upo growth,0,True,True,True,True,0.444,2
+ACTAttractor,0.03,3,upo growth,1,True,False,True,True,0.304,0
+ACTAttractor,0.03,3,upo growth,2,False,False,False,True,0.336,0
+ACTAttractor,0.03,3,LQN full state,0,True,True,True,True,0.354,0
+ACTAttractor,0.03,3,LQN full state,1,True,False,True,True,0.242,0
+ACTAttractor,0.03,3,LQN full state,2,True,True,True,True,0.262,0
+ACTAttractor,0.03,3,So full state .6,0,True,True,True,True,0.354,0
+ACTAttractor,0.03,3,So full state .6,1,True,False,True,True,0.242,0
+ACTAttractor,0.03,3,So full state .6,2,True,False,True,True,0.262,0
+ACTAttractor,0.03,4,upo location,0,True,True,True,True,0.324,0
+ACTAttractor,0.03,4,upo location,1,True,False,True,True,0.274,0
+ACTAttractor,0.03,4,upo location,2,True,False,True,True,0.254,0
+ACTAttractor,0.03,4,upo growth,0,True,True,True,True,0.464,3
+ACTAttractor,0.03,4,upo growth,1,True,False,True,True,0.412,0
+ACTAttractor,0.03,4,upo growth,2,False,False,False,True,0.404,0
+ACTAttractor,0.03,4,LQN full state,0,True,True,True,True,0.324,0
+ACTAttractor,0.03,4,LQN full state,1,True,True,True,True,0.274,0
+ACTAttractor,0.03,4,LQN full state,2,True,False,True,True,0.254,0
+ACTAttractor,0.03,4,So full state .6,0,True,True,True,True,0.324,0
+ACTAttractor,0.03,4,So full state .6,1,True,False,True,True,0.274,0
+ACTAttractor,0.03,4,So full state .6,2,True,False,True,True,0.254,0
+Arneodo,0.0,3,upo location,0,True,False,True,True,0.372,0
+Arneodo,0.0,3,upo location,1,True,False,True,True,0.376,0
+Arneodo,0.0,3,upo location,2,True,False,True,True,0.35,0
+Arneodo,0.0,3,upo growth,0,True,True,True,True,0.372,0
+Arneodo,0.0,3,upo growth,1,True,False,True,True,0.376,0
+Arneodo,0.0,3,upo growth,2,True,False,True,True,0.35,0
+Arneodo,0.0,3,LQN full state,0,True,False,True,True,0.372,0
+Arneodo,0.0,3,LQN full state,1,True,False,True,True,0.376,0
+Arneodo,0.0,3,LQN full state,2,True,True,True,True,0.35,0
+Arneodo,0.0,3,So full state .6,0,True,False,True,True,0.372,0
+Arneodo,0.0,3,So full state .6,1,True,False,True,True,0.376,0
+Arneodo,0.0,3,So full state .6,2,True,False,True,True,0.35,0
+Arneodo,0.0,4,upo location,0,True,False,True,True,0.34,0
+Arneodo,0.0,4,upo location,1,True,False,True,True,0.306,0
+Arneodo,0.0,4,upo location,2,True,True,True,True,0.43,0
+Arneodo,0.0,4,upo growth,0,True,False,True,True,0.34,0
+Arneodo,0.0,4,upo growth,1,True,False,True,True,0.306,0
+Arneodo,0.0,4,upo growth,2,True,False,True,True,0.43,0
+Arneodo,0.0,4,LQN full state,0,False,False,False,True,0.25,0
+Arneodo,0.0,4,LQN full state,1,True,False,True,True,0.22,0
+Arneodo,0.0,4,LQN full state,2,True,True,True,True,0.322,0
+Arneodo,0.0,4,So full state .6,0,False,False,False,True,0.126,0
+Arneodo,0.0,4,So full state .6,1,False,False,False,True,0.124,0
+Arneodo,0.0,4,So full state .6,2,True,True,True,True,0.174,0
+Arneodo,0.01,3,upo location,0,True,False,True,True,0.366,0
+Arneodo,0.01,3,upo location,1,True,False,True,True,0.374,0
+Arneodo,0.01,3,upo location,2,True,False,True,True,0.346,0
+Arneodo,0.01,3,upo growth,0,True,False,True,True,0.366,0
+Arneodo,0.01,3,upo growth,1,True,False,True,True,0.374,0
+Arneodo,0.01,3,upo growth,2,True,False,True,True,0.346,0
+Arneodo,0.01,3,LQN full state,0,True,False,True,True,0.366,0
+Arneodo,0.01,3,LQN full state,1,True,False,True,True,0.374,0
+Arneodo,0.01,3,LQN full state,2,True,False,True,True,0.346,0
+Arneodo,0.01,3,So full state .6,0,True,False,True,True,0.366,0
+Arneodo,0.01,3,So full state .6,1,True,False,True,True,0.374,0
+Arneodo,0.01,3,So full state .6,2,True,False,True,True,0.346,0
+Arneodo,0.01,4,upo location,0,True,False,True,True,0.344,0
+Arneodo,0.01,4,upo location,1,True,False,True,True,0.31,0
+Arneodo,0.01,4,upo location,2,True,False,True,True,0.432,0
+Arneodo,0.01,4,upo growth,0,True,False,True,True,0.344,0
+Arneodo,0.01,4,upo growth,1,True,False,True,True,0.31,0
+Arneodo,0.01,4,upo growth,2,True,False,True,True,0.432,0
+Arneodo,0.01,4,LQN full state,0,False,False,False,True,0.246,0
+Arneodo,0.01,4,LQN full state,1,True,True,True,True,0.222,0
+Arneodo,0.01,4,LQN full state,2,True,False,True,True,0.324,0
+Arneodo,0.01,4,So full state .6,0,False,False,False,True,0.126,0
+Arneodo,0.01,4,So full state .6,1,False,False,False,True,0.122,0
+Arneodo,0.01,4,So full state .6,2,True,True,True,True,0.174,0
+Arneodo,0.03,3,upo location,0,True,False,True,True,0.368,0
+Arneodo,0.03,3,upo location,1,True,False,True,True,0.37,0
+Arneodo,0.03,3,upo location,2,True,False,True,True,0.334,0
+Arneodo,0.03,3,upo growth,0,True,False,True,True,0.368,0
+Arneodo,0.03,3,upo growth,1,True,False,True,True,0.37,0
+Arneodo,0.03,3,upo growth,2,True,False,True,True,0.334,0
+Arneodo,0.03,3,LQN full state,0,True,False,True,True,0.368,0
+Arneodo,0.03,3,LQN full state,1,True,True,True,True,0.37,0
+Arneodo,0.03,3,LQN full state,2,True,False,True,True,0.334,0
+Arneodo,0.03,3,So full state .6,0,False,False,False,True,0.268,0
+Arneodo,0.03,3,So full state .6,1,True,False,True,True,0.26,0
+Arneodo,0.03,3,So full state .6,2,True,True,True,True,0.27,0
+Arneodo,0.03,4,upo location,0,True,False,True,True,0.344,0
+Arneodo,0.03,4,upo location,1,True,False,True,True,0.31,0
+Arneodo,0.03,4,upo location,2,True,False,True,True,0.438,0
+Arneodo,0.03,4,upo growth,0,True,False,True,True,0.344,0
+Arneodo,0.03,4,upo growth,1,True,False,True,True,0.31,0
+Arneodo,0.03,4,upo growth,2,True,False,True,True,0.438,0
+Arneodo,0.03,4,LQN full state,0,False,False,False,True,0.132,0
+Arneodo,0.03,4,LQN full state,1,True,False,True,True,0.126,0
+Arneodo,0.03,4,LQN full state,2,False,False,False,True,0.176,0
+Arneodo,0.03,4,So full state .6,0,False,False,False,True,0.132,0
+Arneodo,0.03,4,So full state .6,1,False,False,False,True,0.126,0
+Arneodo,0.03,4,So full state .6,2,True,False,True,True,0.176,0
+Blasius,0.0,3,upo location,0,False,False,False,True,0.0,0
+Blasius,0.0,3,upo growth,0,True,False,True,True,0.112,0
+Blasius,0.0,3,LQN full state,0,True,True,True,True,0.112,0
+Blasius,0.0,3,So full state .6,0,True,False,True,True,0.226,0
+Blasius,0.0,4,upo location,0,False,False,False,True,0.0,0
+Blasius,0.0,4,upo growth,0,True,False,True,True,0.14,0
+Blasius,0.0,4,LQN full state,0,True,True,True,True,0.14,0
+Blasius,0.0,4,So full state .6,0,True,False,True,True,0.262,0
+Blasius,0.01,3,upo location,0,False,False,False,True,0.0,0
+Blasius,0.01,3,upo growth,0,True,False,True,True,0.114,0
+Blasius,0.01,3,LQN full state,0,True,False,True,True,0.114,0
+Blasius,0.01,3,So full state .6,0,True,False,True,True,0.114,0
+Blasius,0.01,4,upo location,0,False,False,False,True,0.0,0
+Blasius,0.01,4,upo growth,0,True,False,True,True,0.144,0
+Blasius,0.01,4,LQN full state,0,True,False,True,True,0.144,0
+Blasius,0.01,4,So full state .6,0,True,False,True,True,0.144,0
+Blasius,0.03,3,upo location,0,False,False,False,True,0.114,1
+Blasius,0.03,3,upo growth,0,True,False,True,True,0.114,0
+Blasius,0.03,3,LQN full state,0,True,False,True,True,0.114,0
+Blasius,0.03,3,So full state .6,0,True,False,True,True,0.23,0
+Blasius,0.03,4,upo location,0,False,False,False,True,0.0,0
+Blasius,0.03,4,upo growth,0,True,False,True,True,0.152,0
+Blasius,0.03,4,LQN full state,0,True,False,True,True,0.152,0
+Blasius,0.03,4,So full state .6,0,True,False,True,True,0.152,0
+Bouali,0.0,3,upo location,0,True,False,True,True,0.26,0
+Bouali,0.0,3,upo growth,0,True,False,True,True,0.338,0
+Bouali,0.0,3,LQN full state,0,True,False,True,True,0.338,0
+Bouali,0.0,3,So full state .6,0,True,False,True,True,0.13,0
+Bouali,0.0,4,upo location,0,True,False,True,True,0.252,0
+Bouali,0.0,4,upo growth,0,True,False,True,True,0.252,1
+Bouali,0.0,4,LQN full state,0,True,False,True,True,0.348,0
+Bouali,0.0,4,So full state .6,0,True,False,True,True,0.148,0
+Bouali,0.01,3,upo location,0,True,False,True,True,0.256,0
+Bouali,0.01,3,upo growth,0,True,False,True,True,0.34,0
+Bouali,0.01,3,LQN full state,0,True,False,True,True,0.256,0
+Bouali,0.01,3,So full state .6,0,True,False,True,True,0.126,0
+Bouali,0.01,4,upo location,0,True,False,True,True,0.254,0
+Bouali,0.01,4,upo growth,0,True,False,True,True,0.358,2
+Bouali,0.01,4,LQN full state,0,True,False,True,True,0.358,0
+Bouali,0.01,4,So full state .6,0,True,False,True,True,0.15,0
+Bouali,0.03,3,upo location,0,True,False,True,True,0.258,0
+Bouali,0.03,3,upo growth,0,True,False,True,True,0.344,0
+Bouali,0.03,3,LQN full state,0,True,False,True,True,0.13,0
+Bouali,0.03,3,So full state .6,0,True,False,True,True,0.13,0
+Bouali,0.03,4,upo location,0,True,False,True,True,0.252,0
+Bouali,0.03,4,upo growth,0,True,False,True,True,0.358,1
+Bouali,0.03,4,LQN full state,0,True,False,True,True,0.144,0
+Bouali,0.03,4,So full state .6,0,True,False,True,True,0.144,0
+BurkeShaw,0.0,3,upo location,0,True,False,True,True,0.382,1
+BurkeShaw,0.0,3,upo location,1,True,False,True,True,0.322,0
+BurkeShaw,0.0,3,upo growth,0,True,False,True,True,0.382,1
+BurkeShaw,0.0,3,upo growth,1,True,False,True,True,0.322,0
+BurkeShaw,0.0,3,LQN full state,0,True,True,True,True,0.266,0
+BurkeShaw,0.0,3,LQN full state,1,True,True,True,True,0.226,0
+BurkeShaw,0.0,3,So full state .6,0,True,True,True,True,0.266,0
+BurkeShaw,0.0,3,So full state .6,1,True,True,True,True,0.226,0
+BurkeShaw,0.0,4,upo location,0,True,False,True,True,0.354,1
+BurkeShaw,0.0,4,upo location,1,True,False,True,True,0.298,0
+BurkeShaw,0.0,4,upo growth,0,True,True,True,True,0.432,2
+BurkeShaw,0.0,4,upo growth,1,True,True,True,True,0.376,0
+BurkeShaw,0.0,4,LQN full state,0,True,True,True,True,0.268,0
+BurkeShaw,0.0,4,LQN full state,1,True,True,True,True,0.206,0
+BurkeShaw,0.0,4,So full state .6,0,True,True,True,True,0.268,0
+BurkeShaw,0.0,4,So full state .6,1,True,True,True,True,0.206,0
+BurkeShaw,0.01,3,upo location,0,True,False,True,True,0.378,1
+BurkeShaw,0.01,3,upo location,1,True,False,True,True,0.322,0
+BurkeShaw,0.01,3,upo growth,0,True,False,True,True,0.378,1
+BurkeShaw,0.01,3,upo growth,1,True,False,True,True,0.322,0
+BurkeShaw,0.01,3,LQN full state,0,True,True,True,True,0.264,0
+BurkeShaw,0.01,3,LQN full state,1,True,True,True,True,0.226,0
+BurkeShaw,0.01,3,So full state .6,0,True,True,True,True,0.264,0
+BurkeShaw,0.01,3,So full state .6,1,True,True,True,True,0.226,0
+BurkeShaw,0.01,4,upo location,0,True,False,True,True,0.346,1
+BurkeShaw,0.01,4,upo location,1,True,False,True,True,0.302,0
+BurkeShaw,0.01,4,upo growth,0,True,True,True,True,0.428,2
+BurkeShaw,0.01,4,upo growth,1,True,True,True,True,0.38,0
+BurkeShaw,0.01,4,LQN full state,0,True,True,True,True,0.26,0
+BurkeShaw,0.01,4,LQN full state,1,True,True,True,True,0.208,0
+BurkeShaw,0.01,4,So full state .6,0,True,True,True,True,0.26,0
+BurkeShaw,0.01,4,So full state .6,1,True,True,True,True,0.208,0
+BurkeShaw,0.03,3,upo location,0,True,False,True,True,0.26,0
+BurkeShaw,0.03,3,upo location,1,True,False,True,True,0.224,0
+BurkeShaw,0.03,3,upo growth,0,False,False,False,True,0.378,2
+BurkeShaw,0.03,3,upo growth,1,True,False,True,True,0.316,0
+BurkeShaw,0.03,3,LQN full state,0,True,True,True,True,0.26,0
+BurkeShaw,0.03,3,LQN full state,1,True,True,True,True,0.224,0
+BurkeShaw,0.03,3,So full state .6,0,True,True,True,True,0.26,0
+BurkeShaw,0.03,3,So full state .6,1,True,False,True,True,0.224,0
+BurkeShaw,0.03,4,upo location,0,True,False,True,True,0.266,0
+BurkeShaw,0.03,4,upo location,1,True,False,True,True,0.206,0
+BurkeShaw,0.03,4,upo growth,0,True,True,True,True,0.266,1
+BurkeShaw,0.03,4,upo growth,1,False,False,False,True,0.206,0
+BurkeShaw,0.03,4,LQN full state,0,True,True,True,True,0.266,0
+BurkeShaw,0.03,4,LQN full state,1,True,True,True,True,0.206,0
+BurkeShaw,0.03,4,So full state .6,0,True,False,True,True,0.266,0
+BurkeShaw,0.03,4,So full state .6,1,True,False,True,True,0.206,0
+Chen,0.0,3,upo location,0,True,False,True,True,0.324,0
+Chen,0.0,3,upo location,1,True,False,True,True,0.33,0
+Chen,0.0,3,upo growth,0,False,False,False,True,0.324,2
+Chen,0.0,3,upo growth,1,True,True,True,True,0.33,0
+Chen,0.0,3,LQN full state,0,True,True,True,True,0.242,0
+Chen,0.0,3,LQN full state,1,True,True,True,True,0.24,0
+Chen,0.0,3,So full state .6,0,True,True,True,True,0.242,0
+Chen,0.0,3,So full state .6,1,True,True,True,True,0.24,0
+Chen,0.0,4,upo location,0,True,False,True,True,0.236,0
+Chen,0.0,4,upo location,1,True,False,True,True,0.222,0
+Chen,0.0,4,upo growth,0,True,False,True,True,0.312,0
+Chen,0.0,4,upo growth,1,True,False,True,True,0.308,0
+Chen,0.0,4,LQN full state,0,True,True,True,True,0.312,0
+Chen,0.0,4,LQN full state,1,True,True,True,True,0.308,0
+Chen,0.0,4,So full state .6,0,True,False,True,True,0.236,0
+Chen,0.0,4,So full state .6,1,True,True,True,True,0.222,0
+Chen,0.01,3,upo location,0,True,False,True,True,0.328,0
+Chen,0.01,3,upo location,1,True,False,True,True,0.332,0
+Chen,0.01,3,upo growth,0,False,False,False,True,0.328,2
+Chen,0.01,3,upo growth,1,True,True,True,True,0.332,0
+Chen,0.01,3,LQN full state,0,True,True,True,True,0.246,0
+Chen,0.01,3,LQN full state,1,True,True,True,True,0.244,0
+Chen,0.01,3,So full state .6,0,True,True,True,True,0.246,0
+Chen,0.01,3,So full state .6,1,True,False,True,True,0.244,0
+Chen,0.01,4,upo location,0,True,False,True,True,0.316,0
+Chen,0.01,4,upo location,1,True,False,True,True,0.31,0
+Chen,0.01,4,upo growth,0,True,False,True,True,0.316,0
+Chen,0.01,4,upo growth,1,True,False,True,True,0.31,0
+Chen,0.01,4,LQN full state,0,True,True,True,True,0.316,0
+Chen,0.01,4,LQN full state,1,True,True,True,True,0.31,0
+Chen,0.01,4,So full state .6,0,True,False,True,True,0.234,0
+Chen,0.01,4,So full state .6,1,True,False,True,True,0.22,0
+Chen,0.03,3,upo location,0,True,False,True,True,0.326,0
+Chen,0.03,3,upo location,1,True,False,True,True,0.334,0
+Chen,0.03,3,upo growth,0,False,False,False,True,0.326,2
+Chen,0.03,3,upo growth,1,True,True,True,True,0.334,0
+Chen,0.03,3,LQN full state,0,True,True,True,True,0.238,0
+Chen,0.03,3,LQN full state,1,True,True,True,True,0.24,0
+Chen,0.03,3,So full state .6,0,True,True,True,True,0.238,0
+Chen,0.03,3,So full state .6,1,True,False,True,True,0.24,0
+Chen,0.03,4,upo location,0,True,False,True,True,0.322,0
+Chen,0.03,4,upo location,1,True,False,True,True,0.322,0
+Chen,0.03,4,upo growth,0,True,False,True,True,0.322,0
+Chen,0.03,4,upo growth,1,True,True,True,True,0.322,0
+Chen,0.03,4,LQN full state,0,True,True,True,True,0.242,0
+Chen,0.03,4,LQN full state,1,True,False,True,True,0.224,0
+Chen,0.03,4,So full state .6,0,True,True,True,True,0.242,0
+Chen,0.03,4,So full state .6,1,True,False,True,True,0.224,0
+Chua,0.0,3,upo location,0,True,False,True,True,0.58,1
+Chua,0.0,3,upo location,1,True,False,True,True,0.552,0
+Chua,0.0,3,upo location,2,True,False,True,True,0.18,0
+Chua,0.0,3,upo growth,0,True,False,True,True,0.5,0
+Chua,0.0,3,upo growth,1,True,False,True,True,0.452,0
+Chua,0.0,3,upo growth,2,True,True,True,True,0.146,0
+Chua,0.0,3,LQN full state,0,True,False,True,True,0.372,0
+Chua,0.0,3,LQN full state,1,True,False,True,True,0.33,0
+Chua,0.0,3,LQN full state,2,False,False,False,True,0.088,0
+Chua,0.0,3,So full state .6,0,True,True,True,True,0.372,0
+Chua,0.0,3,So full state .6,1,True,True,True,True,0.33,0
+Chua,0.0,3,So full state .6,2,False,False,False,True,0.088,0
+Chua,0.0,4,upo location,0,True,False,True,True,0.452,1
+Chua,0.0,4,upo location,1,True,False,True,True,0.446,0
+Chua,0.0,4,upo location,2,False,False,False,True,0.188,0
+Chua,0.0,4,upo growth,0,True,False,True,True,0.452,0
+Chua,0.0,4,upo growth,1,True,False,True,True,0.446,0
+Chua,0.0,4,upo growth,2,True,True,True,True,0.188,0
+Chua,0.0,4,LQN full state,0,True,True,True,True,0.342,0
+Chua,0.0,4,LQN full state,1,True,False,True,True,0.326,0
+Chua,0.0,4,LQN full state,2,False,False,False,True,0.12,0
+Chua,0.0,4,So full state .6,0,True,True,True,True,0.342,0
+Chua,0.0,4,So full state .6,1,True,True,True,True,0.326,0
+Chua,0.0,4,So full state .6,2,False,False,False,True,0.12,0
+Chua,0.01,3,upo location,0,True,False,True,True,0.582,0
+Chua,0.01,3,upo location,1,True,False,True,True,0.55,0
+Chua,0.01,3,upo location,2,True,False,True,True,0.178,0
+Chua,0.01,3,upo growth,0,True,False,True,True,0.494,0
+Chua,0.01,3,upo growth,1,True,False,True,True,0.456,0
+Chua,0.01,3,upo growth,2,True,True,True,True,0.144,0
+Chua,0.01,3,LQN full state,0,True,True,True,True,0.368,0
+Chua,0.01,3,LQN full state,1,True,False,True,True,0.326,0
+Chua,0.01,3,LQN full state,2,False,False,False,True,0.088,0
+Chua,0.01,3,So full state .6,0,True,True,True,True,0.368,0
+Chua,0.01,3,So full state .6,1,True,True,True,True,0.326,0
+Chua,0.01,3,So full state .6,2,False,False,False,True,0.088,0
+Chua,0.01,4,upo location,0,True,False,True,True,0.566,2
+Chua,0.01,4,upo location,1,True,False,True,True,0.53,0
+Chua,0.01,4,upo location,2,False,False,False,True,0.246,0
+Chua,0.01,4,upo growth,0,True,False,True,True,0.456,0
+Chua,0.01,4,upo growth,1,True,False,True,True,0.446,0
+Chua,0.01,4,upo growth,2,True,True,True,True,0.186,0
+Chua,0.01,4,LQN full state,0,True,True,True,True,0.342,0
+Chua,0.01,4,LQN full state,1,True,False,True,True,0.33,0
+Chua,0.01,4,LQN full state,2,False,False,False,True,0.118,0
+Chua,0.01,4,So full state .6,0,True,True,True,True,0.342,0
+Chua,0.01,4,So full state .6,1,True,True,True,True,0.33,0
+Chua,0.01,4,So full state .6,2,False,False,False,True,0.118,0
+Chua,0.03,3,upo location,0,True,False,True,True,0.58,0
+Chua,0.03,3,upo location,1,True,False,True,True,0.548,0
+Chua,0.03,3,upo location,2,True,False,True,True,0.166,0
+Chua,0.03,3,upo growth,0,True,False,True,True,0.498,0
+Chua,0.03,3,upo growth,1,True,False,True,True,0.45,0
+Chua,0.03,3,upo growth,2,True,True,True,True,0.134,0
+Chua,0.03,3,LQN full state,0,True,False,True,True,0.364,0
+Chua,0.03,3,LQN full state,1,True,False,True,True,0.316,0
+Chua,0.03,3,LQN full state,2,False,False,False,True,0.09,0
+Chua,0.03,3,So full state .6,0,True,False,True,True,0.364,0
+Chua,0.03,3,So full state .6,1,True,False,True,True,0.316,0
+Chua,0.03,3,So full state .6,2,False,False,False,True,0.09,0
+Chua,0.03,4,upo location,0,True,False,True,True,0.71,1
+Chua,0.03,4,upo location,1,True,False,True,True,0.696,0
+Chua,0.03,4,upo location,2,True,False,True,True,0.362,0
+Chua,0.03,4,upo growth,0,True,False,True,True,0.462,0
+Chua,0.03,4,upo growth,1,True,False,True,True,0.464,0
+Chua,0.03,4,upo growth,2,True,True,True,True,0.188,0
+Chua,0.03,4,LQN full state,0,True,True,True,True,0.342,0
+Chua,0.03,4,LQN full state,1,True,False,True,True,0.344,0
+Chua,0.03,4,LQN full state,2,False,False,False,True,0.122,0
+Chua,0.03,4,So full state .6,0,True,False,True,True,0.342,0
+Chua,0.03,4,So full state .6,1,True,False,True,True,0.344,0
+Chua,0.03,4,So full state .6,2,False,False,False,True,0.122,0
+CoevolvingPredatorPrey,0.0,3,upo location,0,False,False,False,True,0.236,1
+CoevolvingPredatorPrey,0.0,3,upo growth,0,False,False,False,True,0.122,1
+CoevolvingPredatorPrey,0.0,3,LQN full state,0,True,False,True,True,0.122,0
+CoevolvingPredatorPrey,0.0,3,So full state .6,0,True,False,True,True,0.122,0
+CoevolvingPredatorPrey,0.0,4,upo location,0,False,False,False,True,0.296,1
+CoevolvingPredatorPrey,0.0,4,upo growth,0,True,False,True,True,0.296,1
+CoevolvingPredatorPrey,0.0,4,LQN full state,0,True,True,True,True,0.154,0
+CoevolvingPredatorPrey,0.0,4,So full state .6,0,True,False,True,True,0.154,0
+CoevolvingPredatorPrey,0.01,3,upo location,0,True,False,True,True,0.332,1
+CoevolvingPredatorPrey,0.01,3,upo growth,0,False,False,False,True,0.126,1
+CoevolvingPredatorPrey,0.01,3,LQN full state,0,False,False,False,True,0.0,0
+CoevolvingPredatorPrey,0.01,3,So full state .6,0,True,False,True,True,0.126,0
+CoevolvingPredatorPrey,0.01,4,upo location,0,False,False,False,True,0.304,1
+CoevolvingPredatorPrey,0.01,4,upo growth,0,True,False,True,True,0.304,1
+CoevolvingPredatorPrey,0.01,4,LQN full state,0,False,False,False,True,0.0,0
+CoevolvingPredatorPrey,0.01,4,So full state .6,0,True,False,True,True,0.162,0
+CoevolvingPredatorPrey,0.03,3,upo location,0,True,False,True,True,0.354,1
+CoevolvingPredatorPrey,0.03,3,upo growth,0,True,False,True,True,0.254,1
+CoevolvingPredatorPrey,0.03,3,LQN full state,0,False,False,False,True,0.0,0
+CoevolvingPredatorPrey,0.03,3,So full state .6,0,True,False,True,True,0.14,0
+CoevolvingPredatorPrey,0.03,4,upo location,0,False,False,False,True,0.304,1
+CoevolvingPredatorPrey,0.03,4,upo growth,0,True,False,True,True,0.42,1
+CoevolvingPredatorPrey,0.03,4,LQN full state,0,False,False,False,True,0.0,0
+CoevolvingPredatorPrey,0.03,4,So full state .6,0,True,False,True,True,0.162,0
+Coullet,0.0,3,upo location,0,True,False,True,True,0.416,2
+Coullet,0.0,3,upo location,1,True,False,True,True,0.418,0
+Coullet,0.0,3,upo growth,0,True,False,True,True,0.248,0
+Coullet,0.0,3,upo growth,1,True,False,True,True,0.284,0
+Coullet,0.0,3,LQN full state,0,True,False,True,True,0.248,0
+Coullet,0.0,3,LQN full state,1,True,False,True,True,0.284,0
+Coullet,0.0,3,So full state .6,0,True,False,True,True,0.248,0
+Coullet,0.0,3,So full state .6,1,True,True,True,True,0.284,0
+Coullet,0.0,4,upo location,0,True,True,True,True,0.376,2
+Coullet,0.0,4,upo location,1,True,False,True,True,0.47,0
+Coullet,0.0,4,upo growth,0,True,False,True,True,0.23,0
+Coullet,0.0,4,upo growth,1,True,False,True,True,0.302,0
+Coullet,0.0,4,LQN full state,0,True,False,True,True,0.23,0
+Coullet,0.0,4,LQN full state,1,True,False,True,True,0.302,0
+Coullet,0.0,4,So full state .6,0,True,False,True,True,0.23,0
+Coullet,0.0,4,So full state .6,1,True,True,True,True,0.302,0
+Coullet,0.01,3,upo location,0,True,False,True,True,0.416,2
+Coullet,0.01,3,upo location,1,True,False,True,True,0.432,0
+Coullet,0.01,3,upo growth,0,True,False,True,True,0.246,0
+Coullet,0.01,3,upo growth,1,True,False,True,True,0.292,0
+Coullet,0.01,3,LQN full state,0,True,False,True,True,0.246,0
+Coullet,0.01,3,LQN full state,1,True,False,True,True,0.292,0
+Coullet,0.01,3,So full state .6,0,True,False,True,True,0.246,0
+Coullet,0.01,3,So full state .6,1,True,True,True,True,0.292,0
+Coullet,0.01,4,upo location,0,True,True,True,True,0.376,2
+Coullet,0.01,4,upo location,1,True,False,True,True,0.47,0
+Coullet,0.01,4,upo growth,0,True,False,True,True,0.23,0
+Coullet,0.01,4,upo growth,1,True,False,True,True,0.306,0
+Coullet,0.01,4,LQN full state,0,True,False,True,True,0.23,0
+Coullet,0.01,4,LQN full state,1,True,False,True,True,0.306,0
+Coullet,0.01,4,So full state .6,0,True,True,True,True,0.23,0
+Coullet,0.01,4,So full state .6,1,True,True,True,True,0.306,0
+Coullet,0.03,3,upo location,0,True,False,True,True,0.412,2
+Coullet,0.03,3,upo location,1,True,False,True,True,0.442,0
+Coullet,0.03,3,upo growth,0,True,False,True,True,0.252,0
+Coullet,0.03,3,upo growth,1,True,False,True,True,0.304,0
+Coullet,0.03,3,LQN full state,0,True,False,True,True,0.252,0
+Coullet,0.03,3,LQN full state,1,True,True,True,True,0.304,0
+Coullet,0.03,3,So full state .6,0,True,True,True,True,0.334,0
+Coullet,0.03,3,So full state .6,1,True,False,True,True,0.382,0
+Coullet,0.03,4,upo location,0,True,True,True,True,0.378,2
+Coullet,0.03,4,upo location,1,True,False,True,True,0.472,0
+Coullet,0.03,4,upo growth,0,True,False,True,True,0.228,0
+Coullet,0.03,4,upo growth,1,True,False,True,True,0.314,0
+Coullet,0.03,4,LQN full state,0,True,False,True,True,0.228,0
+Coullet,0.03,4,LQN full state,1,True,True,True,True,0.314,0
+Coullet,0.03,4,So full state .6,0,True,True,True,True,0.228,0
+Coullet,0.03,4,So full state .6,1,True,False,True,True,0.314,0
+DengLoladze,0.0,3,upo location,0,True,False,True,True,0.692,2
+DengLoladze,0.0,3,upo growth,0,True,True,True,True,0.586,2
+DengLoladze,0.0,3,LQN full state,0,True,True,True,True,0.262,0
+DengLoladze,0.0,3,So full state .6,0,True,True,True,True,0.262,0
+DengLoladze,0.0,4,upo location,0,True,False,True,True,0.7,2
+DengLoladze,0.0,4,upo growth,0,True,False,True,True,0.598,2
+DengLoladze,0.0,4,LQN full state,0,True,True,True,True,0.242,0
+DengLoladze,0.0,4,So full state .6,0,True,True,True,True,0.242,0
+DengLoladze,0.01,3,upo location,0,True,False,True,True,0.686,2
+DengLoladze,0.01,3,upo growth,0,True,True,True,True,0.584,2
+DengLoladze,0.01,3,LQN full state,0,True,True,True,True,0.428,1
+DengLoladze,0.01,3,So full state .6,0,True,False,True,True,0.258,0
+DengLoladze,0.01,4,upo location,0,True,False,True,True,0.696,2
+DengLoladze,0.01,4,upo growth,0,True,False,True,True,0.602,2
+DengLoladze,0.01,4,LQN full state,0,True,True,True,True,0.242,0
+DengLoladze,0.01,4,So full state .6,0,True,True,True,True,0.242,0
+DengLoladze,0.03,3,upo location,0,True,False,True,True,0.592,2
+DengLoladze,0.03,3,upo growth,0,True,True,True,True,0.592,2
+DengLoladze,0.03,3,LQN full state,0,True,False,True,True,0.262,0
+DengLoladze,0.03,3,So full state .6,0,True,False,True,True,0.438,0
+DengLoladze,0.03,4,upo location,0,True,True,True,True,0.594,1
+DengLoladze,0.03,4,upo growth,0,True,False,True,True,0.594,2
+DengLoladze,0.03,4,LQN full state,0,True,False,True,True,0.236,0
+DengLoladze,0.03,4,So full state .6,0,True,False,True,True,0.438,0
+DynamicHallInstability,0.0,3,upo location,0,False,False,False,True,0.118,1
+DynamicHallInstability,0.0,3,upo growth,0,False,False,False,True,0.118,1
+DynamicHallInstability,0.0,3,LQN full state,0,False,False,False,True,0.0,0
+DynamicHallInstability,0.0,3,So full state .6,0,True,False,False,True,0.218,0
+DynamicHallInstability,0.0,4,upo location,0,False,False,False,True,0.11,1
+DynamicHallInstability,0.0,4,upo growth,0,False,False,False,True,0.11,1
+DynamicHallInstability,0.0,4,LQN full state,0,True,False,True,True,0.11,0
+DynamicHallInstability,0.0,4,So full state .6,0,True,False,False,True,0.11,0
+DynamicHallInstability,0.01,3,upo location,0,False,False,False,True,0.116,1
+DynamicHallInstability,0.01,3,upo growth,0,False,False,False,True,0.116,1
+DynamicHallInstability,0.01,3,LQN full state,0,False,False,False,True,0.0,0
+DynamicHallInstability,0.01,3,So full state .6,0,True,False,True,True,0.29,0
+DynamicHallInstability,0.01,4,upo location,0,False,False,False,True,0.11,1
+DynamicHallInstability,0.01,4,upo growth,0,False,False,False,True,0.11,1
+DynamicHallInstability,0.01,4,LQN full state,0,True,False,True,True,0.11,0
+DynamicHallInstability,0.01,4,So full state .6,0,True,False,True,True,0.596,2
+DynamicHallInstability,0.03,3,upo location,0,False,False,False,True,0.118,1
+DynamicHallInstability,0.03,3,upo growth,0,False,False,False,True,0.118,1
+DynamicHallInstability,0.03,3,LQN full state,0,False,False,False,True,0.0,0
+DynamicHallInstability,0.03,3,So full state .6,0,True,False,True,True,0.39,2
+DynamicHallInstability,0.03,4,upo location,0,False,False,False,True,0.106,1
+DynamicHallInstability,0.03,4,upo growth,0,False,False,False,True,0.106,1
+DynamicHallInstability,0.03,4,LQN full state,0,False,False,False,True,0.0,0
+DynamicHallInstability,0.03,4,So full state .6,0,True,False,False,True,0.62,4
+DynasticCycle,0.0,3,upo location,0,False,False,False,True,0.0,0
+DynasticCycle,0.0,3,upo growth,0,True,False,True,True,0.29,0
+DynasticCycle,0.0,3,LQN full state,0,True,False,True,True,0.29,0
+DynasticCycle,0.0,3,So full state .6,0,True,False,False,True,0.624,0
+DynasticCycle,0.0,4,upo location,0,False,False,False,True,0.0,0
+DynasticCycle,0.0,4,upo growth,0,True,False,True,True,0.262,0
+DynasticCycle,0.0,4,LQN full state,0,True,False,True,True,0.262,0
+DynasticCycle,0.0,4,So full state .6,0,True,False,True,True,0.838,1
+DynasticCycle,0.01,3,upo location,0,False,False,False,True,0.0,0
+DynasticCycle,0.01,3,upo growth,0,True,False,True,True,0.296,0
+DynasticCycle,0.01,3,LQN full state,0,False,False,False,True,0.0,0
+DynasticCycle,0.01,3,So full state .6,0,True,True,True,True,0.296,0
+DynasticCycle,0.01,4,upo location,0,False,False,False,True,0.0,0
+DynasticCycle,0.01,4,upo growth,0,True,False,True,True,0.278,0
+DynasticCycle,0.01,4,LQN full state,0,True,False,True,True,0.278,0
+DynasticCycle,0.01,4,So full state .6,0,True,False,True,True,0.278,0
+DynasticCycle,0.03,3,upo location,0,False,False,False,True,0.0,0
+DynasticCycle,0.03,3,upo growth,0,True,False,True,True,0.302,0
+DynasticCycle,0.03,3,LQN full state,0,True,False,True,True,0.302,0
+DynasticCycle,0.03,3,So full state .6,0,True,False,True,True,0.492,0
+DynasticCycle,0.03,4,upo location,0,False,False,False,True,0.0,0
+DynasticCycle,0.03,4,upo growth,0,True,False,True,True,0.278,0
+DynasticCycle,0.03,4,LQN full state,0,True,False,True,True,0.278,0
+DynasticCycle,0.03,4,So full state .6,0,True,True,True,True,0.278,0
+Finance,0.0,3,upo location,0,False,False,False,True,0.0,0
+Finance,0.0,3,upo location,1,False,False,False,True,0.0,0
+Finance,0.0,3,upo growth,0,False,False,False,True,0.092,0
+Finance,0.0,3,upo growth,1,False,False,False,True,0.092,0
+Finance,0.0,3,LQN full state,0,True,False,True,True,0.192,0
+Finance,0.0,3,LQN full state,1,True,False,True,True,0.182,0
+Finance,0.0,3,So full state .6,0,True,False,True,True,0.192,0
+Finance,0.0,3,So full state .6,1,True,False,True,True,0.182,0
+Finance,0.0,4,upo location,0,False,False,False,True,0.0,0
+Finance,0.0,4,upo location,1,False,False,False,True,0.0,0
+Finance,0.0,4,upo growth,0,False,False,False,True,0.076,0
+Finance,0.0,4,upo growth,1,False,False,False,True,0.102,0
+Finance,0.0,4,LQN full state,0,True,False,True,True,0.176,0
+Finance,0.0,4,LQN full state,1,True,False,True,True,0.176,0
+Finance,0.0,4,So full state .6,0,True,False,True,True,0.176,0
+Finance,0.0,4,So full state .6,1,True,False,True,True,0.176,0
+Finance,0.01,3,upo location,0,False,False,False,True,0.0,0
+Finance,0.01,3,upo location,1,False,False,False,True,0.0,0
+Finance,0.01,3,upo growth,0,False,False,False,True,0.092,0
+Finance,0.01,3,upo growth,1,False,False,False,True,0.094,0
+Finance,0.01,3,LQN full state,0,True,False,True,True,0.194,0
+Finance,0.01,3,LQN full state,1,True,False,True,True,0.182,0
+Finance,0.01,3,So full state .6,0,True,False,True,True,0.194,0
+Finance,0.01,3,So full state .6,1,True,False,True,True,0.182,0
+Finance,0.01,4,upo location,0,False,False,False,True,0.0,0
+Finance,0.01,4,upo location,1,False,False,False,True,0.0,0
+Finance,0.01,4,upo growth,0,False,False,False,True,0.078,0
+Finance,0.01,4,upo growth,1,False,False,False,True,0.098,0
+Finance,0.01,4,LQN full state,0,True,True,True,True,0.18,0
+Finance,0.01,4,LQN full state,1,True,False,True,True,0.176,0
+Finance,0.01,4,So full state .6,0,True,False,True,True,0.18,0
+Finance,0.01,4,So full state .6,1,True,False,True,True,0.176,0
+Finance,0.03,3,upo location,0,False,False,False,True,0.0,0
+Finance,0.03,3,upo location,1,False,False,False,True,0.0,0
+Finance,0.03,3,upo growth,0,False,False,False,True,0.092,0
+Finance,0.03,3,upo growth,1,False,False,False,True,0.09,0
+Finance,0.03,3,LQN full state,0,True,False,True,True,0.194,0
+Finance,0.03,3,LQN full state,1,True,False,True,True,0.18,0
+Finance,0.03,3,So full state .6,0,True,False,True,True,0.194,0
+Finance,0.03,3,So full state .6,1,True,False,True,True,0.18,0
+Finance,0.03,4,upo location,0,False,False,False,True,0.082,1
+Finance,0.03,4,upo location,1,False,False,False,True,0.094,0
+Finance,0.03,4,upo growth,0,False,False,False,True,0.082,0
+Finance,0.03,4,upo growth,1,False,False,False,True,0.094,0
+Finance,0.03,4,LQN full state,0,True,False,True,True,0.178,0
+Finance,0.03,4,LQN full state,1,True,False,True,True,0.172,0
+Finance,0.03,4,So full state .6,0,True,False,True,True,0.178,0
+Finance,0.03,4,So full state .6,1,True,False,True,True,0.172,0
+GaspardNicolis,0.0,3,upo location,0,True,False,True,True,0.218,0
+GaspardNicolis,0.0,3,upo growth,0,True,False,True,True,0.218,0
+GaspardNicolis,0.0,3,LQN full state,0,True,False,True,True,0.374,0
+GaspardNicolis,0.0,3,So full state .6,0,True,True,True,True,0.218,0
+GaspardNicolis,0.0,4,upo location,0,True,False,True,True,0.208,0
+GaspardNicolis,0.0,4,upo growth,0,True,False,False,True,0.208,0
+GaspardNicolis,0.0,4,LQN full state,0,True,False,True,True,0.34,0
+GaspardNicolis,0.0,4,So full state .6,0,True,False,True,True,0.208,0
+GaspardNicolis,0.01,3,upo location,0,True,False,True,True,0.216,0
+GaspardNicolis,0.01,3,upo growth,0,True,False,True,True,0.216,0
+GaspardNicolis,0.01,3,LQN full state,0,True,False,True,True,0.376,0
+GaspardNicolis,0.01,3,So full state .6,0,True,False,True,True,0.216,0
+GaspardNicolis,0.01,4,upo location,0,True,False,True,True,0.212,0
+GaspardNicolis,0.01,4,upo growth,0,True,False,False,True,0.212,0
+GaspardNicolis,0.01,4,LQN full state,0,True,False,True,True,0.348,0
+GaspardNicolis,0.01,4,So full state .6,0,True,False,True,True,0.212,0
+GaspardNicolis,0.03,3,upo location,0,True,False,True,True,0.21,0
+GaspardNicolis,0.03,3,upo growth,0,True,False,True,True,0.21,0
+GaspardNicolis,0.03,3,LQN full state,0,True,False,False,True,0.21,0
+GaspardNicolis,0.03,3,So full state .6,0,True,False,True,True,0.21,0
+GaspardNicolis,0.03,4,upo location,0,True,True,True,True,0.21,0
+GaspardNicolis,0.03,4,upo growth,0,True,False,False,True,0.21,0
+GaspardNicolis,0.03,4,LQN full state,0,True,False,False,True,0.21,0
+GaspardNicolis,0.03,4,So full state .6,0,True,False,True,True,0.21,0
+GeneRegulatoryMotif,0.0,3,upo location,0,False,False,False,True,0.0,0
+GeneRegulatoryMotif,0.0,3,upo growth,0,False,False,False,True,0.166,0
+GeneRegulatoryMotif,0.0,3,LQN full state,0,True,False,True,True,0.292,0
+GeneRegulatoryMotif,0.0,3,So full state .6,0,True,False,True,True,0.39,0
+GeneRegulatoryMotif,0.0,4,upo location,0,False,False,False,True,0.0,0
+GeneRegulatoryMotif,0.0,4,upo growth,0,False,False,False,True,0.128,0
+GeneRegulatoryMotif,0.0,4,LQN full state,0,True,False,True,True,0.266,0
+GeneRegulatoryMotif,0.0,4,So full state .6,0,True,False,True,True,0.388,0
+GeneRegulatoryMotif,0.01,3,upo location,0,False,False,False,True,0.0,0
+GeneRegulatoryMotif,0.01,3,upo growth,0,False,False,False,True,0.164,0
+GeneRegulatoryMotif,0.01,3,LQN full state,0,True,False,True,True,0.29,0
+GeneRegulatoryMotif,0.01,3,So full state .6,0,True,False,True,True,0.39,0
+GeneRegulatoryMotif,0.01,4,upo location,0,False,False,False,True,0.0,0
+GeneRegulatoryMotif,0.01,4,upo growth,0,False,False,False,True,0.122,0
+GeneRegulatoryMotif,0.01,4,LQN full state,0,True,False,True,True,0.254,0
+GeneRegulatoryMotif,0.01,4,So full state .6,0,False,False,False,True,0.254,0
+GeneRegulatoryMotif,0.03,3,upo location,0,False,False,False,True,0.0,0
+GeneRegulatoryMotif,0.03,3,upo growth,0,False,False,False,True,0.158,0
+GeneRegulatoryMotif,0.03,3,LQN full state,0,False,False,False,True,0.158,0
+GeneRegulatoryMotif,0.03,3,So full state .6,0,False,False,False,True,0.158,0
+GeneRegulatoryMotif,0.03,4,upo location,0,False,False,False,True,0.0,0
+GeneRegulatoryMotif,0.03,4,upo growth,0,False,False,False,True,0.132,0
+GeneRegulatoryMotif,0.03,4,LQN full state,0,False,False,False,True,0.132,0
+GeneRegulatoryMotif,0.03,4,So full state .6,0,False,False,False,True,0.132,0
+GenesioTesi,0.0,3,upo location,0,True,False,True,True,0.24,0
+GenesioTesi,0.0,3,upo growth,0,True,False,False,True,0.24,0
+GenesioTesi,0.0,3,LQN full state,0,True,True,True,True,0.24,0
+GenesioTesi,0.0,3,So full state .6,0,True,True,True,True,0.24,0
+GenesioTesi,0.0,4,upo location,0,True,False,True,True,0.232,0
+GenesioTesi,0.0,4,upo growth,0,True,False,True,True,0.232,0
+GenesioTesi,0.0,4,LQN full state,0,True,True,True,True,0.396,0
+GenesioTesi,0.0,4,So full state .6,0,True,True,True,True,0.232,0
+GenesioTesi,0.01,3,upo location,0,True,False,True,True,0.24,0
+GenesioTesi,0.01,3,upo growth,0,True,False,False,True,0.24,0
+GenesioTesi,0.01,3,LQN full state,0,True,True,True,True,0.24,0
+GenesioTesi,0.01,3,So full state .6,0,True,True,True,True,0.24,0
+GenesioTesi,0.01,4,upo location,0,True,False,True,True,0.23,0
+GenesioTesi,0.01,4,upo growth,0,True,False,True,True,0.23,0
+GenesioTesi,0.01,4,LQN full state,0,True,True,True,True,0.23,0
+GenesioTesi,0.01,4,So full state .6,0,True,True,True,True,0.23,0
+GenesioTesi,0.03,3,upo location,0,True,False,True,True,0.238,0
+GenesioTesi,0.03,3,upo growth,0,True,False,False,True,0.238,0
+GenesioTesi,0.03,3,LQN full state,0,True,False,True,True,0.238,0
+GenesioTesi,0.03,3,So full state .6,0,True,False,True,True,0.238,0
+GenesioTesi,0.03,4,upo location,0,True,False,True,True,0.236,0
+GenesioTesi,0.03,4,upo growth,0,True,False,True,True,0.236,0
+GenesioTesi,0.03,4,LQN full state,0,True,False,True,True,0.236,0
+GenesioTesi,0.03,4,So full state .6,0,True,False,True,True,0.236,0
+GilpinSpiral,0.0,3,upo location,0,True,False,True,True,0.124,0
+GilpinSpiral,0.0,3,upo growth,0,False,False,False,True,0.124,1
+GilpinSpiral,0.0,3,LQN full state,0,True,False,True,True,0.124,0
+GilpinSpiral,0.0,3,So full state .6,0,True,True,True,True,0.124,0
+GilpinSpiral,0.0,4,upo location,0,True,False,True,True,0.122,0
+GilpinSpiral,0.0,4,upo growth,0,True,True,True,True,0.122,0
+GilpinSpiral,0.0,4,LQN full state,0,True,False,True,True,0.122,0
+GilpinSpiral,0.0,4,So full state .6,0,True,False,True,True,0.122,0
+GilpinSpiral,0.01,3,upo location,0,True,False,True,True,0.124,0
+GilpinSpiral,0.01,3,upo growth,0,False,False,False,True,0.124,1
+GilpinSpiral,0.01,3,LQN full state,0,True,False,True,True,0.124,0
+GilpinSpiral,0.01,3,So full state .6,0,True,False,True,True,0.124,0
+GilpinSpiral,0.01,4,upo location,0,True,False,True,True,0.122,0
+GilpinSpiral,0.01,4,upo growth,0,True,True,True,True,0.122,0
+GilpinSpiral,0.01,4,LQN full state,0,True,False,True,True,0.122,0
+GilpinSpiral,0.01,4,So full state .6,0,True,False,True,True,0.122,0
+GilpinSpiral,0.03,3,upo location,0,True,False,True,True,0.118,0
+GilpinSpiral,0.03,3,upo growth,0,False,False,False,True,0.118,1
+GilpinSpiral,0.03,3,LQN full state,0,True,False,False,True,0.118,0
+GilpinSpiral,0.03,3,So full state .6,0,True,False,True,True,0.118,0
+GilpinSpiral,0.03,4,upo location,0,True,False,True,True,0.124,0
+GilpinSpiral,0.03,4,upo growth,0,True,True,True,True,0.124,0
+GilpinSpiral,0.03,4,LQN full state,0,True,False,False,True,0.124,0
+GilpinSpiral,0.03,4,So full state .6,0,True,False,True,True,0.23,1
+Gissinger,0.0,3,upo location,0,True,False,True,True,0.546,0
+Gissinger,0.0,3,upo location,1,True,False,True,True,0.412,0
+Gissinger,0.0,3,upo growth,0,True,False,False,True,0.546,0
+Gissinger,0.0,3,upo growth,1,True,False,False,True,0.412,0
+Gissinger,0.0,3,LQN full state,0,True,True,True,True,0.546,0
+Gissinger,0.0,3,LQN full state,1,True,True,True,True,0.412,0
+Gissinger,0.0,3,So full state .6,0,True,False,True,True,0.546,0
+Gissinger,0.0,3,So full state .6,1,True,False,True,True,0.412,0
+Gissinger,0.0,4,upo location,0,True,False,True,True,0.5,0
+Gissinger,0.0,4,upo location,1,True,False,False,True,0.394,0
+Gissinger,0.0,4,upo growth,0,True,False,False,True,0.624,0
+Gissinger,0.0,4,upo growth,1,True,False,False,True,0.52,0
+Gissinger,0.0,4,LQN full state,0,True,True,True,True,0.5,0
+Gissinger,0.0,4,LQN full state,1,True,True,True,True,0.394,0
+Gissinger,0.0,4,So full state .6,0,True,False,True,True,0.5,0
+Gissinger,0.0,4,So full state .6,1,True,False,True,True,0.394,0
+Gissinger,0.01,3,upo location,0,True,False,True,True,0.546,0
+Gissinger,0.01,3,upo location,1,True,False,True,True,0.414,0
+Gissinger,0.01,3,upo growth,0,True,False,False,True,0.546,0
+Gissinger,0.01,3,upo growth,1,True,False,False,True,0.414,0
+Gissinger,0.01,3,LQN full state,0,True,False,True,True,0.546,0
+Gissinger,0.01,3,LQN full state,1,True,False,True,True,0.414,0
+Gissinger,0.01,3,So full state .6,0,True,False,True,True,0.546,0
+Gissinger,0.01,3,So full state .6,1,True,False,True,True,0.414,0
+Gissinger,0.01,4,upo location,0,True,False,True,True,0.496,0
+Gissinger,0.01,4,upo location,1,True,False,False,True,0.396,0
+Gissinger,0.01,4,upo growth,0,True,False,False,True,0.496,0
+Gissinger,0.01,4,upo growth,1,True,False,False,True,0.396,0
+Gissinger,0.01,4,LQN full state,0,True,False,True,True,0.496,0
+Gissinger,0.01,4,LQN full state,1,True,True,True,True,0.396,0
+Gissinger,0.01,4,So full state .6,0,True,False,True,True,0.496,0
+Gissinger,0.01,4,So full state .6,1,True,False,True,True,0.396,0
+Gissinger,0.03,3,upo location,0,True,False,True,True,0.54,0
+Gissinger,0.03,3,upo location,1,True,False,True,True,0.422,0
+Gissinger,0.03,3,upo growth,0,True,False,False,True,0.54,0
+Gissinger,0.03,3,upo growth,1,True,False,False,True,0.422,0
+Gissinger,0.03,3,LQN full state,0,True,True,True,True,0.54,0
+Gissinger,0.03,3,LQN full state,1,True,True,True,True,0.422,0
+Gissinger,0.03,3,So full state .6,0,True,False,True,True,0.54,0
+Gissinger,0.03,3,So full state .6,1,True,False,True,True,0.422,0
+Gissinger,0.03,4,upo location,0,True,False,True,True,0.494,0
+Gissinger,0.03,4,upo location,1,True,False,False,True,0.4,0
+Gissinger,0.03,4,upo growth,0,True,False,False,True,0.494,0
+Gissinger,0.03,4,upo growth,1,True,False,False,True,0.4,0
+Gissinger,0.03,4,LQN full state,0,True,False,True,True,0.494,0
+Gissinger,0.03,4,LQN full state,1,True,False,True,True,0.4,0
+Gissinger,0.03,4,So full state .6,0,True,False,True,True,0.494,0
+Gissinger,0.03,4,So full state .6,1,True,False,True,True,0.4,0
+GlycolyticOscillation,0.0,3,upo location,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.0,3,upo growth,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.0,3,LQN full state,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.0,3,So full state .6,0,True,False,False,True,0.136,0
+GlycolyticOscillation,0.0,4,upo location,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.0,4,upo growth,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.0,4,LQN full state,0,True,False,True,True,0.132,0
+GlycolyticOscillation,0.0,4,So full state .6,0,True,False,False,True,0.132,0
+GlycolyticOscillation,0.01,3,upo location,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.01,3,upo growth,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.01,3,LQN full state,0,True,False,True,True,0.134,0
+GlycolyticOscillation,0.01,3,So full state .6,0,True,False,False,True,0.386,2
+GlycolyticOscillation,0.01,4,upo location,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.01,4,upo growth,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.01,4,LQN full state,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.01,4,So full state .6,0,False,False,False,True,0.26,2
+GlycolyticOscillation,0.03,3,upo location,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.03,3,upo growth,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.03,3,LQN full state,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.03,3,So full state .6,0,False,False,False,True,0.274,2
+GlycolyticOscillation,0.03,4,upo location,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.03,4,upo growth,0,False,False,False,True,0.134,1
+GlycolyticOscillation,0.03,4,LQN full state,0,False,False,False,True,0.0,0
+GlycolyticOscillation,0.03,4,So full state .6,0,False,False,False,True,0.262,2
+HastingsPowell,0.0,3,upo location,0,False,False,False,True,0.0,0
+HastingsPowell,0.0,3,upo growth,0,True,False,True,True,0.144,0
+HastingsPowell,0.0,3,LQN full state,0,True,False,True,True,0.144,0
+HastingsPowell,0.0,3,So full state .6,0,True,False,True,True,0.144,0
+HastingsPowell,0.0,4,upo location,0,False,False,False,True,0.0,0
+HastingsPowell,0.0,4,upo growth,0,True,False,True,True,0.148,0
+HastingsPowell,0.0,4,LQN full state,0,True,False,True,True,0.148,0
+HastingsPowell,0.0,4,So full state .6,0,True,False,True,True,0.148,0
+HastingsPowell,0.01,3,upo location,0,False,False,False,True,0.0,0
+HastingsPowell,0.01,3,upo growth,0,True,False,True,True,0.144,0
+HastingsPowell,0.01,3,LQN full state,0,True,True,True,True,0.144,0
+HastingsPowell,0.01,3,So full state .6,0,True,False,True,True,0.144,0
+HastingsPowell,0.01,4,upo location,0,False,False,False,True,0.0,0
+HastingsPowell,0.01,4,upo growth,0,True,False,True,True,0.146,0
+HastingsPowell,0.01,4,LQN full state,0,True,False,True,True,0.146,0
+HastingsPowell,0.01,4,So full state .6,0,True,False,True,True,0.146,0
+HastingsPowell,0.03,3,upo location,0,False,False,False,True,0.0,0
+HastingsPowell,0.03,3,upo growth,0,True,False,True,True,0.15,0
+HastingsPowell,0.03,3,LQN full state,0,False,False,False,True,0.0,0
+HastingsPowell,0.03,3,So full state .6,0,True,False,True,True,0.15,0
+HastingsPowell,0.03,4,upo location,0,False,False,False,True,0.0,0
+HastingsPowell,0.03,4,upo growth,0,True,False,True,True,0.14,0
+HastingsPowell,0.03,4,LQN full state,0,True,False,True,True,0.14,0
+HastingsPowell,0.03,4,So full state .6,0,True,False,True,True,0.14,0
+HideSkeldonAcheson,0.0,3,upo location,0,False,False,False,True,0.044,0
+HideSkeldonAcheson,0.0,3,upo growth,0,False,False,False,True,0.082,2
+HideSkeldonAcheson,0.0,3,LQN full state,0,True,False,False,True,0.082,0
+HideSkeldonAcheson,0.0,3,So full state .6,0,True,False,False,True,0.232,0
+HideSkeldonAcheson,0.0,4,upo location,0,False,False,False,True,0.044,0
+HideSkeldonAcheson,0.0,4,upo growth,0,False,False,False,True,0.128,2
+HideSkeldonAcheson,0.0,4,LQN full state,0,True,False,False,True,0.092,0
+HideSkeldonAcheson,0.0,4,So full state .6,0,True,False,False,True,0.182,0
+HideSkeldonAcheson,0.01,3,upo location,0,False,False,False,True,0.04,0
+HideSkeldonAcheson,0.01,3,upo growth,0,False,False,False,True,0.082,2
+HideSkeldonAcheson,0.01,3,LQN full state,0,True,False,True,True,0.082,0
+HideSkeldonAcheson,0.01,3,So full state .6,0,True,False,True,True,0.232,0
+HideSkeldonAcheson,0.01,4,upo location,0,False,False,False,True,0.046,0
+HideSkeldonAcheson,0.01,4,upo growth,0,False,False,False,True,0.13,2
+HideSkeldonAcheson,0.01,4,LQN full state,0,True,False,False,True,0.096,0
+HideSkeldonAcheson,0.01,4,So full state .6,0,True,False,False,True,0.188,0
+HideSkeldonAcheson,0.03,3,upo location,0,False,False,False,True,0.04,0
+HideSkeldonAcheson,0.03,3,upo growth,0,False,False,False,True,0.08,2
+HideSkeldonAcheson,0.03,3,LQN full state,0,False,False,False,True,0.04,0
+HideSkeldonAcheson,0.03,3,So full state .6,0,True,False,True,True,0.232,1
+HideSkeldonAcheson,0.03,4,upo location,0,False,False,False,True,0.046,0
+HideSkeldonAcheson,0.03,4,upo growth,0,False,False,False,True,0.132,2
+HideSkeldonAcheson,0.03,4,LQN full state,0,True,True,True,True,0.046,0
+HideSkeldonAcheson,0.03,4,So full state .6,0,True,False,False,True,0.23,2
+HindmarshRose,0.0,3,upo location,0,True,False,True,True,0.39,0
+HindmarshRose,0.0,3,upo growth,0,True,False,False,True,0.39,0
+HindmarshRose,0.0,3,LQN full state,0,True,True,True,True,0.39,0
+HindmarshRose,0.0,3,So full state .6,0,True,False,True,True,0.39,0
+HindmarshRose,0.0,4,upo location,0,True,False,True,True,0.376,0
+HindmarshRose,0.0,4,upo growth,0,True,False,False,True,0.376,0
+HindmarshRose,0.0,4,LQN full state,0,True,True,True,True,0.376,0
+HindmarshRose,0.0,4,So full state .6,0,True,True,True,True,0.376,0
+HindmarshRose,0.01,3,upo location,0,True,False,True,True,0.39,0
+HindmarshRose,0.01,3,upo growth,0,True,False,False,True,0.39,0
+HindmarshRose,0.01,3,LQN full state,0,True,True,True,True,0.39,0
+HindmarshRose,0.01,3,So full state .6,0,True,False,False,True,0.39,0
+HindmarshRose,0.01,4,upo location,0,True,False,True,True,0.378,0
+HindmarshRose,0.01,4,upo growth,0,True,False,False,True,0.378,0
+HindmarshRose,0.01,4,LQN full state,0,False,False,False,True,0.0,0
+HindmarshRose,0.01,4,So full state .6,0,True,False,False,True,0.378,0
+HindmarshRose,0.03,3,upo location,0,True,False,True,True,0.394,0
+HindmarshRose,0.03,3,upo growth,0,True,False,False,True,0.394,0
+HindmarshRose,0.03,3,LQN full state,0,True,False,True,True,0.394,0
+HindmarshRose,0.03,3,So full state .6,0,True,False,False,True,0.394,0
+HindmarshRose,0.03,4,upo location,0,True,False,True,True,0.366,0
+HindmarshRose,0.03,4,upo growth,0,True,False,False,True,0.366,0
+HindmarshRose,0.03,4,LQN full state,0,False,False,False,True,0.0,0
+HindmarshRose,0.03,4,So full state .6,0,True,False,False,True,0.366,0
+HyperQi,0.0,3,upo location,0,True,False,True,True,0.982,15
+HyperQi,0.0,3,upo growth,0,True,False,True,True,0.826,5
+HyperQi,0.0,3,LQN full state,0,True,True,True,True,0.254,0
+HyperQi,0.0,3,So full state .6,0,True,True,True,True,0.254,0
+HyperQi,0.0,4,upo location,0,True,False,False,True,0.97,9
+HyperQi,0.0,4,upo growth,0,False,False,False,True,0.878,6
+HyperQi,0.0,4,LQN full state,0,True,True,True,True,0.296,0
+HyperQi,0.0,4,So full state .6,0,True,True,True,True,0.296,0
+HyperQi,0.01,3,upo location,0,True,False,True,True,0.974,11
+HyperQi,0.01,3,upo growth,0,True,False,True,True,0.756,4
+HyperQi,0.01,3,LQN full state,0,True,True,True,True,0.252,0
+HyperQi,0.01,3,So full state .6,0,True,True,True,True,0.252,0
+HyperQi,0.01,4,upo location,0,True,False,False,True,0.98,10
+HyperQi,0.01,4,upo growth,0,True,False,True,True,0.91,6
+HyperQi,0.01,4,LQN full state,0,True,True,True,True,0.3,0
+HyperQi,0.01,4,So full state .6,0,True,True,True,True,0.3,0
+HyperQi,0.03,3,upo location,0,True,False,False,True,0.968,10
+HyperQi,0.03,3,upo growth,0,True,False,True,True,0.892,6
+HyperQi,0.03,3,LQN full state,0,True,True,True,True,0.244,0
+HyperQi,0.03,3,So full state .6,0,True,False,True,True,0.892,4
+HyperQi,0.03,4,upo location,0,True,False,False,True,0.966,9
+HyperQi,0.03,4,upo growth,0,False,False,False,True,0.908,7
+HyperQi,0.03,4,LQN full state,0,True,True,True,True,0.302,0
+HyperQi,0.03,4,So full state .6,0,True,False,True,True,0.642,0
+InertialFitzHughNagumo,0.0,3,upo location,0,True,False,True,True,0.258,0
+InertialFitzHughNagumo,0.0,3,upo growth,0,True,False,True,True,0.258,0
+InertialFitzHughNagumo,0.0,3,LQN full state,0,True,True,True,True,0.258,0
+InertialFitzHughNagumo,0.0,3,So full state .6,0,True,False,True,True,0.258,0
+InertialFitzHughNagumo,0.0,4,upo location,0,True,False,True,True,0.23,0
+InertialFitzHughNagumo,0.0,4,upo growth,0,True,False,True,True,0.23,0
+InertialFitzHughNagumo,0.0,4,LQN full state,0,True,True,True,True,0.23,0
+InertialFitzHughNagumo,0.0,4,So full state .6,0,True,False,True,True,0.23,0
+InertialFitzHughNagumo,0.01,3,upo location,0,True,False,True,True,0.258,0
+InertialFitzHughNagumo,0.01,3,upo growth,0,True,False,True,True,0.258,0
+InertialFitzHughNagumo,0.01,3,LQN full state,0,True,False,True,True,0.258,0
+InertialFitzHughNagumo,0.01,3,So full state .6,0,True,False,True,True,0.258,0
+InertialFitzHughNagumo,0.01,4,upo location,0,True,False,True,True,0.228,0
+InertialFitzHughNagumo,0.01,4,upo growth,0,True,False,True,True,0.228,0
+InertialFitzHughNagumo,0.01,4,LQN full state,0,True,False,True,True,0.228,0
+InertialFitzHughNagumo,0.01,4,So full state .6,0,True,False,True,True,0.228,0
+InertialFitzHughNagumo,0.03,3,upo location,0,True,False,True,True,0.258,0
+InertialFitzHughNagumo,0.03,3,upo growth,0,True,False,True,True,0.258,0
+InertialFitzHughNagumo,0.03,3,LQN full state,0,True,False,True,True,0.258,0
+InertialFitzHughNagumo,0.03,3,So full state .6,0,True,False,True,True,0.258,0
+InertialFitzHughNagumo,0.03,4,upo location,0,True,False,True,True,0.224,0
+InertialFitzHughNagumo,0.03,4,upo growth,0,True,False,True,True,0.224,0
+InertialFitzHughNagumo,0.03,4,LQN full state,0,False,False,False,True,0.0,0
+InertialFitzHughNagumo,0.03,4,So full state .6,0,True,False,True,True,0.224,0
+InjectedLaser,0.0,3,upo location,0,False,False,False,True,0.278,2
+InjectedLaser,0.0,3,upo growth,0,False,False,False,True,0.19,2
+InjectedLaser,0.0,3,LQN full state,0,True,True,True,True,0.104,0
+InjectedLaser,0.0,3,So full state .6,0,True,False,True,True,0.19,1
+InjectedLaser,0.0,4,upo location,0,False,False,False,True,0.286,2
+InjectedLaser,0.0,4,upo growth,0,False,False,False,True,0.286,2
+InjectedLaser,0.0,4,LQN full state,0,True,True,True,True,0.108,0
+InjectedLaser,0.0,4,So full state .6,0,True,False,True,True,0.108,0
+InjectedLaser,0.01,3,upo location,0,False,False,False,True,0.282,2
+InjectedLaser,0.01,3,upo growth,0,False,False,False,True,0.196,2
+InjectedLaser,0.01,3,LQN full state,0,True,True,True,True,0.106,0
+InjectedLaser,0.01,3,So full state .6,0,True,False,True,True,0.196,0
+InjectedLaser,0.01,4,upo location,0,False,False,False,True,0.294,2
+InjectedLaser,0.01,4,upo growth,0,False,False,False,True,0.294,2
+InjectedLaser,0.01,4,LQN full state,0,True,True,True,True,0.114,0
+InjectedLaser,0.01,4,So full state .6,0,True,False,True,True,0.114,0
+InjectedLaser,0.03,3,upo location,0,False,False,False,True,0.282,2
+InjectedLaser,0.03,3,upo growth,0,False,False,False,True,0.198,2
+InjectedLaser,0.03,3,LQN full state,0,False,False,False,True,0.0,0
+InjectedLaser,0.03,3,So full state .6,0,True,False,True,True,0.198,1
+InjectedLaser,0.03,4,upo location,0,False,False,False,True,0.29,2
+InjectedLaser,0.03,4,upo growth,0,False,False,False,True,0.29,2
+InjectedLaser,0.03,4,LQN full state,0,False,False,False,True,0.0,0
+InjectedLaser,0.03,4,So full state .6,0,False,False,False,True,0.106,1
+KawczynskiStrizhak,0.0,3,upo location,0,True,False,False,True,0.718,0
+KawczynskiStrizhak,0.0,3,upo growth,0,True,False,False,True,0.912,1
+KawczynskiStrizhak,0.0,3,LQN full state,0,True,True,True,True,0.718,0
+KawczynskiStrizhak,0.0,3,So full state .6,0,True,False,True,True,0.718,0
+KawczynskiStrizhak,0.0,4,upo location,0,True,False,False,True,0.714,0
+KawczynskiStrizhak,0.0,4,upo growth,0,True,False,False,True,0.902,1
+KawczynskiStrizhak,0.0,4,LQN full state,0,True,True,True,True,0.714,0
+KawczynskiStrizhak,0.0,4,So full state .6,0,True,False,True,True,0.714,0
+KawczynskiStrizhak,0.01,3,upo location,0,True,False,False,True,0.716,0
+KawczynskiStrizhak,0.01,3,upo growth,0,True,False,False,True,0.912,1
+KawczynskiStrizhak,0.01,3,LQN full state,0,True,False,True,True,0.716,0
+KawczynskiStrizhak,0.01,3,So full state .6,0,True,False,False,True,0.716,0
+KawczynskiStrizhak,0.01,4,upo location,0,True,False,False,True,0.702,0
+KawczynskiStrizhak,0.01,4,upo growth,0,True,False,False,True,0.894,1
+KawczynskiStrizhak,0.01,4,LQN full state,0,True,False,True,True,0.702,0
+KawczynskiStrizhak,0.01,4,So full state .6,0,True,False,False,True,0.702,0
+KawczynskiStrizhak,0.03,3,upo location,0,True,False,False,True,0.718,0
+KawczynskiStrizhak,0.03,3,upo growth,0,True,False,False,True,0.908,1
+KawczynskiStrizhak,0.03,3,LQN full state,0,True,False,True,True,0.718,0
+KawczynskiStrizhak,0.03,3,So full state .6,0,True,False,False,True,0.718,0
+KawczynskiStrizhak,0.03,4,upo location,0,True,False,False,True,0.7,0
+KawczynskiStrizhak,0.03,4,upo growth,0,True,False,False,True,0.7,0
+KawczynskiStrizhak,0.03,4,LQN full state,0,True,False,True,True,0.7,0
+KawczynskiStrizhak,0.03,4,So full state .6,0,True,False,False,True,0.7,0
+LarterBreakspear,0.0,3,upo location,0,True,False,False,True,0.68,0
+LarterBreakspear,0.0,3,upo growth,0,True,False,False,True,0.68,0
+LarterBreakspear,0.0,3,LQN full state,0,True,True,True,True,0.68,0
+LarterBreakspear,0.0,3,So full state .6,0,True,False,True,True,0.68,0
+LarterBreakspear,0.0,4,upo location,0,True,False,False,True,0.644,0
+LarterBreakspear,0.0,4,upo growth,0,True,False,False,True,0.644,0
+LarterBreakspear,0.0,4,LQN full state,0,True,True,True,True,0.644,0
+LarterBreakspear,0.0,4,So full state .6,0,True,False,True,True,0.644,0
+LarterBreakspear,0.01,3,upo location,0,True,False,False,True,0.676,0
+LarterBreakspear,0.01,3,upo growth,0,True,False,False,True,0.676,0
+LarterBreakspear,0.01,3,LQN full state,0,True,False,False,True,0.676,0
+LarterBreakspear,0.01,3,So full state .6,0,True,False,False,True,0.676,0
+LarterBreakspear,0.01,4,upo location,0,True,False,False,True,0.642,0
+LarterBreakspear,0.01,4,upo growth,0,True,False,False,True,0.642,0
+LarterBreakspear,0.01,4,LQN full state,0,True,False,True,True,0.642,0
+LarterBreakspear,0.01,4,So full state .6,0,True,False,False,True,0.642,0
+LarterBreakspear,0.03,3,upo location,0,True,False,False,True,0.67,0
+LarterBreakspear,0.03,3,upo growth,0,True,False,False,True,0.67,0
+LarterBreakspear,0.03,3,LQN full state,0,True,False,True,True,0.67,0
+LarterBreakspear,0.03,3,So full state .6,0,True,False,False,True,0.67,0
+LarterBreakspear,0.03,4,upo location,0,True,False,False,True,0.644,0
+LarterBreakspear,0.03,4,upo growth,0,True,False,False,True,0.644,0
+LarterBreakspear,0.03,4,LQN full state,0,True,False,False,True,0.644,0
+LarterBreakspear,0.03,4,So full state .6,0,True,False,False,True,0.644,0
+Laser,0.0,3,upo location,0,True,True,True,True,0.178,0
+Laser,0.0,3,upo growth,0,True,True,True,True,0.448,1
+Laser,0.0,3,LQN full state,0,True,True,True,True,0.448,0
+Laser,0.0,3,So full state .6,0,True,True,True,True,0.178,0
+Laser,0.0,4,upo location,0,True,False,True,True,0.414,0
+Laser,0.0,4,upo growth,0,True,False,True,True,0.414,0
+Laser,0.0,4,LQN full state,0,True,True,True,True,0.414,0
+Laser,0.0,4,So full state .6,0,True,True,True,True,0.166,0
+Laser,0.01,3,upo location,0,True,True,True,True,0.176,0
+Laser,0.01,3,upo growth,0,True,True,True,True,0.44,1
+Laser,0.01,3,LQN full state,0,True,True,True,True,0.44,0
+Laser,0.01,3,So full state .6,0,True,True,True,True,0.176,0
+Laser,0.01,4,upo location,0,True,False,True,True,0.42,0
+Laser,0.01,4,upo growth,0,True,False,True,True,0.42,0
+Laser,0.01,4,LQN full state,0,True,True,True,True,0.42,0
+Laser,0.01,4,So full state .6,0,True,True,True,True,0.166,0
+Laser,0.03,3,upo location,0,True,False,True,True,0.306,0
+Laser,0.03,3,upo growth,0,True,True,True,True,0.426,1
+Laser,0.03,3,LQN full state,0,False,False,False,True,0.306,0
+Laser,0.03,3,So full state .6,0,True,False,True,True,0.168,0
+Laser,0.03,4,upo location,0,False,False,False,True,0.276,0
+Laser,0.03,4,upo growth,0,True,False,True,True,0.416,0
+Laser,0.03,4,LQN full state,0,False,False,False,True,0.276,0
+Laser,0.03,4,So full state .6,0,True,False,True,True,0.16,0
+Liu,0.0,3,upo location,0,True,False,True,True,0.228,0
+Liu,0.0,3,upo location,1,False,False,False,True,0.18,0
+Liu,0.0,3,upo growth,0,True,False,True,True,0.298,0
+Liu,0.0,3,upo growth,1,True,False,True,True,0.278,0
+Liu,0.0,3,LQN full state,0,True,True,True,True,0.298,0
+Liu,0.0,3,LQN full state,1,True,True,True,True,0.278,0
+Liu,0.0,3,So full state .6,0,True,False,True,True,0.228,0
+Liu,0.0,3,So full state .6,1,True,False,True,True,0.18,0
+Liu,0.0,4,upo location,0,True,False,True,True,0.348,0
+Liu,0.0,4,upo location,1,True,False,True,True,0.264,0
+Liu,0.0,4,upo growth,0,False,False,False,True,0.254,1
+Liu,0.0,4,upo growth,1,False,False,False,True,0.168,0
+Liu,0.0,4,LQN full state,0,True,True,True,True,0.348,0
+Liu,0.0,4,LQN full state,1,True,True,True,True,0.264,0
+Liu,0.0,4,So full state .6,0,True,False,True,True,0.254,0
+Liu,0.0,4,So full state .6,1,True,False,True,True,0.168,0
+Liu,0.01,3,upo location,0,True,False,True,True,0.306,0
+Liu,0.01,3,upo location,1,True,False,True,True,0.278,0
+Liu,0.01,3,upo growth,0,False,False,False,True,0.306,1
+Liu,0.01,3,upo growth,1,True,False,True,True,0.278,0
+Liu,0.01,3,LQN full state,0,True,True,True,True,0.306,0
+Liu,0.01,3,LQN full state,1,True,True,True,True,0.278,0
+Liu,0.01,3,So full state .6,0,True,True,True,True,0.232,0
+Liu,0.01,3,So full state .6,1,True,False,True,True,0.18,0
+Liu,0.01,4,upo location,0,True,False,True,True,0.344,0
+Liu,0.01,4,upo location,1,True,False,True,True,0.264,0
+Liu,0.01,4,upo growth,0,False,False,False,True,0.344,2
+Liu,0.01,4,upo growth,1,False,False,False,True,0.264,0
+Liu,0.01,4,LQN full state,0,True,True,True,True,0.344,0
+Liu,0.01,4,LQN full state,1,True,True,True,True,0.264,0
+Liu,0.01,4,So full state .6,0,True,True,True,True,0.252,0
+Liu,0.01,4,So full state .6,1,True,False,True,True,0.164,0
+Liu,0.03,3,upo location,0,True,False,True,True,0.222,0
+Liu,0.03,3,upo location,1,False,False,False,True,0.174,0
+Liu,0.03,3,upo growth,0,False,False,False,True,0.296,1
+Liu,0.03,3,upo growth,1,True,False,True,True,0.272,0
+Liu,0.03,3,LQN full state,0,True,True,True,True,0.222,0
+Liu,0.03,3,LQN full state,1,True,True,True,True,0.174,0
+Liu,0.03,3,So full state .6,0,True,False,True,True,0.222,0
+Liu,0.03,3,So full state .6,1,True,False,True,True,0.174,0
+Liu,0.03,4,upo location,0,True,False,True,True,0.386,0
+Liu,0.03,4,upo location,1,True,False,True,True,0.33,0
+Liu,0.03,4,upo growth,0,False,False,False,True,0.336,2
+Liu,0.03,4,upo growth,1,False,False,False,True,0.256,0
+Liu,0.03,4,LQN full state,0,True,True,True,True,0.244,0
+Liu,0.03,4,LQN full state,1,True,True,True,True,0.158,0
+Liu,0.03,4,So full state .6,0,True,False,True,True,0.244,0
+Liu,0.03,4,So full state .6,1,True,False,True,True,0.158,0
+LiuChen,0.0,3,upo location,0,True,False,True,True,0.398,0
+LiuChen,0.0,3,upo location,1,True,False,False,True,0.196,0
+LiuChen,0.0,3,upo location,2,False,False,False,True,0.16,0
+LiuChen,0.0,3,upo growth,0,True,False,True,True,0.524,0
+LiuChen,0.0,3,upo growth,1,True,False,True,True,0.266,0
+LiuChen,0.0,3,upo growth,2,True,False,True,True,0.228,0
+LiuChen,0.0,3,LQN full state,0,True,True,True,True,0.208,0
+LiuChen,0.0,3,LQN full state,1,False,False,False,True,0.104,0
+LiuChen,0.0,3,LQN full state,2,False,False,False,True,0.072,0
+LiuChen,0.0,3,So full state .6,0,True,False,True,True,0.208,0
+LiuChen,0.0,3,So full state .6,1,False,False,False,True,0.104,0
+LiuChen,0.0,3,So full state .6,2,False,False,False,True,0.072,0
+LiuChen,0.0,4,upo location,0,True,False,True,True,0.196,0
+LiuChen,0.0,4,upo location,1,False,False,False,True,0.092,0
+LiuChen,0.0,4,upo location,2,False,False,False,True,0.096,0
+LiuChen,0.0,4,upo growth,0,True,True,True,True,0.54,0
+LiuChen,0.0,4,upo growth,1,True,False,True,True,0.25,0
+LiuChen,0.0,4,upo growth,2,True,False,True,True,0.214,0
+LiuChen,0.0,4,LQN full state,0,True,True,True,True,0.196,0
+LiuChen,0.0,4,LQN full state,1,False,False,False,True,0.092,0
+LiuChen,0.0,4,LQN full state,2,False,False,False,True,0.096,0
+LiuChen,0.0,4,So full state .6,0,True,False,True,True,0.196,0
+LiuChen,0.0,4,So full state .6,1,False,False,False,True,0.092,0
+LiuChen,0.0,4,So full state .6,2,False,False,False,True,0.096,0
+LiuChen,0.01,3,upo location,0,True,False,True,True,0.402,0
+LiuChen,0.01,3,upo location,1,True,False,False,True,0.198,0
+LiuChen,0.01,3,upo location,2,False,False,False,True,0.164,0
+LiuChen,0.01,3,upo growth,0,True,False,True,True,0.524,0
+LiuChen,0.01,3,upo growth,1,True,False,True,True,0.266,0
+LiuChen,0.01,3,upo growth,2,True,False,True,True,0.228,0
+LiuChen,0.01,3,LQN full state,0,True,True,True,True,0.21,0
+LiuChen,0.01,3,LQN full state,1,False,False,False,True,0.104,0
+LiuChen,0.01,3,LQN full state,2,False,False,False,True,0.074,0
+LiuChen,0.01,3,So full state .6,0,True,False,True,True,0.21,0
+LiuChen,0.01,3,So full state .6,1,False,False,False,True,0.104,0
+LiuChen,0.01,3,So full state .6,2,False,False,False,True,0.074,0
+LiuChen,0.01,4,upo location,0,True,False,True,True,0.192,0
+LiuChen,0.01,4,upo location,1,False,False,False,True,0.086,0
+LiuChen,0.01,4,upo location,2,False,False,False,True,0.098,0
+LiuChen,0.01,4,upo growth,0,True,True,True,True,0.538,0
+LiuChen,0.01,4,upo growth,1,True,False,True,True,0.242,0
+LiuChen,0.01,4,upo growth,2,True,False,True,True,0.216,0
+LiuChen,0.01,4,LQN full state,0,True,True,True,True,0.192,0
+LiuChen,0.01,4,LQN full state,1,False,False,False,True,0.086,0
+LiuChen,0.01,4,LQN full state,2,False,False,False,True,0.098,0
+LiuChen,0.01,4,So full state .6,0,True,False,True,True,0.192,0
+LiuChen,0.01,4,So full state .6,1,False,False,False,True,0.086,0
+LiuChen,0.01,4,So full state .6,2,False,False,False,True,0.098,0
+LiuChen,0.03,3,upo location,0,True,False,True,True,0.516,0
+LiuChen,0.03,3,upo location,1,True,False,False,True,0.27,0
+LiuChen,0.03,3,upo location,2,True,False,True,True,0.24,0
+LiuChen,0.03,3,upo growth,0,True,False,True,True,0.516,0
+LiuChen,0.03,3,upo growth,1,True,False,True,True,0.27,0
+LiuChen,0.03,3,upo growth,2,True,False,True,True,0.24,0
+LiuChen,0.03,3,LQN full state,0,True,True,True,True,0.214,0
+LiuChen,0.03,3,LQN full state,1,False,False,False,True,0.104,0
+LiuChen,0.03,3,LQN full state,2,False,False,False,True,0.084,0
+LiuChen,0.03,3,So full state .6,0,True,False,True,True,0.214,0
+LiuChen,0.03,3,So full state .6,1,False,False,False,True,0.104,0
+LiuChen,0.03,3,So full state .6,2,False,False,False,True,0.084,0
+LiuChen,0.03,4,upo location,0,True,False,True,True,0.198,0
+LiuChen,0.03,4,upo location,1,False,False,False,True,0.082,0
+LiuChen,0.03,4,upo location,2,False,False,False,True,0.102,0
+LiuChen,0.03,4,upo growth,0,True,True,True,True,0.528,0
+LiuChen,0.03,4,upo growth,1,True,False,True,True,0.238,0
+LiuChen,0.03,4,upo growth,2,True,False,True,True,0.224,0
+LiuChen,0.03,4,LQN full state,0,True,False,True,True,0.198,0
+LiuChen,0.03,4,LQN full state,1,False,False,False,True,0.082,0
+LiuChen,0.03,4,LQN full state,2,False,False,False,True,0.102,0
+LiuChen,0.03,4,So full state .6,0,True,False,True,True,0.198,0
+LiuChen,0.03,4,So full state .6,1,False,False,False,True,0.082,0
+LiuChen,0.03,4,So full state .6,2,False,False,False,True,0.102,0
+Lorenz84,0.0,3,upo location,0,False,False,False,True,0.164,0
+Lorenz84,0.0,3,upo location,1,True,False,True,True,0.094,0
+Lorenz84,0.0,3,upo growth,0,False,False,False,True,0.164,1
+Lorenz84,0.0,3,upo growth,1,False,False,False,True,0.094,0
+Lorenz84,0.0,3,LQN full state,0,True,True,True,True,0.296,0
+Lorenz84,0.0,3,LQN full state,1,True,True,True,True,0.186,0
+Lorenz84,0.0,3,So full state .6,0,True,True,True,True,0.546,2
+Lorenz84,0.0,3,So full state .6,1,True,False,True,True,0.442,0
+Lorenz84,0.0,4,upo location,0,False,False,False,True,0.134,0
+Lorenz84,0.0,4,upo location,1,True,False,True,True,0.118,0
+Lorenz84,0.0,4,upo growth,0,False,False,False,True,0.134,1
+Lorenz84,0.0,4,upo growth,1,False,False,False,True,0.118,0
+Lorenz84,0.0,4,LQN full state,0,True,False,True,True,0.25,0
+Lorenz84,0.0,4,LQN full state,1,True,True,True,True,0.208,0
+Lorenz84,0.0,4,So full state .6,0,True,True,True,True,0.488,2
+Lorenz84,0.0,4,So full state .6,1,True,False,True,True,0.47,0
+Lorenz84,0.01,3,upo location,0,False,False,False,True,0.166,0
+Lorenz84,0.01,3,upo location,1,True,False,True,True,0.096,0
+Lorenz84,0.01,3,upo growth,0,False,False,False,True,0.166,1
+Lorenz84,0.01,3,upo growth,1,False,False,False,True,0.096,0
+Lorenz84,0.01,3,LQN full state,0,True,True,True,True,0.294,0
+Lorenz84,0.01,3,LQN full state,1,True,False,True,True,0.186,0
+Lorenz84,0.01,3,So full state .6,0,True,True,True,True,0.55,2
+Lorenz84,0.01,3,So full state .6,1,True,False,True,True,0.44,0
+Lorenz84,0.01,4,upo location,0,False,False,False,True,0.136,0
+Lorenz84,0.01,4,upo location,1,True,False,True,True,0.118,0
+Lorenz84,0.01,4,upo growth,0,False,False,False,True,0.136,1
+Lorenz84,0.01,4,upo growth,1,False,False,False,True,0.118,0
+Lorenz84,0.01,4,LQN full state,0,True,False,True,True,0.252,0
+Lorenz84,0.01,4,LQN full state,1,True,True,True,True,0.208,0
+Lorenz84,0.01,4,So full state .6,0,True,True,True,True,0.436,2
+Lorenz84,0.01,4,So full state .6,1,True,False,True,True,0.4,0
+Lorenz84,0.03,3,upo location,0,False,False,False,True,0.162,0
+Lorenz84,0.03,3,upo location,1,True,False,True,True,0.11,0
+Lorenz84,0.03,3,upo growth,0,False,False,False,True,0.162,1
+Lorenz84,0.03,3,upo growth,1,False,False,False,True,0.11,0
+Lorenz84,0.03,3,LQN full state,0,True,True,True,True,0.162,0
+Lorenz84,0.03,3,LQN full state,1,False,False,False,True,0.11,0
+Lorenz84,0.03,3,So full state .6,0,True,True,True,True,0.162,0
+Lorenz84,0.03,3,So full state .6,1,False,False,False,True,0.11,0
+Lorenz84,0.03,4,upo location,0,False,False,False,True,0.144,0
+Lorenz84,0.03,4,upo location,1,True,False,True,True,0.112,0
+Lorenz84,0.03,4,upo growth,0,False,False,False,True,0.144,1
+Lorenz84,0.03,4,upo growth,1,False,False,False,True,0.112,0
+Lorenz84,0.03,4,LQN full state,0,True,False,True,True,0.26,0
+Lorenz84,0.03,4,LQN full state,1,True,False,True,True,0.206,0
+Lorenz84,0.03,4,So full state .6,0,True,True,True,True,0.26,0
+Lorenz84,0.03,4,So full state .6,1,True,False,True,True,0.206,0
+LorenzCoupled,0.0,3,upo location,0,True,False,True,True,0.166,0
+LorenzCoupled,0.0,3,upo location,1,True,False,True,True,0.16,0
+LorenzCoupled,0.0,3,upo growth,0,False,False,False,True,0.246,1
+LorenzCoupled,0.0,3,upo growth,1,True,True,True,True,0.26,0
+LorenzCoupled,0.0,3,LQN full state,0,True,True,True,True,0.246,0
+LorenzCoupled,0.0,3,LQN full state,1,True,True,True,True,0.26,0
+LorenzCoupled,0.0,3,So full state .6,0,False,False,False,True,0.078,0
+LorenzCoupled,0.0,3,So full state .6,1,True,False,True,True,0.094,0
+LorenzCoupled,0.0,4,upo location,0,True,False,True,True,0.148,0
+LorenzCoupled,0.0,4,upo location,1,True,False,True,True,0.206,0
+LorenzCoupled,0.0,4,upo growth,0,True,False,True,True,0.148,0
+LorenzCoupled,0.0,4,upo growth,1,True,False,True,True,0.206,0
+LorenzCoupled,0.0,4,LQN full state,0,True,True,True,True,0.234,0
+LorenzCoupled,0.0,4,LQN full state,1,True,True,True,True,0.266,0
+LorenzCoupled,0.0,4,So full state .6,0,True,False,True,True,0.148,0
+LorenzCoupled,0.0,4,So full state .6,1,True,False,False,True,0.206,0
+LorenzCoupled,0.01,3,upo location,0,True,False,True,True,0.164,0
+LorenzCoupled,0.01,3,upo location,1,True,False,True,True,0.164,0
+LorenzCoupled,0.01,3,upo growth,0,False,False,False,True,0.246,1
+LorenzCoupled,0.01,3,upo growth,1,True,True,True,True,0.264,0
+LorenzCoupled,0.01,3,LQN full state,0,True,False,True,True,0.304,0
+LorenzCoupled,0.01,3,LQN full state,1,True,False,True,True,0.34,0
+LorenzCoupled,0.01,3,So full state .6,0,False,False,False,True,0.076,0
+LorenzCoupled,0.01,3,So full state .6,1,True,False,False,True,0.094,0
+LorenzCoupled,0.01,4,upo location,0,True,False,True,True,0.246,0
+LorenzCoupled,0.01,4,upo location,1,True,False,True,True,0.264,0
+LorenzCoupled,0.01,4,upo growth,0,True,False,True,True,0.162,0
+LorenzCoupled,0.01,4,upo growth,1,True,False,True,True,0.206,0
+LorenzCoupled,0.01,4,LQN full state,0,True,True,True,True,0.162,0
+LorenzCoupled,0.01,4,LQN full state,1,True,False,True,True,0.206,0
+LorenzCoupled,0.01,4,So full state .6,0,True,False,True,True,0.162,0
+LorenzCoupled,0.01,4,So full state .6,1,True,False,False,True,0.206,0
+LorenzCoupled,0.03,3,upo location,0,True,False,True,True,0.164,0
+LorenzCoupled,0.03,3,upo location,1,True,False,True,True,0.164,0
+LorenzCoupled,0.03,3,upo growth,0,False,False,False,True,0.298,2
+LorenzCoupled,0.03,3,upo growth,1,True,True,True,True,0.342,0
+LorenzCoupled,0.03,3,LQN full state,0,False,False,False,True,0.0,0
+LorenzCoupled,0.03,3,LQN full state,1,False,False,False,True,0.0,0
+LorenzCoupled,0.03,3,So full state .6,0,False,False,False,True,0.074,0
+LorenzCoupled,0.03,3,So full state .6,1,True,False,False,True,0.096,0
+LorenzCoupled,0.03,4,upo location,0,True,False,True,True,0.158,0
+LorenzCoupled,0.03,4,upo location,1,True,False,True,True,0.206,0
+LorenzCoupled,0.03,4,upo growth,0,True,False,True,True,0.158,0
+LorenzCoupled,0.03,4,upo growth,1,True,False,True,True,0.206,0
+LorenzCoupled,0.03,4,LQN full state,0,True,False,True,True,0.086,0
+LorenzCoupled,0.03,4,LQN full state,1,False,False,False,True,0.11,0
+LorenzCoupled,0.03,4,So full state .6,0,True,False,True,True,0.242,0
+LorenzCoupled,0.03,4,So full state .6,1,True,False,False,True,0.26,0
+LorenzStenflo,0.0,3,upo location,0,False,False,False,True,0.178,0
+LorenzStenflo,0.0,3,upo growth,0,False,False,False,True,0.098,0
+LorenzStenflo,0.0,3,LQN full state,0,True,True,True,True,0.178,0
+LorenzStenflo,0.0,3,So full state .6,0,True,False,True,True,0.178,0
+LorenzStenflo,0.0,4,upo location,0,True,False,True,True,0.338,0
+LorenzStenflo,0.0,4,upo growth,0,False,False,False,True,0.096,0
+LorenzStenflo,0.0,4,LQN full state,0,True,True,True,True,0.188,0
+LorenzStenflo,0.0,4,So full state .6,0,True,False,False,True,0.188,0
+LorenzStenflo,0.01,3,upo location,0,True,False,True,True,0.174,0
+LorenzStenflo,0.01,3,upo growth,0,False,False,False,True,0.098,0
+LorenzStenflo,0.01,3,LQN full state,0,False,False,False,True,0.174,0
+LorenzStenflo,0.01,3,So full state .6,0,True,False,False,True,0.242,0
+LorenzStenflo,0.01,4,upo location,0,True,False,True,True,0.336,0
+LorenzStenflo,0.01,4,upo growth,0,False,False,False,True,0.092,0
+LorenzStenflo,0.01,4,LQN full state,0,False,False,False,True,0.092,0
+LorenzStenflo,0.01,4,So full state .6,0,True,False,False,True,0.41,0
+LorenzStenflo,0.03,3,upo location,0,True,False,True,True,0.242,0
+LorenzStenflo,0.03,3,upo growth,0,False,False,False,True,0.1,0
+LorenzStenflo,0.03,3,LQN full state,0,False,False,False,True,0.0,0
+LorenzStenflo,0.03,3,So full state .6,0,True,False,False,True,0.242,0
+LorenzStenflo,0.03,4,upo location,0,True,False,True,True,0.34,0
+LorenzStenflo,0.03,4,upo growth,0,False,False,False,True,0.094,0
+LorenzStenflo,0.03,4,LQN full state,0,False,False,False,True,0.094,0
+LorenzStenflo,0.03,4,So full state .6,0,True,False,True,True,0.278,0
+NewtonLiepnik,0.0,3,upo location,0,True,False,True,True,0.21,0
+NewtonLiepnik,0.0,3,upo location,1,True,False,True,True,0.286,0
+NewtonLiepnik,0.0,3,upo growth,0,False,False,False,True,0.142,0
+NewtonLiepnik,0.0,3,upo growth,1,False,False,False,True,0.194,0
+NewtonLiepnik,0.0,3,LQN full state,0,True,True,True,True,0.142,0
+NewtonLiepnik,0.0,3,LQN full state,1,True,True,True,True,0.194,0
+NewtonLiepnik,0.0,3,So full state .6,0,True,False,True,True,0.344,2
+NewtonLiepnik,0.0,3,So full state .6,1,True,False,True,True,0.378,0
+NewtonLiepnik,0.0,4,upo location,0,True,False,True,True,0.232,0
+NewtonLiepnik,0.0,4,upo location,1,True,False,True,True,0.234,0
+NewtonLiepnik,0.0,4,upo growth,0,True,False,True,True,0.232,1
+NewtonLiepnik,0.0,4,upo growth,1,True,False,True,True,0.234,0
+NewtonLiepnik,0.0,4,LQN full state,0,True,True,True,True,0.15,0
+NewtonLiepnik,0.0,4,LQN full state,1,True,True,True,True,0.17,0
+NewtonLiepnik,0.0,4,So full state .6,0,True,False,True,True,0.15,0
+NewtonLiepnik,0.0,4,So full state .6,1,True,False,True,True,0.17,0
+NewtonLiepnik,0.01,3,upo location,0,True,False,True,True,0.212,0
+NewtonLiepnik,0.01,3,upo location,1,True,False,True,True,0.284,0
+NewtonLiepnik,0.01,3,upo growth,0,False,False,False,True,0.142,0
+NewtonLiepnik,0.01,3,upo growth,1,False,False,False,True,0.192,0
+NewtonLiepnik,0.01,3,LQN full state,0,True,True,True,True,0.142,0
+NewtonLiepnik,0.01,3,LQN full state,1,True,False,True,True,0.192,0
+NewtonLiepnik,0.01,3,So full state .6,0,True,False,True,True,0.28,0
+NewtonLiepnik,0.01,3,So full state .6,1,True,False,True,True,0.328,0
+NewtonLiepnik,0.01,4,upo location,0,True,False,True,True,0.23,0
+NewtonLiepnik,0.01,4,upo location,1,True,False,True,True,0.238,0
+NewtonLiepnik,0.01,4,upo growth,0,True,False,True,True,0.31,2
+NewtonLiepnik,0.01,4,upo growth,1,True,False,True,True,0.302,0
+NewtonLiepnik,0.01,4,LQN full state,0,True,False,True,True,0.15,0
+NewtonLiepnik,0.01,4,LQN full state,1,True,False,True,True,0.172,0
+NewtonLiepnik,0.01,4,So full state .6,0,True,False,True,True,0.23,0
+NewtonLiepnik,0.01,4,So full state .6,1,True,False,True,True,0.238,0
+NewtonLiepnik,0.03,3,upo location,0,True,False,True,True,0.214,0
+NewtonLiepnik,0.03,3,upo location,1,True,False,True,True,0.284,0
+NewtonLiepnik,0.03,3,upo growth,0,False,False,False,True,0.144,2
+NewtonLiepnik,0.03,3,upo growth,1,False,False,False,True,0.188,0
+NewtonLiepnik,0.03,3,LQN full state,0,True,True,True,True,0.144,0
+NewtonLiepnik,0.03,3,LQN full state,1,True,True,True,True,0.188,0
+NewtonLiepnik,0.03,3,So full state .6,0,True,False,True,True,0.278,1
+NewtonLiepnik,0.03,3,So full state .6,1,True,False,True,True,0.328,0
+NewtonLiepnik,0.03,4,upo location,0,True,False,True,True,0.234,0
+NewtonLiepnik,0.03,4,upo location,1,True,False,True,True,0.238,0
+NewtonLiepnik,0.03,4,upo growth,0,True,False,True,True,0.314,2
+NewtonLiepnik,0.03,4,upo growth,1,True,False,True,True,0.31,0
+NewtonLiepnik,0.03,4,LQN full state,0,True,False,True,True,0.154,0
+NewtonLiepnik,0.03,4,LQN full state,1,True,False,True,True,0.17,0
+NewtonLiepnik,0.03,4,So full state .6,0,True,False,True,True,0.234,0
+NewtonLiepnik,0.03,4,So full state .6,1,True,False,True,True,0.238,0
+PanXuZhou,0.0,3,upo location,1,True,False,True,True,0.164,0
+PanXuZhou,0.0,3,upo growth,1,False,False,False,True,0.314,3
+PanXuZhou,0.0,3,LQN full state,1,True,True,True,True,0.258,0
+PanXuZhou,0.0,3,So full state .6,1,False,False,False,True,0.07,0
+PanXuZhou,0.0,4,upo location,1,True,True,True,True,0.204,0
+PanXuZhou,0.0,4,upo growth,1,False,False,False,True,0.598,4
+PanXuZhou,0.0,4,LQN full state,1,True,True,True,True,0.5,0
+PanXuZhou,0.0,4,So full state .6,1,True,False,True,True,0.5,0
+PanXuZhou,0.01,3,upo location,1,True,False,True,True,0.172,0
+PanXuZhou,0.01,3,upo growth,1,False,False,False,True,0.322,3
+PanXuZhou,0.01,3,LQN full state,1,True,True,True,True,0.268,0
+PanXuZhou,0.01,3,So full state .6,1,False,False,False,True,0.072,0
+PanXuZhou,0.01,4,upo location,1,True,True,True,True,0.196,0
+PanXuZhou,0.01,4,upo growth,1,False,False,False,True,0.598,4
+PanXuZhou,0.01,4,LQN full state,1,True,False,True,True,0.494,0
+PanXuZhou,0.01,4,So full state .6,1,False,False,False,True,0.494,0
+PanXuZhou,0.03,3,upo location,1,True,False,True,True,0.172,0
+PanXuZhou,0.03,3,upo growth,1,False,False,False,True,0.272,2
+PanXuZhou,0.03,3,LQN full state,1,False,False,False,True,0.172,0
+PanXuZhou,0.03,3,So full state .6,1,False,False,False,True,0.076,0
+PanXuZhou,0.03,4,upo location,1,True,True,True,True,0.204,0
+PanXuZhou,0.03,4,upo growth,1,False,False,False,True,0.594,4
+PanXuZhou,0.03,4,LQN full state,1,False,False,False,True,0.358,0
+PanXuZhou,0.03,4,So full state .6,1,False,False,False,True,0.358,0
+ParallelAutocatalator,0.0,3,upo location,0,False,False,False,True,0.0,0
+ParallelAutocatalator,0.0,3,upo growth,0,False,False,False,True,0.0,0
+ParallelAutocatalator,0.0,3,LQN full state,0,True,False,True,True,0.146,0
+ParallelAutocatalator,0.0,3,So full state .6,0,True,True,True,True,0.146,0
+ParallelAutocatalator,0.0,4,upo location,0,False,False,False,True,0.0,0
+ParallelAutocatalator,0.0,4,upo growth,0,False,False,False,True,0.1,1
+ParallelAutocatalator,0.0,4,LQN full state,0,True,False,True,True,0.1,0
+ParallelAutocatalator,0.0,4,So full state .6,0,True,False,True,True,0.1,0
+ParallelAutocatalator,0.01,3,upo location,0,False,False,False,True,0.0,0
+ParallelAutocatalator,0.01,3,upo growth,0,False,False,False,True,0.146,1
+ParallelAutocatalator,0.01,3,LQN full state,0,False,False,False,True,0.0,0
+ParallelAutocatalator,0.01,3,So full state .6,0,False,False,False,True,0.312,3
+ParallelAutocatalator,0.01,4,upo location,0,False,False,False,True,0.0,0
+ParallelAutocatalator,0.01,4,upo growth,0,False,False,False,True,0.102,1
+ParallelAutocatalator,0.01,4,LQN full state,0,False,False,False,True,0.0,0
+ParallelAutocatalator,0.01,4,So full state .6,0,True,False,True,True,0.282,2
+ParallelAutocatalator,0.03,3,upo location,0,False,False,False,True,0.0,0
+ParallelAutocatalator,0.03,3,upo growth,0,False,False,False,True,0.138,1
+ParallelAutocatalator,0.03,3,LQN full state,0,False,False,False,True,0.0,0
+ParallelAutocatalator,0.03,3,So full state .6,0,False,False,False,True,0.306,3
+ParallelAutocatalator,0.03,4,upo location,0,False,False,False,True,0.0,0
+ParallelAutocatalator,0.03,4,upo growth,0,False,False,False,True,0.106,1
+ParallelAutocatalator,0.03,4,LQN full state,0,False,False,False,True,0.0,0
+ParallelAutocatalator,0.03,4,So full state .6,0,False,False,False,True,0.344,4
+PikovskyRabinovich,0.0,3,upo location,0,False,False,False,True,0.244,0
+PikovskyRabinovich,0.0,3,upo location,1,True,False,True,True,0.26,0
+PikovskyRabinovich,0.0,3,upo growth,0,True,False,True,True,0.244,0
+PikovskyRabinovich,0.0,3,upo growth,1,True,False,True,True,0.26,0
+PikovskyRabinovich,0.0,3,LQN full state,0,True,True,True,True,0.168,0
+PikovskyRabinovich,0.0,3,LQN full state,1,True,True,True,True,0.174,0
+PikovskyRabinovich,0.0,3,So full state .6,0,True,True,True,True,0.168,0
+PikovskyRabinovich,0.0,3,So full state .6,1,True,True,True,True,0.174,0
+PikovskyRabinovich,0.0,4,upo location,0,True,False,True,True,0.364,0
+PikovskyRabinovich,0.0,4,upo location,1,True,False,True,True,0.36,0
+PikovskyRabinovich,0.0,4,upo growth,0,True,False,True,True,0.302,0
+PikovskyRabinovich,0.0,4,upo growth,1,True,False,True,True,0.288,0
+PikovskyRabinovich,0.0,4,LQN full state,0,True,True,True,True,0.202,0
+PikovskyRabinovich,0.0,4,LQN full state,1,True,True,True,True,0.2,0
+PikovskyRabinovich,0.0,4,So full state .6,0,True,False,True,True,0.202,0
+PikovskyRabinovich,0.0,4,So full state .6,1,True,True,True,True,0.2,0
+PikovskyRabinovich,0.01,3,upo location,0,False,False,False,True,0.246,0
+PikovskyRabinovich,0.01,3,upo location,1,True,False,True,True,0.256,0
+PikovskyRabinovich,0.01,3,upo growth,0,True,False,True,True,0.246,0
+PikovskyRabinovich,0.01,3,upo growth,1,True,False,True,True,0.256,0
+PikovskyRabinovich,0.01,3,LQN full state,0,True,True,True,True,0.17,0
+PikovskyRabinovich,0.01,3,LQN full state,1,True,False,True,True,0.172,0
+PikovskyRabinovich,0.01,3,So full state .6,0,True,True,True,True,0.17,0
+PikovskyRabinovich,0.01,3,So full state .6,1,True,True,True,True,0.172,0
+PikovskyRabinovich,0.01,4,upo location,0,True,False,True,True,0.444,0
+PikovskyRabinovich,0.01,4,upo location,1,True,False,True,True,0.412,0
+PikovskyRabinovich,0.01,4,upo growth,0,True,False,True,True,0.3,0
+PikovskyRabinovich,0.01,4,upo growth,1,True,False,True,True,0.278,0
+PikovskyRabinovich,0.01,4,LQN full state,0,True,True,True,True,0.202,0
+PikovskyRabinovich,0.01,4,LQN full state,1,True,True,True,True,0.194,0
+PikovskyRabinovich,0.01,4,So full state .6,0,True,True,True,True,0.202,0
+PikovskyRabinovich,0.01,4,So full state .6,1,True,True,True,True,0.194,0
+PikovskyRabinovich,0.03,3,upo location,0,True,False,True,True,0.324,0
+PikovskyRabinovich,0.03,3,upo location,1,True,False,True,True,0.32,0
+PikovskyRabinovich,0.03,3,upo growth,0,True,False,True,True,0.25,0
+PikovskyRabinovich,0.03,3,upo growth,1,True,False,True,True,0.254,0
+PikovskyRabinovich,0.03,3,LQN full state,0,True,False,True,True,0.172,0
+PikovskyRabinovich,0.03,3,LQN full state,1,True,False,True,True,0.168,0
+PikovskyRabinovich,0.03,3,So full state .6,0,True,False,True,True,0.172,0
+PikovskyRabinovich,0.03,3,So full state .6,1,True,True,True,True,0.168,0
+PikovskyRabinovich,0.03,4,upo location,0,True,False,False,True,0.446,0
+PikovskyRabinovich,0.03,4,upo location,1,True,False,True,True,0.412,0
+PikovskyRabinovich,0.03,4,upo growth,0,True,False,True,True,0.304,0
+PikovskyRabinovich,0.03,4,upo growth,1,True,False,True,True,0.276,0
+PikovskyRabinovich,0.03,4,LQN full state,0,True,False,True,True,0.204,0
+PikovskyRabinovich,0.03,4,LQN full state,1,True,False,True,True,0.192,0
+PikovskyRabinovich,0.03,4,So full state .6,0,True,False,True,True,0.304,0
+PikovskyRabinovich,0.03,4,So full state .6,1,True,False,True,True,0.276,0
+Qi,0.0,3,upo location,0,True,False,True,True,0.24,0
+Qi,0.0,3,upo location,1,True,False,True,True,0.22,0
+Qi,0.0,3,upo growth,0,False,False,False,True,0.24,2
+Qi,0.0,3,upo growth,1,False,False,False,True,0.22,0
+Qi,0.0,3,LQN full state,0,True,True,True,True,0.24,0
+Qi,0.0,3,LQN full state,1,True,True,True,True,0.22,0
+Qi,0.0,3,So full state .6,0,True,False,True,True,0.298,0
+Qi,0.0,3,So full state .6,1,True,False,True,True,0.268,0
+Qi,0.0,4,upo location,0,False,False,False,True,0.084,0
+Qi,0.0,4,upo location,1,False,False,False,True,0.038,0
+Qi,0.0,4,upo growth,0,False,False,False,True,0.2,2
+Qi,0.0,4,upo growth,1,False,False,False,True,0.186,0
+Qi,0.0,4,LQN full state,0,True,True,True,True,0.142,0
+Qi,0.0,4,LQN full state,1,True,True,True,True,0.12,0
+Qi,0.0,4,So full state .6,0,True,False,True,True,0.316,0
+Qi,0.0,4,So full state .6,1,True,False,True,True,0.284,0
+Qi,0.01,3,upo location,0,True,False,True,True,0.156,0
+Qi,0.01,3,upo location,1,False,False,False,True,0.158,0
+Qi,0.01,3,upo growth,0,False,False,False,True,0.238,2
+Qi,0.01,3,upo growth,1,False,False,False,True,0.216,0
+Qi,0.01,3,LQN full state,0,False,False,False,True,0.074,0
+Qi,0.01,3,LQN full state,1,True,False,True,True,0.076,0
+Qi,0.01,3,So full state .6,0,True,False,True,True,0.074,0
+Qi,0.01,3,So full state .6,1,False,False,False,True,0.076,0
+Qi,0.01,4,upo location,0,False,False,False,True,0.09,0
+Qi,0.01,4,upo location,1,False,False,False,True,0.038,0
+Qi,0.01,4,upo growth,0,False,False,False,True,0.208,2
+Qi,0.01,4,upo growth,1,False,False,False,True,0.186,0
+Qi,0.01,4,LQN full state,0,True,True,True,True,0.09,0
+Qi,0.01,4,LQN full state,1,False,False,False,True,0.038,0
+Qi,0.01,4,So full state .6,0,True,False,True,True,0.09,0
+Qi,0.01,4,So full state .6,1,False,False,False,True,0.038,0
+Qi,0.03,3,upo location,0,True,False,True,True,0.15,0
+Qi,0.03,3,upo location,1,False,False,False,True,0.162,0
+Qi,0.03,3,upo growth,0,False,False,False,True,0.232,2
+Qi,0.03,3,upo growth,1,False,False,False,True,0.226,0
+Qi,0.03,3,LQN full state,0,False,False,False,True,0.0,0
+Qi,0.03,3,LQN full state,1,False,False,False,True,0.0,0
+Qi,0.03,3,So full state .6,0,True,False,True,True,0.15,0
+Qi,0.03,3,So full state .6,1,True,True,True,True,0.162,0
+Qi,0.03,4,upo location,0,False,False,False,True,0.15,0
+Qi,0.03,4,upo location,1,True,False,True,True,0.124,0
+Qi,0.03,4,upo growth,0,False,False,False,True,0.212,2
+Qi,0.03,4,upo growth,1,False,False,False,True,0.194,0
+Qi,0.03,4,LQN full state,0,True,False,True,True,0.15,0
+Qi,0.03,4,LQN full state,1,True,False,True,True,0.124,0
+Qi,0.03,4,So full state .6,0,True,False,True,True,0.088,0
+Qi,0.03,4,So full state .6,1,False,False,False,True,0.036,0
+Rabinovich,0.0,3,upo location,0,True,True,True,True,0.24,0
+Rabinovich,0.0,3,upo growth,0,True,True,True,True,0.598,0
+Rabinovich,0.0,3,LQN full state,0,True,True,True,True,0.598,0
+Rabinovich,0.0,3,So full state .6,0,False,False,False,True,0.45,0
+Rabinovich,0.0,4,upo location,0,True,False,True,True,0.262,0
+Rabinovich,0.0,4,upo growth,0,True,True,True,True,0.586,0
+Rabinovich,0.0,4,LQN full state,0,True,True,True,True,0.586,0
+Rabinovich,0.0,4,So full state .6,0,False,False,False,True,0.446,0
+Rabinovich,0.01,3,upo location,0,True,True,True,True,0.244,0
+Rabinovich,0.01,3,upo growth,0,True,True,True,True,0.604,0
+Rabinovich,0.01,3,LQN full state,0,True,True,True,True,0.604,0
+Rabinovich,0.01,3,So full state .6,0,False,False,False,True,0.784,0
+Rabinovich,0.01,4,upo location,0,True,False,True,True,0.27,0
+Rabinovich,0.01,4,upo growth,0,True,True,True,True,0.584,0
+Rabinovich,0.01,4,LQN full state,0,True,True,True,True,0.584,0
+Rabinovich,0.01,4,So full state .6,0,False,False,False,True,0.68,0
+Rabinovich,0.03,3,upo location,0,True,True,True,True,0.246,0
+Rabinovich,0.03,3,upo growth,0,True,True,True,True,0.604,0
+Rabinovich,0.03,3,LQN full state,0,False,False,False,True,0.452,0
+Rabinovich,0.03,3,So full state .6,0,False,False,False,True,0.726,0
+Rabinovich,0.03,4,upo location,0,True,True,True,True,0.264,0
+Rabinovich,0.03,4,upo growth,0,True,False,True,True,0.58,0
+Rabinovich,0.03,4,LQN full state,0,True,True,True,True,0.58,0
+Rabinovich,0.03,4,So full state .6,0,False,False,False,True,0.67,0
+RayleighBenard,0.0,3,upo location,0,False,False,False,True,0.136,0
+RayleighBenard,0.0,3,upo location,1,True,False,True,True,0.128,0
+RayleighBenard,0.0,3,upo location,2,False,False,False,True,0.116,0
+RayleighBenard,0.0,3,upo growth,0,False,False,False,True,0.136,0
+RayleighBenard,0.0,3,upo growth,1,False,False,False,True,0.128,0
+RayleighBenard,0.0,3,upo growth,2,True,False,True,True,0.116,0
+RayleighBenard,0.0,3,LQN full state,0,True,True,True,True,0.374,0
+RayleighBenard,0.0,3,LQN full state,1,True,True,True,True,0.296,0
+RayleighBenard,0.0,3,LQN full state,2,True,True,True,True,0.338,0
+RayleighBenard,0.0,3,So full state .6,0,True,True,True,True,0.264,0
+RayleighBenard,0.0,3,So full state .6,1,True,True,True,True,0.212,0
+RayleighBenard,0.0,3,So full state .6,2,False,False,False,True,0.236,0
+RayleighBenard,0.0,4,upo location,0,False,False,False,True,0.244,0
+RayleighBenard,0.0,4,upo location,1,True,False,True,True,0.262,0
+RayleighBenard,0.0,4,upo location,2,True,False,True,True,0.22,0
+RayleighBenard,0.0,4,upo growth,0,False,False,False,True,0.128,0
+RayleighBenard,0.0,4,upo growth,1,False,False,False,True,0.15,0
+RayleighBenard,0.0,4,upo growth,2,True,False,True,True,0.106,0
+RayleighBenard,0.0,4,LQN full state,0,True,True,True,True,0.346,0
+RayleighBenard,0.0,4,LQN full state,1,True,True,True,True,0.364,0
+RayleighBenard,0.0,4,LQN full state,2,True,True,True,True,0.328,0
+RayleighBenard,0.0,4,So full state .6,0,True,True,True,True,0.244,0
+RayleighBenard,0.0,4,So full state .6,1,True,True,True,True,0.262,0
+RayleighBenard,0.0,4,So full state .6,2,False,False,False,True,0.22,0
+RayleighBenard,0.01,3,upo location,0,False,False,False,True,0.136,0
+RayleighBenard,0.01,3,upo location,1,True,False,True,True,0.128,0
+RayleighBenard,0.01,3,upo location,2,False,False,False,True,0.116,0
+RayleighBenard,0.01,3,upo growth,0,False,False,False,True,0.136,0
+RayleighBenard,0.01,3,upo growth,1,False,False,False,True,0.128,0
+RayleighBenard,0.01,3,upo growth,2,True,False,True,True,0.116,0
+RayleighBenard,0.01,3,LQN full state,0,True,True,True,True,0.376,0
+RayleighBenard,0.01,3,LQN full state,1,True,True,True,True,0.294,0
+RayleighBenard,0.01,3,LQN full state,2,True,True,True,True,0.334,0
+RayleighBenard,0.01,3,So full state .6,0,True,True,True,True,0.262,0
+RayleighBenard,0.01,3,So full state .6,1,True,True,True,True,0.21,0
+RayleighBenard,0.01,3,So full state .6,2,False,False,False,True,0.234,0
+RayleighBenard,0.01,4,upo location,0,True,False,True,True,0.342,0
+RayleighBenard,0.01,4,upo location,1,True,False,True,True,0.372,0
+RayleighBenard,0.01,4,upo location,2,True,False,True,True,0.33,0
+RayleighBenard,0.01,4,upo growth,0,False,False,False,True,0.128,0
+RayleighBenard,0.01,4,upo growth,1,False,False,False,True,0.152,0
+RayleighBenard,0.01,4,upo growth,2,True,False,True,True,0.104,0
+RayleighBenard,0.01,4,LQN full state,0,True,True,True,True,0.342,0
+RayleighBenard,0.01,4,LQN full state,1,True,True,True,True,0.372,0
+RayleighBenard,0.01,4,LQN full state,2,True,True,True,True,0.33,0
+RayleighBenard,0.01,4,So full state .6,0,True,True,True,True,0.242,0
+RayleighBenard,0.01,4,So full state .6,1,True,False,True,True,0.27,0
+RayleighBenard,0.01,4,So full state .6,2,False,False,False,True,0.214,0
+RayleighBenard,0.03,3,upo location,0,False,False,False,True,0.142,0
+RayleighBenard,0.03,3,upo location,1,True,False,True,True,0.128,0
+RayleighBenard,0.03,3,upo location,2,False,False,False,True,0.114,0
+RayleighBenard,0.03,3,upo growth,0,False,False,False,True,0.142,0
+RayleighBenard,0.03,3,upo growth,1,False,False,False,True,0.128,0
+RayleighBenard,0.03,3,upo growth,2,True,False,True,True,0.114,0
+RayleighBenard,0.03,3,LQN full state,0,True,True,True,True,0.368,0
+RayleighBenard,0.03,3,LQN full state,1,True,True,True,True,0.298,0
+RayleighBenard,0.03,3,LQN full state,2,True,True,True,True,0.33,0
+RayleighBenard,0.03,3,So full state .6,0,True,False,True,True,0.27,0
+RayleighBenard,0.03,3,So full state .6,1,True,False,True,True,0.216,0
+RayleighBenard,0.03,3,So full state .6,2,False,False,False,True,0.234,0
+RayleighBenard,0.03,4,upo location,0,True,False,True,True,0.344,0
+RayleighBenard,0.03,4,upo location,1,True,False,True,True,0.378,0
+RayleighBenard,0.03,4,upo location,2,True,False,True,True,0.316,0
+RayleighBenard,0.03,4,upo growth,0,False,False,False,True,0.128,0
+RayleighBenard,0.03,4,upo growth,1,False,False,False,True,0.15,0
+RayleighBenard,0.03,4,upo growth,2,True,False,True,True,0.098,0
+RayleighBenard,0.03,4,LQN full state,0,True,True,True,True,0.344,0
+RayleighBenard,0.03,4,LQN full state,1,True,True,True,True,0.378,0
+RayleighBenard,0.03,4,LQN full state,2,True,False,True,True,0.316,0
+RayleighBenard,0.03,4,So full state .6,0,True,False,True,True,0.242,0
+RayleighBenard,0.03,4,So full state .6,1,True,False,True,True,0.27,0
+RayleighBenard,0.03,4,So full state .6,2,False,False,False,True,0.206,0
+RosslerPrototype4,0.0,3,upo location,0,True,False,True,True,0.278,2
+RosslerPrototype4,0.0,3,upo growth,0,True,False,True,True,0.108,0
+RosslerPrototype4,0.0,3,LQN full state,0,True,True,True,True,0.202,0
+RosslerPrototype4,0.0,3,So full state .6,0,True,True,True,True,0.108,0
+RosslerPrototype4,0.0,4,upo location,0,True,False,True,True,0.292,2
+RosslerPrototype4,0.0,4,upo growth,0,True,False,True,True,0.11,0
+RosslerPrototype4,0.0,4,LQN full state,0,True,True,True,True,0.208,0
+RosslerPrototype4,0.0,4,So full state .6,0,True,False,True,True,0.11,0
+RosslerPrototype4,0.01,3,upo location,0,True,False,True,True,0.204,1
+RosslerPrototype4,0.01,3,upo growth,0,True,False,True,True,0.11,0
+RosslerPrototype4,0.01,3,LQN full state,0,True,True,True,True,0.11,0
+RosslerPrototype4,0.01,3,So full state .6,0,True,False,True,True,0.11,0
+RosslerPrototype4,0.01,4,upo location,0,True,False,True,True,0.29,2
+RosslerPrototype4,0.01,4,upo growth,0,True,False,True,True,0.11,0
+RosslerPrototype4,0.01,4,LQN full state,0,True,True,True,True,0.204,0
+RosslerPrototype4,0.01,4,So full state .6,0,True,False,True,True,0.11,0
+RosslerPrototype4,0.03,3,upo location,0,True,False,True,True,0.122,0
+RosslerPrototype4,0.03,3,upo growth,0,True,False,True,True,0.122,0
+RosslerPrototype4,0.03,3,LQN full state,0,True,True,True,True,0.122,0
+RosslerPrototype4,0.03,3,So full state .6,0,True,False,True,True,0.122,0
+RosslerPrototype4,0.03,4,upo location,0,True,False,True,True,0.292,2
+RosslerPrototype4,0.03,4,upo growth,0,True,False,True,True,0.108,0
+RosslerPrototype4,0.03,4,LQN full state,0,True,True,True,True,0.108,0
+RosslerPrototype4,0.03,4,So full state .6,0,True,False,True,True,0.108,0
+Rucklidge,0.0,3,upo location,0,True,False,False,True,0.362,0
+Rucklidge,0.0,3,upo location,1,True,False,False,True,0.362,0
+Rucklidge,0.0,3,upo location,2,True,False,False,True,0.362,0
+Rucklidge,0.0,3,upo growth,0,True,False,False,True,0.212,0
+Rucklidge,0.0,3,upo growth,1,True,False,False,True,0.212,0
+Rucklidge,0.0,3,upo growth,2,True,False,False,True,0.212,0
+Rucklidge,0.0,3,LQN full state,0,True,False,True,True,0.504,0
+Rucklidge,0.0,3,LQN full state,1,True,False,True,True,0.504,0
+Rucklidge,0.0,3,LQN full state,2,True,True,True,True,0.504,0
+Rucklidge,0.0,3,So full state .6,0,True,False,True,True,0.362,0
+Rucklidge,0.0,3,So full state .6,1,True,False,True,True,0.362,0
+Rucklidge,0.0,3,So full state .6,2,True,False,True,True,0.362,0
+Rucklidge,0.0,4,upo location,0,True,False,False,True,0.304,0
+Rucklidge,0.0,4,upo location,1,True,False,False,True,0.304,0
+Rucklidge,0.0,4,upo location,2,True,False,False,True,0.304,0
+Rucklidge,0.0,4,upo growth,0,True,False,False,True,0.146,0
+Rucklidge,0.0,4,upo growth,1,True,False,False,True,0.146,0
+Rucklidge,0.0,4,upo growth,2,True,False,False,True,0.146,0
+Rucklidge,0.0,4,LQN full state,0,True,True,True,True,0.418,0
+Rucklidge,0.0,4,LQN full state,1,True,True,True,True,0.418,0
+Rucklidge,0.0,4,LQN full state,2,True,False,True,True,0.418,0
+Rucklidge,0.0,4,So full state .6,0,True,False,True,True,0.304,0
+Rucklidge,0.0,4,So full state .6,1,True,False,True,True,0.304,0
+Rucklidge,0.0,4,So full state .6,2,True,False,True,True,0.304,0
+Rucklidge,0.01,3,upo location,0,True,False,False,True,0.496,0
+Rucklidge,0.01,3,upo location,1,True,False,False,True,0.496,0
+Rucklidge,0.01,3,upo location,2,True,False,False,True,0.496,0
+Rucklidge,0.01,3,upo growth,0,True,False,False,True,0.206,0
+Rucklidge,0.01,3,upo growth,1,True,False,False,True,0.206,0
+Rucklidge,0.01,3,upo growth,2,True,False,False,True,0.206,0
+Rucklidge,0.01,3,LQN full state,0,True,True,True,True,0.496,0
+Rucklidge,0.01,3,LQN full state,1,True,True,True,True,0.496,0
+Rucklidge,0.01,3,LQN full state,2,True,False,True,True,0.496,0
+Rucklidge,0.01,3,So full state .6,0,True,True,True,True,0.352,0
+Rucklidge,0.01,3,So full state .6,1,True,True,True,True,0.352,0
+Rucklidge,0.01,3,So full state .6,2,True,False,True,True,0.352,0
+Rucklidge,0.01,4,upo location,0,True,False,False,True,0.304,0
+Rucklidge,0.01,4,upo location,1,True,False,False,True,0.304,0
+Rucklidge,0.01,4,upo location,2,True,False,False,True,0.304,0
+Rucklidge,0.01,4,upo growth,0,True,False,False,True,0.15,0
+Rucklidge,0.01,4,upo growth,1,True,False,False,True,0.15,0
+Rucklidge,0.01,4,upo growth,2,True,False,False,True,0.15,0
+Rucklidge,0.01,4,LQN full state,0,True,True,True,True,0.422,0
+Rucklidge,0.01,4,LQN full state,1,True,True,True,True,0.422,0
+Rucklidge,0.01,4,LQN full state,2,True,False,True,True,0.422,0
+Rucklidge,0.01,4,So full state .6,0,True,False,True,True,0.304,0
+Rucklidge,0.01,4,So full state .6,1,True,False,True,True,0.304,0
+Rucklidge,0.01,4,So full state .6,2,True,False,True,True,0.304,0
+Rucklidge,0.03,3,upo location,0,True,False,False,True,0.354,0
+Rucklidge,0.03,3,upo location,1,True,False,False,True,0.354,0
+Rucklidge,0.03,3,upo location,2,True,False,False,True,0.354,0
+Rucklidge,0.03,3,upo growth,0,True,False,False,True,0.206,0
+Rucklidge,0.03,3,upo growth,1,True,False,False,True,0.206,0
+Rucklidge,0.03,3,upo growth,2,True,False,False,True,0.206,0
+Rucklidge,0.03,3,LQN full state,0,True,True,True,True,0.49,0
+Rucklidge,0.03,3,LQN full state,1,True,True,True,True,0.49,0
+Rucklidge,0.03,3,LQN full state,2,True,False,True,True,0.49,0
+Rucklidge,0.03,3,So full state .6,0,True,False,True,True,0.354,0
+Rucklidge,0.03,3,So full state .6,1,True,False,True,True,0.354,0
+Rucklidge,0.03,3,So full state .6,2,True,False,True,True,0.354,0
+Rucklidge,0.03,4,upo location,0,True,False,False,True,0.302,0
+Rucklidge,0.03,4,upo location,1,True,False,False,True,0.302,0
+Rucklidge,0.03,4,upo location,2,True,False,False,True,0.302,0
+Rucklidge,0.03,4,upo growth,0,True,False,False,True,0.15,0
+Rucklidge,0.03,4,upo growth,1,True,False,False,True,0.15,0
+Rucklidge,0.03,4,upo growth,2,True,False,False,True,0.15,0
+Rucklidge,0.03,4,LQN full state,0,True,False,True,True,0.422,0
+Rucklidge,0.03,4,LQN full state,1,True,False,True,True,0.422,0
+Rucklidge,0.03,4,LQN full state,2,True,False,True,True,0.422,0
+Rucklidge,0.03,4,So full state .6,0,True,False,True,True,0.302,0
+Rucklidge,0.03,4,So full state .6,1,True,False,True,True,0.302,0
+Rucklidge,0.03,4,So full state .6,2,True,False,True,True,0.302,0
+SaltonSea,0.0,3,upo location,0,False,False,False,True,0.154,1
+SaltonSea,0.0,3,upo growth,0,True,False,True,True,0.154,0
+SaltonSea,0.0,3,LQN full state,0,True,True,True,True,0.154,0
+SaltonSea,0.0,3,So full state .6,0,True,False,True,True,0.154,0
+SaltonSea,0.0,4,upo location,0,False,False,False,True,0.156,1
+SaltonSea,0.0,4,upo growth,0,True,False,True,True,0.156,0
+SaltonSea,0.0,4,LQN full state,0,True,True,True,True,0.156,0
+SaltonSea,0.0,4,So full state .6,0,True,True,True,True,0.156,0
+SaltonSea,0.01,3,upo location,0,False,False,False,True,0.15,1
+SaltonSea,0.01,3,upo growth,0,True,False,True,True,0.15,0
+SaltonSea,0.01,3,LQN full state,0,True,False,True,True,0.15,0
+SaltonSea,0.01,3,So full state .6,0,True,True,True,True,0.15,0
+SaltonSea,0.01,4,upo location,0,False,False,False,True,0.154,1
+SaltonSea,0.01,4,upo growth,0,True,False,True,True,0.154,0
+SaltonSea,0.01,4,LQN full state,0,True,True,True,True,0.154,0
+SaltonSea,0.01,4,So full state .6,0,True,True,True,True,0.154,0
+SaltonSea,0.03,3,upo location,0,False,False,False,True,0.148,1
+SaltonSea,0.03,3,upo growth,0,True,False,True,True,0.148,0
+SaltonSea,0.03,3,LQN full state,0,True,False,True,True,0.148,0
+SaltonSea,0.03,3,So full state .6,0,True,False,True,True,0.372,0
+SaltonSea,0.03,4,upo location,0,False,False,False,True,0.16,1
+SaltonSea,0.03,4,upo growth,0,True,False,True,True,0.16,0
+SaltonSea,0.03,4,LQN full state,0,True,True,True,True,0.16,0
+SaltonSea,0.03,4,So full state .6,0,True,False,True,True,0.16,0
+SaturableAbsorberLaser,0.0,3,upo location,0,False,False,False,True,0.0,0
+SaturableAbsorberLaser,0.0,3,upo growth,0,True,False,True,True,0.17,0
+SaturableAbsorberLaser,0.0,3,LQN full state,0,True,False,True,True,0.17,0
+SaturableAbsorberLaser,0.0,3,So full state .6,0,True,False,False,True,0.262,0
+SaturableAbsorberLaser,0.0,4,upo location,0,False,False,False,True,0.0,0
+SaturableAbsorberLaser,0.0,4,upo growth,0,True,False,True,True,0.17,0
+SaturableAbsorberLaser,0.0,4,LQN full state,0,True,False,True,True,0.17,0
+SaturableAbsorberLaser,0.0,4,So full state .6,0,True,False,False,True,0.304,0
+SaturableAbsorberLaser,0.01,3,upo location,0,False,False,False,True,0.0,0
+SaturableAbsorberLaser,0.01,3,upo growth,0,True,False,True,True,0.166,0
+SaturableAbsorberLaser,0.01,3,LQN full state,0,True,False,False,True,0.166,0
+SaturableAbsorberLaser,0.01,3,So full state .6,0,True,False,True,True,0.166,0
+SaturableAbsorberLaser,0.01,4,upo location,0,False,False,False,True,0.0,0
+SaturableAbsorberLaser,0.01,4,upo growth,0,True,False,True,True,0.164,0
+SaturableAbsorberLaser,0.01,4,LQN full state,0,True,False,False,True,0.164,0
+SaturableAbsorberLaser,0.01,4,So full state .6,0,True,False,True,True,0.296,0
+SaturableAbsorberLaser,0.03,3,upo location,0,False,False,False,True,0.0,0
+SaturableAbsorberLaser,0.03,3,upo growth,0,True,False,True,True,0.164,0
+SaturableAbsorberLaser,0.03,3,LQN full state,0,True,False,True,True,0.164,0
+SaturableAbsorberLaser,0.03,3,So full state .6,0,True,False,False,True,0.27,0
+SaturableAbsorberLaser,0.03,4,upo location,0,False,False,False,True,0.0,0
+SaturableAbsorberLaser,0.03,4,upo growth,0,True,False,True,True,0.166,0
+SaturableAbsorberLaser,0.03,4,LQN full state,0,True,False,False,True,0.166,0
+SaturableAbsorberLaser,0.03,4,So full state .6,0,True,False,False,True,0.296,1
+ShenLarter,0.0,3,upo location,0,False,False,False,True,0.0,0
+ShenLarter,0.0,3,upo growth,0,False,False,False,True,0.076,1
+ShenLarter,0.0,3,LQN full state,0,True,False,True,True,0.076,0
+ShenLarter,0.0,3,So full state .6,0,True,False,True,True,0.132,0
+ShenLarter,0.0,4,upo location,0,False,False,False,True,0.0,0
+ShenLarter,0.0,4,upo growth,0,False,False,False,True,0.082,1
+ShenLarter,0.0,4,LQN full state,0,True,False,True,True,0.082,0
+ShenLarter,0.0,4,So full state .6,0,True,False,True,True,0.148,0
+ShenLarter,0.01,3,upo location,0,False,False,False,True,0.0,0
+ShenLarter,0.01,3,upo growth,0,False,False,False,True,0.076,1
+ShenLarter,0.01,3,LQN full state,0,False,False,False,True,0.0,0
+ShenLarter,0.01,3,So full state .6,0,False,False,False,True,0.276,4
+ShenLarter,0.01,4,upo location,0,False,False,False,True,0.0,0
+ShenLarter,0.01,4,upo growth,0,False,False,False,True,0.084,1
+ShenLarter,0.01,4,LQN full state,0,False,False,False,True,0.0,0
+ShenLarter,0.01,4,So full state .6,0,False,False,False,True,0.15,2
+ShenLarter,0.03,3,upo location,0,False,False,False,True,0.0,0
+ShenLarter,0.03,3,upo growth,0,True,False,True,True,0.076,0
+ShenLarter,0.03,3,LQN full state,0,False,False,False,True,0.0,0
+ShenLarter,0.03,3,So full state .6,0,False,False,False,True,0.132,2
+ShenLarter,0.03,4,upo location,0,False,False,False,True,0.0,0
+ShenLarter,0.03,4,upo growth,0,False,False,False,True,0.08,1
+ShenLarter,0.03,4,LQN full state,0,False,False,False,True,0.0,0
+ShenLarter,0.03,4,So full state .6,0,False,False,False,True,0.278,4
+ShimizuMorioka,0.0,3,upo location,0,True,False,True,True,0.168,0
+ShimizuMorioka,0.0,3,upo growth,0,True,False,True,True,0.456,2
+ShimizuMorioka,0.0,3,LQN full state,0,True,True,True,True,0.456,0
+ShimizuMorioka,0.0,3,So full state .6,0,True,False,True,True,0.456,0
+ShimizuMorioka,0.0,4,upo location,0,True,False,True,True,0.2,0
+ShimizuMorioka,0.0,4,upo growth,0,True,True,True,True,0.448,2
+ShimizuMorioka,0.0,4,LQN full state,0,True,True,True,True,0.448,0
+ShimizuMorioka,0.0,4,So full state .6,0,True,False,True,True,0.448,0
+ShimizuMorioka,0.01,3,upo location,0,True,False,True,True,0.172,0
+ShimizuMorioka,0.01,3,upo growth,0,True,False,True,True,0.458,2
+ShimizuMorioka,0.01,3,LQN full state,0,True,True,True,True,0.458,0
+ShimizuMorioka,0.01,3,So full state .6,0,True,True,True,True,0.614,0
+ShimizuMorioka,0.01,4,upo location,0,True,False,True,True,0.198,0
+ShimizuMorioka,0.01,4,upo growth,0,True,True,True,True,0.448,2
+ShimizuMorioka,0.01,4,LQN full state,0,True,True,True,True,0.448,0
+ShimizuMorioka,0.01,4,So full state .6,0,True,True,True,True,0.552,0
+ShimizuMorioka,0.03,3,upo location,0,True,False,True,True,0.17,0
+ShimizuMorioka,0.03,3,upo growth,0,True,False,True,True,0.46,2
+ShimizuMorioka,0.03,3,LQN full state,0,True,True,True,True,0.46,0
+ShimizuMorioka,0.03,3,So full state .6,0,True,True,True,True,0.54,0
+ShimizuMorioka,0.03,4,upo location,0,True,True,True,True,0.2,0
+ShimizuMorioka,0.03,4,upo growth,0,True,True,True,True,0.442,2
+ShimizuMorioka,0.03,4,LQN full state,0,True,True,True,True,0.442,0
+ShimizuMorioka,0.03,4,So full state .6,0,True,True,True,True,0.56,0
+SprottJ,0.0,3,upo location,0,False,False,False,True,0.0,0
+SprottJ,0.0,3,upo growth,0,True,False,True,True,0.156,0
+SprottJ,0.0,3,LQN full state,0,True,True,True,True,0.156,0
+SprottJ,0.0,3,So full state .6,0,True,False,True,True,0.156,0
+SprottJ,0.0,4,upo location,0,False,False,False,True,0.0,0
+SprottJ,0.0,4,upo growth,0,True,False,True,True,0.166,0
+SprottJ,0.0,4,LQN full state,0,True,True,True,True,0.166,0
+SprottJ,0.0,4,So full state .6,0,True,False,True,True,0.166,0
+SprottJ,0.01,3,upo location,0,False,False,False,True,0.0,0
+SprottJ,0.01,3,upo growth,0,True,False,True,True,0.158,0
+SprottJ,0.01,3,LQN full state,0,True,True,True,True,0.158,0
+SprottJ,0.01,3,So full state .6,0,True,False,True,True,0.158,0
+SprottJ,0.01,4,upo location,0,False,False,False,True,0.0,0
+SprottJ,0.01,4,upo growth,0,True,False,True,True,0.174,0
+SprottJ,0.01,4,LQN full state,0,True,False,True,True,0.174,0
+SprottJ,0.01,4,So full state .6,0,True,False,True,True,0.174,0
+SprottJ,0.03,3,upo location,0,False,False,False,True,0.0,0
+SprottJ,0.03,3,upo growth,0,True,False,True,True,0.166,0
+SprottJ,0.03,3,LQN full state,0,True,False,True,True,0.166,0
+SprottJ,0.03,3,So full state .6,0,True,False,True,True,0.282,0
+SprottJ,0.03,4,upo location,0,False,False,False,True,0.0,0
+SprottJ,0.03,4,upo growth,0,True,False,True,True,0.17,0
+SprottJ,0.03,4,LQN full state,0,True,False,True,True,0.17,0
+SprottJ,0.03,4,So full state .6,0,True,False,True,True,0.288,1
+SprottK,0.0,3,upo location,0,False,False,False,True,0.0,0
+SprottK,0.0,3,upo growth,0,True,False,True,True,0.142,0
+SprottK,0.0,3,LQN full state,0,True,True,True,True,0.142,0
+SprottK,0.0,3,So full state .6,0,True,False,True,True,0.142,0
+SprottK,0.0,4,upo location,0,False,False,False,True,0.0,0
+SprottK,0.0,4,upo growth,0,True,False,True,True,0.16,0
+SprottK,0.0,4,LQN full state,0,True,True,True,True,0.16,0
+SprottK,0.0,4,So full state .6,0,True,False,True,True,0.16,0
+SprottK,0.01,3,upo location,0,False,False,False,True,0.0,0
+SprottK,0.01,3,upo growth,0,True,False,True,True,0.144,0
+SprottK,0.01,3,LQN full state,0,True,False,True,True,0.144,0
+SprottK,0.01,3,So full state .6,0,True,False,True,True,0.144,0
+SprottK,0.01,4,upo location,0,True,False,True,True,0.158,0
+SprottK,0.01,4,upo growth,0,True,False,True,True,0.158,0
+SprottK,0.01,4,LQN full state,0,True,False,True,True,0.158,0
+SprottK,0.01,4,So full state .6,0,True,False,True,True,0.158,0
+SprottK,0.03,3,upo location,0,True,False,True,True,0.142,0
+SprottK,0.03,3,upo growth,0,True,False,True,True,0.142,0
+SprottK,0.03,3,LQN full state,0,False,False,False,True,0.0,0
+SprottK,0.03,3,So full state .6,0,True,False,True,True,0.268,0
+SprottK,0.03,4,upo location,0,True,False,True,True,0.158,0
+SprottK,0.03,4,upo growth,0,True,False,True,True,0.158,0
+SprottK,0.03,4,LQN full state,0,False,False,False,True,0.0,0
+SprottK,0.03,4,So full state .6,0,True,False,True,True,0.158,0
+SprottN,0.0,3,upo location,0,False,False,False,True,0.0,0
+SprottN,0.0,3,upo growth,0,True,False,True,True,0.14,0
+SprottN,0.0,3,LQN full state,0,True,True,True,True,0.14,0
+SprottN,0.0,3,So full state .6,0,True,False,True,True,0.14,0
+SprottN,0.0,4,upo location,0,False,False,False,True,0.0,0
+SprottN,0.0,4,upo growth,0,True,False,True,True,0.128,0
+SprottN,0.0,4,LQN full state,0,True,True,True,True,0.128,0
+SprottN,0.0,4,So full state .6,0,True,False,True,True,0.128,0
+SprottN,0.01,3,upo location,0,False,False,False,True,0.0,0
+SprottN,0.01,3,upo growth,0,True,False,True,True,0.138,0
+SprottN,0.01,3,LQN full state,0,True,True,True,True,0.138,0
+SprottN,0.01,3,So full state .6,0,True,False,True,True,0.138,0
+SprottN,0.01,4,upo location,0,False,False,False,True,0.0,0
+SprottN,0.01,4,upo growth,0,True,False,True,True,0.132,0
+SprottN,0.01,4,LQN full state,0,True,False,True,True,0.132,0
+SprottN,0.01,4,So full state .6,0,True,False,True,True,0.132,0
+SprottN,0.03,3,upo location,0,False,False,False,True,0.0,0
+SprottN,0.03,3,upo growth,0,True,False,True,True,0.134,0
+SprottN,0.03,3,LQN full state,0,True,False,True,True,0.134,0
+SprottN,0.03,3,So full state .6,0,True,False,True,True,0.134,0
+SprottN,0.03,4,upo location,0,False,False,False,True,0.0,0
+SprottN,0.03,4,upo growth,0,True,False,True,True,0.132,0
+SprottN,0.03,4,LQN full state,0,True,False,True,True,0.132,0
+SprottN,0.03,4,So full state .6,0,True,False,True,True,0.246,0
+SprottP,0.0,3,upo location,0,True,False,True,True,0.234,0
+SprottP,0.0,3,upo growth,0,True,False,True,True,0.234,0
+SprottP,0.0,3,LQN full state,0,True,True,True,True,0.398,0
+SprottP,0.0,3,So full state .6,0,True,True,True,True,0.234,0
+SprottP,0.0,4,upo location,0,True,False,True,True,0.226,0
+SprottP,0.0,4,upo growth,0,True,False,True,True,0.226,0
+SprottP,0.0,4,LQN full state,0,True,True,True,True,0.394,0
+SprottP,0.0,4,So full state .6,0,True,True,True,True,0.226,0
+SprottP,0.01,3,upo location,0,True,False,True,True,0.234,0
+SprottP,0.01,3,upo growth,0,True,False,True,True,0.234,0
+SprottP,0.01,3,LQN full state,0,True,False,True,True,0.396,0
+SprottP,0.01,3,So full state .6,0,True,False,True,True,0.234,0
+SprottP,0.01,4,upo location,0,True,False,True,True,0.224,0
+SprottP,0.01,4,upo growth,0,True,False,True,True,0.224,0
+SprottP,0.01,4,LQN full state,0,True,True,True,True,0.224,0
+SprottP,0.01,4,So full state .6,0,True,False,True,True,0.224,0
+SprottP,0.03,3,upo location,0,True,False,True,True,0.236,0
+SprottP,0.03,3,upo growth,0,True,False,True,True,0.236,0
+SprottP,0.03,3,LQN full state,0,True,True,True,True,0.236,0
+SprottP,0.03,3,So full state .6,0,True,False,True,True,0.548,0
+SprottP,0.03,4,upo location,0,True,False,True,True,0.22,0
+SprottP,0.03,4,upo growth,0,True,False,True,True,0.22,0
+SprottP,0.03,4,LQN full state,0,False,False,False,True,0.0,0
+SprottP,0.03,4,So full state .6,0,True,False,True,True,0.502,0
+SprottR,0.0,3,upo location,0,False,False,False,True,0.122,1
+SprottR,0.0,3,upo growth,0,True,False,True,True,0.122,0
+SprottR,0.0,3,LQN full state,0,True,True,True,True,0.122,0
+SprottR,0.0,3,So full state .6,0,True,False,True,True,0.304,2
+SprottR,0.0,4,upo location,0,False,False,False,True,0.144,1
+SprottR,0.0,4,upo growth,0,True,False,True,True,0.144,0
+SprottR,0.0,4,LQN full state,0,True,True,True,True,0.144,0
+SprottR,0.0,4,So full state .6,0,True,False,True,True,0.382,2
+SprottR,0.01,3,upo location,0,False,False,False,True,0.124,1
+SprottR,0.01,3,upo growth,0,True,False,True,True,0.124,0
+SprottR,0.01,3,LQN full state,0,True,True,True,True,0.124,0
+SprottR,0.01,3,So full state .6,0,True,False,True,True,0.222,1
+SprottR,0.01,4,upo location,0,False,False,False,True,0.146,1
+SprottR,0.01,4,upo growth,0,True,False,True,True,0.146,0
+SprottR,0.01,4,LQN full state,0,True,True,True,True,0.146,0
+SprottR,0.01,4,So full state .6,0,True,False,True,True,0.386,1
+SprottR,0.03,3,upo location,0,False,False,False,True,0.124,1
+SprottR,0.03,3,upo growth,0,True,False,True,True,0.124,0
+SprottR,0.03,3,LQN full state,0,True,False,True,True,0.124,0
+SprottR,0.03,3,So full state .6,0,True,False,True,True,0.218,0
+SprottR,0.03,4,upo location,0,False,False,False,True,0.144,1
+SprottR,0.03,4,upo growth,0,True,False,True,True,0.144,0
+SprottR,0.03,4,LQN full state,0,True,False,True,True,0.144,0
+SprottR,0.03,4,So full state .6,0,True,False,True,True,0.284,1
+SprottS,0.0,3,upo location,0,True,False,True,True,0.194,1
+SprottS,0.0,3,upo growth,0,True,False,True,True,0.082,0
+SprottS,0.0,3,LQN full state,0,True,True,True,True,0.194,0
+SprottS,0.0,3,So full state .6,0,True,True,True,True,0.082,0
+SprottS,0.0,4,upo location,0,True,False,True,True,0.276,2
+SprottS,0.0,4,upo growth,0,True,False,True,True,0.122,0
+SprottS,0.0,4,LQN full state,0,True,True,True,True,0.21,0
+SprottS,0.0,4,So full state .6,0,True,True,True,True,0.122,0
+SprottS,0.01,3,upo location,0,True,False,True,True,0.19,1
+SprottS,0.01,3,upo growth,0,True,False,True,True,0.084,0
+SprottS,0.01,3,LQN full state,0,True,True,True,True,0.19,0
+SprottS,0.01,3,So full state .6,0,True,True,True,True,0.084,0
+SprottS,0.01,4,upo location,0,True,False,True,True,0.208,1
+SprottS,0.01,4,upo growth,0,True,False,True,True,0.124,0
+SprottS,0.01,4,LQN full state,0,True,False,True,True,0.208,0
+SprottS,0.01,4,So full state .6,0,True,True,True,True,0.124,0
+SprottS,0.03,3,upo location,0,True,False,True,True,0.194,1
+SprottS,0.03,3,upo growth,0,True,False,True,True,0.088,0
+SprottS,0.03,3,LQN full state,0,True,True,True,True,0.194,0
+SprottS,0.03,3,So full state .6,0,True,True,True,True,0.088,0
+SprottS,0.03,4,upo location,0,True,False,True,True,0.21,1
+SprottS,0.03,4,upo growth,0,True,False,True,True,0.13,0
+SprottS,0.03,4,LQN full state,0,True,True,True,True,0.13,0
+SprottS,0.03,4,So full state .6,0,True,False,True,True,0.13,0
+StretchTwistFold,0.0,3,upo location,0,True,False,True,True,0.156,0
+StretchTwistFold,0.0,3,upo location,1,True,False,True,True,0.156,0
+StretchTwistFold,0.0,3,upo growth,0,True,False,True,True,0.43,0
+StretchTwistFold,0.0,3,upo growth,1,True,False,True,True,0.43,0
+StretchTwistFold,0.0,3,LQN full state,0,True,False,True,True,0.522,0
+StretchTwistFold,0.0,3,LQN full state,1,True,True,True,True,0.522,0
+StretchTwistFold,0.0,3,So full state .6,0,False,False,False,True,0.43,0
+StretchTwistFold,0.0,3,So full state .6,1,False,False,False,True,0.43,0
+StretchTwistFold,0.0,4,upo location,0,True,False,True,True,0.39,0
+StretchTwistFold,0.0,4,upo location,1,True,True,True,True,0.39,0
+StretchTwistFold,0.0,4,upo growth,0,True,False,True,True,0.39,0
+StretchTwistFold,0.0,4,upo growth,1,True,False,True,True,0.39,0
+StretchTwistFold,0.0,4,LQN full state,0,True,True,True,True,0.562,0
+StretchTwistFold,0.0,4,LQN full state,1,True,False,True,True,0.562,0
+StretchTwistFold,0.0,4,So full state .6,0,False,False,False,True,0.758,0
+StretchTwistFold,0.0,4,So full state .6,1,False,False,False,True,0.758,0
+StretchTwistFold,0.01,3,upo location,0,True,False,True,True,0.154,0
+StretchTwistFold,0.01,3,upo location,1,True,False,True,True,0.154,0
+StretchTwistFold,0.01,3,upo growth,0,True,False,True,True,0.432,0
+StretchTwistFold,0.01,3,upo growth,1,True,False,True,True,0.432,0
+StretchTwistFold,0.01,3,LQN full state,0,True,True,True,True,0.522,0
+StretchTwistFold,0.01,3,LQN full state,1,True,False,True,True,0.522,0
+StretchTwistFold,0.01,3,So full state .6,0,False,False,False,True,0.798,0
+StretchTwistFold,0.01,3,So full state .6,1,False,False,False,True,0.798,0
+StretchTwistFold,0.01,4,upo location,0,True,False,True,True,0.384,0
+StretchTwistFold,0.01,4,upo location,1,True,True,True,True,0.384,0
+StretchTwistFold,0.01,4,upo growth,0,True,False,True,True,0.384,0
+StretchTwistFold,0.01,4,upo growth,1,True,False,True,True,0.384,0
+StretchTwistFold,0.01,4,LQN full state,0,True,True,True,True,0.496,0
+StretchTwistFold,0.01,4,LQN full state,1,True,False,True,True,0.496,0
+StretchTwistFold,0.01,4,So full state .6,0,False,False,False,True,0.758,0
+StretchTwistFold,0.01,4,So full state .6,1,False,False,False,True,0.758,0
+StretchTwistFold,0.03,3,upo location,0,True,False,True,True,0.15,0
+StretchTwistFold,0.03,3,upo location,1,True,False,True,True,0.15,0
+StretchTwistFold,0.03,3,upo growth,0,True,False,True,True,0.43,0
+StretchTwistFold,0.03,3,upo growth,1,True,False,True,True,0.43,0
+StretchTwistFold,0.03,3,LQN full state,0,True,True,True,True,0.43,0
+StretchTwistFold,0.03,3,LQN full state,1,True,False,True,True,0.43,0
+StretchTwistFold,0.03,3,So full state .6,0,True,False,True,True,0.79,0
+StretchTwistFold,0.03,3,So full state .6,1,True,True,True,True,0.79,0
+StretchTwistFold,0.03,4,upo location,0,True,False,True,True,0.396,0
+StretchTwistFold,0.03,4,upo location,1,True,False,True,True,0.396,0
+StretchTwistFold,0.03,4,upo growth,0,True,False,True,True,0.396,0
+StretchTwistFold,0.03,4,upo growth,1,True,False,True,True,0.396,0
+StretchTwistFold,0.03,4,LQN full state,0,True,True,True,True,0.282,0
+StretchTwistFold,0.03,4,LQN full state,1,True,False,True,True,0.282,0
+StretchTwistFold,0.03,4,So full state .6,0,False,False,False,True,0.754,0
+StretchTwistFold,0.03,4,So full state .6,1,False,False,False,True,0.754,0
+ThreeWaveDecay,0.0,3,upo location,0,False,False,False,True,0.0,0
+ThreeWaveDecay,0.0,3,upo growth,0,False,False,False,True,0.0,0
+ThreeWaveDecay,0.0,3,LQN full state,0,True,False,True,True,0.136,0
+ThreeWaveDecay,0.0,3,So full state .6,0,True,False,True,True,0.136,0
+ThreeWaveDecay,0.0,4,upo location,0,False,False,False,True,0.0,0
+ThreeWaveDecay,0.0,4,upo growth,0,True,False,True,True,0.15,0
+ThreeWaveDecay,0.0,4,LQN full state,0,True,False,True,True,0.15,0
+ThreeWaveDecay,0.0,4,So full state .6,0,True,False,True,True,0.15,0
+ThreeWaveDecay,0.01,3,upo location,0,False,False,False,True,0.0,0
+ThreeWaveDecay,0.01,3,upo growth,0,False,False,False,True,0.0,0
+ThreeWaveDecay,0.01,3,LQN full state,0,True,False,True,True,0.254,0
+ThreeWaveDecay,0.01,3,So full state .6,0,True,False,True,True,0.132,0
+ThreeWaveDecay,0.01,4,upo location,0,False,False,False,True,0.0,0
+ThreeWaveDecay,0.01,4,upo growth,0,True,False,True,True,0.15,0
+ThreeWaveDecay,0.01,4,LQN full state,0,True,False,True,True,0.15,0
+ThreeWaveDecay,0.01,4,So full state .6,0,True,False,True,True,0.15,0
+ThreeWaveDecay,0.03,3,upo location,0,False,False,False,True,0.0,0
+ThreeWaveDecay,0.03,3,upo growth,0,False,False,False,True,0.0,0
+ThreeWaveDecay,0.03,3,LQN full state,0,True,False,True,True,0.248,0
+ThreeWaveDecay,0.03,3,So full state .6,0,True,False,False,True,0.442,3
+ThreeWaveDecay,0.03,4,upo location,0,False,False,False,True,0.0,0
+ThreeWaveDecay,0.03,4,upo growth,0,True,False,True,True,0.154,0
+ThreeWaveDecay,0.03,4,LQN full state,0,True,False,True,True,0.154,0
+ThreeWaveDecay,0.03,4,So full state .6,0,True,False,True,True,0.538,2
+TimmermannJin,0.0,3,upo location,0,True,False,False,True,0.67,0
+TimmermannJin,0.0,3,upo growth,0,True,False,False,True,0.67,0
+TimmermannJin,0.0,3,LQN full state,0,True,True,True,True,0.67,0
+TimmermannJin,0.0,3,So full state .6,0,True,False,True,True,0.67,0
+TimmermannJin,0.0,4,upo location,0,True,False,False,True,0.604,0
+TimmermannJin,0.0,4,upo growth,0,True,False,False,True,0.604,0
+TimmermannJin,0.0,4,LQN full state,0,True,True,True,True,0.604,0
+TimmermannJin,0.0,4,So full state .6,0,True,False,True,True,0.604,0
+TimmermannJin,0.01,3,upo location,0,True,False,False,True,0.668,0
+TimmermannJin,0.01,3,upo growth,0,True,False,False,True,0.668,0
+TimmermannJin,0.01,3,LQN full state,0,True,False,False,True,0.668,0
+TimmermannJin,0.01,3,So full state .6,0,True,False,True,True,0.668,0
+TimmermannJin,0.01,4,upo location,0,True,False,False,True,0.606,0
+TimmermannJin,0.01,4,upo growth,0,True,False,False,True,0.606,0
+TimmermannJin,0.01,4,LQN full state,0,True,False,True,True,0.606,0
+TimmermannJin,0.01,4,So full state .6,0,True,False,True,True,0.606,0
+TimmermannJin,0.03,3,upo location,0,True,False,False,True,0.662,0
+TimmermannJin,0.03,3,upo growth,0,True,False,False,True,0.662,0
+TimmermannJin,0.03,3,LQN full state,0,True,False,True,True,0.662,0
+TimmermannJin,0.03,3,So full state .6,0,True,False,True,True,0.662,0
+TimmermannJin,0.03,4,upo location,0,True,False,False,True,0.602,0
+TimmermannJin,0.03,4,upo growth,0,True,False,False,True,0.602,0
+TimmermannJin,0.03,4,LQN full state,0,True,False,False,True,0.602,0
+TimmermannJin,0.03,4,So full state .6,0,True,False,True,True,0.602,0
+UpadhyayRai,0.0,3,upo location,0,True,False,True,True,0.484,0
+UpadhyayRai,0.0,3,upo location,1,False,False,False,True,0.208,0
+UpadhyayRai,0.0,3,upo growth,0,False,False,False,True,0.484,1
+UpadhyayRai,0.0,3,upo growth,1,False,False,False,True,0.208,0
+UpadhyayRai,0.0,3,LQN full state,0,True,True,True,True,0.73,0
+UpadhyayRai,0.0,3,LQN full state,1,True,True,True,True,0.398,0
+UpadhyayRai,0.0,3,So full state .6,0,True,False,True,True,0.484,0
+UpadhyayRai,0.0,3,So full state .6,1,False,False,False,True,0.208,0
+UpadhyayRai,0.0,4,upo location,0,True,False,False,True,0.512,0
+UpadhyayRai,0.0,4,upo location,1,False,False,False,True,0.214,0
+UpadhyayRai,0.0,4,upo growth,0,True,True,True,True,0.512,0
+UpadhyayRai,0.0,4,upo growth,1,False,False,False,True,0.214,0
+UpadhyayRai,0.0,4,LQN full state,0,True,False,True,True,0.752,0
+UpadhyayRai,0.0,4,LQN full state,1,True,True,True,True,0.386,0
+UpadhyayRai,0.0,4,So full state .6,0,True,False,True,True,0.512,0
+UpadhyayRai,0.0,4,So full state .6,1,False,False,False,True,0.214,0
+UpadhyayRai,0.01,3,upo location,0,True,False,True,True,0.48,0
+UpadhyayRai,0.01,3,upo location,1,False,False,False,True,0.212,0
+UpadhyayRai,0.01,3,upo growth,0,False,False,False,True,0.48,1
+UpadhyayRai,0.01,3,upo growth,1,False,False,False,True,0.212,0
+UpadhyayRai,0.01,3,LQN full state,0,True,True,True,True,0.724,0
+UpadhyayRai,0.01,3,LQN full state,1,True,False,True,True,0.402,0
+UpadhyayRai,0.01,3,So full state .6,0,True,False,True,True,0.48,0
+UpadhyayRai,0.01,3,So full state .6,1,False,False,False,True,0.212,0
+UpadhyayRai,0.01,4,upo location,0,True,False,False,True,0.508,0
+UpadhyayRai,0.01,4,upo location,1,False,False,False,True,0.218,0
+UpadhyayRai,0.01,4,upo growth,0,True,True,True,True,0.508,0
+UpadhyayRai,0.01,4,upo growth,1,False,False,False,True,0.218,0
+UpadhyayRai,0.01,4,LQN full state,0,True,True,True,True,0.75,0
+UpadhyayRai,0.01,4,LQN full state,1,True,False,True,True,0.392,0
+UpadhyayRai,0.01,4,So full state .6,0,True,False,True,True,0.508,0
+UpadhyayRai,0.01,4,So full state .6,1,False,False,False,True,0.218,0
+UpadhyayRai,0.03,3,upo location,0,True,False,True,True,0.482,0
+UpadhyayRai,0.03,3,upo location,1,False,False,False,True,0.208,0
+UpadhyayRai,0.03,3,upo growth,0,False,False,False,True,0.482,1
+UpadhyayRai,0.03,3,upo growth,1,False,False,False,True,0.208,0
+UpadhyayRai,0.03,3,LQN full state,0,False,False,False,True,0.0,0
+UpadhyayRai,0.03,3,LQN full state,1,False,False,False,True,0.0,0
+UpadhyayRai,0.03,3,So full state .6,0,True,False,True,True,0.482,0
+UpadhyayRai,0.03,3,So full state .6,1,False,False,False,True,0.208,0
+UpadhyayRai,0.03,4,upo location,0,True,False,False,True,0.522,0
+UpadhyayRai,0.03,4,upo location,1,False,False,False,True,0.212,0
+UpadhyayRai,0.03,4,upo growth,0,False,False,False,True,0.522,1
+UpadhyayRai,0.03,4,upo growth,1,False,False,False,True,0.212,0
+UpadhyayRai,0.03,4,LQN full state,0,True,True,True,True,0.522,0
+UpadhyayRai,0.03,4,LQN full state,1,False,False,False,True,0.212,0
+UpadhyayRai,0.03,4,So full state .6,0,True,False,True,True,0.522,0
+UpadhyayRai,0.03,4,So full state .6,1,False,False,False,True,0.212,0
+WangSun,0.0,3,upo location,0,True,False,True,True,0.434,0
+WangSun,0.0,3,upo location,1,True,False,True,True,0.306,0
+WangSun,0.0,3,upo location,2,True,False,True,True,0.29,0
+WangSun,0.0,3,upo location,3,True,False,True,True,0.312,0
+WangSun,0.0,3,upo location,4,True,False,True,True,0.308,0
+WangSun,0.0,3,upo growth,0,True,True,True,True,0.434,0
+WangSun,0.0,3,upo growth,1,True,True,True,True,0.306,0
+WangSun,0.0,3,upo growth,2,True,False,True,True,0.29,0
+WangSun,0.0,3,upo growth,3,True,False,True,True,0.312,0
+WangSun,0.0,3,upo growth,4,True,False,True,True,0.308,0
+WangSun,0.0,3,LQN full state,0,True,True,True,True,0.54,0
+WangSun,0.0,3,LQN full state,1,True,False,True,True,0.398,0
+WangSun,0.0,3,LQN full state,2,True,True,True,True,0.394,0
+WangSun,0.0,3,LQN full state,3,True,True,True,True,0.416,0
+WangSun,0.0,3,LQN full state,4,True,True,True,True,0.402,0
+WangSun,0.0,3,So full state .6,0,True,True,True,True,0.186,0
+WangSun,0.0,3,So full state .6,1,False,False,False,True,0.112,0
+WangSun,0.0,3,So full state .6,2,False,False,False,True,0.102,0
+WangSun,0.0,3,So full state .6,3,False,False,False,True,0.106,0
+WangSun,0.0,3,So full state .6,4,False,False,False,True,0.11,0
+WangSun,0.0,4,upo location,0,True,False,True,True,0.314,0
+WangSun,0.0,4,upo location,1,True,False,True,True,0.348,0
+WangSun,0.0,4,upo location,2,True,False,True,True,0.364,0
+WangSun,0.0,4,upo location,3,True,False,True,True,0.396,0
+WangSun,0.0,4,upo location,4,True,False,True,True,0.338,0
+WangSun,0.0,4,upo growth,0,True,False,True,True,0.314,0
+WangSun,0.0,4,upo growth,1,True,False,True,True,0.348,0
+WangSun,0.0,4,upo growth,2,True,True,True,True,0.364,0
+WangSun,0.0,4,upo growth,3,True,False,True,True,0.396,0
+WangSun,0.0,4,upo growth,4,True,False,True,True,0.338,0
+WangSun,0.0,4,LQN full state,0,True,True,True,True,0.458,0
+WangSun,0.0,4,LQN full state,1,True,True,True,True,0.52,0
+WangSun,0.0,4,LQN full state,2,True,True,True,True,0.524,0
+WangSun,0.0,4,LQN full state,3,True,True,True,True,0.556,0
+WangSun,0.0,4,LQN full state,4,True,True,True,True,0.516,0
+WangSun,0.0,4,So full state .6,0,True,True,True,True,0.122,0
+WangSun,0.0,4,So full state .6,1,False,False,False,True,0.134,0
+WangSun,0.0,4,So full state .6,2,False,False,False,True,0.134,0
+WangSun,0.0,4,So full state .6,3,False,False,False,True,0.146,0
+WangSun,0.0,4,So full state .6,4,False,False,False,True,0.13,0
+WangSun,0.01,3,upo location,0,True,False,True,True,0.422,0
+WangSun,0.01,3,upo location,1,True,False,True,True,0.306,0
+WangSun,0.01,3,upo location,2,True,False,True,True,0.286,0
+WangSun,0.01,3,upo location,3,True,False,True,True,0.31,0
+WangSun,0.01,3,upo location,4,True,False,True,True,0.304,0
+WangSun,0.01,3,upo growth,0,True,True,True,True,0.422,0
+WangSun,0.01,3,upo growth,1,True,False,True,True,0.306,0
+WangSun,0.01,3,upo growth,2,True,False,True,True,0.286,0
+WangSun,0.01,3,upo growth,3,True,False,True,True,0.31,0
+WangSun,0.01,3,upo growth,4,True,False,True,True,0.304,0
+WangSun,0.01,3,LQN full state,0,True,True,True,True,0.528,0
+WangSun,0.01,3,LQN full state,1,True,False,True,True,0.396,0
+WangSun,0.01,3,LQN full state,2,True,True,True,True,0.39,0
+WangSun,0.01,3,LQN full state,3,True,True,True,True,0.41,0
+WangSun,0.01,3,LQN full state,4,True,True,True,True,0.398,0
+WangSun,0.01,3,So full state .6,0,True,True,True,True,0.186,0
+WangSun,0.01,3,So full state .6,1,False,False,False,True,0.112,0
+WangSun,0.01,3,So full state .6,2,False,False,False,True,0.102,0
+WangSun,0.01,3,So full state .6,3,False,False,False,True,0.104,0
+WangSun,0.01,3,So full state .6,4,False,False,False,True,0.112,0
+WangSun,0.01,4,upo location,0,True,False,True,True,0.318,0
+WangSun,0.01,4,upo location,1,True,False,True,True,0.344,0
+WangSun,0.01,4,upo location,2,True,False,True,True,0.37,0
+WangSun,0.01,4,upo location,3,True,False,True,True,0.396,0
+WangSun,0.01,4,upo location,4,True,False,True,True,0.334,0
+WangSun,0.01,4,upo growth,0,True,False,True,True,0.318,0
+WangSun,0.01,4,upo growth,1,True,False,True,True,0.344,0
+WangSun,0.01,4,upo growth,2,True,False,True,True,0.37,0
+WangSun,0.01,4,upo growth,3,True,False,True,True,0.396,0
+WangSun,0.01,4,upo growth,4,True,False,True,True,0.334,0
+WangSun,0.01,4,LQN full state,0,True,True,True,True,0.462,0
+WangSun,0.01,4,LQN full state,1,True,True,True,True,0.524,0
+WangSun,0.01,4,LQN full state,2,True,True,True,True,0.528,0
+WangSun,0.01,4,LQN full state,3,True,True,True,True,0.556,0
+WangSun,0.01,4,LQN full state,4,True,True,True,True,0.518,0
+WangSun,0.01,4,So full state .6,0,True,True,True,True,0.126,0
+WangSun,0.01,4,So full state .6,1,False,False,False,True,0.134,0
+WangSun,0.01,4,So full state .6,2,False,False,False,True,0.136,0
+WangSun,0.01,4,So full state .6,3,False,False,False,True,0.146,0
+WangSun,0.01,4,So full state .6,4,False,False,False,True,0.132,0
+WangSun,0.03,3,upo location,0,True,False,True,True,0.414,0
+WangSun,0.03,3,upo location,1,True,False,True,True,0.306,0
+WangSun,0.03,3,upo location,2,True,False,True,True,0.284,0
+WangSun,0.03,3,upo location,3,True,False,True,True,0.3,0
+WangSun,0.03,3,upo location,4,True,False,True,True,0.304,0
+WangSun,0.03,3,upo growth,0,True,True,True,True,0.414,0
+WangSun,0.03,3,upo growth,1,True,False,True,True,0.306,0
+WangSun,0.03,3,upo growth,2,True,False,True,True,0.284,0
+WangSun,0.03,3,upo growth,3,True,False,True,True,0.3,0
+WangSun,0.03,3,upo growth,4,True,False,True,True,0.304,0
+WangSun,0.03,3,LQN full state,0,True,True,True,True,0.524,0
+WangSun,0.03,3,LQN full state,1,True,False,True,True,0.402,0
+WangSun,0.03,3,LQN full state,2,True,True,True,True,0.384,0
+WangSun,0.03,3,LQN full state,3,True,True,True,True,0.406,0
+WangSun,0.03,3,LQN full state,4,True,True,True,True,0.398,0
+WangSun,0.03,3,So full state .6,0,True,False,True,True,0.182,0
+WangSun,0.03,3,So full state .6,1,False,False,False,True,0.114,0
+WangSun,0.03,3,So full state .6,2,False,False,False,True,0.106,0
+WangSun,0.03,3,So full state .6,3,False,False,False,True,0.104,0
+WangSun,0.03,3,So full state .6,4,False,False,False,True,0.116,0
+WangSun,0.03,4,upo location,0,True,False,True,True,0.322,0
+WangSun,0.03,4,upo location,1,True,False,True,True,0.338,0
+WangSun,0.03,4,upo location,2,True,False,True,True,0.382,0
+WangSun,0.03,4,upo location,3,True,False,True,True,0.392,0
+WangSun,0.03,4,upo location,4,True,False,True,True,0.336,0
+WangSun,0.03,4,upo growth,0,True,False,True,True,0.322,0
+WangSun,0.03,4,upo growth,1,True,False,True,True,0.338,0
+WangSun,0.03,4,upo growth,2,True,False,True,True,0.382,0
+WangSun,0.03,4,upo growth,3,True,False,True,True,0.392,0
+WangSun,0.03,4,upo growth,4,True,False,True,True,0.336,0
+WangSun,0.03,4,LQN full state,0,True,True,True,True,0.41,0
+WangSun,0.03,4,LQN full state,1,True,True,True,True,0.432,0
+WangSun,0.03,4,LQN full state,2,True,True,True,True,0.45,0
+WangSun,0.03,4,LQN full state,3,True,True,True,True,0.466,0
+WangSun,0.03,4,LQN full state,4,True,False,True,True,0.428,0
+WangSun,0.03,4,So full state .6,0,True,False,True,True,0.322,0
+WangSun,0.03,4,So full state .6,1,True,True,True,True,0.338,0
+WangSun,0.03,4,So full state .6,2,True,False,True,True,0.382,0
+WangSun,0.03,4,So full state .6,3,True,False,True,True,0.392,0
+WangSun,0.03,4,So full state .6,4,True,True,True,True,0.336,0
+WillamowskiRossler,0.0,3,upo location,0,False,False,False,True,0.0,0
+WillamowskiRossler,0.0,3,upo location,1,False,False,False,True,0.0,0
+WillamowskiRossler,0.0,3,upo location,2,False,False,False,True,0.0,0
+WillamowskiRossler,0.0,3,upo growth,0,False,False,False,True,0.56,0
+WillamowskiRossler,0.0,3,upo growth,1,False,False,False,True,0.352,0
+WillamowskiRossler,0.0,3,upo growth,2,True,False,True,True,0.118,0
+WillamowskiRossler,0.0,3,LQN full state,0,True,True,True,True,0.978,0
+WillamowskiRossler,0.0,3,LQN full state,1,True,True,True,True,0.914,0
+WillamowskiRossler,0.0,3,LQN full state,2,True,True,True,True,0.456,0
+WillamowskiRossler,0.0,3,So full state .6,0,True,False,True,True,0.56,0
+WillamowskiRossler,0.0,3,So full state .6,1,True,False,True,True,0.352,0
+WillamowskiRossler,0.0,3,So full state .6,2,False,False,False,True,0.118,0
+WillamowskiRossler,0.0,4,upo location,0,False,False,False,True,0.0,0
+WillamowskiRossler,0.0,4,upo location,1,False,False,False,True,0.0,0
+WillamowskiRossler,0.0,4,upo location,2,False,False,False,True,0.0,0
+WillamowskiRossler,0.0,4,upo growth,0,False,False,False,True,0.59,0
+WillamowskiRossler,0.0,4,upo growth,1,False,False,False,True,0.368,0
+WillamowskiRossler,0.0,4,upo growth,2,True,False,True,True,0.13,0
+WillamowskiRossler,0.0,4,LQN full state,0,True,True,True,True,0.966,0
+WillamowskiRossler,0.0,4,LQN full state,1,True,True,True,True,0.846,0
+WillamowskiRossler,0.0,4,LQN full state,2,True,True,True,True,0.382,0
+WillamowskiRossler,0.0,4,So full state .6,0,True,False,True,True,0.59,0
+WillamowskiRossler,0.0,4,So full state .6,1,True,False,True,True,0.368,0
+WillamowskiRossler,0.0,4,So full state .6,2,False,False,False,True,0.13,0
+WillamowskiRossler,0.01,3,upo location,0,False,False,False,True,0.0,0
+WillamowskiRossler,0.01,3,upo location,1,False,False,False,True,0.0,0
+WillamowskiRossler,0.01,3,upo location,2,False,False,False,True,0.0,0
+WillamowskiRossler,0.01,3,upo growth,0,False,False,False,True,0.566,0
+WillamowskiRossler,0.01,3,upo growth,1,False,False,False,True,0.346,0
+WillamowskiRossler,0.01,3,upo growth,2,True,False,True,True,0.118,0
+WillamowskiRossler,0.01,3,LQN full state,0,True,False,True,True,0.962,0
+WillamowskiRossler,0.01,3,LQN full state,1,True,True,True,True,0.856,0
+WillamowskiRossler,0.01,3,LQN full state,2,True,False,True,True,0.368,0
+WillamowskiRossler,0.01,3,So full state .6,0,True,False,True,True,0.566,0
+WillamowskiRossler,0.01,3,So full state .6,1,False,False,False,True,0.346,0
+WillamowskiRossler,0.01,3,So full state .6,2,False,False,False,True,0.118,0
+WillamowskiRossler,0.01,4,upo location,0,False,False,False,True,0.0,0
+WillamowskiRossler,0.01,4,upo location,1,False,False,False,True,0.0,0
+WillamowskiRossler,0.01,4,upo location,2,False,False,False,True,0.0,0
+WillamowskiRossler,0.01,4,upo growth,0,False,False,False,True,0.592,0
+WillamowskiRossler,0.01,4,upo growth,1,False,False,False,True,0.366,0
+WillamowskiRossler,0.01,4,upo growth,2,True,False,True,True,0.13,0
+WillamowskiRossler,0.01,4,LQN full state,0,True,False,True,True,0.824,0
+WillamowskiRossler,0.01,4,LQN full state,1,True,True,True,True,0.596,0
+WillamowskiRossler,0.01,4,LQN full state,2,True,False,True,True,0.218,0
+WillamowskiRossler,0.01,4,So full state .6,0,True,False,True,True,0.592,0
+WillamowskiRossler,0.01,4,So full state .6,1,True,False,True,True,0.366,0
+WillamowskiRossler,0.01,4,So full state .6,2,False,False,False,True,0.13,0
+WillamowskiRossler,0.03,3,upo location,0,False,False,False,True,0.0,0
+WillamowskiRossler,0.03,3,upo location,1,False,False,False,True,0.0,0
+WillamowskiRossler,0.03,3,upo location,2,False,False,False,True,0.0,0
+WillamowskiRossler,0.03,3,upo growth,0,False,False,False,True,0.564,0
+WillamowskiRossler,0.03,3,upo growth,1,False,False,False,True,0.328,0
+WillamowskiRossler,0.03,3,upo growth,2,True,False,True,True,0.112,0
+WillamowskiRossler,0.03,3,LQN full state,0,False,False,False,True,0.564,0
+WillamowskiRossler,0.03,3,LQN full state,1,False,False,False,True,0.328,0
+WillamowskiRossler,0.03,3,LQN full state,2,True,False,True,True,0.112,0
+WillamowskiRossler,0.03,3,So full state .6,0,True,False,True,True,0.564,0
+WillamowskiRossler,0.03,3,So full state .6,1,False,False,False,True,0.328,0
+WillamowskiRossler,0.03,3,So full state .6,2,False,False,False,True,0.112,0
+WillamowskiRossler,0.03,4,upo location,0,False,False,False,True,0.0,0
+WillamowskiRossler,0.03,4,upo location,1,False,False,False,True,0.0,0
+WillamowskiRossler,0.03,4,upo location,2,False,False,False,True,0.0,0
+WillamowskiRossler,0.03,4,upo growth,0,False,False,False,True,0.59,0
+WillamowskiRossler,0.03,4,upo growth,1,False,False,False,True,0.368,0
+WillamowskiRossler,0.03,4,upo growth,2,True,False,True,True,0.128,0
+WillamowskiRossler,0.03,4,LQN full state,0,False,False,False,True,0.816,0
+WillamowskiRossler,0.03,4,LQN full state,1,False,False,False,True,0.588,0
+WillamowskiRossler,0.03,4,LQN full state,2,True,False,True,True,0.216,0
+WillamowskiRossler,0.03,4,So full state .6,0,True,False,True,True,0.59,0
+WillamowskiRossler,0.03,4,So full state .6,1,False,False,False,True,0.368,0
+WillamowskiRossler,0.03,4,So full state .6,2,False,False,False,True,0.128,0
+ZhouChen,0.0,3,upo location,0,True,False,True,True,0.53,0
+ZhouChen,0.0,3,upo location,1,False,False,False,True,0.594,0
+ZhouChen,0.0,3,upo location,2,True,False,True,True,0.438,0
+ZhouChen,0.0,3,upo growth,0,True,True,True,True,0.444,1
+ZhouChen,0.0,3,upo growth,1,False,False,False,True,0.49,0
+ZhouChen,0.0,3,upo growth,2,False,False,False,True,0.378,0
+ZhouChen,0.0,3,LQN full state,0,True,True,True,True,0.622,0
+ZhouChen,0.0,3,LQN full state,1,True,True,True,True,0.668,0
+ZhouChen,0.0,3,LQN full state,2,True,True,True,True,0.554,0
+ZhouChen,0.0,3,So full state .6,0,True,True,True,True,0.184,0
+ZhouChen,0.0,3,So full state .6,1,False,False,False,True,0.194,0
+ZhouChen,0.0,3,So full state .6,2,False,False,False,True,0.128,0
+ZhouChen,0.0,4,upo location,0,True,False,True,True,0.522,1
+ZhouChen,0.0,4,upo location,1,False,False,False,True,0.572,0
+ZhouChen,0.0,4,upo location,2,True,False,True,True,0.482,0
+ZhouChen,0.0,4,upo growth,0,True,True,True,True,0.412,1
+ZhouChen,0.0,4,upo growth,1,False,False,False,True,0.488,0
+ZhouChen,0.0,4,upo growth,2,False,False,False,True,0.372,0
+ZhouChen,0.0,4,LQN full state,0,True,True,True,True,0.522,0
+ZhouChen,0.0,4,LQN full state,1,False,False,False,True,0.572,0
+ZhouChen,0.0,4,LQN full state,2,True,True,True,True,0.482,0
+ZhouChen,0.0,4,So full state .6,0,True,True,True,True,0.166,0
+ZhouChen,0.0,4,So full state .6,1,False,False,False,True,0.18,0
+ZhouChen,0.0,4,So full state .6,2,False,False,False,True,0.174,0
+ZhouChen,0.01,3,upo location,0,True,False,True,True,0.528,0
+ZhouChen,0.01,3,upo location,1,False,False,False,True,0.588,0
+ZhouChen,0.01,3,upo location,2,True,False,True,True,0.428,0
+ZhouChen,0.01,3,upo growth,0,True,True,True,True,0.44,1
+ZhouChen,0.01,3,upo growth,1,False,False,False,True,0.49,0
+ZhouChen,0.01,3,upo growth,2,False,False,False,True,0.36,0
+ZhouChen,0.01,3,LQN full state,0,True,True,True,True,0.62,0
+ZhouChen,0.01,3,LQN full state,1,True,True,True,True,0.666,0
+ZhouChen,0.01,3,LQN full state,2,True,True,True,True,0.546,0
+ZhouChen,0.01,3,So full state .6,0,True,True,True,True,0.184,0
+ZhouChen,0.01,3,So full state .6,1,False,False,False,True,0.188,0
+ZhouChen,0.01,3,So full state .6,2,False,False,False,True,0.12,0
+ZhouChen,0.01,4,upo location,0,True,False,True,True,0.602,1
+ZhouChen,0.01,4,upo location,1,False,False,False,True,0.672,0
+ZhouChen,0.01,4,upo location,2,True,False,True,True,0.53,0
+ZhouChen,0.01,4,upo growth,0,True,True,True,True,0.414,1
+ZhouChen,0.01,4,upo growth,1,False,False,False,True,0.48,0
+ZhouChen,0.01,4,upo growth,2,False,False,False,True,0.374,0
+ZhouChen,0.01,4,LQN full state,0,True,True,True,True,0.522,0
+ZhouChen,0.01,4,LQN full state,1,False,False,False,True,0.572,0
+ZhouChen,0.01,4,LQN full state,2,True,True,True,True,0.482,0
+ZhouChen,0.01,4,So full state .6,0,True,True,True,True,0.168,0
+ZhouChen,0.01,4,So full state .6,1,False,False,False,True,0.178,0
+ZhouChen,0.01,4,So full state .6,2,False,False,False,True,0.174,0
+ZhouChen,0.03,3,upo location,0,True,False,True,True,0.336,0
+ZhouChen,0.03,3,upo location,1,False,False,False,True,0.342,0
+ZhouChen,0.03,3,upo location,2,True,False,True,True,0.248,0
+ZhouChen,0.03,3,upo growth,0,True,True,True,True,0.44,1
+ZhouChen,0.03,3,upo growth,1,False,False,False,True,0.484,0
+ZhouChen,0.03,3,upo growth,2,False,False,False,True,0.358,0
+ZhouChen,0.03,3,LQN full state,0,True,True,True,True,0.62,0
+ZhouChen,0.03,3,LQN full state,1,True,True,True,True,0.662,0
+ZhouChen,0.03,3,LQN full state,2,True,False,True,True,0.536,0
+ZhouChen,0.03,3,So full state .6,0,False,False,False,True,0.184,0
+ZhouChen,0.03,3,So full state .6,1,False,False,False,True,0.186,0
+ZhouChen,0.03,3,So full state .6,2,False,False,False,True,0.12,0
+ZhouChen,0.03,4,upo location,0,True,False,True,True,0.604,1
+ZhouChen,0.03,4,upo location,1,False,False,False,True,0.676,0
+ZhouChen,0.03,4,upo location,2,True,False,True,True,0.528,0
+ZhouChen,0.03,4,upo growth,0,True,True,True,True,0.424,1
+ZhouChen,0.03,4,upo growth,1,False,False,False,True,0.486,0
+ZhouChen,0.03,4,upo growth,2,False,False,False,True,0.37,0
+ZhouChen,0.03,4,LQN full state,0,True,True,True,True,0.604,0
+ZhouChen,0.03,4,LQN full state,1,True,True,True,True,0.676,0
+ZhouChen,0.03,4,LQN full state,2,True,True,True,True,0.528,0
+ZhouChen,0.03,4,So full state .6,0,True,False,True,True,0.314,0
+ZhouChen,0.03,4,So full state .6,1,False,False,False,True,0.364,0
+ZhouChen,0.03,4,So full state .6,2,False,False,False,True,0.292,0

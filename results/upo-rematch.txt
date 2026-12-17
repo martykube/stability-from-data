@@ -1,0 +1,12 @@
+noise 0%  LQN full state    found  95% [90%-98%] (chance 32%)  growth within 10%  67% [58%-75%]  called unstable  93%  false/run 0.00
+noise 0%  So full state .6  found  79% [71%-88%] (chance 26%)  growth within 10%  24% [17%-32%]  called unstable  73%  false/run 0.10
+noise 0%  upo growth        found  68% [59%-77%] (chance 29%)  growth within 10%  11% [7%-16%]  called unstable  57%  false/run 0.59
+noise 0%  upo location      found  65% [56%-74%] (chance 25%)  growth within 10%   3% [1%-6%]  called unstable  57%  false/run 0.47
+noise 1%  LQN full state    found  88% [82%-93%] (chance 30%)  growth within 10%  47% [38%-55%]  called unstable  85%  false/run 0.01
+noise 1%  So full state .6  found  76% [67%-84%] (chance 27%)  growth within 10%  24% [17%-32%]  called unstable  69%  false/run 0.19
+noise 1%  upo growth        found  69% [60%-78%] (chance 29%)  growth within 10%  10% [6%-14%]  called unstable  58%  false/run 0.61
+noise 1%  upo location      found  67% [58%-76%] (chance 26%)  growth within 10%   3% [1%-5%]  called unstable  59%  false/run 0.43
+noise 3%  LQN full state    found  73% [65%-81%] (chance 25%)  growth within 10%  33% [24%-41%]  called unstable  70%  false/run 0.00
+noise 3%  So full state .6  found  76% [69%-83%] (chance 29%)  growth within 10%  10% [6%-15%]  called unstable  68%  false/run 0.36
+noise 3%  upo growth        found  68% [59%-77%] (chance 29%)  growth within 10%   9% [6%-13%]  called unstable  57%  false/run 0.64
+noise 3%  upo location      found  69% [60%-78%] (chance 26%)  growth within 10%   4% [2%-7%]  called unstable  59%  false/run 0.39

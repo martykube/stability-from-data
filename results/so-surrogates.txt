@@ -1,0 +1,12 @@
+noise 0%  both    found  90% [85%-95%]  all within 10%  20% [13%-27%]  false/run 4.32
+noise 0%  global  found  90% [85%-95%]  all within 10%  20% [13%-27%]  false/run 4.32
+noise 0%  local   found  92% [87%-97%]  all within 10%  20% [13%-27%]  false/run 5.76
+noise 0%  none    found  92% [87%-97%]  all within 10%  20% [13%-27%]  false/run 6.04
+noise 1%  both    found  82% [73%-89%]  all within 10%  17% [11%-24%]  false/run 4.01
+noise 1%  global  found  82% [73%-89%]  all within 10%  17% [11%-24%]  false/run 4.01
+noise 1%  local   found  86% [80%-92%]  all within 10%  17% [11%-24%]  false/run 5.82
+noise 1%  none    found  86% [80%-92%]  all within 10%  17% [11%-24%]  false/run 6.16
+noise 3%  both    found  77% [68%-84%]  all within 10%   5% [2%-9%]  false/run 3.73
+noise 3%  global  found  77% [68%-84%]  all within 10%   5% [2%-9%]  false/run 3.73
+noise 3%  local   found  81% [74%-87%]  all within 10%   5% [2%-9%]  false/run 5.69
+noise 3%  none    found  81% [74%-87%]  all within 10%   5% [2%-9%]  false/run 6.10
