@@ -98,3 +98,5 @@ TISEAN's `upo` (Hegger, Kantz & Schreiber) is a full competitor: same developmen
 **TISEAN patches go upstream (Marty, 2026-12-16):** the maintained home is https://github.com/DynamicsAndNeuralSystems/tisean (University of Sydney, GPL v2). We do not publish our own copy. If we patch it, we clone that repository and send a pull request. Candidates, after the paper draft: a `upo` test on the Henon map; a note on building with f2c/fort77. Marty approves before anything is posted.
 
 **TISEAN pull request waits (Marty, 2026-12-16):** use our patched build for a while; send the pull request when it is stable. Local branch `upo-test` in `/data/marty/tisean/sydney` (not committed or pushed yet): a `upo` test on the Henon map. Build with FORTRAN 77, no source changes: `FC=f77 LDFLAGS=/usr/lib/x86_64-linux-gnu/libf2c.a ./configure && make` gives 70 of the 80 programs, `upo` included. Not checked with gfortran; their automatic tests would do that.
+
+**Timing (Marty, 2026-12-16):** the TISEAN pull request goes out around publication, when this repository goes public. Security fixes are a separate, later pull request; tell the maintainers privately first.

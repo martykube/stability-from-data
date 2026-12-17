@@ -1,0 +1,24 @@
+noise 0%  LQN k120     found  91% [86%-96%]  type  85% [78%-92%]  all within 10%  67% [57%-77%]  growth within 10%  73% [65%-81%]  false/run 0.03
+noise 0%  LQN k480     found  93% [89%-97%]  type  90% [84%-94%]  all within 10%  62% [52%-72%]  growth within 10%  68% [59%-77%]  false/run 0.04
+noise 0%  So cut 0.0   found  92% [87%-97%]  type  80% [73%-88%]  all within 10%  20% [13%-27%]  growth within 10%  27% [19%-36%]  false/run 6.04
+noise 0%  So cut 0.3   found  80% [74%-88%]  type  70% [61%-79%]  all within 10%  19% [13%-26%]  growth within 10%  24% [17%-32%]  false/run 1.38
+noise 0%  So cut 0.6   found  73% [65%-82%]  type  64% [54%-74%]  all within 10%  19% [13%-26%]  growth within 10%  24% [17%-32%]  false/run 0.49
+noise 0%  pair cut 0.0 found  92% [87%-97%]  type  86% [80%-92%]  all within 10%  58% [48%-68%]  growth within 10%  55% [47%-63%]  false/run 6.04
+noise 0%  pair cut 0.3 found  80% [74%-88%]  type  75% [68%-82%]  all within 10%  49% [40%-59%]  growth within 10%  48% [40%-57%]  false/run 1.38
+noise 0%  pair cut 0.6 found  73% [65%-82%]  type  68% [60%-77%]  all within 10%  45% [35%-55%]  growth within 10%  46% [37%-55%]  false/run 0.49
+noise 1%  LQN k120     found  53% [43%-61%]  type  43% [33%-52%]  all within 10%  15% [8%-22%]  growth within 10%  18% [11%-27%]  false/run 0.01
+noise 1%  LQN k480     found  86% [80%-91%]  type  79% [72%-85%]  all within 10%  41% [30%-51%]  growth within 10%  48% [40%-57%]  false/run 0.10
+noise 1%  So cut 0.0   found  86% [80%-92%]  type  77% [68%-84%]  all within 10%  17% [11%-24%]  growth within 10%  26% [18%-35%]  false/run 6.16
+noise 1%  So cut 0.3   found  76% [68%-84%]  type  67% [59%-76%]  all within 10%  16% [10%-23%]  growth within 10%  24% [17%-32%]  false/run 1.47
+noise 1%  So cut 0.6   found  68% [59%-77%]  type  59% [50%-68%]  all within 10%  16% [10%-23%]  growth within 10%  23% [16%-31%]  false/run 0.69
+noise 1%  pair cut 0.0 found  86% [80%-92%]  type  77% [70%-84%]  all within 10%  35% [26%-45%]  growth within 10%  40% [32%-47%]  false/run 6.16
+noise 1%  pair cut 0.3 found  76% [68%-84%]  type  67% [58%-75%]  all within 10%  32% [23%-40%]  growth within 10%  35% [28%-43%]  false/run 1.47
+noise 1%  pair cut 0.6 found  68% [59%-77%]  type  59% [50%-67%]  all within 10%  29% [22%-38%]  growth within 10%  33% [25%-41%]  false/run 0.69
+noise 3%  LQN k120     found  33% [25%-41%]  type  29% [20%-37%]  all within 10%   2% [0%-5%]  growth within 10%   5% [2%-9%]  false/run 0.02
+noise 3%  LQN k480     found  69% [61%-76%]  type  64% [56%-72%]  all within 10%  16% [9%-24%]  growth within 10%  34% [25%-42%]  false/run 0.08
+noise 3%  So cut 0.0   found  81% [74%-87%]  type  73% [65%-80%]  all within 10%   5% [2%-9%]  growth within 10%  11% [6%-15%]  false/run 6.10
+noise 3%  So cut 0.3   found  73% [65%-81%]  type  66% [57%-74%]  all within 10%   5% [2%-9%]  growth within 10%  10% [6%-14%]  false/run 2.33
+noise 3%  So cut 0.6   found  65% [56%-73%]  type  59% [50%-68%]  all within 10%   4% [1%-8%]  growth within 10%   9% [5%-13%]  false/run 0.97
+noise 3%  pair cut 0.0 found  81% [74%-87%]  type  66% [56%-74%]  all within 10%  12% [7%-18%]  growth within 10%  27% [20%-34%]  false/run 6.10
+noise 3%  pair cut 0.3 found  73% [65%-81%]  type  62% [53%-70%]  all within 10%  11% [6%-17%]  growth within 10%  24% [18%-30%]  false/run 2.33
+noise 3%  pair cut 0.6 found  65% [56%-73%]  type  56% [47%-64%]  all within 10%  10% [5%-16%]  growth within 10%  22% [16%-27%]  false/run 0.97
