@@ -16,3 +16,5 @@ First test, 2026-12-16, `upo -m2 -v<bandwidth> -p1 -n300`: 2000 Henon points (tr
 | 0.2 | 0.6500, 2.07 | 0.6498, 2.07 | 0.5525, 1.28 |
 
 It reports the size of the unstable eigenvalue only, not its sign or the others.
+
+The maintained version, https://github.com/DynamicsAndNeuralSystems/tisean (commit 9d57fbc, University of Sydney), gave byte-identical `upo` output to our 3.0.1 build on all nine cases above (2026-12-16). `upo.f` differs only in its copyright line. Readers should use that one.

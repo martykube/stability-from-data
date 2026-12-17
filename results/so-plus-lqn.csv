@@ -1,0 +1,1537 @@
+system,noise,seed,M,kappa,eig,fair,found,good,growth,type,false,first_real
+ACTAttractor,0.0,3,60,0.0,So,3,3,0,0,3,0,1
+ACTAttractor,0.0,3,60,0.0,LQN k120 steps0,3,3,1,1,3,0,1
+ACTAttractor,0.0,3,60,0.0,LQN k120 steps2,3,3,2,3,3,0,1
+ACTAttractor,0.0,3,60,0.0,LQN k480 steps0,3,3,1,1,3,0,1
+ACTAttractor,0.0,3,60,0.0,LQN k480 steps2,3,3,2,1,3,0,1
+ACTAttractor,0.0,3,60,0.01,So,3,3,0,0,3,0,1
+ACTAttractor,0.0,3,60,0.01,LQN k120 steps0,3,3,2,1,3,0,1
+ACTAttractor,0.0,3,60,0.01,LQN k120 steps2,3,3,2,3,3,0,1
+ACTAttractor,0.0,3,60,0.01,LQN k480 steps0,3,3,1,1,3,0,1
+ACTAttractor,0.0,3,60,0.01,LQN k480 steps2,3,3,2,1,3,0,1
+ACTAttractor,0.0,3,60,0.03,So,3,3,0,0,3,0,1
+ACTAttractor,0.0,3,60,0.03,LQN k120 steps0,3,3,3,1,3,0,1
+ACTAttractor,0.0,3,60,0.03,LQN k120 steps2,3,3,2,3,3,0,1
+ACTAttractor,0.0,3,60,0.03,LQN k480 steps0,3,3,2,1,3,0,1
+ACTAttractor,0.0,3,60,0.03,LQN k480 steps2,3,3,2,1,3,0,1
+ACTAttractor,0.0,3,60,0.03,LQN alone k240,3,3,3,1,3,0,1
+ACTAttractor,0.0,3,60,0.03,LQN alone k480,3,3,2,1,3,0,1
+ACTAttractor,0.0,3,240,0.0,So,3,3,0,0,1,0,1
+ACTAttractor,0.0,3,240,0.0,LQN k120 steps0,3,3,1,1,3,0,1
+ACTAttractor,0.0,3,240,0.0,LQN k120 steps2,3,3,2,3,3,0,1
+ACTAttractor,0.0,3,240,0.0,LQN k480 steps0,3,3,0,1,3,0,1
+ACTAttractor,0.0,3,240,0.0,LQN k480 steps2,3,3,2,1,3,0,1
+ACTAttractor,0.0,3,240,0.01,So,3,3,0,0,3,0,1
+ACTAttractor,0.0,3,240,0.01,LQN k120 steps0,3,3,2,1,3,0,1
+ACTAttractor,0.0,3,240,0.01,LQN k120 steps2,3,3,2,3,3,0,1
+ACTAttractor,0.0,3,240,0.01,LQN k480 steps0,3,3,1,3,3,0,1
+ACTAttractor,0.0,3,240,0.01,LQN k480 steps2,3,3,2,1,3,0,1
+ACTAttractor,0.0,3,240,0.03,So,3,3,0,0,3,0,1
+ACTAttractor,0.0,3,240,0.03,LQN k120 steps0,3,3,3,2,3,0,1
+ACTAttractor,0.0,3,240,0.03,LQN k120 steps2,3,3,2,3,3,0,1
+ACTAttractor,0.0,3,240,0.03,LQN k480 steps0,3,3,2,2,3,0,1
+ACTAttractor,0.0,3,240,0.03,LQN k480 steps2,3,3,2,1,3,0,1
+ACTAttractor,0.0,4,60,0.0,So,3,3,0,0,3,0,1
+ACTAttractor,0.0,4,60,0.0,LQN k120 steps0,3,3,1,1,3,0,1
+ACTAttractor,0.0,4,60,0.0,LQN k120 steps2,3,3,1,2,2,0,1
+ACTAttractor,0.0,4,60,0.0,LQN k480 steps0,3,3,0,2,3,0,1
+ACTAttractor,0.0,4,60,0.0,LQN k480 steps2,3,3,2,1,3,0,1
+ACTAttractor,0.0,4,60,0.01,So,3,3,0,0,3,0,1
+ACTAttractor,0.0,4,60,0.01,LQN k120 steps0,3,3,2,1,3,0,1
+ACTAttractor,0.0,4,60,0.01,LQN k120 steps2,3,3,1,2,2,0,1
+ACTAttractor,0.0,4,60,0.01,LQN k480 steps0,3,3,1,2,3,0,1
+ACTAttractor,0.0,4,60,0.01,LQN k480 steps2,3,3,2,1,3,0,1
+ACTAttractor,0.0,4,60,0.03,So,3,2,0,0,2,1,1
+ACTAttractor,0.0,4,60,0.03,LQN k120 steps0,3,2,2,1,2,1,1
+ACTAttractor,0.0,4,60,0.03,LQN k120 steps2,3,2,1,1,1,1,1
+ACTAttractor,0.0,4,60,0.03,LQN k480 steps0,3,2,1,1,2,1,1
+ACTAttractor,0.0,4,60,0.03,LQN k480 steps2,3,2,1,1,2,1,1
+ACTAttractor,0.0,4,60,0.03,LQN alone k240,3,3,3,1,3,0,1
+ACTAttractor,0.0,4,60,0.03,LQN alone k480,3,3,2,1,3,0,1
+ACTAttractor,0.0,4,240,0.0,So,3,3,0,0,1,0,1
+ACTAttractor,0.0,4,240,0.0,LQN k120 steps0,3,3,1,1,3,0,1
+ACTAttractor,0.0,4,240,0.0,LQN k120 steps2,3,3,1,2,2,0,1
+ACTAttractor,0.0,4,240,0.0,LQN k480 steps0,3,3,0,1,3,0,1
+ACTAttractor,0.0,4,240,0.0,LQN k480 steps2,3,3,2,1,3,0,1
+ACTAttractor,0.0,4,240,0.01,So,3,3,0,0,3,0,1
+ACTAttractor,0.0,4,240,0.01,LQN k120 steps0,3,3,1,2,3,0,1
+ACTAttractor,0.0,4,240,0.01,LQN k120 steps2,3,3,1,2,2,0,1
+ACTAttractor,0.0,4,240,0.01,LQN k480 steps0,3,3,2,3,3,0,1
+ACTAttractor,0.0,4,240,0.01,LQN k480 steps2,3,3,2,1,3,0,1
+ACTAttractor,0.0,4,240,0.03,So,3,3,0,0,3,0,1
+ACTAttractor,0.0,4,240,0.03,LQN k120 steps0,3,3,1,1,3,0,1
+ACTAttractor,0.0,4,240,0.03,LQN k120 steps2,3,3,1,2,2,0,1
+ACTAttractor,0.0,4,240,0.03,LQN k480 steps0,3,3,2,3,3,0,1
+ACTAttractor,0.0,4,240,0.03,LQN k480 steps2,3,3,2,1,3,0,1
+ACTAttractor,0.01,3,60,0.0,So,3,3,0,0,3,0,1
+ACTAttractor,0.01,3,60,0.0,LQN k120 steps0,3,3,0,2,2,0,1
+ACTAttractor,0.01,3,60,0.0,LQN k120 steps2,3,3,0,2,2,0,1
+ACTAttractor,0.01,3,60,0.0,LQN k480 steps0,3,3,2,1,3,0,1
+ACTAttractor,0.01,3,60,0.0,LQN k480 steps2,3,3,1,2,3,0,1
+ACTAttractor,0.01,3,60,0.01,So,3,3,0,0,3,0,1
+ACTAttractor,0.01,3,60,0.01,LQN k120 steps0,3,3,0,2,2,0,1
+ACTAttractor,0.01,3,60,0.01,LQN k120 steps2,3,3,0,2,2,0,1
+ACTAttractor,0.01,3,60,0.01,LQN k480 steps0,3,3,2,1,3,0,1
+ACTAttractor,0.01,3,60,0.01,LQN k480 steps2,3,3,1,2,3,0,1
+ACTAttractor,0.01,3,60,0.03,So,3,3,0,0,3,0,1
+ACTAttractor,0.01,3,60,0.03,LQN k120 steps0,3,3,0,1,1,0,1
+ACTAttractor,0.01,3,60,0.03,LQN k120 steps2,3,3,0,2,3,0,1
+ACTAttractor,0.01,3,60,0.03,LQN k480 steps0,3,3,2,1,3,0,1
+ACTAttractor,0.01,3,60,0.03,LQN k480 steps2,3,3,1,2,3,0,1
+ACTAttractor,0.01,3,60,0.03,LQN alone k240,3,1,0,0,1,0,1
+ACTAttractor,0.01,3,60,0.03,LQN alone k480,3,0,0,0,0,0,0
+ACTAttractor,0.01,3,240,0.0,So,3,1,0,0,1,2,0
+ACTAttractor,0.01,3,240,0.0,LQN k120 steps0,3,1,0,0,0,2,0
+ACTAttractor,0.01,3,240,0.0,LQN k120 steps2,3,2,0,0,0,1,0
+ACTAttractor,0.01,3,240,0.0,LQN k480 steps0,3,1,0,0,1,2,0
+ACTAttractor,0.01,3,240,0.0,LQN k480 steps2,3,1,0,1,1,2,0
+ACTAttractor,0.01,3,240,0.01,So,3,1,0,0,1,2,0
+ACTAttractor,0.01,3,240,0.01,LQN k120 steps0,3,1,0,0,0,2,0
+ACTAttractor,0.01,3,240,0.01,LQN k120 steps2,3,2,0,0,0,1,0
+ACTAttractor,0.01,3,240,0.01,LQN k480 steps0,3,1,1,1,1,2,0
+ACTAttractor,0.01,3,240,0.01,LQN k480 steps2,3,1,1,1,1,2,0
+ACTAttractor,0.01,3,240,0.03,So,3,1,0,0,1,2,0
+ACTAttractor,0.01,3,240,0.03,LQN k120 steps0,3,1,0,0,0,2,0
+ACTAttractor,0.01,3,240,0.03,LQN k120 steps2,3,1,0,1,0,2,0
+ACTAttractor,0.01,3,240,0.03,LQN k480 steps0,3,1,1,1,1,2,0
+ACTAttractor,0.01,3,240,0.03,LQN k480 steps2,3,1,1,1,1,2,0
+ACTAttractor,0.01,4,60,0.0,So,3,3,0,1,3,0,1
+ACTAttractor,0.01,4,60,0.0,LQN k120 steps0,3,3,0,0,2,0,1
+ACTAttractor,0.01,4,60,0.0,LQN k120 steps2,3,3,0,0,1,0,1
+ACTAttractor,0.01,4,60,0.0,LQN k480 steps0,3,3,1,2,3,0,1
+ACTAttractor,0.01,4,60,0.0,LQN k480 steps2,3,3,1,1,3,0,1
+ACTAttractor,0.01,4,60,0.01,So,3,3,0,1,3,0,1
+ACTAttractor,0.01,4,60,0.01,LQN k120 steps0,3,3,0,0,2,0,1
+ACTAttractor,0.01,4,60,0.01,LQN k120 steps2,3,3,0,0,2,0,1
+ACTAttractor,0.01,4,60,0.01,LQN k480 steps0,3,3,1,2,3,0,1
+ACTAttractor,0.01,4,60,0.01,LQN k480 steps2,3,3,1,1,3,0,1
+ACTAttractor,0.01,4,60,0.03,So,3,3,0,0,3,0,1
+ACTAttractor,0.01,4,60,0.03,LQN k120 steps0,3,3,1,0,2,0,1
+ACTAttractor,0.01,4,60,0.03,LQN k120 steps2,3,3,0,0,2,0,1
+ACTAttractor,0.01,4,60,0.03,LQN k480 steps0,3,3,2,1,3,0,1
+ACTAttractor,0.01,4,60,0.03,LQN k480 steps2,3,3,1,1,3,0,1
+ACTAttractor,0.01,4,60,0.03,LQN alone k240,3,1,0,1,1,0,1
+ACTAttractor,0.01,4,60,0.03,LQN alone k480,3,3,1,1,3,0,1
+ACTAttractor,0.01,4,240,0.0,So,3,2,0,0,2,1,0
+ACTAttractor,0.01,4,240,0.0,LQN k120 steps0,3,2,0,0,1,1,0
+ACTAttractor,0.01,4,240,0.0,LQN k120 steps2,3,3,0,0,1,0,1
+ACTAttractor,0.01,4,240,0.0,LQN k480 steps0,3,2,1,1,2,1,0
+ACTAttractor,0.01,4,240,0.0,LQN k480 steps2,3,2,1,1,2,1,0
+ACTAttractor,0.01,4,240,0.01,So,3,1,0,0,1,2,0
+ACTAttractor,0.01,4,240,0.01,LQN k120 steps0,3,1,0,0,0,2,0
+ACTAttractor,0.01,4,240,0.01,LQN k120 steps2,3,3,1,0,3,0,1
+ACTAttractor,0.01,4,240,0.01,LQN k480 steps0,3,1,1,1,1,2,0
+ACTAttractor,0.01,4,240,0.01,LQN k480 steps2,3,1,1,1,1,2,0
+ACTAttractor,0.01,4,240,0.03,So,3,1,0,0,1,2,0
+ACTAttractor,0.01,4,240,0.03,LQN k120 steps0,3,1,0,0,0,2,0
+ACTAttractor,0.01,4,240,0.03,LQN k120 steps2,3,3,0,1,1,0,1
+ACTAttractor,0.01,4,240,0.03,LQN k480 steps0,3,1,1,1,1,2,0
+ACTAttractor,0.01,4,240,0.03,LQN k480 steps2,3,1,1,1,1,2,0
+ACTAttractor,0.03,3,60,0.0,So,3,3,0,1,3,0,1
+ACTAttractor,0.03,3,60,0.0,LQN k120 steps0,3,3,0,0,1,0,1
+ACTAttractor,0.03,3,60,0.0,LQN k120 steps2,3,3,0,0,1,0,1
+ACTAttractor,0.03,3,60,0.0,LQN k480 steps0,3,3,0,1,3,0,1
+ACTAttractor,0.03,3,60,0.0,LQN k480 steps2,3,3,0,1,3,0,1
+ACTAttractor,0.03,3,60,0.01,So,3,3,0,1,3,0,1
+ACTAttractor,0.03,3,60,0.01,LQN k120 steps0,3,3,0,1,2,0,1
+ACTAttractor,0.03,3,60,0.01,LQN k120 steps2,3,3,0,1,1,0,1
+ACTAttractor,0.03,3,60,0.01,LQN k480 steps0,3,3,0,1,3,0,1
+ACTAttractor,0.03,3,60,0.01,LQN k480 steps2,3,3,0,1,3,0,1
+ACTAttractor,0.03,3,60,0.03,So,3,3,0,1,3,0,1
+ACTAttractor,0.03,3,60,0.03,LQN k120 steps0,3,3,0,0,2,0,1
+ACTAttractor,0.03,3,60,0.03,LQN k120 steps2,3,3,0,0,2,0,1
+ACTAttractor,0.03,3,60,0.03,LQN k480 steps0,3,3,0,1,3,0,1
+ACTAttractor,0.03,3,60,0.03,LQN k480 steps2,3,3,0,1,3,0,1
+ACTAttractor,0.03,3,60,0.03,LQN alone k240,3,1,0,0,0,0,1
+ACTAttractor,0.03,3,60,0.03,LQN alone k480,3,1,0,0,1,0,1
+ACTAttractor,0.03,3,240,0.0,So,3,1,0,0,1,2,0
+ACTAttractor,0.03,3,240,0.0,LQN k120 steps0,3,1,0,0,1,2,0
+ACTAttractor,0.03,3,240,0.0,LQN k120 steps2,3,1,0,0,0,2,0
+ACTAttractor,0.03,3,240,0.0,LQN k480 steps0,3,1,0,0,1,2,0
+ACTAttractor,0.03,3,240,0.0,LQN k480 steps2,3,1,0,0,1,2,0
+ACTAttractor,0.03,3,240,0.01,So,3,0,0,0,0,3,0
+ACTAttractor,0.03,3,240,0.01,LQN k120 steps0,3,0,0,0,0,3,0
+ACTAttractor,0.03,3,240,0.01,LQN k120 steps2,3,0,0,0,0,3,0
+ACTAttractor,0.03,3,240,0.01,LQN k480 steps0,3,0,0,0,0,3,0
+ACTAttractor,0.03,3,240,0.01,LQN k480 steps2,3,0,0,0,0,3,0
+ACTAttractor,0.03,3,240,0.03,So,3,1,0,0,1,2,0
+ACTAttractor,0.03,3,240,0.03,LQN k120 steps0,3,1,0,0,1,2,0
+ACTAttractor,0.03,3,240,0.03,LQN k120 steps2,3,1,0,0,1,2,0
+ACTAttractor,0.03,3,240,0.03,LQN k480 steps0,3,1,0,1,1,2,0
+ACTAttractor,0.03,3,240,0.03,LQN k480 steps2,3,1,0,1,1,2,0
+ACTAttractor,0.03,4,60,0.0,So,3,3,0,1,3,0,1
+ACTAttractor,0.03,4,60,0.0,LQN k120 steps0,3,3,0,0,1,0,1
+ACTAttractor,0.03,4,60,0.0,LQN k120 steps2,3,3,0,0,1,0,1
+ACTAttractor,0.03,4,60,0.0,LQN k480 steps0,3,3,0,1,3,0,1
+ACTAttractor,0.03,4,60,0.0,LQN k480 steps2,3,3,0,1,3,0,1
+ACTAttractor,0.03,4,60,0.01,So,3,3,0,1,3,0,1
+ACTAttractor,0.03,4,60,0.01,LQN k120 steps0,3,3,0,0,3,0,1
+ACTAttractor,0.03,4,60,0.01,LQN k120 steps2,3,3,0,0,1,0,1
+ACTAttractor,0.03,4,60,0.01,LQN k480 steps0,3,3,0,1,3,0,1
+ACTAttractor,0.03,4,60,0.01,LQN k480 steps2,3,3,0,1,3,0,1
+ACTAttractor,0.03,4,60,0.03,So,3,3,0,1,3,0,1
+ACTAttractor,0.03,4,60,0.03,LQN k120 steps0,3,3,0,0,1,0,1
+ACTAttractor,0.03,4,60,0.03,LQN k120 steps2,3,3,0,0,1,0,1
+ACTAttractor,0.03,4,60,0.03,LQN k480 steps0,3,3,0,1,3,0,1
+ACTAttractor,0.03,4,60,0.03,LQN k480 steps2,3,3,0,1,3,0,1
+ACTAttractor,0.03,4,60,0.03,LQN alone k240,3,1,0,0,0,0,1
+ACTAttractor,0.03,4,60,0.03,LQN alone k480,3,1,0,0,1,0,1
+ACTAttractor,0.03,4,240,0.0,So,3,2,0,1,2,1,0
+ACTAttractor,0.03,4,240,0.0,LQN k120 steps0,3,2,0,0,2,1,0
+ACTAttractor,0.03,4,240,0.0,LQN k120 steps2,3,2,0,0,1,1,0
+ACTAttractor,0.03,4,240,0.0,LQN k480 steps0,3,2,0,0,2,1,0
+ACTAttractor,0.03,4,240,0.0,LQN k480 steps2,3,2,0,0,2,0,1
+ACTAttractor,0.03,4,240,0.01,So,3,1,0,0,1,2,0
+ACTAttractor,0.03,4,240,0.01,LQN k120 steps0,3,1,0,0,0,2,0
+ACTAttractor,0.03,4,240,0.01,LQN k120 steps2,3,1,0,0,1,2,0
+ACTAttractor,0.03,4,240,0.01,LQN k480 steps0,3,1,0,0,1,2,0
+ACTAttractor,0.03,4,240,0.01,LQN k480 steps2,3,2,0,1,2,1,1
+ACTAttractor,0.03,4,240,0.03,So,3,2,0,0,2,1,0
+ACTAttractor,0.03,4,240,0.03,LQN k120 steps0,3,2,0,1,0,1,0
+ACTAttractor,0.03,4,240,0.03,LQN k120 steps2,3,2,0,1,1,1,0
+ACTAttractor,0.03,4,240,0.03,LQN k480 steps0,3,2,0,1,2,1,0
+ACTAttractor,0.03,4,240,0.03,LQN k480 steps2,3,3,0,2,3,0,1
+Arneodo,0.0,3,60,0.0,So,3,3,2,1,3,0,1
+Arneodo,0.0,3,60,0.0,LQN k120 steps0,3,3,3,2,3,0,1
+Arneodo,0.0,3,60,0.0,LQN k120 steps2,3,3,3,3,3,0,1
+Arneodo,0.0,3,60,0.0,LQN k480 steps0,3,3,0,1,3,0,1
+Arneodo,0.0,3,60,0.0,LQN k480 steps2,3,3,0,1,3,0,1
+Arneodo,0.0,3,60,0.01,So,3,3,1,2,3,0,1
+Arneodo,0.0,3,60,0.01,LQN k120 steps0,3,3,3,3,3,0,1
+Arneodo,0.0,3,60,0.01,LQN k120 steps2,3,3,3,3,3,0,1
+Arneodo,0.0,3,60,0.01,LQN k480 steps0,3,3,0,0,3,0,1
+Arneodo,0.0,3,60,0.01,LQN k480 steps2,3,3,0,1,3,0,1
+Arneodo,0.0,3,60,0.03,So,3,3,0,0,3,0,1
+Arneodo,0.0,3,60,0.03,LQN k120 steps0,3,3,3,3,3,0,1
+Arneodo,0.0,3,60,0.03,LQN k120 steps2,3,3,3,3,3,0,1
+Arneodo,0.0,3,60,0.03,LQN k480 steps0,3,3,0,0,3,0,1
+Arneodo,0.0,3,60,0.03,LQN k480 steps2,3,3,0,1,3,0,1
+Arneodo,0.0,3,60,0.03,LQN alone k240,3,3,2,2,3,0,1
+Arneodo,0.0,3,60,0.03,LQN alone k480,3,2,0,1,2,0,1
+Arneodo,0.0,3,240,0.0,So,3,2,0,0,2,0,1
+Arneodo,0.0,3,240,0.0,LQN k120 steps0,3,2,1,1,2,0,1
+Arneodo,0.0,3,240,0.0,LQN k120 steps2,3,2,2,2,2,0,1
+Arneodo,0.0,3,240,0.0,LQN k480 steps0,3,2,0,1,2,0,1
+Arneodo,0.0,3,240,0.0,LQN k480 steps2,3,2,0,0,2,0,1
+Arneodo,0.0,3,240,0.01,So,3,2,0,0,2,0,1
+Arneodo,0.0,3,240,0.01,LQN k120 steps0,3,2,1,1,2,0,1
+Arneodo,0.0,3,240,0.01,LQN k120 steps2,3,2,2,2,2,0,1
+Arneodo,0.0,3,240,0.01,LQN k480 steps0,3,2,0,1,2,0,1
+Arneodo,0.0,3,240,0.01,LQN k480 steps2,3,2,0,0,2,0,1
+Arneodo,0.0,3,240,0.03,So,3,1,0,0,1,1,1
+Arneodo,0.0,3,240,0.03,LQN k120 steps0,3,1,1,1,1,1,1
+Arneodo,0.0,3,240,0.03,LQN k120 steps2,3,2,2,2,2,0,1
+Arneodo,0.0,3,240,0.03,LQN k480 steps0,3,1,0,0,1,1,1
+Arneodo,0.0,3,240,0.03,LQN k480 steps2,3,2,0,0,2,0,1
+Arneodo,0.0,4,60,0.0,So,3,3,2,0,3,0,1
+Arneodo,0.0,4,60,0.0,LQN k120 steps0,3,3,3,2,3,0,1
+Arneodo,0.0,4,60,0.0,LQN k120 steps2,3,3,3,3,3,0,1
+Arneodo,0.0,4,60,0.0,LQN k480 steps0,3,3,0,1,3,0,1
+Arneodo,0.0,4,60,0.0,LQN k480 steps2,3,3,0,1,3,0,1
+Arneodo,0.0,4,60,0.01,So,3,3,2,1,3,0,1
+Arneodo,0.0,4,60,0.01,LQN k120 steps0,3,3,3,3,3,0,1
+Arneodo,0.0,4,60,0.01,LQN k120 steps2,3,3,3,3,3,0,1
+Arneodo,0.0,4,60,0.01,LQN k480 steps0,3,3,0,0,3,0,1
+Arneodo,0.0,4,60,0.01,LQN k480 steps2,3,3,0,1,3,0,1
+Arneodo,0.0,4,60,0.03,So,3,3,1,1,3,0,1
+Arneodo,0.0,4,60,0.03,LQN k120 steps0,3,3,3,3,3,0,1
+Arneodo,0.0,4,60,0.03,LQN k120 steps2,3,3,3,3,3,0,1
+Arneodo,0.0,4,60,0.03,LQN k480 steps0,3,3,0,1,3,0,1
+Arneodo,0.0,4,60,0.03,LQN k480 steps2,3,3,0,1,3,0,1
+Arneodo,0.0,4,60,0.03,LQN alone k240,3,2,1,2,2,0,1
+Arneodo,0.0,4,60,0.03,LQN alone k480,3,2,0,1,2,0,1
+Arneodo,0.0,4,240,0.0,So,3,2,0,0,2,1,1
+Arneodo,0.0,4,240,0.0,LQN k120 steps0,3,2,0,0,2,1,1
+Arneodo,0.0,4,240,0.0,LQN k120 steps2,3,2,1,1,2,1,1
+Arneodo,0.0,4,240,0.0,LQN k480 steps0,3,2,1,0,2,1,1
+Arneodo,0.0,4,240,0.0,LQN k480 steps2,3,2,0,1,2,1,1
+Arneodo,0.0,4,240,0.01,So,3,1,0,0,1,2,0
+Arneodo,0.0,4,240,0.01,LQN k120 steps0,3,1,0,0,1,2,0
+Arneodo,0.0,4,240,0.01,LQN k120 steps2,3,2,2,1,2,1,1
+Arneodo,0.0,4,240,0.01,LQN k480 steps0,3,1,0,0,1,2,0
+Arneodo,0.0,4,240,0.01,LQN k480 steps2,3,2,0,1,2,1,1
+Arneodo,0.0,4,240,0.03,So,3,1,0,0,1,2,0
+Arneodo,0.0,4,240,0.03,LQN k120 steps0,3,1,0,0,1,2,0
+Arneodo,0.0,4,240,0.03,LQN k120 steps2,3,2,2,1,2,1,1
+Arneodo,0.0,4,240,0.03,LQN k480 steps0,3,1,0,0,1,2,0
+Arneodo,0.0,4,240,0.03,LQN k480 steps2,3,2,0,1,2,1,1
+Arneodo,0.01,3,60,0.0,So,3,3,1,2,3,0,1
+Arneodo,0.01,3,60,0.0,LQN k120 steps0,3,3,1,2,3,0,1
+Arneodo,0.01,3,60,0.0,LQN k120 steps2,3,3,1,3,3,0,1
+Arneodo,0.01,3,60,0.0,LQN k480 steps0,3,3,0,0,3,0,1
+Arneodo,0.01,3,60,0.0,LQN k480 steps2,3,3,0,0,3,0,1
+Arneodo,0.01,3,60,0.01,So,3,3,2,2,3,0,1
+Arneodo,0.01,3,60,0.01,LQN k120 steps0,3,3,1,3,3,0,1
+Arneodo,0.01,3,60,0.01,LQN k120 steps2,3,3,1,2,3,0,1
+Arneodo,0.01,3,60,0.01,LQN k480 steps0,3,3,0,0,3,0,1
+Arneodo,0.01,3,60,0.01,LQN k480 steps2,3,3,0,0,3,0,1
+Arneodo,0.01,3,60,0.03,So,3,3,2,0,3,0,1
+Arneodo,0.01,3,60,0.03,LQN k120 steps0,3,3,1,3,3,0,1
+Arneodo,0.01,3,60,0.03,LQN k120 steps2,3,3,2,2,3,0,1
+Arneodo,0.01,3,60,0.03,LQN k480 steps0,3,3,0,0,3,0,1
+Arneodo,0.01,3,60,0.03,LQN k480 steps2,3,3,0,0,3,0,1
+Arneodo,0.01,3,60,0.03,LQN alone k240,3,2,2,0,2,0,1
+Arneodo,0.01,3,60,0.03,LQN alone k480,3,0,0,0,0,0,0
+Arneodo,0.01,3,240,0.0,So,3,1,0,0,1,1,1
+Arneodo,0.01,3,240,0.0,LQN k120 steps0,3,1,1,1,1,1,1
+Arneodo,0.01,3,240,0.0,LQN k120 steps2,3,1,1,1,1,1,1
+Arneodo,0.01,3,240,0.0,LQN k480 steps0,3,1,0,0,1,1,1
+Arneodo,0.01,3,240,0.0,LQN k480 steps2,3,1,0,0,1,1,1
+Arneodo,0.01,3,240,0.01,So,3,1,0,0,1,2,1
+Arneodo,0.01,3,240,0.01,LQN k120 steps0,3,1,1,1,1,2,1
+Arneodo,0.01,3,240,0.01,LQN k120 steps2,3,1,1,1,1,2,1
+Arneodo,0.01,3,240,0.01,LQN k480 steps0,3,1,0,0,1,2,1
+Arneodo,0.01,3,240,0.01,LQN k480 steps2,3,1,0,0,1,2,1
+Arneodo,0.01,3,240,0.03,So,3,1,0,0,1,2,1
+Arneodo,0.01,3,240,0.03,LQN k120 steps0,3,1,1,1,1,2,1
+Arneodo,0.01,3,240,0.03,LQN k120 steps2,3,1,1,1,1,2,1
+Arneodo,0.01,3,240,0.03,LQN k480 steps0,3,1,0,0,1,2,1
+Arneodo,0.01,3,240,0.03,LQN k480 steps2,3,1,0,0,1,2,1
+Arneodo,0.01,4,60,0.0,So,3,3,2,1,3,0,1
+Arneodo,0.01,4,60,0.0,LQN k120 steps0,3,3,2,2,3,0,1
+Arneodo,0.01,4,60,0.0,LQN k120 steps2,3,3,1,1,3,0,1
+Arneodo,0.01,4,60,0.0,LQN k480 steps0,3,3,0,1,3,0,1
+Arneodo,0.01,4,60,0.0,LQN k480 steps2,3,3,0,1,3,0,1
+Arneodo,0.01,4,60,0.01,So,3,3,2,1,3,0,1
+Arneodo,0.01,4,60,0.01,LQN k120 steps0,3,3,2,2,3,0,1
+Arneodo,0.01,4,60,0.01,LQN k120 steps2,3,3,1,0,3,0,1
+Arneodo,0.01,4,60,0.01,LQN k480 steps0,3,3,0,1,3,0,1
+Arneodo,0.01,4,60,0.01,LQN k480 steps2,3,3,0,1,3,0,1
+Arneodo,0.01,4,60,0.03,So,3,3,1,1,3,0,1
+Arneodo,0.01,4,60,0.03,LQN k120 steps0,3,3,2,2,3,0,1
+Arneodo,0.01,4,60,0.03,LQN k120 steps2,3,3,1,2,3,0,1
+Arneodo,0.01,4,60,0.03,LQN k480 steps0,3,3,0,1,3,0,1
+Arneodo,0.01,4,60,0.03,LQN k480 steps2,3,3,0,1,3,0,1
+Arneodo,0.01,4,60,0.03,LQN alone k240,3,2,1,0,2,0,1
+Arneodo,0.01,4,60,0.03,LQN alone k480,3,2,0,1,2,0,1
+Arneodo,0.01,4,240,0.0,So,3,2,0,0,2,1,1
+Arneodo,0.01,4,240,0.0,LQN k120 steps0,3,2,0,0,2,1,1
+Arneodo,0.01,4,240,0.0,LQN k120 steps2,3,2,0,0,2,1,1
+Arneodo,0.01,4,240,0.0,LQN k480 steps0,3,2,1,1,2,1,1
+Arneodo,0.01,4,240,0.0,LQN k480 steps2,3,2,0,0,2,1,1
+Arneodo,0.01,4,240,0.01,So,3,2,0,0,2,1,1
+Arneodo,0.01,4,240,0.01,LQN k120 steps0,3,2,0,0,2,1,1
+Arneodo,0.01,4,240,0.01,LQN k120 steps2,3,2,0,1,2,1,1
+Arneodo,0.01,4,240,0.01,LQN k480 steps0,3,2,1,0,2,1,1
+Arneodo,0.01,4,240,0.01,LQN k480 steps2,3,2,0,0,2,1,1
+Arneodo,0.01,4,240,0.03,So,3,1,0,0,1,2,0
+Arneodo,0.01,4,240,0.03,LQN k120 steps0,3,1,1,1,1,2,0
+Arneodo,0.01,4,240,0.03,LQN k120 steps2,3,2,1,1,2,1,1
+Arneodo,0.01,4,240,0.03,LQN k480 steps0,3,1,0,0,1,2,0
+Arneodo,0.01,4,240,0.03,LQN k480 steps2,3,2,0,0,2,1,1
+Arneodo,0.03,3,60,0.0,So,3,3,0,2,3,0,1
+Arneodo,0.03,3,60,0.0,LQN k120 steps0,3,3,1,3,3,0,1
+Arneodo,0.03,3,60,0.0,LQN k120 steps2,3,3,0,2,3,0,1
+Arneodo,0.03,3,60,0.0,LQN k480 steps0,3,3,0,0,3,0,1
+Arneodo,0.03,3,60,0.0,LQN k480 steps2,3,3,0,2,3,0,1
+Arneodo,0.03,3,60,0.01,So,3,3,0,2,3,0,1
+Arneodo,0.03,3,60,0.01,LQN k120 steps0,3,3,0,3,3,0,1
+Arneodo,0.03,3,60,0.01,LQN k120 steps2,3,3,0,0,3,0,1
+Arneodo,0.03,3,60,0.01,LQN k480 steps0,3,3,0,0,3,0,1
+Arneodo,0.03,3,60,0.01,LQN k480 steps2,3,3,0,1,3,0,1
+Arneodo,0.03,3,60,0.03,So,3,3,0,2,3,0,1
+Arneodo,0.03,3,60,0.03,LQN k120 steps0,3,3,0,2,3,0,1
+Arneodo,0.03,3,60,0.03,LQN k120 steps2,3,3,0,1,3,0,1
+Arneodo,0.03,3,60,0.03,LQN k480 steps0,3,3,0,0,3,0,1
+Arneodo,0.03,3,60,0.03,LQN k480 steps2,3,3,0,2,3,0,1
+Arneodo,0.03,3,60,0.03,LQN alone k240,3,0,0,0,0,0,0
+Arneodo,0.03,3,60,0.03,LQN alone k480,3,0,0,0,0,0,0
+Arneodo,0.03,3,240,0.0,So,3,1,0,0,1,1,1
+Arneodo,0.03,3,240,0.0,LQN k120 steps0,3,1,0,1,1,1,1
+Arneodo,0.03,3,240,0.0,LQN k120 steps2,3,1,0,0,1,1,1
+Arneodo,0.03,3,240,0.0,LQN k480 steps0,3,1,0,0,1,1,1
+Arneodo,0.03,3,240,0.0,LQN k480 steps2,3,1,0,0,1,1,1
+Arneodo,0.03,3,240,0.01,So,3,1,0,0,1,2,1
+Arneodo,0.03,3,240,0.01,LQN k120 steps0,3,1,0,1,1,2,1
+Arneodo,0.03,3,240,0.01,LQN k120 steps2,3,1,0,1,1,2,1
+Arneodo,0.03,3,240,0.01,LQN k480 steps0,3,1,0,0,1,2,1
+Arneodo,0.03,3,240,0.01,LQN k480 steps2,3,1,0,0,1,2,1
+Arneodo,0.03,3,240,0.03,So,3,1,0,0,1,2,1
+Arneodo,0.03,3,240,0.03,LQN k120 steps0,3,1,0,1,1,2,1
+Arneodo,0.03,3,240,0.03,LQN k120 steps2,3,1,0,0,1,1,1
+Arneodo,0.03,3,240,0.03,LQN k480 steps0,3,1,0,0,1,2,1
+Arneodo,0.03,3,240,0.03,LQN k480 steps2,3,1,0,0,1,2,1
+Arneodo,0.03,4,60,0.0,So,3,3,1,1,3,0,1
+Arneodo,0.03,4,60,0.0,LQN k120 steps0,3,3,0,0,2,0,1
+Arneodo,0.03,4,60,0.0,LQN k120 steps2,3,3,0,0,2,0,1
+Arneodo,0.03,4,60,0.0,LQN k480 steps0,3,3,0,0,3,0,1
+Arneodo,0.03,4,60,0.0,LQN k480 steps2,3,3,0,0,3,0,1
+Arneodo,0.03,4,60,0.01,So,3,3,1,1,3,0,1
+Arneodo,0.03,4,60,0.01,LQN k120 steps0,3,3,0,0,3,0,1
+Arneodo,0.03,4,60,0.01,LQN k120 steps2,3,3,1,1,3,0,1
+Arneodo,0.03,4,60,0.01,LQN k480 steps0,3,3,0,1,3,0,1
+Arneodo,0.03,4,60,0.01,LQN k480 steps2,3,3,0,0,3,0,1
+Arneodo,0.03,4,60,0.03,So,3,3,2,1,3,0,1
+Arneodo,0.03,4,60,0.03,LQN k120 steps0,3,3,0,0,3,0,1
+Arneodo,0.03,4,60,0.03,LQN k120 steps2,3,3,1,1,3,0,1
+Arneodo,0.03,4,60,0.03,LQN k480 steps0,3,3,0,1,3,0,1
+Arneodo,0.03,4,60,0.03,LQN k480 steps2,3,3,0,0,3,0,1
+Arneodo,0.03,4,60,0.03,LQN alone k240,3,0,0,0,0,0,0
+Arneodo,0.03,4,60,0.03,LQN alone k480,3,0,0,0,0,0,0
+Arneodo,0.03,4,240,0.0,So,3,1,0,0,1,2,0
+Arneodo,0.03,4,240,0.0,LQN k120 steps0,3,1,0,0,1,2,0
+Arneodo,0.03,4,240,0.0,LQN k120 steps2,3,1,0,0,1,2,0
+Arneodo,0.03,4,240,0.0,LQN k480 steps0,3,1,0,0,1,2,0
+Arneodo,0.03,4,240,0.0,LQN k480 steps2,3,1,0,1,1,2,0
+Arneodo,0.03,4,240,0.01,So,3,1,0,0,1,2,0
+Arneodo,0.03,4,240,0.01,LQN k120 steps0,3,1,1,1,1,2,0
+Arneodo,0.03,4,240,0.01,LQN k120 steps2,3,1,1,1,1,2,0
+Arneodo,0.03,4,240,0.01,LQN k480 steps0,3,1,0,0,1,2,0
+Arneodo,0.03,4,240,0.01,LQN k480 steps2,3,1,0,0,1,2,0
+Arneodo,0.03,4,240,0.03,So,3,1,0,0,1,2,0
+Arneodo,0.03,4,240,0.03,LQN k120 steps0,3,1,1,1,1,2,0
+Arneodo,0.03,4,240,0.03,LQN k120 steps2,3,1,1,1,1,2,0
+Arneodo,0.03,4,240,0.03,LQN k480 steps0,3,1,0,0,1,2,0
+Arneodo,0.03,4,240,0.03,LQN k480 steps2,3,1,0,0,1,2,0
+Blasius,0.0,3,60,0.0,So,1,1,0,0,0,2,1
+Blasius,0.0,3,60,0.0,LQN k120 steps0,1,1,1,1,1,2,1
+Blasius,0.0,3,60,0.0,LQN k120 steps2,1,1,1,1,1,2,1
+Blasius,0.0,3,60,0.0,LQN k480 steps0,1,1,1,1,1,2,1
+Blasius,0.0,3,60,0.0,LQN k480 steps2,1,1,1,1,1,2,1
+Blasius,0.0,3,60,0.01,So,1,1,0,0,0,2,1
+Blasius,0.0,3,60,0.01,LQN k120 steps0,1,1,1,1,1,2,1
+Blasius,0.0,3,60,0.01,LQN k120 steps2,1,1,1,1,1,2,1
+Blasius,0.0,3,60,0.01,LQN k480 steps0,1,1,1,1,1,2,1
+Blasius,0.0,3,60,0.01,LQN k480 steps2,1,1,1,1,1,2,1
+Blasius,0.0,3,60,0.03,So,1,1,0,0,0,2,1
+Blasius,0.0,3,60,0.03,LQN k120 steps0,1,1,1,1,1,2,1
+Blasius,0.0,3,60,0.03,LQN k120 steps2,1,1,1,1,1,2,1
+Blasius,0.0,3,60,0.03,LQN k480 steps0,1,1,1,1,1,2,1
+Blasius,0.0,3,60,0.03,LQN k480 steps2,1,1,1,1,1,2,1
+Blasius,0.0,3,60,0.03,LQN alone k240,1,0,0,0,0,0,0
+Blasius,0.0,3,60,0.03,LQN alone k480,1,1,1,1,1,0,1
+Blasius,0.0,3,240,0.0,So,1,1,0,0,0,1,1
+Blasius,0.0,3,240,0.0,LQN k120 steps0,1,1,1,1,1,1,1
+Blasius,0.0,3,240,0.0,LQN k120 steps2,1,1,1,1,1,1,1
+Blasius,0.0,3,240,0.0,LQN k480 steps0,1,1,1,1,1,1,1
+Blasius,0.0,3,240,0.0,LQN k480 steps2,1,1,1,1,1,1,1
+Blasius,0.0,3,240,0.01,So,1,1,0,0,0,1,1
+Blasius,0.0,3,240,0.01,LQN k120 steps0,1,1,1,1,1,1,1
+Blasius,0.0,3,240,0.01,LQN k120 steps2,1,1,1,1,1,1,1
+Blasius,0.0,3,240,0.01,LQN k480 steps0,1,1,1,0,1,1,1
+Blasius,0.0,3,240,0.01,LQN k480 steps2,1,1,1,1,1,1,1
+Blasius,0.0,3,240,0.03,So,1,1,0,0,1,2,0
+Blasius,0.0,3,240,0.03,LQN k120 steps0,1,1,1,1,1,2,0
+Blasius,0.0,3,240,0.03,LQN k120 steps2,1,1,1,1,1,2,0
+Blasius,0.0,3,240,0.03,LQN k480 steps0,1,1,1,1,1,2,0
+Blasius,0.0,3,240,0.03,LQN k480 steps2,1,1,1,1,1,2,0
+Blasius,0.0,4,60,0.0,So,1,1,0,0,0,2,1
+Blasius,0.0,4,60,0.0,LQN k120 steps0,1,1,1,1,1,2,1
+Blasius,0.0,4,60,0.0,LQN k120 steps2,1,1,1,1,1,2,1
+Blasius,0.0,4,60,0.0,LQN k480 steps0,1,1,1,1,1,2,1
+Blasius,0.0,4,60,0.0,LQN k480 steps2,1,1,1,1,1,2,1
+Blasius,0.0,4,60,0.01,So,1,1,0,0,0,2,1
+Blasius,0.0,4,60,0.01,LQN k120 steps0,1,1,1,1,1,2,1
+Blasius,0.0,4,60,0.01,LQN k120 steps2,1,1,1,1,1,2,1
+Blasius,0.0,4,60,0.01,LQN k480 steps0,1,1,1,1,1,2,1
+Blasius,0.0,4,60,0.01,LQN k480 steps2,1,1,1,1,1,2,1
+Blasius,0.0,4,60,0.03,So,1,1,0,0,0,2,1
+Blasius,0.0,4,60,0.03,LQN k120 steps0,1,1,1,1,1,2,1
+Blasius,0.0,4,60,0.03,LQN k120 steps2,1,1,1,1,1,2,1
+Blasius,0.0,4,60,0.03,LQN k480 steps0,1,1,1,1,1,2,1
+Blasius,0.0,4,60,0.03,LQN k480 steps2,1,1,1,1,1,2,1
+Blasius,0.0,4,60,0.03,LQN alone k240,1,1,1,1,1,0,1
+Blasius,0.0,4,60,0.03,LQN alone k480,1,1,1,1,1,0,1
+Blasius,0.0,4,240,0.0,So,1,1,0,0,0,1,1
+Blasius,0.0,4,240,0.0,LQN k120 steps0,1,1,1,1,1,1,1
+Blasius,0.0,4,240,0.0,LQN k120 steps2,1,1,1,1,1,1,1
+Blasius,0.0,4,240,0.0,LQN k480 steps0,1,1,1,1,1,1,1
+Blasius,0.0,4,240,0.0,LQN k480 steps2,1,1,1,1,1,1,1
+Blasius,0.0,4,240,0.01,So,1,1,0,0,1,1,1
+Blasius,0.0,4,240,0.01,LQN k120 steps0,1,1,1,1,1,1,1
+Blasius,0.0,4,240,0.01,LQN k120 steps2,1,1,1,1,1,1,1
+Blasius,0.0,4,240,0.01,LQN k480 steps0,1,1,1,1,1,1,1
+Blasius,0.0,4,240,0.01,LQN k480 steps2,1,1,1,1,1,1,1
+Blasius,0.0,4,240,0.03,So,1,1,0,0,1,1,1
+Blasius,0.0,4,240,0.03,LQN k120 steps0,1,1,1,1,1,1,1
+Blasius,0.0,4,240,0.03,LQN k120 steps2,1,1,1,1,1,1,1
+Blasius,0.0,4,240,0.03,LQN k480 steps0,1,1,1,1,1,1,1
+Blasius,0.0,4,240,0.03,LQN k480 steps2,1,1,1,1,1,1,1
+Blasius,0.01,3,60,0.0,So,1,1,0,0,1,2,1
+Blasius,0.01,3,60,0.0,LQN k120 steps0,1,1,0,0,1,2,1
+Blasius,0.01,3,60,0.0,LQN k120 steps2,1,1,0,0,1,2,1
+Blasius,0.01,3,60,0.0,LQN k480 steps0,1,1,0,1,1,2,1
+Blasius,0.01,3,60,0.0,LQN k480 steps2,1,1,1,0,1,2,1
+Blasius,0.01,3,60,0.01,So,1,1,0,0,1,2,1
+Blasius,0.01,3,60,0.01,LQN k120 steps0,1,1,0,0,1,2,1
+Blasius,0.01,3,60,0.01,LQN k120 steps2,1,1,0,0,0,2,1
+Blasius,0.01,3,60,0.01,LQN k480 steps0,1,1,0,0,1,2,1
+Blasius,0.01,3,60,0.01,LQN k480 steps2,1,1,0,0,1,2,1
+Blasius,0.01,3,60,0.03,So,1,1,0,0,1,2,1
+Blasius,0.01,3,60,0.03,LQN k120 steps0,1,1,1,0,1,2,1
+Blasius,0.01,3,60,0.03,LQN k120 steps2,1,1,0,0,0,2,1
+Blasius,0.01,3,60,0.03,LQN k480 steps0,1,1,1,1,1,2,1
+Blasius,0.01,3,60,0.03,LQN k480 steps2,1,1,0,0,1,2,1
+Blasius,0.01,3,60,0.03,LQN alone k240,1,0,0,0,0,0,0
+Blasius,0.01,3,60,0.03,LQN alone k480,1,0,0,0,0,0,0
+Blasius,0.01,3,240,0.0,So,1,1,0,0,1,1,1
+Blasius,0.01,3,240,0.0,LQN k120 steps0,1,1,0,0,0,1,1
+Blasius,0.01,3,240,0.0,LQN k120 steps2,1,1,1,0,1,1,1
+Blasius,0.01,3,240,0.0,LQN k480 steps0,1,1,0,1,1,1,1
+Blasius,0.01,3,240,0.0,LQN k480 steps2,1,1,1,0,1,1,1
+Blasius,0.01,3,240,0.01,So,1,1,0,0,1,2,1
+Blasius,0.01,3,240,0.01,LQN k120 steps0,1,1,0,0,0,2,1
+Blasius,0.01,3,240,0.01,LQN k120 steps2,1,0,0,0,0,3,0
+Blasius,0.01,3,240,0.01,LQN k480 steps0,1,1,0,1,1,2,1
+Blasius,0.01,3,240,0.01,LQN k480 steps2,1,1,1,0,1,1,1
+Blasius,0.01,3,240,0.03,So,1,1,0,0,1,1,1
+Blasius,0.01,3,240,0.03,LQN k120 steps0,1,1,0,0,0,1,1
+Blasius,0.01,3,240,0.03,LQN k120 steps2,1,1,0,0,1,1,1
+Blasius,0.01,3,240,0.03,LQN k480 steps0,1,1,1,1,1,1,1
+Blasius,0.01,3,240,0.03,LQN k480 steps2,1,1,0,0,1,1,1
+Blasius,0.01,4,60,0.0,So,1,1,0,0,1,2,1
+Blasius,0.01,4,60,0.0,LQN k120 steps0,1,1,0,1,0,2,1
+Blasius,0.01,4,60,0.0,LQN k120 steps2,1,1,0,1,0,2,1
+Blasius,0.01,4,60,0.0,LQN k480 steps0,1,1,0,1,1,2,1
+Blasius,0.01,4,60,0.0,LQN k480 steps2,1,1,1,0,1,2,1
+Blasius,0.01,4,60,0.01,So,1,1,0,0,1,2,1
+Blasius,0.01,4,60,0.01,LQN k120 steps0,1,1,0,0,1,2,1
+Blasius,0.01,4,60,0.01,LQN k120 steps2,1,1,0,0,1,2,1
+Blasius,0.01,4,60,0.01,LQN k480 steps0,1,1,0,1,1,2,1
+Blasius,0.01,4,60,0.01,LQN k480 steps2,1,1,1,0,1,2,1
+Blasius,0.01,4,60,0.03,So,1,1,0,0,1,2,1
+Blasius,0.01,4,60,0.03,LQN k120 steps0,1,1,0,0,1,2,1
+Blasius,0.01,4,60,0.03,LQN k120 steps2,1,1,0,0,1,2,1
+Blasius,0.01,4,60,0.03,LQN k480 steps0,1,1,0,1,1,2,1
+Blasius,0.01,4,60,0.03,LQN k480 steps2,1,1,1,0,1,2,1
+Blasius,0.01,4,60,0.03,LQN alone k240,1,0,0,0,0,0,0
+Blasius,0.01,4,60,0.03,LQN alone k480,1,0,0,0,0,0,0
+Blasius,0.01,4,240,0.0,So,1,1,0,0,1,1,1
+Blasius,0.01,4,240,0.0,LQN k120 steps0,1,1,0,0,1,1,1
+Blasius,0.01,4,240,0.0,LQN k120 steps2,1,1,0,0,0,1,1
+Blasius,0.01,4,240,0.0,LQN k480 steps0,1,1,1,1,1,1,1
+Blasius,0.01,4,240,0.0,LQN k480 steps2,1,1,1,1,1,1,1
+Blasius,0.01,4,240,0.01,So,1,1,0,0,1,1,1
+Blasius,0.01,4,240,0.01,LQN k120 steps0,1,1,0,0,0,1,1
+Blasius,0.01,4,240,0.01,LQN k120 steps2,1,1,0,0,1,1,1
+Blasius,0.01,4,240,0.01,LQN k480 steps0,1,1,1,1,1,1,1
+Blasius,0.01,4,240,0.01,LQN k480 steps2,1,1,1,1,1,1,1
+Blasius,0.01,4,240,0.03,So,1,1,0,0,1,1,1
+Blasius,0.01,4,240,0.03,LQN k120 steps0,1,1,0,0,0,1,1
+Blasius,0.01,4,240,0.03,LQN k120 steps2,1,1,0,0,1,1,1
+Blasius,0.01,4,240,0.03,LQN k480 steps0,1,1,1,1,1,1,1
+Blasius,0.01,4,240,0.03,LQN k480 steps2,1,1,0,1,1,1,1
+Blasius,0.03,3,60,0.0,So,1,1,0,0,1,1,1
+Blasius,0.03,3,60,0.0,LQN k120 steps0,1,1,0,0,1,1,1
+Blasius,0.03,3,60,0.0,LQN k120 steps2,1,1,0,0,0,2,0
+Blasius,0.03,3,60,0.0,LQN k480 steps0,1,1,0,0,1,1,1
+Blasius,0.03,3,60,0.0,LQN k480 steps2,1,1,0,0,1,1,1
+Blasius,0.03,3,60,0.01,So,1,1,0,0,1,2,1
+Blasius,0.03,3,60,0.01,LQN k120 steps0,1,1,0,0,0,2,1
+Blasius,0.03,3,60,0.01,LQN k120 steps2,1,1,0,0,1,2,1
+Blasius,0.03,3,60,0.01,LQN k480 steps0,1,1,0,0,1,2,1
+Blasius,0.03,3,60,0.01,LQN k480 steps2,1,1,0,0,1,1,1
+Blasius,0.03,3,60,0.03,So,1,1,0,0,1,2,1
+Blasius,0.03,3,60,0.03,LQN k120 steps0,1,1,0,0,1,2,1
+Blasius,0.03,3,60,0.03,LQN k120 steps2,1,1,0,0,1,1,1
+Blasius,0.03,3,60,0.03,LQN k480 steps0,1,1,0,0,1,2,1
+Blasius,0.03,3,60,0.03,LQN k480 steps2,1,1,0,0,1,1,1
+Blasius,0.03,3,60,0.03,LQN alone k240,1,0,0,0,0,0,0
+Blasius,0.03,3,60,0.03,LQN alone k480,1,0,0,0,0,0,0
+Blasius,0.03,3,240,0.0,So,1,1,0,0,1,2,1
+Blasius,0.03,3,240,0.0,LQN k120 steps0,1,1,0,0,1,2,1
+Blasius,0.03,3,240,0.0,LQN k120 steps2,1,1,0,0,1,2,1
+Blasius,0.03,3,240,0.0,LQN k480 steps0,1,1,0,0,1,2,1
+Blasius,0.03,3,240,0.0,LQN k480 steps2,1,1,0,0,1,2,1
+Blasius,0.03,3,240,0.01,So,1,1,0,0,1,2,1
+Blasius,0.03,3,240,0.01,LQN k120 steps0,1,1,0,0,1,2,1
+Blasius,0.03,3,240,0.01,LQN k120 steps2,1,1,0,0,1,2,1
+Blasius,0.03,3,240,0.01,LQN k480 steps0,1,1,0,1,1,2,1
+Blasius,0.03,3,240,0.01,LQN k480 steps2,1,1,0,0,1,1,1
+Blasius,0.03,3,240,0.03,So,1,1,0,0,1,2,1
+Blasius,0.03,3,240,0.03,LQN k120 steps0,1,1,0,0,1,2,1
+Blasius,0.03,3,240,0.03,LQN k120 steps2,1,1,0,0,1,2,1
+Blasius,0.03,3,240,0.03,LQN k480 steps0,1,1,0,0,1,2,1
+Blasius,0.03,3,240,0.03,LQN k480 steps2,1,1,0,0,1,1,1
+Blasius,0.03,4,60,0.0,So,1,1,0,0,1,2,1
+Blasius,0.03,4,60,0.0,LQN k120 steps0,1,1,0,0,0,2,1
+Blasius,0.03,4,60,0.0,LQN k120 steps2,1,1,0,0,0,0,1
+Blasius,0.03,4,60,0.0,LQN k480 steps0,1,1,0,0,1,2,1
+Blasius,0.03,4,60,0.0,LQN k480 steps2,1,1,0,0,1,1,1
+Blasius,0.03,4,60,0.01,So,1,1,0,0,1,2,1
+Blasius,0.03,4,60,0.01,LQN k120 steps0,1,1,0,0,0,2,1
+Blasius,0.03,4,60,0.01,LQN k120 steps2,1,1,0,0,0,1,1
+Blasius,0.03,4,60,0.01,LQN k480 steps0,1,1,0,0,1,2,1
+Blasius,0.03,4,60,0.01,LQN k480 steps2,1,1,0,0,1,1,1
+Blasius,0.03,4,60,0.03,So,1,1,0,0,1,2,1
+Blasius,0.03,4,60,0.03,LQN k120 steps0,1,1,0,0,1,2,1
+Blasius,0.03,4,60,0.03,LQN k120 steps2,1,1,0,0,1,2,1
+Blasius,0.03,4,60,0.03,LQN k480 steps0,1,1,0,0,1,2,1
+Blasius,0.03,4,60,0.03,LQN k480 steps2,1,1,0,0,1,1,1
+Blasius,0.03,4,60,0.03,LQN alone k240,1,0,0,0,0,0,0
+Blasius,0.03,4,60,0.03,LQN alone k480,1,1,0,0,1,0,1
+Blasius,0.03,4,240,0.0,So,1,1,0,0,1,2,1
+Blasius,0.03,4,240,0.0,LQN k120 steps0,1,1,0,0,0,2,1
+Blasius,0.03,4,240,0.0,LQN k120 steps2,1,1,0,1,1,2,1
+Blasius,0.03,4,240,0.0,LQN k480 steps0,1,1,0,0,1,2,1
+Blasius,0.03,4,240,0.0,LQN k480 steps2,1,1,0,0,1,1,1
+Blasius,0.03,4,240,0.01,So,1,1,0,0,1,2,1
+Blasius,0.03,4,240,0.01,LQN k120 steps0,1,1,0,0,0,2,1
+Blasius,0.03,4,240,0.01,LQN k120 steps2,1,1,0,0,0,2,1
+Blasius,0.03,4,240,0.01,LQN k480 steps0,1,1,0,0,1,2,1
+Blasius,0.03,4,240,0.01,LQN k480 steps2,1,1,0,0,1,1,1
+Blasius,0.03,4,240,0.03,So,1,1,0,0,1,2,1
+Blasius,0.03,4,240,0.03,LQN k120 steps0,1,1,0,0,0,2,1
+Blasius,0.03,4,240,0.03,LQN k120 steps2,1,1,0,0,0,2,1
+Blasius,0.03,4,240,0.03,LQN k480 steps0,1,1,0,0,1,2,1
+Blasius,0.03,4,240,0.03,LQN k480 steps2,1,1,0,0,1,1,1
+Bouali,0.0,3,60,0.0,So,1,1,0,1,1,2,1
+Bouali,0.0,3,60,0.0,LQN k120 steps0,1,1,1,0,1,2,1
+Bouali,0.0,3,60,0.0,LQN k120 steps2,1,1,1,0,1,2,1
+Bouali,0.0,3,60,0.0,LQN k480 steps0,1,1,1,0,1,2,1
+Bouali,0.0,3,60,0.0,LQN k480 steps2,1,1,1,0,1,2,1
+Bouali,0.0,3,60,0.01,So,1,1,0,1,1,2,1
+Bouali,0.0,3,60,0.01,LQN k120 steps0,1,1,1,0,1,2,1
+Bouali,0.0,3,60,0.01,LQN k120 steps2,1,1,1,0,1,2,1
+Bouali,0.0,3,60,0.01,LQN k480 steps0,1,1,1,0,1,2,1
+Bouali,0.0,3,60,0.01,LQN k480 steps2,1,1,1,0,1,2,1
+Bouali,0.0,3,60,0.03,So,1,1,0,0,1,2,1
+Bouali,0.0,3,60,0.03,LQN k120 steps0,1,1,1,0,1,2,1
+Bouali,0.0,3,60,0.03,LQN k120 steps2,1,1,1,0,1,1,1
+Bouali,0.0,3,60,0.03,LQN k480 steps0,1,1,1,0,1,2,1
+Bouali,0.0,3,60,0.03,LQN k480 steps2,1,1,1,0,1,1,1
+Bouali,0.0,3,60,0.03,LQN alone k240,1,1,1,0,1,0,1
+Bouali,0.0,3,60,0.03,LQN alone k480,1,1,1,0,1,0,1
+Bouali,0.0,3,240,0.0,So,1,1,0,0,0,2,0
+Bouali,0.0,3,240,0.0,LQN k120 steps0,1,1,1,0,1,2,0
+Bouali,0.0,3,240,0.0,LQN k120 steps2,1,1,1,0,1,2,0
+Bouali,0.0,3,240,0.0,LQN k480 steps0,1,1,1,0,1,2,0
+Bouali,0.0,3,240,0.0,LQN k480 steps2,1,1,1,0,1,2,0
+Bouali,0.0,3,240,0.01,So,1,1,0,0,0,2,0
+Bouali,0.0,3,240,0.01,LQN k120 steps0,1,1,1,0,1,2,0
+Bouali,0.0,3,240,0.01,LQN k120 steps2,1,1,1,0,1,2,0
+Bouali,0.0,3,240,0.01,LQN k480 steps0,1,1,1,0,1,2,0
+Bouali,0.0,3,240,0.01,LQN k480 steps2,1,1,1,0,1,2,0
+Bouali,0.0,3,240,0.03,So,1,1,0,0,0,2,0
+Bouali,0.0,3,240,0.03,LQN k120 steps0,1,1,1,0,1,2,0
+Bouali,0.0,3,240,0.03,LQN k120 steps2,1,1,1,0,1,2,0
+Bouali,0.0,3,240,0.03,LQN k480 steps0,1,1,1,0,1,2,0
+Bouali,0.0,3,240,0.03,LQN k480 steps2,1,1,1,0,1,2,0
+Bouali,0.0,4,60,0.0,So,1,1,0,0,1,2,1
+Bouali,0.0,4,60,0.0,LQN k120 steps0,1,1,1,0,1,2,1
+Bouali,0.0,4,60,0.0,LQN k120 steps2,1,1,1,0,1,2,1
+Bouali,0.0,4,60,0.0,LQN k480 steps0,1,1,1,0,1,2,1
+Bouali,0.0,4,60,0.0,LQN k480 steps2,1,1,1,0,1,2,1
+Bouali,0.0,4,60,0.01,So,1,1,0,0,1,2,1
+Bouali,0.0,4,60,0.01,LQN k120 steps0,1,1,1,0,1,2,1
+Bouali,0.0,4,60,0.01,LQN k120 steps2,1,1,1,0,1,2,1
+Bouali,0.0,4,60,0.01,LQN k480 steps0,1,1,1,0,1,2,1
+Bouali,0.0,4,60,0.01,LQN k480 steps2,1,1,1,0,1,2,1
+Bouali,0.0,4,60,0.03,So,1,1,0,0,1,2,1
+Bouali,0.0,4,60,0.03,LQN k120 steps0,1,1,1,0,1,2,1
+Bouali,0.0,4,60,0.03,LQN k120 steps2,1,1,1,0,1,2,1
+Bouali,0.0,4,60,0.03,LQN k480 steps0,1,1,1,0,1,2,1
+Bouali,0.0,4,60,0.03,LQN k480 steps2,1,1,1,0,1,2,1
+Bouali,0.0,4,60,0.03,LQN alone k240,1,1,1,0,1,0,1
+Bouali,0.0,4,60,0.03,LQN alone k480,1,1,1,0,1,1,1
+Bouali,0.0,4,240,0.0,So,1,1,0,0,0,2,1
+Bouali,0.0,4,240,0.0,LQN k120 steps0,1,1,1,0,1,2,1
+Bouali,0.0,4,240,0.0,LQN k120 steps2,1,1,1,0,1,2,1
+Bouali,0.0,4,240,0.0,LQN k480 steps0,1,1,1,0,1,2,1
+Bouali,0.0,4,240,0.0,LQN k480 steps2,1,1,1,0,1,2,1
+Bouali,0.0,4,240,0.01,So,1,1,0,0,0,2,0
+Bouali,0.0,4,240,0.01,LQN k120 steps0,1,1,1,0,1,2,0
+Bouali,0.0,4,240,0.01,LQN k120 steps2,1,1,1,0,1,2,0
+Bouali,0.0,4,240,0.01,LQN k480 steps0,1,1,1,0,1,2,0
+Bouali,0.0,4,240,0.01,LQN k480 steps2,1,1,1,0,1,2,0
+Bouali,0.0,4,240,0.03,So,1,1,0,0,0,2,0
+Bouali,0.0,4,240,0.03,LQN k120 steps0,1,1,1,0,1,2,0
+Bouali,0.0,4,240,0.03,LQN k120 steps2,1,1,1,0,1,2,0
+Bouali,0.0,4,240,0.03,LQN k480 steps0,1,1,1,0,1,2,0
+Bouali,0.0,4,240,0.03,LQN k480 steps2,1,1,1,0,1,2,0
+Bouali,0.01,3,60,0.0,So,1,1,0,0,1,2,1
+Bouali,0.01,3,60,0.0,LQN k120 steps0,1,1,0,0,1,2,1
+Bouali,0.01,3,60,0.0,LQN k120 steps2,1,1,1,0,1,1,1
+Bouali,0.01,3,60,0.0,LQN k480 steps0,1,1,0,0,1,2,1
+Bouali,0.01,3,60,0.0,LQN k480 steps2,1,1,1,0,1,2,1
+Bouali,0.01,3,60,0.01,So,1,1,0,0,1,2,1
+Bouali,0.01,3,60,0.01,LQN k120 steps0,1,1,0,0,1,2,1
+Bouali,0.01,3,60,0.01,LQN k120 steps2,1,1,0,0,1,1,1
+Bouali,0.01,3,60,0.01,LQN k480 steps0,1,1,1,0,1,2,1
+Bouali,0.01,3,60,0.01,LQN k480 steps2,1,1,0,0,1,2,1
+Bouali,0.01,3,60,0.03,So,1,1,0,0,1,2,1
+Bouali,0.01,3,60,0.03,LQN k120 steps0,1,1,0,0,1,2,1
+Bouali,0.01,3,60,0.03,LQN k120 steps2,1,1,0,1,1,2,1
+Bouali,0.01,3,60,0.03,LQN k480 steps0,1,1,1,0,1,2,1
+Bouali,0.01,3,60,0.03,LQN k480 steps2,1,1,0,0,1,2,1
+Bouali,0.01,3,60,0.03,LQN alone k240,1,1,0,0,1,0,1
+Bouali,0.01,3,60,0.03,LQN alone k480,1,1,0,0,1,0,1
+Bouali,0.01,3,240,0.0,So,1,1,0,0,0,2,0
+Bouali,0.01,3,240,0.0,LQN k120 steps0,1,1,0,0,0,2,0
+Bouali,0.01,3,240,0.0,LQN k120 steps2,1,1,0,0,0,2,0
+Bouali,0.01,3,240,0.0,LQN k480 steps0,1,1,1,0,1,2,0
+Bouali,0.01,3,240,0.0,LQN k480 steps2,1,1,0,0,1,2,0
+Bouali,0.01,3,240,0.01,So,1,1,0,0,0,2,0
+Bouali,0.01,3,240,0.01,LQN k120 steps0,1,1,0,0,1,2,0
+Bouali,0.01,3,240,0.01,LQN k120 steps2,1,1,0,0,1,2,0
+Bouali,0.01,3,240,0.01,LQN k480 steps0,1,1,1,0,1,2,0
+Bouali,0.01,3,240,0.01,LQN k480 steps2,1,1,1,0,1,2,0
+Bouali,0.01,3,240,0.03,So,1,1,0,0,0,2,0
+Bouali,0.01,3,240,0.03,LQN k120 steps0,1,1,0,0,1,2,0
+Bouali,0.01,3,240,0.03,LQN k120 steps2,1,1,0,0,1,2,0
+Bouali,0.01,3,240,0.03,LQN k480 steps0,1,1,1,0,1,2,0
+Bouali,0.01,3,240,0.03,LQN k480 steps2,1,1,0,0,1,2,0
+Bouali,0.01,4,60,0.0,So,1,1,0,0,1,2,1
+Bouali,0.01,4,60,0.0,LQN k120 steps0,1,1,0,0,1,2,1
+Bouali,0.01,4,60,0.0,LQN k120 steps2,1,1,0,0,1,2,1
+Bouali,0.01,4,60,0.0,LQN k480 steps0,1,1,0,0,1,2,1
+Bouali,0.01,4,60,0.0,LQN k480 steps2,1,1,0,0,1,2,1
+Bouali,0.01,4,60,0.01,So,1,1,0,0,1,2,1
+Bouali,0.01,4,60,0.01,LQN k120 steps0,1,1,0,0,1,2,1
+Bouali,0.01,4,60,0.01,LQN k120 steps2,1,1,0,1,1,2,1
+Bouali,0.01,4,60,0.01,LQN k480 steps0,1,1,0,0,1,2,1
+Bouali,0.01,4,60,0.01,LQN k480 steps2,1,1,0,0,1,2,1
+Bouali,0.01,4,60,0.03,So,1,1,0,0,1,2,1
+Bouali,0.01,4,60,0.03,LQN k120 steps0,1,1,0,0,1,2,1
+Bouali,0.01,4,60,0.03,LQN k120 steps2,1,1,0,0,1,1,1
+Bouali,0.01,4,60,0.03,LQN k480 steps0,1,1,0,0,1,2,1
+Bouali,0.01,4,60,0.03,LQN k480 steps2,1,1,0,0,1,1,1
+Bouali,0.01,4,60,0.03,LQN alone k240,1,0,0,0,0,0,1
+Bouali,0.01,4,60,0.03,LQN alone k480,1,1,0,0,1,1,1
+Bouali,0.01,4,240,0.0,So,1,1,0,0,0,2,0
+Bouali,0.01,4,240,0.0,LQN k120 steps0,1,1,0,0,1,2,0
+Bouali,0.01,4,240,0.0,LQN k120 steps2,1,1,0,0,1,2,0
+Bouali,0.01,4,240,0.0,LQN k480 steps0,1,1,1,0,1,2,0
+Bouali,0.01,4,240,0.0,LQN k480 steps2,1,1,0,0,1,2,0
+Bouali,0.01,4,240,0.01,So,1,1,0,0,0,2,0
+Bouali,0.01,4,240,0.01,LQN k120 steps0,1,1,0,0,1,2,0
+Bouali,0.01,4,240,0.01,LQN k120 steps2,1,1,0,0,1,2,0
+Bouali,0.01,4,240,0.01,LQN k480 steps0,1,1,0,0,1,2,0
+Bouali,0.01,4,240,0.01,LQN k480 steps2,1,1,0,0,1,2,0
+Bouali,0.01,4,240,0.03,So,1,1,0,0,0,2,0
+Bouali,0.01,4,240,0.03,LQN k120 steps0,1,1,0,0,1,2,0
+Bouali,0.01,4,240,0.03,LQN k120 steps2,1,1,0,0,1,2,0
+Bouali,0.01,4,240,0.03,LQN k480 steps0,1,1,0,0,1,2,0
+Bouali,0.01,4,240,0.03,LQN k480 steps2,1,1,0,0,1,2,0
+Bouali,0.03,3,60,0.0,So,1,1,0,0,1,1,1
+Bouali,0.03,3,60,0.0,LQN k120 steps0,1,1,0,0,1,1,1
+Bouali,0.03,3,60,0.0,LQN k120 steps2,1,1,0,0,1,1,1
+Bouali,0.03,3,60,0.0,LQN k480 steps0,1,1,0,0,1,1,1
+Bouali,0.03,3,60,0.0,LQN k480 steps2,1,1,0,0,1,1,1
+Bouali,0.03,3,60,0.01,So,1,1,0,0,1,1,1
+Bouali,0.03,3,60,0.01,LQN k120 steps0,1,1,0,0,1,1,1
+Bouali,0.03,3,60,0.01,LQN k120 steps2,1,1,0,0,0,1,1
+Bouali,0.03,3,60,0.01,LQN k480 steps0,1,1,0,0,1,1,1
+Bouali,0.03,3,60,0.01,LQN k480 steps2,1,1,0,0,1,1,1
+Bouali,0.03,3,60,0.03,So,1,1,0,0,1,2,1
+Bouali,0.03,3,60,0.03,LQN k120 steps0,1,1,0,0,0,2,1
+Bouali,0.03,3,60,0.03,LQN k120 steps2,1,1,0,0,0,1,1
+Bouali,0.03,3,60,0.03,LQN k480 steps0,1,1,0,0,1,2,1
+Bouali,0.03,3,60,0.03,LQN k480 steps2,1,1,0,0,1,2,1
+Bouali,0.03,3,60,0.03,LQN alone k240,1,1,0,0,1,0,1
+Bouali,0.03,3,60,0.03,LQN alone k480,1,1,0,0,1,0,1
+Bouali,0.03,3,240,0.0,So,1,1,0,0,0,2,1
+Bouali,0.03,3,240,0.0,LQN k120 steps0,1,1,0,0,0,2,1
+Bouali,0.03,3,240,0.0,LQN k120 steps2,1,1,0,0,1,2,1
+Bouali,0.03,3,240,0.0,LQN k480 steps0,1,1,0,0,1,2,1
+Bouali,0.03,3,240,0.0,LQN k480 steps2,1,1,0,0,1,2,1
+Bouali,0.03,3,240,0.01,So,1,1,0,0,0,1,1
+Bouali,0.03,3,240,0.01,LQN k120 steps0,1,1,0,0,0,1,1
+Bouali,0.03,3,240,0.01,LQN k120 steps2,1,1,0,0,1,1,1
+Bouali,0.03,3,240,0.01,LQN k480 steps0,1,1,0,0,1,1,1
+Bouali,0.03,3,240,0.01,LQN k480 steps2,1,1,0,0,1,1,1
+Bouali,0.03,3,240,0.03,So,1,1,0,0,0,2,1
+Bouali,0.03,3,240,0.03,LQN k120 steps0,1,1,0,0,0,2,1
+Bouali,0.03,3,240,0.03,LQN k120 steps2,1,1,0,0,0,2,1
+Bouali,0.03,3,240,0.03,LQN k480 steps0,1,1,0,0,1,2,1
+Bouali,0.03,3,240,0.03,LQN k480 steps2,1,1,0,0,1,2,1
+Bouali,0.03,4,60,0.0,So,1,1,0,0,1,2,1
+Bouali,0.03,4,60,0.0,LQN k120 steps0,1,1,0,0,1,2,1
+Bouali,0.03,4,60,0.0,LQN k120 steps2,1,1,0,0,0,2,1
+Bouali,0.03,4,60,0.0,LQN k480 steps0,1,1,0,0,1,2,1
+Bouali,0.03,4,60,0.0,LQN k480 steps2,1,1,0,0,1,2,1
+Bouali,0.03,4,60,0.01,So,1,1,0,0,1,2,1
+Bouali,0.03,4,60,0.01,LQN k120 steps0,1,1,0,0,1,2,1
+Bouali,0.03,4,60,0.01,LQN k120 steps2,1,1,0,0,0,2,1
+Bouali,0.03,4,60,0.01,LQN k480 steps0,1,1,0,0,1,2,1
+Bouali,0.03,4,60,0.01,LQN k480 steps2,1,1,0,0,1,2,1
+Bouali,0.03,4,60,0.03,So,1,1,0,0,1,2,1
+Bouali,0.03,4,60,0.03,LQN k120 steps0,1,1,0,0,1,2,1
+Bouali,0.03,4,60,0.03,LQN k120 steps2,1,1,0,0,1,2,1
+Bouali,0.03,4,60,0.03,LQN k480 steps0,1,1,0,0,1,2,1
+Bouali,0.03,4,60,0.03,LQN k480 steps2,1,1,0,0,1,2,1
+Bouali,0.03,4,60,0.03,LQN alone k240,1,1,0,0,1,0,1
+Bouali,0.03,4,60,0.03,LQN alone k480,1,1,0,0,1,0,1
+Bouali,0.03,4,240,0.0,So,1,1,0,0,0,2,1
+Bouali,0.03,4,240,0.0,LQN k120 steps0,1,1,0,0,1,2,1
+Bouali,0.03,4,240,0.0,LQN k120 steps2,1,1,0,0,1,2,1
+Bouali,0.03,4,240,0.0,LQN k480 steps0,1,1,0,0,1,2,1
+Bouali,0.03,4,240,0.0,LQN k480 steps2,1,1,0,0,1,2,1
+Bouali,0.03,4,240,0.01,So,1,1,0,0,1,2,1
+Bouali,0.03,4,240,0.01,LQN k120 steps0,1,1,0,0,1,2,1
+Bouali,0.03,4,240,0.01,LQN k120 steps2,1,1,0,0,1,2,1
+Bouali,0.03,4,240,0.01,LQN k480 steps0,1,1,0,0,1,2,1
+Bouali,0.03,4,240,0.01,LQN k480 steps2,1,1,0,0,1,2,1
+Bouali,0.03,4,240,0.03,So,1,1,0,0,1,1,0
+Bouali,0.03,4,240,0.03,LQN k120 steps0,1,1,0,0,0,1,0
+Bouali,0.03,4,240,0.03,LQN k120 steps2,1,1,0,0,0,1,0
+Bouali,0.03,4,240,0.03,LQN k480 steps0,1,1,0,0,1,1,0
+Bouali,0.03,4,240,0.03,LQN k480 steps2,1,1,0,0,1,1,0
+BurkeShaw,0.0,3,60,0.0,So,2,2,2,1,2,1,1
+BurkeShaw,0.0,3,60,0.0,LQN k120 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,60,0.0,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,60,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,60,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,60,0.01,So,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,60,0.01,LQN k120 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,60,0.01,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,60,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,60,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,60,0.03,So,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,60,0.03,LQN k120 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,60,0.03,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,60,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,60,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,60,0.03,LQN alone k240,2,2,2,2,2,0,1
+BurkeShaw,0.0,3,60,0.03,LQN alone k480,2,2,2,2,2,0,1
+BurkeShaw,0.0,3,240,0.0,So,2,2,0,0,0,1,1
+BurkeShaw,0.0,3,240,0.0,LQN k120 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,240,0.0,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,240,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,240,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,240,0.01,So,2,2,0,0,0,1,1
+BurkeShaw,0.0,3,240,0.01,LQN k120 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,240,0.01,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,240,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,240,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,240,0.03,So,2,2,0,0,0,1,1
+BurkeShaw,0.0,3,240,0.03,LQN k120 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,240,0.03,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,240,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,3,240,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.0,So,2,2,2,1,2,1,1
+BurkeShaw,0.0,4,60,0.0,LQN k120 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.0,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.01,So,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.01,LQN k120 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.01,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.03,So,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.03,LQN k120 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.03,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,60,0.03,LQN alone k240,2,2,2,2,2,0,1
+BurkeShaw,0.0,4,60,0.03,LQN alone k480,2,2,2,2,2,0,1
+BurkeShaw,0.0,4,240,0.0,So,2,2,0,0,0,1,1
+BurkeShaw,0.0,4,240,0.0,LQN k120 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,240,0.0,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,240,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,240,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,240,0.01,So,2,2,0,0,1,1,1
+BurkeShaw,0.0,4,240,0.01,LQN k120 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,240,0.01,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,240,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,240,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,240,0.03,So,2,2,0,0,0,1,1
+BurkeShaw,0.0,4,240,0.03,LQN k120 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,240,0.03,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,240,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.0,4,240,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,60,0.0,So,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,60,0.0,LQN k120 steps0,2,2,2,0,2,1,1
+BurkeShaw,0.01,3,60,0.0,LQN k120 steps2,2,2,1,2,2,1,1
+BurkeShaw,0.01,3,60,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,60,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,60,0.01,So,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,60,0.01,LQN k120 steps0,2,2,2,0,2,1,1
+BurkeShaw,0.01,3,60,0.01,LQN k120 steps2,2,2,2,0,2,1,1
+BurkeShaw,0.01,3,60,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,60,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,60,0.03,So,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,60,0.03,LQN k120 steps0,2,2,1,0,2,1,1
+BurkeShaw,0.01,3,60,0.03,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,60,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,60,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,60,0.03,LQN alone k240,2,0,0,0,0,0,0
+BurkeShaw,0.01,3,60,0.03,LQN alone k480,2,1,1,1,1,0,1
+BurkeShaw,0.01,3,240,0.0,So,2,2,0,0,0,1,1
+BurkeShaw,0.01,3,240,0.0,LQN k120 steps0,2,2,2,0,2,1,1
+BurkeShaw,0.01,3,240,0.0,LQN k120 steps2,2,2,1,1,2,1,1
+BurkeShaw,0.01,3,240,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,240,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,240,0.01,So,2,2,0,0,0,1,1
+BurkeShaw,0.01,3,240,0.01,LQN k120 steps0,2,2,2,0,2,1,1
+BurkeShaw,0.01,3,240,0.01,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,240,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,240,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,240,0.03,So,2,2,0,0,0,1,1
+BurkeShaw,0.01,3,240,0.03,LQN k120 steps0,2,2,2,1,2,1,1
+BurkeShaw,0.01,3,240,0.03,LQN k120 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,240,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.01,3,240,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,60,0.0,So,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,60,0.0,LQN k120 steps0,2,2,1,1,2,1,1
+BurkeShaw,0.01,4,60,0.0,LQN k120 steps2,2,2,1,2,2,1,1
+BurkeShaw,0.01,4,60,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,60,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,60,0.01,So,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,60,0.01,LQN k120 steps0,2,2,1,1,2,1,1
+BurkeShaw,0.01,4,60,0.01,LQN k120 steps2,2,2,1,1,2,1,1
+BurkeShaw,0.01,4,60,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,60,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,60,0.03,So,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,60,0.03,LQN k120 steps0,2,2,1,0,2,1,1
+BurkeShaw,0.01,4,60,0.03,LQN k120 steps2,2,2,1,2,2,1,1
+BurkeShaw,0.01,4,60,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,60,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,60,0.03,LQN alone k240,2,2,2,2,2,0,1
+BurkeShaw,0.01,4,60,0.03,LQN alone k480,2,2,2,2,2,0,1
+BurkeShaw,0.01,4,240,0.0,So,2,2,0,0,0,1,1
+BurkeShaw,0.01,4,240,0.0,LQN k120 steps0,2,2,1,2,2,1,1
+BurkeShaw,0.01,4,240,0.0,LQN k120 steps2,2,2,2,1,2,1,1
+BurkeShaw,0.01,4,240,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,240,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,240,0.01,So,2,2,0,0,1,1,1
+BurkeShaw,0.01,4,240,0.01,LQN k120 steps0,2,2,1,1,2,1,1
+BurkeShaw,0.01,4,240,0.01,LQN k120 steps2,2,2,1,1,2,1,1
+BurkeShaw,0.01,4,240,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,240,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,240,0.03,So,2,2,0,0,0,1,1
+BurkeShaw,0.01,4,240,0.03,LQN k120 steps0,2,2,1,1,2,1,1
+BurkeShaw,0.01,4,240,0.03,LQN k120 steps2,2,2,2,1,2,1,1
+BurkeShaw,0.01,4,240,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.01,4,240,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.03,3,60,0.0,So,2,2,1,1,2,1,1
+BurkeShaw,0.03,3,60,0.0,LQN k120 steps0,2,2,0,0,2,1,1
+BurkeShaw,0.03,3,60,0.0,LQN k120 steps2,2,2,1,0,2,1,1
+BurkeShaw,0.03,3,60,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.03,3,60,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.03,3,60,0.01,So,2,2,0,1,2,1,1
+BurkeShaw,0.03,3,60,0.01,LQN k120 steps0,2,2,0,0,2,1,1
+BurkeShaw,0.03,3,60,0.01,LQN k120 steps2,2,2,0,0,2,1,1
+BurkeShaw,0.03,3,60,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.03,3,60,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.03,3,60,0.03,So,2,2,1,1,2,1,1
+BurkeShaw,0.03,3,60,0.03,LQN k120 steps0,2,2,0,0,2,1,1
+BurkeShaw,0.03,3,60,0.03,LQN k120 steps2,2,2,0,0,2,1,1
+BurkeShaw,0.03,3,60,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.03,3,60,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.03,3,60,0.03,LQN alone k240,2,1,1,0,1,0,1
+BurkeShaw,0.03,3,60,0.03,LQN alone k480,2,1,1,1,1,0,1
+BurkeShaw,0.03,3,240,0.0,So,2,2,0,0,0,1,1
+BurkeShaw,0.03,3,240,0.0,LQN k120 steps0,2,2,0,0,2,1,1
+BurkeShaw,0.03,3,240,0.0,LQN k120 steps2,2,2,1,0,2,1,1
+BurkeShaw,0.03,3,240,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.03,3,240,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.03,3,240,0.01,So,2,2,0,0,0,1,1
+BurkeShaw,0.03,3,240,0.01,LQN k120 steps0,2,2,0,0,2,1,1
+BurkeShaw,0.03,3,240,0.01,LQN k120 steps2,2,2,0,0,2,1,1
+BurkeShaw,0.03,3,240,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.03,3,240,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.03,3,240,0.03,So,2,2,0,0,0,1,1
+BurkeShaw,0.03,3,240,0.03,LQN k120 steps0,2,2,0,0,2,1,1
+BurkeShaw,0.03,3,240,0.03,LQN k120 steps2,2,2,0,0,2,1,1
+BurkeShaw,0.03,3,240,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.03,3,240,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.03,4,60,0.0,So,2,2,2,1,2,1,1
+BurkeShaw,0.03,4,60,0.0,LQN k120 steps0,2,2,1,0,2,1,1
+BurkeShaw,0.03,4,60,0.0,LQN k120 steps2,2,2,0,0,2,1,1
+BurkeShaw,0.03,4,60,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.03,4,60,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.03,4,60,0.01,So,2,2,2,1,2,1,1
+BurkeShaw,0.03,4,60,0.01,LQN k120 steps0,2,2,1,0,2,1,1
+BurkeShaw,0.03,4,60,0.01,LQN k120 steps2,2,2,0,0,2,1,1
+BurkeShaw,0.03,4,60,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.03,4,60,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.03,4,60,0.03,So,2,2,2,0,2,1,1
+BurkeShaw,0.03,4,60,0.03,LQN k120 steps0,2,2,1,0,2,1,1
+BurkeShaw,0.03,4,60,0.03,LQN k120 steps2,2,2,1,0,2,1,1
+BurkeShaw,0.03,4,60,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.03,4,60,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.03,4,60,0.03,LQN alone k240,2,1,0,0,1,0,1
+BurkeShaw,0.03,4,60,0.03,LQN alone k480,2,1,1,1,1,0,1
+BurkeShaw,0.03,4,240,0.0,So,2,2,0,0,1,1,1
+BurkeShaw,0.03,4,240,0.0,LQN k120 steps0,2,2,1,0,2,1,1
+BurkeShaw,0.03,4,240,0.0,LQN k120 steps2,2,2,1,0,2,1,1
+BurkeShaw,0.03,4,240,0.0,LQN k480 steps0,2,2,2,1,2,1,1
+BurkeShaw,0.03,4,240,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.03,4,240,0.01,So,2,2,0,0,1,1,1
+BurkeShaw,0.03,4,240,0.01,LQN k120 steps0,2,2,0,0,2,1,1
+BurkeShaw,0.03,4,240,0.01,LQN k120 steps2,2,2,0,0,2,1,1
+BurkeShaw,0.03,4,240,0.01,LQN k480 steps0,2,2,2,1,2,1,1
+BurkeShaw,0.03,4,240,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+BurkeShaw,0.03,4,240,0.03,So,2,2,0,0,0,1,1
+BurkeShaw,0.03,4,240,0.03,LQN k120 steps0,2,2,1,0,2,1,1
+BurkeShaw,0.03,4,240,0.03,LQN k120 steps2,2,2,0,0,2,1,1
+BurkeShaw,0.03,4,240,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+BurkeShaw,0.03,4,240,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.0,3,60,0.0,So,2,2,0,2,2,1,1
+Chen,0.0,3,60,0.0,LQN k120 steps0,2,2,2,2,2,1,1
+Chen,0.0,3,60,0.0,LQN k120 steps2,2,2,2,2,2,1,1
+Chen,0.0,3,60,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.0,3,60,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.0,3,60,0.01,So,2,2,0,2,2,1,1
+Chen,0.0,3,60,0.01,LQN k120 steps0,2,2,2,2,2,1,1
+Chen,0.0,3,60,0.01,LQN k120 steps2,2,2,2,2,2,1,1
+Chen,0.0,3,60,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.0,3,60,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.0,3,60,0.03,So,2,2,0,2,2,1,1
+Chen,0.0,3,60,0.03,LQN k120 steps0,2,2,2,2,2,1,1
+Chen,0.0,3,60,0.03,LQN k120 steps2,2,2,2,2,2,1,1
+Chen,0.0,3,60,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.0,3,60,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.0,3,60,0.03,LQN alone k240,2,2,2,2,2,0,1
+Chen,0.0,3,60,0.03,LQN alone k480,2,2,2,2,2,0,1
+Chen,0.0,3,240,0.0,So,2,2,0,0,2,1,1
+Chen,0.0,3,240,0.0,LQN k120 steps0,2,2,2,2,2,1,1
+Chen,0.0,3,240,0.0,LQN k120 steps2,2,2,2,2,2,1,1
+Chen,0.0,3,240,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.0,3,240,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.0,3,240,0.01,So,2,2,0,0,2,1,1
+Chen,0.0,3,240,0.01,LQN k120 steps0,2,2,2,2,2,1,1
+Chen,0.0,3,240,0.01,LQN k120 steps2,2,2,2,2,2,1,1
+Chen,0.0,3,240,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.0,3,240,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.0,3,240,0.03,So,2,2,0,0,2,1,1
+Chen,0.0,3,240,0.03,LQN k120 steps0,2,2,2,2,2,1,1
+Chen,0.0,3,240,0.03,LQN k120 steps2,2,2,2,2,2,1,1
+Chen,0.0,3,240,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.0,3,240,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.0,4,60,0.0,So,2,2,0,1,2,1,1
+Chen,0.0,4,60,0.0,LQN k120 steps0,2,2,2,2,2,1,1
+Chen,0.0,4,60,0.0,LQN k120 steps2,2,2,2,2,2,1,1
+Chen,0.0,4,60,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.0,4,60,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.0,4,60,0.01,So,2,2,0,1,2,1,1
+Chen,0.0,4,60,0.01,LQN k120 steps0,2,2,2,2,2,1,1
+Chen,0.0,4,60,0.01,LQN k120 steps2,2,2,2,2,2,1,1
+Chen,0.0,4,60,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.0,4,60,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.0,4,60,0.03,So,2,2,0,1,2,1,1
+Chen,0.0,4,60,0.03,LQN k120 steps0,2,2,2,2,2,1,1
+Chen,0.0,4,60,0.03,LQN k120 steps2,2,2,2,2,2,1,1
+Chen,0.0,4,60,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.0,4,60,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.0,4,60,0.03,LQN alone k240,2,2,2,2,2,0,1
+Chen,0.0,4,60,0.03,LQN alone k480,2,2,2,2,2,0,1
+Chen,0.0,4,240,0.0,So,2,2,0,0,2,1,1
+Chen,0.0,4,240,0.0,LQN k120 steps0,2,2,2,2,2,1,1
+Chen,0.0,4,240,0.0,LQN k120 steps2,2,2,2,2,2,1,1
+Chen,0.0,4,240,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.0,4,240,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.0,4,240,0.01,So,2,2,0,0,2,1,1
+Chen,0.0,4,240,0.01,LQN k120 steps0,2,2,2,2,2,1,1
+Chen,0.0,4,240,0.01,LQN k120 steps2,2,2,2,2,2,1,1
+Chen,0.0,4,240,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.0,4,240,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.0,4,240,0.03,So,2,2,0,0,2,1,1
+Chen,0.0,4,240,0.03,LQN k120 steps0,2,2,2,2,2,1,1
+Chen,0.0,4,240,0.03,LQN k120 steps2,2,2,2,2,2,1,1
+Chen,0.0,4,240,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.0,4,240,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.01,3,60,0.0,So,2,2,0,1,2,1,1
+Chen,0.01,3,60,0.0,LQN k120 steps0,2,2,0,1,2,1,1
+Chen,0.01,3,60,0.0,LQN k120 steps2,2,2,0,0,1,1,1
+Chen,0.01,3,60,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.01,3,60,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.01,3,60,0.01,So,2,2,0,1,2,1,1
+Chen,0.01,3,60,0.01,LQN k120 steps0,2,2,0,1,2,1,1
+Chen,0.01,3,60,0.01,LQN k120 steps2,2,2,0,1,1,1,1
+Chen,0.01,3,60,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.01,3,60,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.01,3,60,0.03,So,2,2,0,1,2,1,1
+Chen,0.01,3,60,0.03,LQN k120 steps0,2,2,0,0,2,1,1
+Chen,0.01,3,60,0.03,LQN k120 steps2,2,2,0,0,2,0,1
+Chen,0.01,3,60,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.01,3,60,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.01,3,60,0.03,LQN alone k240,2,1,1,1,1,0,1
+Chen,0.01,3,60,0.03,LQN alone k480,2,1,1,1,1,0,1
+Chen,0.01,3,240,0.0,So,2,2,0,0,2,1,1
+Chen,0.01,3,240,0.0,LQN k120 steps0,2,2,0,1,2,1,1
+Chen,0.01,3,240,0.0,LQN k120 steps2,2,2,0,0,2,1,1
+Chen,0.01,3,240,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.01,3,240,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.01,3,240,0.01,So,2,2,0,0,2,1,1
+Chen,0.01,3,240,0.01,LQN k120 steps0,2,2,1,0,2,1,1
+Chen,0.01,3,240,0.01,LQN k120 steps2,2,2,0,0,2,1,1
+Chen,0.01,3,240,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.01,3,240,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.01,3,240,0.03,So,2,2,0,0,2,1,1
+Chen,0.01,3,240,0.03,LQN k120 steps0,2,2,1,0,2,1,1
+Chen,0.01,3,240,0.03,LQN k120 steps2,2,2,0,0,2,1,1
+Chen,0.01,3,240,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.01,3,240,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.01,4,60,0.0,So,2,2,0,0,2,1,1
+Chen,0.01,4,60,0.0,LQN k120 steps0,2,2,0,0,2,1,1
+Chen,0.01,4,60,0.0,LQN k120 steps2,2,2,0,0,2,1,1
+Chen,0.01,4,60,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.01,4,60,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.01,4,60,0.01,So,2,2,0,0,2,1,1
+Chen,0.01,4,60,0.01,LQN k120 steps0,2,2,0,0,2,1,1
+Chen,0.01,4,60,0.01,LQN k120 steps2,2,2,0,0,2,1,1
+Chen,0.01,4,60,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.01,4,60,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.01,4,60,0.03,So,2,2,0,0,2,1,1
+Chen,0.01,4,60,0.03,LQN k120 steps0,2,2,0,0,2,1,1
+Chen,0.01,4,60,0.03,LQN k120 steps2,2,2,0,0,2,1,1
+Chen,0.01,4,60,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.01,4,60,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.01,4,60,0.03,LQN alone k240,2,1,1,1,1,0,1
+Chen,0.01,4,60,0.03,LQN alone k480,2,1,1,1,1,0,1
+Chen,0.01,4,240,0.0,So,2,2,0,0,2,1,1
+Chen,0.01,4,240,0.0,LQN k120 steps0,2,2,0,0,2,1,1
+Chen,0.01,4,240,0.0,LQN k120 steps2,2,2,0,0,2,1,1
+Chen,0.01,4,240,0.0,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.01,4,240,0.0,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.01,4,240,0.01,So,2,2,0,0,2,1,1
+Chen,0.01,4,240,0.01,LQN k120 steps0,2,2,0,0,2,1,1
+Chen,0.01,4,240,0.01,LQN k120 steps2,2,2,0,0,2,1,1
+Chen,0.01,4,240,0.01,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.01,4,240,0.01,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.01,4,240,0.03,So,2,2,0,0,2,1,1
+Chen,0.01,4,240,0.03,LQN k120 steps0,2,2,0,0,2,1,1
+Chen,0.01,4,240,0.03,LQN k120 steps2,2,2,0,0,2,1,1
+Chen,0.01,4,240,0.03,LQN k480 steps0,2,2,2,2,2,1,1
+Chen,0.01,4,240,0.03,LQN k480 steps2,2,2,2,2,2,1,1
+Chen,0.03,3,60,0.0,So,2,2,0,1,2,1,1
+Chen,0.03,3,60,0.0,LQN k120 steps0,2,2,0,0,2,1,1
+Chen,0.03,3,60,0.0,LQN k120 steps2,2,2,0,0,2,0,1
+Chen,0.03,3,60,0.0,LQN k480 steps0,2,2,0,1,2,1,1
+Chen,0.03,3,60,0.0,LQN k480 steps2,2,2,1,1,2,0,1
+Chen,0.03,3,60,0.01,So,2,2,0,1,2,1,1
+Chen,0.03,3,60,0.01,LQN k120 steps0,2,2,0,1,1,1,1
+Chen,0.03,3,60,0.01,LQN k120 steps2,2,2,0,1,1,1,1
+Chen,0.03,3,60,0.01,LQN k480 steps0,2,2,0,1,2,1,1
+Chen,0.03,3,60,0.01,LQN k480 steps2,2,2,0,2,2,0,1
+Chen,0.03,3,60,0.03,So,2,2,0,1,2,1,1
+Chen,0.03,3,60,0.03,LQN k120 steps0,2,2,0,0,1,1,1
+Chen,0.03,3,60,0.03,LQN k120 steps2,2,2,0,1,1,1,1
+Chen,0.03,3,60,0.03,LQN k480 steps0,2,2,0,1,2,1,1
+Chen,0.03,3,60,0.03,LQN k480 steps2,2,2,1,2,2,0,1
+Chen,0.03,3,60,0.03,LQN alone k240,2,1,0,0,1,0,1
+Chen,0.03,3,60,0.03,LQN alone k480,2,2,1,2,2,0,1
+Chen,0.03,3,240,0.0,So,2,2,0,0,2,1,1
+Chen,0.03,3,240,0.0,LQN k120 steps0,2,2,0,0,2,1,1
+Chen,0.03,3,240,0.0,LQN k120 steps2,2,2,0,0,1,0,1
+Chen,0.03,3,240,0.0,LQN k480 steps0,2,2,0,2,2,1,1
+Chen,0.03,3,240,0.0,LQN k480 steps2,2,2,1,2,2,1,1
+Chen,0.03,3,240,0.01,So,2,2,0,0,2,1,1
+Chen,0.03,3,240,0.01,LQN k120 steps0,2,2,0,0,2,1,1
+Chen,0.03,3,240,0.01,LQN k120 steps2,2,2,0,0,2,0,1
+Chen,0.03,3,240,0.01,LQN k480 steps0,2,2,0,2,2,1,1
+Chen,0.03,3,240,0.01,LQN k480 steps2,2,2,1,2,2,1,1
+Chen,0.03,3,240,0.03,So,2,2,0,0,2,0,1
+Chen,0.03,3,240,0.03,LQN k120 steps0,2,2,0,0,2,0,1
+Chen,0.03,3,240,0.03,LQN k120 steps2,2,2,0,0,1,0,1
+Chen,0.03,3,240,0.03,LQN k480 steps0,2,2,0,2,2,0,1
+Chen,0.03,3,240,0.03,LQN k480 steps2,2,2,0,2,2,0,1
+Chen,0.03,4,60,0.0,So,2,2,0,1,2,1,1
+Chen,0.03,4,60,0.0,LQN k120 steps0,2,2,0,1,2,1,1
+Chen,0.03,4,60,0.0,LQN k120 steps2,2,2,0,0,2,1,1
+Chen,0.03,4,60,0.0,LQN k480 steps0,2,2,0,1,2,1,1
+Chen,0.03,4,60,0.0,LQN k480 steps2,2,2,0,2,2,1,1
+Chen,0.03,4,60,0.01,So,2,2,0,1,2,1,1
+Chen,0.03,4,60,0.01,LQN k120 steps0,2,2,0,0,2,1,1
+Chen,0.03,4,60,0.01,LQN k120 steps2,2,2,0,0,1,1,1
+Chen,0.03,4,60,0.01,LQN k480 steps0,2,2,0,1,2,1,1
+Chen,0.03,4,60,0.01,LQN k480 steps2,2,2,0,2,2,1,1
+Chen,0.03,4,60,0.03,So,2,2,0,1,2,1,1
+Chen,0.03,4,60,0.03,LQN k120 steps0,2,2,0,0,2,1,1
+Chen,0.03,4,60,0.03,LQN k120 steps2,2,2,0,0,1,1,1
+Chen,0.03,4,60,0.03,LQN k480 steps0,2,2,0,1,2,1,1
+Chen,0.03,4,60,0.03,LQN k480 steps2,2,2,0,2,2,1,1
+Chen,0.03,4,60,0.03,LQN alone k240,2,0,0,0,0,0,0
+Chen,0.03,4,60,0.03,LQN alone k480,2,0,0,0,0,0,0
+Chen,0.03,4,240,0.0,So,2,2,0,0,2,1,1
+Chen,0.03,4,240,0.0,LQN k120 steps0,2,2,0,0,1,1,1
+Chen,0.03,4,240,0.0,LQN k120 steps2,2,2,0,0,1,1,1
+Chen,0.03,4,240,0.0,LQN k480 steps0,2,2,0,1,2,1,1
+Chen,0.03,4,240,0.0,LQN k480 steps2,2,2,0,1,2,1,1
+Chen,0.03,4,240,0.01,So,2,2,0,0,2,1,1
+Chen,0.03,4,240,0.01,LQN k120 steps0,2,2,0,0,1,1,1
+Chen,0.03,4,240,0.01,LQN k120 steps2,2,2,0,0,1,1,1
+Chen,0.03,4,240,0.01,LQN k480 steps0,2,2,0,2,2,1,1
+Chen,0.03,4,240,0.01,LQN k480 steps2,2,2,0,1,2,1,1
+Chen,0.03,4,240,0.03,So,2,2,0,0,2,1,1
+Chen,0.03,4,240,0.03,LQN k120 steps0,2,2,0,0,1,1,1
+Chen,0.03,4,240,0.03,LQN k120 steps2,2,2,0,0,2,1,1
+Chen,0.03,4,240,0.03,LQN k480 steps0,2,2,0,1,2,1,1
+Chen,0.03,4,240,0.03,LQN k480 steps2,2,2,0,1,2,1,1
+Chua,0.0,3,60,0.0,So,3,3,2,3,3,0,1
+Chua,0.0,3,60,0.0,LQN k120 steps0,3,3,1,1,1,0,1
+Chua,0.0,3,60,0.0,LQN k120 steps2,3,3,1,1,1,0,1
+Chua,0.0,3,60,0.0,LQN k480 steps0,3,3,0,1,3,0,1
+Chua,0.0,3,60,0.0,LQN k480 steps2,3,3,0,0,3,0,1
+Chua,0.0,3,60,0.01,So,3,3,2,3,3,0,1
+Chua,0.0,3,60,0.01,LQN k120 steps0,3,3,1,1,1,0,1
+Chua,0.0,3,60,0.01,LQN k120 steps2,3,3,1,1,1,0,1
+Chua,0.0,3,60,0.01,LQN k480 steps0,3,3,0,1,3,0,1
+Chua,0.0,3,60,0.01,LQN k480 steps2,3,3,0,0,3,0,1
+Chua,0.0,3,60,0.03,So,3,3,2,3,3,0,1
+Chua,0.0,3,60,0.03,LQN k120 steps0,3,3,1,1,1,0,1
+Chua,0.0,3,60,0.03,LQN k120 steps2,3,3,1,1,1,0,1
+Chua,0.0,3,60,0.03,LQN k480 steps0,3,3,0,1,3,0,1
+Chua,0.0,3,60,0.03,LQN k480 steps2,3,3,0,0,3,0,1
+Chua,0.0,3,60,0.03,LQN alone k240,3,2,0,0,0,0,1
+Chua,0.0,3,60,0.03,LQN alone k480,3,2,0,0,2,0,1
+Chua,0.0,3,240,0.0,So,3,2,0,0,2,1,1
+Chua,0.0,3,240,0.0,LQN k120 steps0,3,2,0,0,0,1,1
+Chua,0.0,3,240,0.0,LQN k120 steps2,3,2,0,0,0,1,1
+Chua,0.0,3,240,0.0,LQN k480 steps0,3,2,0,2,2,1,1
+Chua,0.0,3,240,0.0,LQN k480 steps2,3,2,0,0,2,1,1
+Chua,0.0,3,240,0.01,So,3,2,0,0,2,1,1
+Chua,0.0,3,240,0.01,LQN k120 steps0,3,2,0,0,0,1,1
+Chua,0.0,3,240,0.01,LQN k120 steps2,3,2,0,0,0,1,1
+Chua,0.0,3,240,0.01,LQN k480 steps0,3,2,0,2,2,1,1
+Chua,0.0,3,240,0.01,LQN k480 steps2,3,2,0,0,2,1,1
+Chua,0.0,3,240,0.03,So,3,2,0,2,2,1,1
+Chua,0.0,3,240,0.03,LQN k120 steps0,3,2,0,0,0,1,1
+Chua,0.0,3,240,0.03,LQN k120 steps2,3,2,0,0,0,1,1
+Chua,0.0,3,240,0.03,LQN k480 steps0,3,2,0,2,2,1,1
+Chua,0.0,3,240,0.03,LQN k480 steps2,3,2,0,0,2,1,1
+Chua,0.0,4,60,0.0,So,3,3,1,3,3,0,1
+Chua,0.0,4,60,0.0,LQN k120 steps0,3,3,1,1,1,0,1
+Chua,0.0,4,60,0.0,LQN k120 steps2,3,3,1,1,1,0,1
+Chua,0.0,4,60,0.0,LQN k480 steps0,3,3,0,2,3,0,1
+Chua,0.0,4,60,0.0,LQN k480 steps2,3,3,0,1,3,0,1
+Chua,0.0,4,60,0.01,So,3,3,1,3,3,0,1
+Chua,0.0,4,60,0.01,LQN k120 steps0,3,3,1,1,1,0,1
+Chua,0.0,4,60,0.01,LQN k120 steps2,3,3,1,1,1,0,1
+Chua,0.0,4,60,0.01,LQN k480 steps0,3,3,0,2,3,0,1
+Chua,0.0,4,60,0.01,LQN k480 steps2,3,3,0,1,3,0,1
+Chua,0.0,4,60,0.03,So,3,3,1,3,3,0,1
+Chua,0.0,4,60,0.03,LQN k120 steps0,3,3,1,1,1,0,1
+Chua,0.0,4,60,0.03,LQN k120 steps2,3,3,1,1,1,0,1
+Chua,0.0,4,60,0.03,LQN k480 steps0,3,3,0,2,3,0,1
+Chua,0.0,4,60,0.03,LQN k480 steps2,3,3,0,1,3,0,1
+Chua,0.0,4,60,0.03,LQN alone k240,3,2,0,0,0,0,1
+Chua,0.0,4,60,0.03,LQN alone k480,3,2,0,1,2,0,1
+Chua,0.0,4,240,0.0,So,3,2,0,1,2,1,1
+Chua,0.0,4,240,0.0,LQN k120 steps0,3,2,0,0,0,1,1
+Chua,0.0,4,240,0.0,LQN k120 steps2,3,2,0,0,0,1,1
+Chua,0.0,4,240,0.0,LQN k480 steps0,3,2,0,2,2,1,1
+Chua,0.0,4,240,0.0,LQN k480 steps2,3,2,0,1,2,1,1
+Chua,0.0,4,240,0.01,So,3,2,0,1,2,1,1
+Chua,0.0,4,240,0.01,LQN k120 steps0,3,2,0,0,0,1,1
+Chua,0.0,4,240,0.01,LQN k120 steps2,3,2,0,0,0,1,1
+Chua,0.0,4,240,0.01,LQN k480 steps0,3,2,0,2,2,1,1
+Chua,0.0,4,240,0.01,LQN k480 steps2,3,2,0,1,2,1,1
+Chua,0.0,4,240,0.03,So,3,2,0,2,2,1,1
+Chua,0.0,4,240,0.03,LQN k120 steps0,3,2,0,0,0,1,1
+Chua,0.0,4,240,0.03,LQN k120 steps2,3,2,0,0,0,1,1
+Chua,0.0,4,240,0.03,LQN k480 steps0,3,2,0,2,2,1,1
+Chua,0.0,4,240,0.03,LQN k480 steps2,3,2,0,1,2,1,1
+Chua,0.01,3,60,0.0,So,3,3,0,2,3,0,1
+Chua,0.01,3,60,0.0,LQN k120 steps0,3,3,0,0,2,0,1
+Chua,0.01,3,60,0.0,LQN k120 steps2,3,3,0,0,2,0,1
+Chua,0.01,3,60,0.0,LQN k480 steps0,3,3,0,0,3,0,1
+Chua,0.01,3,60,0.0,LQN k480 steps2,3,3,0,1,3,0,1
+Chua,0.01,3,60,0.01,So,3,3,1,3,3,0,1
+Chua,0.01,3,60,0.01,LQN k120 steps0,3,3,0,1,2,0,1
+Chua,0.01,3,60,0.01,LQN k120 steps2,3,3,0,0,3,0,1
+Chua,0.01,3,60,0.01,LQN k480 steps0,3,3,0,0,3,0,1
+Chua,0.01,3,60,0.01,LQN k480 steps2,3,3,0,1,3,0,1
+Chua,0.01,3,60,0.03,So,3,3,1,3,3,0,1
+Chua,0.01,3,60,0.03,LQN k120 steps0,3,3,1,1,2,0,1
+Chua,0.01,3,60,0.03,LQN k120 steps2,3,3,0,1,3,0,1
+Chua,0.01,3,60,0.03,LQN k480 steps0,3,3,0,0,3,0,1
+Chua,0.01,3,60,0.03,LQN k480 steps2,3,3,0,1,3,0,1
+Chua,0.01,3,60,0.03,LQN alone k240,3,1,0,0,0,0,1
+Chua,0.01,3,60,0.03,LQN alone k480,3,1,0,1,1,0,1
+Chua,0.01,3,240,0.0,So,3,2,0,1,2,1,1
+Chua,0.01,3,240,0.0,LQN k120 steps0,3,2,0,1,2,1,1
+Chua,0.01,3,240,0.0,LQN k120 steps2,3,2,0,0,2,1,1
+Chua,0.01,3,240,0.0,LQN k480 steps0,3,2,0,0,2,1,1
+Chua,0.01,3,240,0.0,LQN k480 steps2,3,2,0,1,2,1,1
+Chua,0.01,3,240,0.01,So,3,2,0,1,2,1,1
+Chua,0.01,3,240,0.01,LQN k120 steps0,3,2,0,0,1,1,1
+Chua,0.01,3,240,0.01,LQN k120 steps2,3,2,0,1,2,1,1
+Chua,0.01,3,240,0.01,LQN k480 steps0,3,2,0,0,2,1,1
+Chua,0.01,3,240,0.01,LQN k480 steps2,3,2,0,1,2,1,1
+Chua,0.01,3,240,0.03,So,3,2,0,2,2,1,1
+Chua,0.01,3,240,0.03,LQN k120 steps0,3,2,0,0,1,1,1
+Chua,0.01,3,240,0.03,LQN k120 steps2,3,2,0,1,2,1,1
+Chua,0.01,3,240,0.03,LQN k480 steps0,3,2,0,0,2,1,1
+Chua,0.01,3,240,0.03,LQN k480 steps2,3,2,0,1,2,1,1
+Chua,0.01,4,60,0.0,So,3,3,1,3,3,0,1
+Chua,0.01,4,60,0.0,LQN k120 steps0,3,3,0,0,2,0,1
+Chua,0.01,4,60,0.0,LQN k120 steps2,3,3,0,0,2,0,1
+Chua,0.01,4,60,0.0,LQN k480 steps0,3,3,0,2,3,0,1
+Chua,0.01,4,60,0.0,LQN k480 steps2,3,3,0,1,3,0,1
+Chua,0.01,4,60,0.01,So,3,3,1,3,3,0,1
+Chua,0.01,4,60,0.01,LQN k120 steps0,3,3,0,0,2,0,1
+Chua,0.01,4,60,0.01,LQN k120 steps2,3,3,0,0,2,0,1
+Chua,0.01,4,60,0.01,LQN k480 steps0,3,3,0,2,3,0,1
+Chua,0.01,4,60,0.01,LQN k480 steps2,3,3,0,1,3,0,1
+Chua,0.01,4,60,0.03,So,3,3,1,3,3,0,1
+Chua,0.01,4,60,0.03,LQN k120 steps0,3,3,1,1,2,0,1
+Chua,0.01,4,60,0.03,LQN k120 steps2,3,3,0,0,3,0,1
+Chua,0.01,4,60,0.03,LQN k480 steps0,3,3,0,2,3,0,1
+Chua,0.01,4,60,0.03,LQN k480 steps2,3,3,0,1,3,0,1
+Chua,0.01,4,60,0.03,LQN alone k240,3,1,0,0,1,0,1
+Chua,0.01,4,60,0.03,LQN alone k480,3,1,0,1,1,0,1
+Chua,0.01,4,240,0.0,So,3,2,0,1,2,1,1
+Chua,0.01,4,240,0.0,LQN k120 steps0,3,2,0,0,1,1,1
+Chua,0.01,4,240,0.0,LQN k120 steps2,3,2,0,0,1,1,1
+Chua,0.01,4,240,0.0,LQN k480 steps0,3,2,0,1,2,1,1
+Chua,0.01,4,240,0.0,LQN k480 steps2,3,2,0,1,2,1,1
+Chua,0.01,4,240,0.01,So,3,2,0,2,2,1,1
+Chua,0.01,4,240,0.01,LQN k120 steps0,3,2,0,0,1,1,1
+Chua,0.01,4,240,0.01,LQN k120 steps2,3,2,0,0,2,1,1
+Chua,0.01,4,240,0.01,LQN k480 steps0,3,2,0,1,2,1,1
+Chua,0.01,4,240,0.01,LQN k480 steps2,3,2,0,1,2,1,1
+Chua,0.01,4,240,0.03,So,3,2,0,2,2,1,1
+Chua,0.01,4,240,0.03,LQN k120 steps0,3,2,0,0,1,1,1
+Chua,0.01,4,240,0.03,LQN k120 steps2,3,2,0,0,2,1,1
+Chua,0.01,4,240,0.03,LQN k480 steps0,3,2,0,1,2,1,1
+Chua,0.01,4,240,0.03,LQN k480 steps2,3,2,0,1,2,1,1
+Chua,0.03,3,60,0.0,So,3,2,0,0,2,0,1
+Chua,0.03,3,60,0.0,LQN k120 steps0,3,2,0,0,2,0,1
+Chua,0.03,3,60,0.0,LQN k120 steps2,3,2,0,0,2,0,1
+Chua,0.03,3,60,0.0,LQN k480 steps0,3,2,0,0,2,0,1
+Chua,0.03,3,60,0.0,LQN k480 steps2,3,2,0,0,2,0,1
+Chua,0.03,3,60,0.01,So,3,2,0,0,2,0,1
+Chua,0.03,3,60,0.01,LQN k120 steps0,3,2,0,0,2,0,1
+Chua,0.03,3,60,0.01,LQN k120 steps2,3,2,0,0,2,0,1
+Chua,0.03,3,60,0.01,LQN k480 steps0,3,2,0,0,2,0,1
+Chua,0.03,3,60,0.01,LQN k480 steps2,3,2,0,0,2,0,1
+Chua,0.03,3,60,0.03,So,3,2,0,0,2,0,1
+Chua,0.03,3,60,0.03,LQN k120 steps0,3,2,0,1,2,0,1
+Chua,0.03,3,60,0.03,LQN k120 steps2,3,2,0,1,2,0,1
+Chua,0.03,3,60,0.03,LQN k480 steps0,3,2,0,1,2,0,1
+Chua,0.03,3,60,0.03,LQN k480 steps2,3,2,0,0,2,0,1
+Chua,0.03,3,60,0.03,LQN alone k240,3,2,0,0,2,0,1
+Chua,0.03,3,60,0.03,LQN alone k480,3,0,0,0,0,0,0
+Chua,0.03,3,240,0.0,So,3,2,0,1,2,1,1
+Chua,0.03,3,240,0.0,LQN k120 steps0,3,2,0,1,2,1,1
+Chua,0.03,3,240,0.0,LQN k120 steps2,3,2,0,0,2,0,1
+Chua,0.03,3,240,0.0,LQN k480 steps0,3,2,0,0,2,1,1
+Chua,0.03,3,240,0.0,LQN k480 steps2,3,2,0,0,2,0,1
+Chua,0.03,3,240,0.01,So,3,2,0,2,2,1,1
+Chua,0.03,3,240,0.01,LQN k120 steps0,3,2,0,0,2,1,1
+Chua,0.03,3,240,0.01,LQN k120 steps2,3,2,0,0,2,1,1
+Chua,0.03,3,240,0.01,LQN k480 steps0,3,2,0,1,2,1,1
+Chua,0.03,3,240,0.01,LQN k480 steps2,3,2,0,0,2,1,1
+Chua,0.03,3,240,0.03,So,3,2,0,2,2,1,1
+Chua,0.03,3,240,0.03,LQN k120 steps0,3,2,0,1,2,1,1
+Chua,0.03,3,240,0.03,LQN k120 steps2,3,2,0,0,2,1,1
+Chua,0.03,3,240,0.03,LQN k480 steps0,3,2,0,0,2,1,1
+Chua,0.03,3,240,0.03,LQN k480 steps2,3,2,0,0,2,1,1
+Chua,0.03,4,60,0.0,So,3,2,0,2,2,1,1
+Chua,0.03,4,60,0.0,LQN k120 steps0,3,2,0,0,1,1,1
+Chua,0.03,4,60,0.0,LQN k120 steps2,3,2,0,0,0,1,1
+Chua,0.03,4,60,0.0,LQN k480 steps0,3,2,0,2,2,1,1
+Chua,0.03,4,60,0.0,LQN k480 steps2,3,2,0,1,2,1,1
+Chua,0.03,4,60,0.01,So,3,2,0,2,2,1,1
+Chua,0.03,4,60,0.01,LQN k120 steps0,3,2,0,0,1,1,1
+Chua,0.03,4,60,0.01,LQN k120 steps2,3,2,0,0,1,0,1
+Chua,0.03,4,60,0.01,LQN k480 steps0,3,2,0,2,2,1,1
+Chua,0.03,4,60,0.01,LQN k480 steps2,3,2,0,1,2,0,1
+Chua,0.03,4,60,0.03,So,3,2,0,0,2,1,1
+Chua,0.03,4,60,0.03,LQN k120 steps0,3,2,0,0,1,1,1
+Chua,0.03,4,60,0.03,LQN k120 steps2,3,2,0,0,1,1,1
+Chua,0.03,4,60,0.03,LQN k480 steps0,3,2,0,2,2,1,1
+Chua,0.03,4,60,0.03,LQN k480 steps2,3,2,0,1,2,0,1
+Chua,0.03,4,60,0.03,LQN alone k240,3,2,0,0,2,0,1
+Chua,0.03,4,60,0.03,LQN alone k480,3,0,0,0,0,0,0
+Chua,0.03,4,240,0.0,So,3,2,0,2,2,1,1
+Chua,0.03,4,240,0.0,LQN k120 steps0,3,2,0,0,2,1,1
+Chua,0.03,4,240,0.0,LQN k120 steps2,3,2,0,0,2,1,1
+Chua,0.03,4,240,0.0,LQN k480 steps0,3,2,0,1,2,1,1
+Chua,0.03,4,240,0.0,LQN k480 steps2,3,2,0,1,2,1,1
+Chua,0.03,4,240,0.01,So,3,2,0,2,2,0,1
+Chua,0.03,4,240,0.01,LQN k120 steps0,3,2,0,0,2,0,1
+Chua,0.03,4,240,0.01,LQN k120 steps2,3,2,0,0,2,1,0
+Chua,0.03,4,240,0.01,LQN k480 steps0,3,2,0,0,2,0,1
+Chua,0.03,4,240,0.01,LQN k480 steps2,3,2,0,1,2,0,1
+Chua,0.03,4,240,0.03,So,3,2,0,1,2,0,1
+Chua,0.03,4,240,0.03,LQN k120 steps0,3,2,0,0,2,0,1
+Chua,0.03,4,240,0.03,LQN k120 steps2,3,2,0,0,1,0,1
+Chua,0.03,4,240,0.03,LQN k480 steps0,3,2,0,1,2,0,1
+Chua,0.03,4,240,0.03,LQN k480 steps2,3,2,0,1,2,0,1
+CoevolvingPredatorPrey,0.0,3,60,0.0,So,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.0,LQN k120 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.0,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.0,LQN k480 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.0,LQN k480 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.01,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.01,LQN k120 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.01,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.01,LQN k480 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.01,LQN k480 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.03,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.03,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.03,LQN k120 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.03,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.03,LQN k480 steps2,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.0,3,60,0.03,LQN alone k240,1,0,0,0,0,0,0
+CoevolvingPredatorPrey,0.0,3,60,0.03,LQN alone k480,1,0,0,0,0,0,0
+CoevolvingPredatorPrey,0.0,3,240,0.0,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,3,240,0.0,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,3,240,0.0,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,3,240,0.0,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.0,3,240,0.0,LQN k480 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,3,240,0.01,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,3,240,0.01,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,3,240,0.01,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,3,240,0.01,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.0,3,240,0.01,LQN k480 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,3,240,0.03,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,3,240,0.03,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,3,240,0.03,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,3,240,0.03,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.0,3,240,0.03,LQN k480 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.0,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.0,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.0,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.0,LQN k480 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.0,LQN k480 steps2,1,1,1,0,1,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.01,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.01,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.01,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.01,LQN k480 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.01,LQN k480 steps2,1,1,1,0,1,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.03,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.03,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.03,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.03,LQN k480 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.03,LQN k480 steps2,1,1,1,0,1,2,1
+CoevolvingPredatorPrey,0.0,4,60,0.03,LQN alone k240,1,0,0,0,0,0,0
+CoevolvingPredatorPrey,0.0,4,60,0.03,LQN alone k480,1,0,0,0,0,0,0
+CoevolvingPredatorPrey,0.0,4,240,0.0,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,4,240,0.0,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,240,0.0,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,240,0.0,LQN k480 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,240,0.0,LQN k480 steps2,1,1,1,0,1,2,1
+CoevolvingPredatorPrey,0.0,4,240,0.01,So,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.0,4,240,0.01,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,240,0.01,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,240,0.01,LQN k480 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,240,0.01,LQN k480 steps2,1,1,1,0,1,2,1
+CoevolvingPredatorPrey,0.0,4,240,0.03,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.0,4,240,0.03,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,240,0.03,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,240,0.03,LQN k480 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.0,4,240,0.03,LQN k480 steps2,1,1,1,0,1,2,1
+CoevolvingPredatorPrey,0.01,3,60,0.0,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,3,60,0.0,LQN k120 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.01,3,60,0.0,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.01,3,60,0.0,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.01,3,60,0.0,LQN k480 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,3,60,0.01,So,1,1,0,0,1,1,1
+CoevolvingPredatorPrey,0.01,3,60,0.01,LQN k120 steps0,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.01,3,60,0.01,LQN k120 steps2,1,1,0,0,1,1,1
+CoevolvingPredatorPrey,0.01,3,60,0.01,LQN k480 steps0,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.01,3,60,0.01,LQN k480 steps2,1,1,0,0,0,1,1
+CoevolvingPredatorPrey,0.01,3,60,0.03,So,1,1,0,0,1,1,1
+CoevolvingPredatorPrey,0.01,3,60,0.03,LQN k120 steps0,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.01,3,60,0.03,LQN k120 steps2,1,1,0,0,0,1,1
+CoevolvingPredatorPrey,0.01,3,60,0.03,LQN k480 steps0,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.01,3,60,0.03,LQN k480 steps2,1,1,0,0,1,2,0
+CoevolvingPredatorPrey,0.01,3,60,0.03,LQN alone k240,1,0,0,0,0,0,0
+CoevolvingPredatorPrey,0.01,3,60,0.03,LQN alone k480,1,0,0,0,0,0,0
+CoevolvingPredatorPrey,0.01,3,240,0.0,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,3,240,0.0,LQN k120 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,3,240,0.0,LQN k120 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,3,240,0.0,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.01,3,240,0.0,LQN k480 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.01,3,240,0.01,So,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.01,3,240,0.01,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.01,3,240,0.01,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.01,3,240,0.01,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.01,3,240,0.01,LQN k480 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.01,3,240,0.03,So,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.01,3,240,0.03,LQN k120 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,3,240,0.03,LQN k120 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,3,240,0.03,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.01,3,240,0.03,LQN k480 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.0,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.0,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.0,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.0,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.0,LQN k480 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.01,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.01,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.01,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.01,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.01,LQN k480 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.03,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.03,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.03,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.03,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.03,LQN k480 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,4,60,0.03,LQN alone k240,1,0,0,0,0,0,0
+CoevolvingPredatorPrey,0.01,4,60,0.03,LQN alone k480,1,0,0,0,0,0,0
+CoevolvingPredatorPrey,0.01,4,240,0.0,So,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.01,4,240,0.0,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.01,4,240,0.0,LQN k120 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.01,4,240,0.0,LQN k480 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,4,240,0.0,LQN k480 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,4,240,0.01,So,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.01,4,240,0.01,LQN k120 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,4,240,0.01,LQN k120 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,4,240,0.01,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.01,4,240,0.01,LQN k480 steps2,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.01,4,240,0.03,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,4,240,0.03,LQN k120 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,4,240,0.03,LQN k120 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,4,240,0.03,LQN k480 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.01,4,240,0.03,LQN k480 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,3,60,0.0,So,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,3,60,0.0,LQN k120 steps0,1,1,0,0,0,1,1
+CoevolvingPredatorPrey,0.03,3,60,0.0,LQN k120 steps2,1,1,0,0,1,1,1
+CoevolvingPredatorPrey,0.03,3,60,0.0,LQN k480 steps0,1,1,0,0,1,1,1
+CoevolvingPredatorPrey,0.03,3,60,0.0,LQN k480 steps2,1,1,0,0,0,1,1
+CoevolvingPredatorPrey,0.03,3,60,0.01,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,3,60,0.01,LQN k120 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,3,60,0.01,LQN k120 steps2,1,1,0,0,1,1,1
+CoevolvingPredatorPrey,0.03,3,60,0.01,LQN k480 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,3,60,0.01,LQN k480 steps2,1,1,0,0,1,1,1
+CoevolvingPredatorPrey,0.03,3,60,0.03,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,3,60,0.03,LQN k120 steps0,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.03,3,60,0.03,LQN k120 steps2,1,1,0,0,0,1,1
+CoevolvingPredatorPrey,0.03,3,60,0.03,LQN k480 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,3,60,0.03,LQN k480 steps2,1,1,0,0,0,1,1
+CoevolvingPredatorPrey,0.03,3,60,0.03,LQN alone k240,1,0,0,0,0,0,0
+CoevolvingPredatorPrey,0.03,3,60,0.03,LQN alone k480,1,0,0,0,0,0,0
+CoevolvingPredatorPrey,0.03,3,240,0.0,So,1,1,0,0,1,1,1
+CoevolvingPredatorPrey,0.03,3,240,0.0,LQN k120 steps0,1,1,0,0,1,1,1
+CoevolvingPredatorPrey,0.03,3,240,0.0,LQN k120 steps2,1,1,0,0,1,1,1
+CoevolvingPredatorPrey,0.03,3,240,0.0,LQN k480 steps0,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,3,240,0.0,LQN k480 steps2,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,3,240,0.01,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,3,240,0.01,LQN k120 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,3,240,0.01,LQN k120 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,3,240,0.01,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.03,3,240,0.01,LQN k480 steps2,1,1,0,0,0,1,1
+CoevolvingPredatorPrey,0.03,3,240,0.03,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,3,240,0.03,LQN k120 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,3,240,0.03,LQN k120 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,3,240,0.03,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.03,3,240,0.03,LQN k480 steps2,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,4,60,0.0,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,4,60,0.0,LQN k120 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.03,4,60,0.0,LQN k120 steps2,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,4,60,0.0,LQN k480 steps0,1,1,0,1,1,2,1
+CoevolvingPredatorPrey,0.03,4,60,0.0,LQN k480 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,4,60,0.01,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,4,60,0.01,LQN k120 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,4,60,0.01,LQN k120 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,4,60,0.01,LQN k480 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,4,60,0.01,LQN k480 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,4,60,0.03,So,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,4,60,0.03,LQN k120 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,4,60,0.03,LQN k120 steps2,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,4,60,0.03,LQN k480 steps0,1,1,0,0,1,2,1
+CoevolvingPredatorPrey,0.03,4,60,0.03,LQN k480 steps2,1,1,0,0,0,2,1
+CoevolvingPredatorPrey,0.03,4,60,0.03,LQN alone k240,1,0,0,0,0,0,0
+CoevolvingPredatorPrey,0.03,4,60,0.03,LQN alone k480,1,0,0,0,0,0,0
+CoevolvingPredatorPrey,0.03,4,240,0.0,So,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,4,240,0.0,LQN k120 steps0,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,4,240,0.0,LQN k120 steps2,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,4,240,0.0,LQN k480 steps0,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,4,240,0.0,LQN k480 steps2,1,1,0,0,1,1,1
+CoevolvingPredatorPrey,0.03,4,240,0.01,So,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,4,240,0.01,LQN k120 steps0,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,4,240,0.01,LQN k120 steps2,1,1,0,0,1,1,1
+CoevolvingPredatorPrey,0.03,4,240,0.01,LQN k480 steps0,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,4,240,0.01,LQN k480 steps2,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,4,240,0.03,So,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,4,240,0.03,LQN k120 steps0,1,1,0,0,1,1,1
+CoevolvingPredatorPrey,0.03,4,240,0.03,LQN k120 steps2,1,1,0,0,1,1,1
+CoevolvingPredatorPrey,0.03,4,240,0.03,LQN k480 steps0,1,1,0,1,1,1,1
+CoevolvingPredatorPrey,0.03,4,240,0.03,LQN k480 steps2,1,1,0,0,1,1,1

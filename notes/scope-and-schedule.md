@@ -94,3 +94,5 @@ The paper stays terse, in the journal's style. The repository carries everything
 
 TISEAN's `upo` (Hegger, Kantz & Schreiber) is a full competitor: same development systems, same logged tuning effort, same scorer, own notebook section and cross-check. It gives a point's location and its unstable eigenvalue only, so score it on those and mark the rest "not given", not wrong.
 **Evaluated models are now:** straight-line local fit; LQN; So; TISEAN upo; global cubic fit; Kobayashi reservoir; combinations of these (reservoir denoising then LQN; So to locate, LQN to measure, if its probe holds up). Models close at the Jan 8 freeze. Data sets and questions stay locked.
+
+**TISEAN patches go upstream (Marty, 2026-12-16):** the maintained home is https://github.com/DynamicsAndNeuralSystems/tisean (University of Sydney, GPL v2). We do not publish our own copy. If we patch it, we clone that repository and send a pull request. Candidates, after the paper draft: a `upo` test on the Henon map; a note on building with f2c/fort77. Marty approves before anything is posted.
