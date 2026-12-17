@@ -1,8 +1,8 @@
-# stability-from-data (private)
+# stability-from-data
 
 Working repo for a paper on recovering unstable fixed points and their eigenvalues
-from time series, benchmarked against systems with known equations, a purpose-built
-circuit, and ENSO data. Target: Chaos, Solitons & Fractals.
+from time series, benchmarked against systems with known equations, two open-hardware chaotic
+circuits, and real-world records. Goal: a paper of peer-reviewed journal quality.
 
 - `notes/`: proposal, literature notes
 - `bench/`: benchmark code (systems, truth, observation protocol, estimators)
