@@ -1,6 +1,17 @@
 #!/bin/bash
-# TISEAN 3.0.1 'upo' with f2c/fort77 on Ubuntu 24.04. ./configure rejects f77, so name it; link libf2c statically
-# (the shared one brings an empty MAIN__ and the program exits silently).
-set -e; cd /data/marty/tisean/src/Tisean_3.0.1/source_f
-make FC=f77 FFLAGS="-O" ERRUNIT=0 libtsa.a libsla.a
-for p in upo henon; do f77 -O -c $p.f -o $p.o; gcc -o /data/marty/tisean/bin/$p $p.o libtsa.a libsla.a /usr/lib/x86_64-linux-gnu/libf2c.a -lm; done
+# Build TISEAN's `upo` with FORTRAN 77 tools only (f2c + fort77; apt packages f2c and fort77), from the maintained
+# repository at a pinned commit, into bench/tisean/bin/upo. Works on any Ubuntu with those two packages; CI uses it.
+# Traps: configure rejects f77 and silently skips the Fortran programs, so name fort77 (on GitHub's runners `f77`
+# is gfortran); and the shared libf2c brings an empty MAIN__, so link the static one or `upo` exits silently with 0.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"; src="$here/src"; commit=9d57fbcb2d03350ad9ec58b64147fc6c2ae01aa9
+libf2c=$(ls /usr/lib/*/libf2c.a /usr/lib/libf2c.a 2>/dev/null | head -1 || true)
+command -v fort77 >/dev/null && [ -n "$libf2c" ] || { echo "need the f2c and fort77 packages" >&2; exit 1; }
+if [ ! -d "$src/.git" ]; then git clone -q https://github.com/DynamicsAndNeuralSystems/tisean.git "$src"; fi
+git -C "$src" -c advice.detachedHead=false checkout -q "$commit"
+(cd "$src" && CC=gcc FC=fort77 FFLAGS=-O LDFLAGS="$libf2c" ./configure --prefix="$here/inst" >"$here/build.log" 2>&1)
+grep -q '^FC *= *fort77' "$src/Makefile" || { echo "configure did not take FC=fort77" >&2; exit 1; }
+make -s -C "$src/source_f" libtsa.a libsla.a upo >>"$here/build.log" 2>&1 || { tail -20 "$here/build.log" >&2; exit 1; }
+mkdir -p "$here/bin"; cp "$src/source_f/upo" "$here/bin/upo"
+"$here/bin/upo" -h 2>&1 | grep -q 'unstable periodic' || { echo "upo built but prints nothing: shared libf2c?" >&2; exit 1; }
+echo "built $here/bin/upo (TISEAN ${commit:0:7}, f2c/fort77)"

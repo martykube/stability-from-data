@@ -17,4 +17,6 @@ First test, 2026-12-16, `upo -m2 -v<bandwidth> -p1 -n300`: 2000 Henon points (tr
 
 It reports the size of the unstable eigenvalue only, not its sign or the others.
 
-The maintained version, https://github.com/DynamicsAndNeuralSystems/tisean (commit 9d57fbc, University of Sydney), gave byte-identical `upo` output to our 3.0.1 build on all nine cases above (2026-12-16). `upo.f` differs only in its copyright line. Readers should use that one.
+The maintained version, https://github.com/DynamicsAndNeuralSystems/tisean (commit 9d57fbc, University of Sydney), gave byte-identical `upo` output to our 3.0.1 build on all nine cases above (2026-12-16). `upo.f` differs only in its copyright line. Readers should use that one. `build-upo.sh` builds it from that repository at the pinned commit, with f2c and fort77 only, into `bench/tisean/bin/upo`; `check.sh` runs it when the binary is missing.
+
+**Correction (2026-12-17).** The table above has one record per setting. With ten Henon records per setting (`notebooks/tisean_upo.ipynb`, section 2), the mean stability is 1.91 to 2.00 for every width from 0.02 to 0.2 (true 1.92); only 0.3 is biased (1.73). The width mainly sets the record-to-record scatter (standard deviation 0.39 at 0.02, 0.06 at 0.2). Most of the swing in the table is that scatter, not a bandwidth bias.

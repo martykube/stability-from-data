@@ -30,5 +30,8 @@ jobs:
           python -m venv .venv
           .venv/bin/pip install -r requirements.txt
 
+      - name: FORTRAN 77 tools for TISEAN upo (f2c and fort77, no gfortran)
+        run: sudo apt-get update && sudo apt-get install -y f2c fort77
+
       - name: Cross-checks and notebooks
         run: ./check.sh

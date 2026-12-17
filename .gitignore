@@ -15,3 +15,7 @@ circuit/kicad/jerk-backups/
 circuit/doc/spice_v1_ch3.npz
 firmware/build/
 data/bench-fake/
+bench/tisean/src/
+bench/tisean/bin/
+bench/tisean/inst/
+bench/tisean/build.log

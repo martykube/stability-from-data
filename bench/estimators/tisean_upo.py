@@ -2,7 +2,8 @@
 Candidates [(x, accuracy in std, growth rate)], best accuracy first; growth = log(stability) / (step dt). It gives no other eigenvalue."""
 import os, subprocess, tempfile
 import numpy as np
-UPO = os.environ.get('TISEAN_UPO', '/data/marty/tisean/sydney-f77/out/bin/upo')
+_HERE = os.path.dirname(os.path.abspath(__file__))
+UPO = os.environ.get('TISEAN_UPO') or os.path.join(_HERE, '..', 'tisean', 'bin', 'upo')  # built by bench/tisean/build-upo.sh
 
 
 def upo(x, dt, step=10, m=3, v=.1, trials=200, timeout=300):
