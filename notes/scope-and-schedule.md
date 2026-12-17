@@ -102,3 +102,5 @@ TISEAN's `upo` (Hegger, Kantz & Schreiber) is a full competitor: same developmen
 **Timing (Marty, 2026-12-16):** the TISEAN pull request goes out around publication, when this repository goes public. Security fixes are a separate, later pull request; tell the maintainers privately first.
 
 **TISEAN posted (Marty, 2026-12-17):** PR DynamicsAndNeuralSystems/tisean#2 (myfgets newline fix + test) and issue #3 (who we are, F77-only builds, offers, how to report security). This replaces "PR at publication". Fork martykube/tisean; review copy was martykube/tisean#1 (closed).
+
+**Framing (Marty, 2026-12-17): the modern approach is part of the claim.** Descriptions and the paper's contributions should cover the breadth, not only the result: a wide net of methods; a new method (LQN) compared fairly with published ones; a pipeline from article to explanatory notebook to tested production code, cross-checked on every commit; benchmarks released as a product; perhaps a better modeling approach; a paper that is easy to reproduce. Short descriptions: claude.ai doc "Stability from data: short descriptions".
