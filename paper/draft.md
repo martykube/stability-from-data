@@ -150,6 +150,8 @@ LQN grew out of a method in the author's dissertation (Kube 1993, ch. 6), one ch
 | 3 | Add the second-order terms | On clean data small neighbourhoods beat large ones, which pointed to curvature. Adding it raised full recovery from 28 % to 74 % of benchmark points ⟨clean data; rerun after the 2026-12-16 fix⟩ |
 | 4 | Count an answer only if the search settles near data, and count how many starts agree | Curved fits invent fixed points in empty space |
 
+The parts are standard tools: local polynomial regression and Newton's method, both long used for other purposes ⟨cite; and search for earlier uses of a local quadratic fit to find fixed points from data before claiming this combination is new⟩. The curvature term was added because our own tests pointed to it, not taken from a published method.
+
 Keeping the second-order term is not a new idea: So et al. (1997, §II G) did so for their transform in one dimension. What we add is its use inside a Newton search, for flows in several dimensions, tested against known answers.
 
 ### 3.3 Other local estimators [outline]
