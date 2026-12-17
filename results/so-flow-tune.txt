@@ -1,0 +1,33 @@
+noise 0.0: best 8 of 16 settings
+                      fair  found  good  false  first_real
+lag M          kappa                                      
+3   60         0.03     16     16     4      8           8
+10  60         0.03     16     16     2      8           8
+               0.10     16     15     3      9           8
+               0.30     16     15     2      9           8
+3   60         0.30     16     14     4     10           8
+               0.10     16     14     3     10           8
+10  successive 0.03     16     14     0      9           7
+3   successive 0.10     16     13     0     10           7
+noise 0.01: best 8 of 16 settings
+                      fair  found  good  false  first_real
+lag M          kappa                                      
+3   60         0.03     16     16     5      7           8
+10  60         0.03     16     16     4      8           8
+3   60         0.30     16     15     3      8           8
+10  60         0.30     16     15     3      9           8
+3   60         0.10     16     15     2      8           8
+10  60         0.10     16     15     2      9           8
+    successive 0.03     16     14     0      9           6
+3   60         1.00     16     13     4     11           7
+both noise levels together
+                      fair  found  good  false  first_real
+lag M          kappa                                      
+3   60         0.03     32     32     9     15          16
+10  60         0.03     32     32     6     16          16
+               0.10     32     30     5     18          16
+               0.30     32     30     5     18          16
+3   60         0.30     32     29     7     18          16
+               0.10     32     29     5     18          16
+10  successive 0.03     32     28     0     18          13
+3   60         1.00     32     25     6     22          15
