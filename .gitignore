@@ -19,3 +19,7 @@ bench/tisean/src/
 bench/tisean/bin/
 bench/tisean/inst/
 bench/tisean/build.log
+
+# scratch output from exploratory runs; results that back the paper are committed by name
+results/*.log
+results/*-quick.*
