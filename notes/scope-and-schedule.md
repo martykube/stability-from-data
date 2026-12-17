@@ -89,3 +89,8 @@ The paper stays terse, in the journal's style. The repository carries everything
 - Every method and every processing step (patch detector, scoring) gets a notebook that shows what worked, what didn't, and what we changed.
 - Mistakes we found stay on the record, with what they did to the results.
 - A short `AGENTS.md` tells an AI assistant where things are, what to run first (`./check.sh`), and the rules (held-out systems).
+
+### TISEAN joins as an evaluated model (Marty, 2026-12-16)
+
+TISEAN's `upo` (Hegger, Kantz & Schreiber) is a full competitor: same development systems, same logged tuning effort, same scorer, own notebook section and cross-check. It gives a point's location and its unstable eigenvalue only, so score it on those and mark the rest "not given", not wrong.
+**Evaluated models are now:** straight-line local fit; LQN; So; TISEAN upo; global cubic fit; Kobayashi reservoir; combinations of these (reservoir denoising then LQN; So to locate, LQN to measure, if its probe holds up). Models close at the Jan 8 freeze. Data sets and questions stay locked.

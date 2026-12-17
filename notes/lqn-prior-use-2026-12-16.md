@@ -12,4 +12,4 @@ Marty remembered that the curved local fit had been used in another context. Rig
 
 **Not found in four searches:** a local quadratic fit to the velocity, repeated as a Newton search, for fixed points of flows. Absence from four web searches is not proof. Before claiming it: read Brown et al., and check who cites both it and So et al.
 
-**For Marty to decide:** whether TISEAN `upo` joins as a baseline. It is a fair question for a reviewer to ask.
+**Decided (Marty, 2026-12-16):** TISEAN `upo` is an evaluated model.
