@@ -111,6 +111,18 @@ For $\dot{\mathbf x} = \mathbf f(\mathbf x)$, a fixed point $\mathbf x^*$ has $\
 
 Details are in `notes/lit-phase0-2026-12-14.md`. **Still to do:** full reads of So et al., Kobayashi et al., Kawatsu, Bohner & Sahani, and Weinans et al.; and "cited by" lists from Google Scholar.
 
+### 2.4 Which methods we compare, and why [draft, 2026-12-16]
+
+We chose by three rules: the method must give both the fixed point and its eigenvalues from data alone, it must represent a distinct idea, and it must be published well enough to reproduce. We do not claim these are the best published methods; testing that is the purpose of the benchmark.
+
+| Method | The idea it represents | Why this one |
+|---|---|---|
+| So et al. (1996, 1997) | Transform the data so that it piles up on fixed points | The classic method made for unstable points, with a significance test built in |
+| Kobayashi et al. (2021) | Learn a model of the whole system, then analyse the model | The strongest recent claim: that a reservoir model gives fixed points and eigenvalues much better than the training data do directly |
+| Straight-line local fit | Fit the dynamics near the point | The simplest choice, close to the 1993 method; everything must beat it |
+| LQN (§3.2) | The same, allowing for curvature | Our extension |
+| Reservoir denoising, then LQN | Combine a global and a local method | Suggested by our own results: the reservoir was better under noise, LQN without it |
+
 ## 3. Methods [outline, one estimator drafted]
 
 ### 3.1 Affine fixed-point iteration (baseline) [draft]
@@ -126,19 +138,33 @@ This is the simplest consistent local estimator, and every other local method is
 - **Curvature:** the local fit picks up nonlinearity, more the wider the neighbourhood.
 - **Nearest neighbours from one pass:** at fine sampling, the nearest neighbours all come from a single pass of the trajectory, which makes the fit ill-conditioned.
 
-### 3.2 Other local estimators [outline]
+### 3.2 Local Quadratic Newton, and where it came from [draft, 2026-12-16]
+
+LQN grew out of a method in the author's dissertation (Kube 1993, ch. 6), one change at a time. Each change answered a specific failure.
+
+| Step | What changed | Why |
+|---|---|---|
+| 1993 | For a trial fixed point on the diagonal of delay space, fit a *linear* map to its neighbours, and search for the trial point with the smallest prediction error. The constraint was the dissertation's addition to Broomhead & King | Locating the point, not only characterizing it |
+| 1 | Fit an intercept too. The fit then says where the zero is, so solve for it and repeat | The 1993 error curve jumps as neighbours enter and leave, has false minima, and needed a starting guess by eye |
+| 2 | Smooth the derivatives, and take only one neighbour per pass | At fine sampling, differences amplify noise, and the nearest neighbours all come from a single pass |
+| 3 | Add the second-order terms | On clean data small neighbourhoods beat large ones, which pointed to curvature. Adding it raised full recovery from 28 % to 74 % of benchmark points ⟨clean data; rerun after the 2026-12-16 fix⟩ |
+| 4 | Count an answer only if the search settles near data, and count how many starts agree | Curved fits invent fixed points in empty space |
+
+Keeping the second-order term is not a new idea: So et al. (1997, §II G) did so for their transform in one dimension. What we add is its use inside a Newton search, for flows in several dimensions, tested against known answers.
+
+### 3.3 Other local estimators [outline]
 - the So et al. (1996/97) local-dynamics transform
 - S-map, plus Kawatsu's (2024) manifold-distance weighting
 - local DMD/TLS
 - the delay-coordinate variant with the diagonal constraint
 - neighbourhoods drawn across passes
 
-### 3.3 Global models and linearization [outline]
+### 3.4 Global models and linearization [outline]
 - the four model families
 - the shared fixed-point search and Jacobian
 - the forecast-skill metric
 
-### 3.4 Uncertainty [outline]
+### 3.5 Uncertainty [outline]
 - bootstrap and ensembles
 - coverage of nominal 90 % intervals
 
@@ -286,6 +312,10 @@ Niño 3.4 SST plus warm-water volume (monthly, since 1980), compared with rechar
   - hyperbolic points only;
   - one circuit topology.
 - **The run stage:** EKG and weather applications built on this benchmark.
+
+## Use of AI [draft, 2026-12-16; check the wording against the journal's current policy]
+
+The author used Claude (Anthropic), an AI assistant, throughout. Reviewing the 1993 method, it proposed steps 1–4 of §3.2, wrote the code, ran the benchmarks and drafted text. The author set the question, the scope and the thesis, chose the methods, and reviewed the results ⟨confirm: LQN notebook, So, Kobayashi⟩. The author takes responsibility for the content. An AI system cannot be an author.
 
 ## Data and code availability [draft]
 

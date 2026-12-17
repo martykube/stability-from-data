@@ -4,6 +4,7 @@
 #        ./check.sh --update   also save the fresh outputs into the notebooks
 set -euo pipefail
 cd "$(dirname "$0")"; PY="$PWD/.venv/bin/python"; OUT=$(mktemp -d); trap 'rm -rf "$OUT"' EXIT
+if /usr/bin/grep -nE '@@[A-Z]+@@' notebooks/*.ipynb | cut -c1-120 | /usr/bin/grep .; then echo "FAILED: unfilled placeholder"; exit 1; fi
 for f in bench/crosscheck_*.py; do echo "== $f"; (cd bench && "$PY" "$(basename "$f")"); done
 for n in notebooks/*.ipynb; do
   echo "== $n"
