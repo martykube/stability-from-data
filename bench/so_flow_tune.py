@@ -12,11 +12,11 @@ warnings.filterwarnings('ignore'); B = list(csv.DictReader(open('truth/benchmark
 NAMES = sorted({r['system'] for r in B if r['dim'] == '3'} - held_out())[:8]
 def job(a):
     name, z, lag, M, kap = a; ds = observe(name, noise=z, samples_per_period=100, n_periods=300, seed=3); Z = derivative(ds.t, ds.Y, 'both', 100, 13)[0]
-    L, n, S0 = transform(Z, lag, kap, 60, np.random.default_rng(1), M, 25, 3000); C = piles(Z, L, n, S0, lag * ds.dt, top=3)
+    L, n, S0 = transform(Z, lag, kap, 60, np.random.default_rng(1), M, 25, 2000); C = piles(Z, L, n, S0, lag * ds.dt, top=3)
     rows, q = score_run(C, [(np.array(p['y']), np.array(p['eig'], complex)) for p in ds.fixed_points], ds.Y.std(0)); rows = [r for r in rows if (name, r['point']) in FAIR]
     return dict(system=name, noise=z, lag=lag, M=M, kappa=kap, fair=len(rows), found=sum(r['found'] for r in rows), good=sum(r['found'] and r['worst'] < .1 for r in rows), false=q['false'], first_real=bool(C) and score_run(C[:1], [(np.array(p['y']), np.array(p['eig'], complex)) for p in ds.fixed_points], ds.Y.std(0))[1]['real'])
 if __name__ == '__main__':
-    J = list(itertools.product(NAMES, (0., .01), (1, 3, 10), ('successive', 60, 240), (.03, .1, .3, 1.)))
+    J = list(itertools.product(NAMES, (0., .01), (3, 10), ('successive', 60), (.03, .1, .3, 1.)))
     with ProcessPoolExecutor(8) as ex: d = pd.DataFrame(ex.map(job, J))
     d.to_csv('../results/so-flow-tune.csv', index=False)
     for z in (0., .01):
