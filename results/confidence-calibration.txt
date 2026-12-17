@@ -1,0 +1,15 @@
+noise 0%: 533 eigenvalues of 171 found points
+   scatter only       covers the truth   9% [5%-13%]   median radius / |eig| 0.00
+   bias only          covers the truth  16% [12%-21%]   median radius / |eig| 0.00
+   larger of the two  covers the truth  22% [17%-27%]   median radius / |eig| 0.00
+   sum                covers the truth  55% [48%-62%]   median radius / |eig| 0.01
+noise 1%: 490 eigenvalues of 158 found points
+   scatter only       covers the truth  49% [42%-56%]   median radius / |eig| 0.04
+   bias only          covers the truth  65% [59%-71%]   median radius / |eig| 0.06
+   larger of the two  covers the truth  72% [66%-79%]   median radius / |eig| 0.07
+   sum                covers the truth  85% [79%-90%]   median radius / |eig| 0.11
+noise 3%: 388 eigenvalues of 127 found points
+   scatter only       covers the truth  39% [31%-47%]   median radius / |eig| 0.09
+   bias only          covers the truth  58% [50%-65%]   median radius / |eig| 0.12
+   larger of the two  covers the truth  62% [54%-69%]   median radius / |eig| 0.15
+   sum                covers the truth  78% [73%-84%]   median radius / |eig| 0.23
