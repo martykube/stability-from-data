@@ -18,6 +18,31 @@ def period_samples(Y):
         f, p = periodogram(y); p = np.convolve(p, np.ones(5) / 5, 'same'); p[f < 4 / len(y)] = 0; j = p.argmax(); best = max(best, (p[j] / p.sum(), 1 / max(f[j], 1e-9)))
     return float(np.clip(best[1], 8, len(Y) / 10))
 
+# "not our case": thresholds set on development records by bench/not_our_case.py (2026-12-18)
+STEADY_NOISE, TREND_R2, PERIODIC_BROADBAND = .5, .65, .003
+
+def record_check(Y, period, noise):
+    """Is this record our case (aperiodic, recurrent, not dominated by noise)? Returns (label, measures).
+    steady: noise is half the spread or more. trending: a straight line in time explains most of the variance of a
+    coordinate or more (0.65; margin is narrow: Arneodo over 100 turns scores 0.53, the made-up trends 0.74+). periodic: almost all the power sits in narrow lines at multiples of the dominant frequency
+    (broadband share below PERIODIC_BROADBAND, median over coordinates); chaos always has a broadband part between
+    the lines, white noise adds only about noise**2 of it. The scan stops there (out of scope, see notes/scope-and-schedule.md)."""
+    Z = (Y - Y.mean(0)) / Y.std(0); n = len(Z); t = np.arange(n) - (n - 1) / 2
+    r2 = float(max(np.corrcoef(t, z)[0, 1] ** 2 for z in Z.T))
+    w = np.hanning(n); bb = []
+    for z in Z.T:
+        p = np.abs(np.fft.rfft(z * w)) ** 2; p[0] = 0; f = np.arange(len(p))
+        f0 = n / period; lines = np.zeros(len(p), bool)
+        for h in range(1, int(len(p) / max(f0, 1))):
+            c = h * f0; lines |= np.abs(f - c) <= max(3, .02 * c)      # 3 bins, or 2% of the line's frequency
+        bb.append(p[~lines].sum() / p.sum())
+    broad = float(np.median(bb))
+    m = dict(noise=noise, trend_r2=r2, broadband=broad)
+    if noise >= STEADY_NOISE: return 'steady or noise', m
+    if r2 >= TREND_R2: return 'trending', m
+    if broad < PERIODIC_BROADBAND: return 'periodic', m
+    return 'ours', m
+
 def match(a, b):
     C = np.abs(a[:, None] - b[None])**2; i, j = linear_sum_assignment(C); return b[j][np.argsort(i)]
 
@@ -49,6 +74,8 @@ def find_candidates(Y, dt, window, k, gap, n_starts=60, seed=0, radius=.2, settl
 def scan(Y, dt, diagonal=False, n_starts=80, k=120, merge=.2, seed=0):
     Y = np.asarray(Y, float); sd = Y.std(0); T = period_samples(Y)
     noise = float(np.median(np.abs(np.diff(Y, 3, axis=0)) / np.sqrt(20) / sd) / .6745)
+    case, measures = record_check(Y, T, noise)
+    if case != 'ours': return dict(n=len(Y), noise=noise, period=T * dt, case=case, case_measures=measures, candidates=[])
     spp = int(round(T)); est = Local(np.arange(len(Y)) * dt, Y, k=min(k, max(30, len(Y) // 20)), weight='gauss', fit='quad', deriv='sg', spp=spp)
     if noise < 1e-3: est.D = savgol_filter(Y, 5, 3, deriv=1, delta=dt, axis=0)
     win = 5 if noise < 1e-3 else max(7, spp // 8) | 1; rng = np.random.default_rng(seed); hits = []
@@ -76,10 +103,14 @@ def scan(Y, dt, diagonal=False, n_starts=80, k=120, merge=.2, seed=0):
             cp = e0[abs(e0.imag) > 1e-9][0]; lr = e0[abs(e0.imag) <= 1e-9][0].real; r['nu'] = abs(cp.real / lr)
             if cp.real > 0: r['growth_per_turn'] = float(np.exp(min(50, 2 * np.pi * cp.real / abs(cp.imag))))
         out.append(r)
-    out.sort(key=lambda r: (r['grade'], -r['support'])); return dict(n=len(Y), noise=noise, period=T * dt, candidates=out)
+    out.sort(key=lambda r: (r['grade'], -r['support'])); return dict(n=len(Y), noise=noise, period=T * dt, case=case, case_measures=measures, candidates=out)
 
 def show(R):
-    print(f"{R['n']} samples, noise about {R['noise'] * 100:.2g}% of spread, dominant period {R['period']:.4g}\n{len(R['candidates'])} places to look:")
+    print(f"{R['n']} samples, noise about {R['noise'] * 100:.2g}% of spread, dominant period {R['period']:.4g}")
+    if R['case'] != 'ours':
+        print(f"NOT OUR CASE: the record looks {R['case']} ({', '.join(f'{k} {v:.3g}' for k, v in R['case_measures'].items())}); "
+              "the method assumes an aperiodic record that keeps coming back near its fixed points, so it does not scan this one.")
+    print(f"{len(R['candidates'])} places to look:")
     for j, r in enumerate(R['candidates'], 1):
         print(f"\n{j}. [{r['grade']}] ({', '.join(f'{v:.4g}' for v in r['x'])})  reached from {r['support']}/{r['starts']} starts\n   looks like: {r['kind']} ({r['kind_agreement']:.0%} of refits agree); rates {r['rates']}" + ('; fast rate may be biased by smoothing' if r['window_warning'] else ''))
         print('   eigenvalues: ' + '; '.join(f"{a:.3g}{f'{b:+.3g}i' if abs(b) > 1e-9 else ''} [Re {l:.3g} to {h:.3g}]" for (a, b), l, h in zip(r['eig'], r['re_lo'], r['re_hi'])))

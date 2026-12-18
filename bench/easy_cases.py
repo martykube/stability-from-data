@@ -11,7 +11,7 @@ cases = {'periodic, no noise (true: focus at 0, 0.5+-0.866i, -1)': P, 'periodic,
  'steady, sensor noise only': 1 + .01 * rng.standard_normal((n, 3)), 'steady, kicked by random forcing (true: at 0, -0.1+-1i, -0.5)': S,
  'linear trend + noise': np.c_[t, 2 * t, -t] / 1000 + .01 * rng.standard_normal((n, 3))}
 for k, Y in cases.items():
-    try: R = scan(Y, dt)['candidates']
+    try: Q = scan(Y, dt); R = Q['candidates']
     except Exception as e: print(f'\n{k}: ERROR {e!r}'); continue
-    print(f'\n{k}: {len(R)} candidates, grades ' + str({g: sum(r["grade"] == g for r in R) for g in 'ABC'}))
+    print(f'\n{k}: label {Q["case"]!r} ' + ', '.join(f'{a} {b:.3g}' for a, b in Q['case_measures'].items()) + f'; {len(R)} candidates, grades ' + str({g: sum(r["grade"] == g for r in R) for g in 'ABC'}))
     for r in R[:2]: print('  ', r['grade'], np.round(r['x'], 3), f"support {r['support']}/{r['starts']}", r['kind'], 'rates', r['rates'], [f'{a:.2f}{b:+.2f}i' for a, b in r['eig']])

@@ -33,6 +33,8 @@ Circuit late: write everything else and slot it in; hold the draft date unless b
 
 Simulations -> jerk board + Lorenz board -> a few wild data sets. Periodic, steady and trending records are OUT of scope: the scanner only labels them "not our case" and stops (needed because it currently gives false A grades on them: results/easy-cases.txt). Changes from here only to fix issues that show up.
 
+**Done 2026-12-18 (`scan.record_check`, thresholds from `bench/not_our_case.py` on development records + made-up negatives):** steady = noise estimate >= 0.5 of the spread; trending = a straight line in time explains >= 0.65 of a coordinate's variance (narrow margin: Arneodo over 100 turns scores 0.53, made-up trends 0.74+); periodic = broadband share of the spectrum (power outside narrow lines at the harmonics) < 0.003 (limit cycles <= 0.00014, development chaos >= 0.023). Result: 354/354 development records (59 systems, full and embedded, 0/1/3% noise) "ours"; 18/18 negatives caught. Quasi-periodic records are not tested. `results/easy-cases.txt` (rerun): periodic (clean, 1%), steady and trend now labelled and not scanned; a stable focus KICKED BY RANDOM FORCING passes as "ours" (broadband 0.88) and gets one B candidate. OPEN for Marty: is a noise-driven steady record in or out? It has a real (stable) fixed point.
+
 ## Wild-type data: four checks (agreed with Marty, 2026-12-15)
 
 Label: "wild type" (Marty's). Three data sets: ENSO, human ECG, Santa Fe laser. The 1993 copper data is unlikely to be recovered (Marty, 2026-12-16); use it only if it turns up. Only for wild-type data; simulations and circuits have answer keys.
