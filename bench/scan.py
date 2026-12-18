@@ -1,5 +1,5 @@
 """Where should I look? Time series in -> ranked candidate fixed points + local stability where the data support it.
-  scan.py data.csv [--dt 0.01] [--scalar COL --m 3 --lag L] [--json out.json]
+  scan.py data.csv [--dt 0.01] [--scalar COL --m 3 --lag L] [--json out.json] [--force]
 CSV: one row per sample; a column named t is used as time. Deliberately leans to FALSE POSITIVES: every candidate is
 listed, graded A (likely), B (plausible), C (long shot). Eigenvalues carry a 90% bootstrap range and a separate grade,
 because location survives noise much better than rates do."""
@@ -71,11 +71,11 @@ def find_candidates(Y, dt, window, k, gap, n_starts=60, seed=0, radius=.2, settl
     C = vote([q[0] for q in r if q is not None], est.s, radius)
     return [(p, v, np.linalg.eigvals(est.fit_affine(p)[0])) for p, v in C] if eig else C
 
-def scan(Y, dt, diagonal=False, n_starts=80, k=120, merge=.2, seed=0):
+def scan(Y, dt, diagonal=False, n_starts=80, k=120, merge=.2, seed=0, force=False):
     Y = np.asarray(Y, float); sd = Y.std(0); T = period_samples(Y)
     noise = float(np.median(np.abs(np.diff(Y, 3, axis=0)) / np.sqrt(20) / sd) / .6745)
     case, measures = record_check(Y, T, noise)
-    if case != 'ours': return dict(n=len(Y), noise=noise, period=T * dt, case=case, case_measures=measures, candidates=[])
+    if case != 'ours' and not force: return dict(n=len(Y), noise=noise, period=T * dt, case=case, case_measures=measures, candidates=[])
     spp = int(round(T)); est = Local(np.arange(len(Y)) * dt, Y, k=min(k, max(30, len(Y) // 20)), weight='gauss', fit='quad', deriv='sg', spp=spp)
     if noise < 1e-3: est.D = savgol_filter(Y, 5, 3, deriv=1, delta=dt, axis=0)
     win = 5 if noise < 1e-3 else max(7, spp // 8) | 1; rng = np.random.default_rng(seed); hits = []
@@ -109,7 +109,7 @@ def show(R):
     print(f"{R['n']} samples, noise about {R['noise'] * 100:.2g}% of spread, dominant period {R['period']:.4g}")
     if R['case'] != 'ours':
         print(f"NOT OUR CASE: the record looks {R['case']} ({', '.join(f'{k} {v:.3g}' for k, v in R['case_measures'].items())}); "
-              "the method assumes an aperiodic record that keeps coming back near its fixed points, so it does not scan this one.")
+              "the method assumes an aperiodic record that keeps coming back near its fixed points" + ("; scanned anyway (--force), treat every candidate as a long shot." if R['candidates'] else ", so it does not scan this one (--force scans it anyway)."))
     print(f"{len(R['candidates'])} places to look:")
     for j, r in enumerate(R['candidates'], 1):
         print(f"\n{j}. [{r['grade']}] ({', '.join(f'{v:.4g}' for v in r['x'])})  reached from {r['support']}/{r['starts']} starts\n   looks like: {r['kind']} ({r['kind_agreement']:.0%} of refits agree); rates {r['rates']}" + ('; fast rate may be biased by smoothing' if r['window_warning'] else ''))
@@ -118,9 +118,10 @@ def show(R):
 
 if __name__ == '__main__':
     import pandas as pd
-    a = argparse.ArgumentParser(); a.add_argument('csv'); a.add_argument('--dt', type=float); a.add_argument('--scalar'); a.add_argument('--m', type=int, default=3); a.add_argument('--lag', type=int); a.add_argument('--json'); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('csv'); a.add_argument('--dt', type=float); a.add_argument('--scalar'); a.add_argument('--m', type=int, default=3); a.add_argument('--lag', type=int); a.add_argument('--json')
+    a.add_argument('--force', action='store_true', help='scan even a record that looks periodic, steady or trending'); a = a.parse_args()
     D = pd.read_csv(a.csv); dt = a.dt or (float(np.median(np.diff(D.t))) if 't' in D else 1.); V = D.drop(columns=['t'], errors='ignore')
     if a.scalar: y = V[a.scalar].values; Y = embed(y, a.m, a.lag or max(1, round(period_samples(y[:, None]) / 8)))
     else: Y = V.values
-    R = scan(Y, dt, diagonal=bool(a.scalar)); show(R)
+    R = scan(Y, dt, diagonal=bool(a.scalar), force=a.force); show(R)
     if a.json: json.dump(R, open(a.json, 'w'), indent=1)
