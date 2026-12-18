@@ -25,7 +25,8 @@ def job(a):
             ix = [list(r['eig']).index(v) for v in e]
             for q, (tv, ev, i) in enumerate(zip(te, e, ix)):
                 out.append(dict(system=name, noise=z, seed=seed, point=j, k=q, true_re=tv.real, true_im=tv.imag, est_re=ev.real, est_im=ev.imag,
-                                err=abs(ev - tv), size=abs(tv), scatter=r['scatter'][i], bias=r['bias'][i],
+                                err=abs(ev - tv), size=abs(tv), scatter=r['scatter'][i], bias=r['bias'][i], hood=r['hood'][i],
+                                **{f'k{q2}_re': r['hoods'][q2][i].real for q2 in r['hoods']}, **{f'k{q2}_im': r['hoods'][q2][i].imag for q2 in r['hoods']},
                                 **{f'w{w}_re': r['windows'][w][i].real for w in r['windows']}, **{f'w{w}_im': r['windows'][w][i].imag for w in r['windows']}))
     except Exception as ex: print(name, z, seed, 'FAILED', ex, flush=True)
     return out
@@ -37,6 +38,12 @@ if __name__ == '__main__':
     lines = []
     for z, g in d.groupby('noise'):
         lines.append(f'noise {z:.0%}: {len(g)} eigenvalues of {g.groupby(["system", "seed", "point"]).ngroups} found points')
-        for lab, rad in (('scatter only', g.scatter), ('bias only', g.bias), ('larger of the two', np.maximum(g.scatter, g.bias)), ('sum', g.scatter + g.bias)):
-            a, lo, hi = share(g.err <= rad, g.system); lines.append(f'   {lab:18s} covers the truth {a:4.0%} [{lo:.0%}-{hi:.0%}]   median radius / |eig| {np.median(rad / g["size"]):.2f}')
+        for lab, rad in (('scatter only', g.scatter), ('bias only', g.bias), ('hood only', g.hood), ('larger of the two', np.maximum(g.scatter, g.bias)),
+                         ('sum', g.scatter + g.bias), ('sum + hood', g.scatter + g.bias + g.hood)):
+            a, lo, hi = share(g.err <= rad, g.system); lines.append(f'   {lab:18s} covers the truth {a:4.0%} [{lo:.0%}-{hi:.0%}]   median radius / |eig| {np.median(rad / g["size"]):.3f}'
+                                                                     f'   factor for 90% {np.quantile(g.err / rad, .9):.2f}')
+    for lab, rad in (('sum', d.scatter + d.bias), ('sum + hood', d.scatter + d.bias + d.hood)):
+        for which, m in (('noisy (1% and 3%)', d.noise > 0), ('all noise levels', d.noise >= 0)):
+            F = np.quantile((d.err / rad)[m], .9); lines.append(f'factor for 90%, {lab}, fitted on {which}: {F:.2f}; coverage by noise ' +
+                ', '.join(f'{z:.0%} {np.mean((d.err <= F * rad)[d.noise == z]):.0%}' for z in sorted(d.noise.unique())))
     open('../results/confidence-calibration.txt', 'w').write('\n'.join(lines) + '\n'); print('\n'.join(lines))

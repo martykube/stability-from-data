@@ -4,7 +4,7 @@
 
 Core transform and S from successive differences: our code matches PRL Eq. 4 and PRE Eqs. 3-4. Differences:
 
-| Item | Papers | Ours | Action before the Jan 8 freeze |
+| Item | Papers | Ours | Action before the Jan 4 freeze |
 |---|---|---|---|
 | S (local Jacobian) | PRL: d + 1 successive differences. PRE II E: least squares over M >= d neighbours, in space or time | Successive differences only | Add the least-squares version; it should cope better with noise |
 | Delay structure | PRE II E: only one row of the Jacobian is unknown in delay coordinates | Full matrix | Use the known structure for single-signal runs |

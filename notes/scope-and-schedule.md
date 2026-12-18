@@ -18,10 +18,14 @@ New ideas go in a "next paper" list.
 
 | By | Done |
 |---|---|
-| Fri Jan 8 | Methods tuned on development systems, frozen and committed. Boards assembled and powered up |
+| Until Mon Jan 4 | Everything is work in progress: code, notebooks, pages |
+| Tue Dec 29 - Sun Jan 3 | **Review before the freeze**: methods, notebooks, check.sh, evaluation plan, board pages |
+| Mon Jan 4 | Methods tuned on development systems, frozen and committed (moved from Jan 8, Marty 2026-12-17) |
+| Fri Jan 8 | Boards assembled and powered up |
 | Fri Jan 15 | Final simulated tests run once. Circuit calibrated and recorded (after the freeze) |
 | Fri Jan 22 | Circuit and wild data analysed; all figures |
-| Fri Jan 29 | Complete first draft |
+| Sat Jan 23 - Thu Jan 28 | **Review of the draft**: results against the evaluation plan, figures, claims, references |
+| Fri Jan 29 | Complete first draft. Then sell the paper |
 
 Circuit late: write everything else and slot it in; hold the draft date unless boards arrive after Jan 15.
 
@@ -38,7 +42,7 @@ Label: "wild type" (Marty's). Three data sets: ENSO, human ECG, Santa Fe laser. 
 3. **Predict, then look.** Estimate from the first part, predict growth rate and frequency of later close passes, score on the held-back part against a simple baseline.
 4. **Outside knowledge.** Write down the published value and its source before running.
 
-Exact thresholds must be written here before the Jan 8 freeze, tested on development systems only.
+Exact thresholds must be written here before the Jan 4 freeze, tested on development systems only.
 
 ### Easy-to-hard ladder (Marty, 2026-12-16)
 
@@ -54,10 +58,10 @@ Marty: finding the fixed point should be the goal we can reach; measuring stabil
 1. Report in tiers: location; unstable or not; then each eigenvalue with its own interval, or "not supported".
 2. Why it is hard, as measurable ratios: (a) contraction time vs smoothing window and sample spacing; (b) spread of the data off the sheet vs noise; (c) number of independent visits; (d) curvature across the neighbourhood.
 3. Confidence per eigenvalue: resample whole VISITS (not samples) for scatter; vary window and k to expose bias, which resampling alone cannot see (smoothing bias gives a tight interval around a wrong value).
-4. Calibrate on development systems: a 90% interval should contain the truth about 90% of the time. Freeze by Jan 8.
+4. Calibrate on development systems: a 90% interval should contain the truth about 90% of the time. Freeze by Jan 4.
 A theoretical limit on any method stays in next-paper.md.
 
-### Estimator fixes found while building the notebook (2026-12-16), development systems only, before Jan 8
+### Estimator fixes found while building the notebook (2026-12-16), development systems only, before Jan 4
 
 - `bench/estimators/local.py` with deriv='sg' smooths the velocity but returns RAW positions. On Rossler at 1% noise, k=480, window 13, smoothing both moved the fast eigenvalue from -3.0 to -6.4 (true -5.69); window 9 cubic gave -4.7. Test smoothing both across development systems.
 - Fixed k in a longer record shrinks the patch and can make noise errors worse. The k rule should look at patch size against noise, not a count alone.
@@ -75,7 +79,7 @@ Order: finish LQN (Marty reviewing), then So, then Kobayashi. No wild-type data 
 Equal tuning effort: same development systems, same number of settings tried, all logged.
 Limit: both LQN code lines were written by the same author, so agreement catches coding slips, not shared wrong ideas. Checks 1 and 3 cover those.
 
-Part of the pipeline (Marty, 2026-12-16): `./check.sh` must pass before any evaluation run, including the Jan 8 freeze and the Jan 15 final run. New methods join by adding `bench/crosscheck_<method>.py` and a notebook; the script picks them up.
+Part of the pipeline (Marty, 2026-12-16): `./check.sh` must pass before any evaluation run, including the Jan 4 freeze and the Jan 15 final run. New methods join by adding `bench/crosscheck_<method>.py` and a notebook; the script picks them up.
 
 ### Collect media as we go (Marty, 2026-12-16)
 
@@ -93,7 +97,7 @@ The paper stays terse, in the journal's style. The repository carries everything
 ### TISEAN joins as an evaluated model (Marty, 2026-12-16)
 
 TISEAN's `upo` (Hegger, Kantz & Schreiber) is a full competitor: same development systems, same logged tuning effort, same scorer, own notebook section and cross-check. It gives a point's location and its unstable eigenvalue only, so score it on those and mark the rest "not given", not wrong.
-**Evaluated models are now:** straight-line local fit; LQN; So; TISEAN upo; global cubic fit; Kobayashi reservoir; combinations of these (reservoir denoising then LQN; So to locate, LQN to measure, if its probe holds up). Models close at the Jan 8 freeze. Data sets and questions stay locked.
+**Evaluated models are now:** straight-line local fit; LQN; So; TISEAN upo; global cubic fit; Kobayashi reservoir; combinations of these (reservoir denoising then LQN; So to locate, LQN to measure, if its probe holds up). Models close at the Jan 4 freeze. Data sets and questions stay locked.
 
 **TISEAN patches go upstream (Marty, 2026-12-16):** the maintained home is https://github.com/DynamicsAndNeuralSystems/tisean (University of Sydney, GPL v2). We do not publish our own copy. If we patch it, we clone that repository and send a pull request. Candidates, after the paper draft: a `upo` test on the Henon map; a note on building with f2c/fort77. Marty approves before anything is posted.
 

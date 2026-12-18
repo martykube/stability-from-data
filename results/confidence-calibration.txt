@@ -1,15 +1,25 @@
 noise 0%: 533 eigenvalues of 171 found points
-   scatter only       covers the truth   9% [5%-13%]   median radius / |eig| 0.00
-   bias only          covers the truth  16% [12%-21%]   median radius / |eig| 0.00
-   larger of the two  covers the truth  22% [17%-27%]   median radius / |eig| 0.00
-   sum                covers the truth  55% [48%-62%]   median radius / |eig| 0.01
+   scatter only       covers the truth   9% [5%-13%]   median radius / |eig| 0.001   factor for 90% 16.19
+   bias only          covers the truth  16% [12%-21%]   median radius / |eig| 0.002   factor for 90% 32.03
+   hood only          covers the truth  33% [26%-40%]   median radius / |eig| 0.004   factor for 90% 7.12
+   larger of the two  covers the truth  22% [17%-27%]   median radius / |eig| 0.004   factor for 90% 5.03
+   sum                covers the truth  55% [48%-62%]   median radius / |eig| 0.005   factor for 90% 3.71
+   sum + hood         covers the truth  83% [77%-89%]   median radius / |eig| 0.010   factor for 90% 1.18
 noise 1%: 490 eigenvalues of 158 found points
-   scatter only       covers the truth  49% [42%-56%]   median radius / |eig| 0.04
-   bias only          covers the truth  65% [59%-71%]   median radius / |eig| 0.06
-   larger of the two  covers the truth  72% [66%-79%]   median radius / |eig| 0.07
-   sum                covers the truth  85% [79%-90%]   median radius / |eig| 0.11
+   scatter only       covers the truth  49% [42%-56%]   median radius / |eig| 0.040   factor for 90% 4.14
+   bias only          covers the truth  65% [59%-71%]   median radius / |eig| 0.062   factor for 90% 3.09
+   hood only          covers the truth  67% [61%-72%]   median radius / |eig| 0.095   factor for 90% 2.72
+   larger of the two  covers the truth  72% [66%-79%]   median radius / |eig| 0.069   factor for 90% 2.57
+   sum                covers the truth  85% [79%-90%]   median radius / |eig| 0.106   factor for 90% 1.43
+   sum + hood         covers the truth  94% [90%-97%]   median radius / |eig| 0.256   factor for 90% 0.77
 noise 3%: 388 eigenvalues of 127 found points
-   scatter only       covers the truth  39% [31%-47%]   median radius / |eig| 0.09
-   bias only          covers the truth  58% [50%-65%]   median radius / |eig| 0.12
-   larger of the two  covers the truth  62% [54%-69%]   median radius / |eig| 0.15
-   sum                covers the truth  78% [73%-84%]   median radius / |eig| 0.23
+   scatter only       covers the truth  39% [31%-47%]   median radius / |eig| 0.088   factor for 90% 3.72
+   bias only          covers the truth  58% [50%-65%]   median radius / |eig| 0.125   factor for 90% 4.16
+   hood only          covers the truth  54% [46%-62%]   median radius / |eig| 0.128   factor for 90% 3.35
+   larger of the two  covers the truth  62% [54%-69%]   median radius / |eig| 0.154   factor for 90% 2.82
+   sum                covers the truth  78% [73%-84%]   median radius / |eig| 0.232   factor for 90% 1.64
+   sum + hood         covers the truth  90% [86%-94%]   median radius / |eig| 0.421   factor for 90% 0.94
+factor for 90%, sum, fitted on noisy (1% and 3%): 1.58; coverage by noise 0% 75%, 1% 91%, 3% 89%
+factor for 90%, sum, fitted on all noise levels: 2.44; coverage by noise 0% 83%, 1% 93%, 3% 96%
+factor for 90%, sum + hood, fitted on noisy (1% and 3%): 0.85; coverage by noise 0% 71%, 1% 92%, 3% 88%
+factor for 90%, sum + hood, fitted on all noise levels: 1.04; coverage by noise 0% 85%, 1% 94%, 3% 92%

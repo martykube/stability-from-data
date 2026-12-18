@@ -6,7 +6,7 @@
 - About even at 0.5 % (10 % vs 7.7 %); at 1 % the straight-line fit wins (4.6 % vs 18 %).
 - Origin: straight-line fit never worked; LQN worked at 0 and 0.08 % only.
 - With the CURRENT k = 120, LQN loses at every nonzero level tested. Best-of-grid is picked knowing the answer, so optimistic.
-- TODO before the Jan 8 freeze, development systems only: choose k from the data, without the truth.
+- TODO before the Jan 4 freeze, development systems only: choose k from the data, without the truth.
 
 ## Rerun 2026-12-16 after the settling bug (REPLACES the numbers above)
 
