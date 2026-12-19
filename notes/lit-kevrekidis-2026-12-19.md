@@ -8,7 +8,7 @@ none needed a library login. Abstract-level reading so far; full read pending.
 
 - Rico-Martinez, Krischer, Kevrekidis, Kube, Hudson (1992), "Discrete- vs. continuous-time
   nonlinear signal processing of Cu electrodissolution data", Chem. Eng. Comm. 118 --
-  already on our list; the copper data itself is gone (Ramiro, 2026-12-18; search abandoned).
+  NOT yet in our notes (citation from memory: check before use); the copper data itself is gone (Ramiro, 2026-12-18; search abandoned).
 - Farber, Lapedes, Rico-Martinez, Kevrekidis (1993), "Identification of continuous-time
   dynamical systems: neural network based algorithms and parallel implementation",
   arXiv:comp-gas/9305001. Train a network inside an integrator (explicit or implicit) so the
