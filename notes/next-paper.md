@@ -19,3 +19,4 @@ Parking lot. Nothing here gets worked on before the first draft (2027-01-29).
 
 ## TISEAN Fortran patch (binned 2026-12-17, Marty)
 A Fortran fix for the robustness problems found in the first code review, written in FORTRAN 77 and built with f2c/fort77 only. Details are kept outside this public repository until the maintainers say how they want them reported (issue DynamicsAndNeuralSystems/tisean#3). Upstream: PR #2.
+- **Board blog posts** (Marty, 2026-12-21): the jerk and Lorenz boards each deserve a post (unboxing and first-power footage). After the first draft.

@@ -125,4 +125,9 @@ Claude's work lands by Mon Dec 28 (review week Dec 29 - Jan 3). Order:
 5. Laser / ECG / ENSO predictions written before running.
 
 **Decided:** a steady record kicked by random forcing (stable fixed point) is OUT: label it "not our case"; listed in next-paper.md.
-**Open, to discuss with Marty:** Ramiro's review. Marty: a review package is only an exercise; a real paper draft is what to send him. Plan to be revisited.
+6. Bench plan (new, Marty 2026-12-21): boards and order, per-board calibration with truth error bars, records per board (count, length, sample rate, settings), replicates, file naming and checksums, rig (powered USB hub into beelink; Pi 5 only if the bench moves), parts check against the Dec 14 DigiKey order.
+7. Tuning log per method (equal effort shown, not claimed); a script for every figure before its data exists.
+
+**Decided (Marty, 2026-12-21):** no separate review package for Ramiro: the first draft (Jan 29) goes to him. Three wild data sets, no additions (swap in a published chemical-reaction record only if the laser looks shaky). A board farm (several boards as replicates) is a stretch goal inside phase 2. Board blog posts wait until after the draft.
+
+**Phases (Marty's framing, 2026-12-21):** 0 get ready (research, models, tuning on development systems, freeze Jan 4); 1 simulated test, once, on held-out + new-parameter systems; 2 jerk and Lorenz boards against known answers; 3 wild data from easy to hard (laser, ECG, ENSO). One-pager: claude.ai doc "Stability from data: execution plan to first draft".
