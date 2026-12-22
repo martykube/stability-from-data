@@ -8,6 +8,7 @@ circuits, and real-world records. Goal: a paper of peer-reviewed journal quality
 - `bench/`: benchmark code (systems, truth, observation protocol, estimators)
 - `data/`: experimental and climate data (large files not committed)
 - `paper/`: manuscript
+- `reproductions/`: reports reproducing published methods that came without code ([So et al. 1996](reproductions/so-1996.md), [Kobayashi et al. 2021](reproductions/kobayashi-2021.md))
 - `notebooks/`: `lqn_step_by_step.ipynb`, the LQN method built one equation at a time, and how it can mislead
 
 To run the notebook: `pip install jupyterlab numpy scipy matplotlib`, then `jupyter lab notebooks/lqn_step_by_step.ipynb`.
