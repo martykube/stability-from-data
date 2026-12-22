@@ -14,13 +14,17 @@ Not stated in the paper, chosen here: a sparse reservoir matrix (20 nonzeros per
 
 ## Results
 
-Error in the real (unstable) eigenvalue at the two off-origin fixed points, the hardest quantity to recover:
+![Error in the real eigenvalue at C+ and C- by route, without noise and with 1 % noise](kobayashi-2021-errors.png)
+
+*Each dot is one fixed point (C+ or C-) of one network or one noise draw. Hollow red: the reservoir's free run left the attractor.*
+
+Error in the real eigenvalue at the two off-origin fixed points, the hardest quantity to recover:
 
 | Route | No noise | 1 % noise |
 |---|---|---|
 | Reservoir, then cubic fit to its free run (the paper's route) | 1-3 % for 1 of 3 networks; the other 2 free runs left the attractor | **0.03-0.2 %** (3 of 3 networks) |
 | Same cubic fit directly on the data | **0.003 %** | 16-17 % |
-| Cubic fit on smoothed data (best of 4 windows) | — | 1.5-9 % |
+| Cubic fit on smoothed data (4 windows) | — | 1.5-9 %; best window 1.5-2 % |
 | Local quadratic fit directly on the data | 0.05-0.08 % | 47 %; one point missed |
 
 ## Findings
@@ -38,4 +42,5 @@ One system, which is exactly quadratic and so favours every polynomial fit, the 
 ```
 python bench/kobayashi.py [--quick]     # reproduction -> results/kobayashi-lorenz.{json,log}
 python bench/kobayashi_controls.py      # direct controls -> results/kobayashi-controls.txt
+python bench/kobayashi_figure.py        # the figure above, from those results
 ```
