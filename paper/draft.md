@@ -103,6 +103,8 @@ For $\dot{\mathbf x} = \mathbf f(\mathbf x)$, a fixed point $\mathbf x^*$ has $\
 
 **Closest claim to test.** Kobayashi et al. (2021) report that a reservoir-computing model of Lorenz and Rössler recovers unstable fixed points and their eigenvalues closely, and state in general that such characteristics are reconstructed much more precisely by the model than directly from training data. Their fixed-point tables (II and IV) compare the model with the true system only; they give no estimate made directly from the training data. Their eigenvalues also come from a global cubic polynomial fitted to the model's output, and both test systems are exactly quadratic. The direct comparison is therefore still open, and we make it across 90 systems and two physical circuits.
 
+**Integrator-embedded networks.** Rico-Martinez, Krischer, Kevrekidis, Kube and Hudson (1992) compared discrete- and continuous-time network models of copper electrodissolution data ⟨citation from memory; check⟩. Farber, Lapedes, Rico-Martinez and Kevrekidis (1993) trained a network inside an explicit or implicit integrator, so that the model is an ODE vector field rather than a delay map, and then ran bifurcation analysis on it; on a van der Pol-type oscillator the model recovered the unstable steady state at the origin with both eigenvalues positive. This is the earliest version we know of the "learn the system, then analyse the model" route that Kobayashi et al. (2021) take with a reservoir, and the direct ancestor of neural ODEs. Rico-Martinez, Adomaitis and Kevrekidis (2000) later showed that discrete-time network maps fitted to time series can be noninvertible, and so qualitatively wrong even when the one-step error is small, which bears on every map-based estimator here. The same group's equation-free methods (Kelley, Kevrekidis and Qiao 2004; Siettos et al. 2003, 2004) find unstable fixed points by Newton-Krylov iteration around a simulator that can be restarted from any state; we assume instead a single passive recording, so those methods are a contrast, not a competitor.
+
 **Bias of local Jacobians.** Kawatsu (2024) shows that S-map Jacobians are systematically biased because local neighbourhoods are stretched unevenly by the dynamics, and proposes a manifold-distance weighting. This bears directly on the eigenvalue bias in §5.
 
 **Learned models.** Forecast skill does not guarantee correct invariants: Park et al. (2024) show that generalization does not preserve Lyapunov exponents and that Jacobian matching helps. Learned models can also get the stability wrong where data near the fixed point are sparse (arXiv:2212.03771).
@@ -122,6 +124,7 @@ We chose by three rules: the method must give both the fixed point and its eigen
 | Straight-line local fit | Fit the dynamics near the point | The simplest choice, close to the 1993 method; everything must beat it |
 | LQN (§3.2) | The same, allowing for curvature | Our extension |
 | Reservoir denoising, then LQN | Combine a global and a local method | Suggested by our own results: the reservoir was better under noise, LQN without it |
+| Integrator-embedded network (Rico-Martinez, Kevrekidis and co-workers, 1992-1993) | Learn the vector field itself, by training a network inside a Runge-Kutta step, then analyse it | The original neural-network route to fixed points and their stability from experimental data (copper electrodissolution, with the author as co-author); the ancestor of today's neural ODEs, and close in spirit to the 1993 method |
 
 ## 3. Methods [outline, one estimator drafted]
 
@@ -162,6 +165,8 @@ Keeping the second-order term is not a new idea: So et al. (1997, §II G) did so
 - neighbourhoods drawn across passes
 
 ### 3.4 Global models and linearization [outline]
+- the Kobayashi reservoir (§2.4)
+- the integrator-embedded network (Farber et al. 1993): a small network $\mathbf g_\theta$ trained so that one Runge-Kutta step of $\dot{\mathbf x} = \mathbf g_\theta(\mathbf x)$ reproduces the next sample; fixed points by Newton on $\mathbf g_\theta$ from many starts, eigenvalues from its Jacobian by automatic differentiation; ensembles for uncertainty; same equal-effort tuning on the development systems as every other method
 - the four model families
 - the shared fixed-point search and Jacobian
 - the forecast-skill metric
@@ -334,11 +339,17 @@ The author used Claude (Anthropic), an AI assistant, throughout. Reviewing the 1
 - Deyle, E. R. et al. (2016). Tracking and forecasting ecosystem interactions in real time. *Proc. R. Soc. B.*
 - Durstewitz, D. (2017). A state space approach for piecewise-linear recurrent neural networks. *PLoS Comput. Biol.*
 - Eisenmann, L. et al. (2023). Bifurcations and loss jumps in RNN training. *NeurIPS.*
+- Farber, R., Lapedes, A., Rico-Martinez, R. & Kevrekidis, I. G. (1993). Identification of continuous-time dynamical systems: neural network based algorithms and parallel implementation. arXiv:comp-gas/9305001.
 - Gilpin, W. (2021). Chaos as an interpretable benchmark for forecasting and data-driven modelling. *NeurIPS Datasets and Benchmarks.* (dysts)
 - Hakim, G. & Masanam, S. (2024). Dynamical tests of a deep-learning weather prediction model. arXiv:2309.10867.
 - Kaptanoglu, A. A., Zhang, L., Nicolaou, Z. G., Fasel, U. & Brunton, S. L. (2023). Benchmarking sparse system identification with low-dimensional chaos. *Nonlinear Dyn.* doi:10.1007/s11071-023-08525-4.
 - Kobayashi, M. U., Nakai, K., Saiki, Y. & Tsutsumi, N. (2021). Dynamical system analysis of a data-driven model constructed by reservoir computing. *Phys. Rev. E* 104, 044215.
 - Morr, A. et al. (2024). Anticipating critical transitions in multidimensional systems driven by time- and state-dependent noise. *Phys. Rev. Research.*
+- Rico-Martinez, R., Krischer, K., Kevrekidis, I. G., Kube, M. C. & Hudson, J. L. (1992). Discrete- vs. continuous-time nonlinear signal processing of Cu electrodissolution data. *Chem. Eng. Comm.* 118. [verify]
+- Rico-Martinez, R., Adomaitis, R. A. & Kevrekidis, I. G. (2000). Noninvertibility in neural networks. [verify venue]
+- Kelley, C. T., Kevrekidis, I. G. & Qiao, L. (2004). Newton-Krylov solvers for time-steppers. arXiv:math/0404374.
+- Siettos, C. I., Pantelides, C. C. & Kevrekidis, I. G. (2003). Enabling dynamic process simulators to perform alternative tasks: a time-stepper based toolkit. arXiv:math/0302040.
+- Siettos, C. I., Maroudas, D. & Kevrekidis, I. G. (2004). Coarse bifurcation diagrams via microscopic simulators: a state-feedback control-based approach. arXiv:nlin/0302005.
 - Sussillo, D. & Barak, O. (2013). Opening the black box: low-dimensional dynamics in high-dimensional recurrent neural networks. *Neural Comput.*
 - Tian, X., Holdaway, D. & Kleist, D. (2026). Evaluating machine learning weather models for data assimilation: fundamental limitations in tangent linear and adjoint properties. *Geophys. Res. Lett.* 53(2). doi:10.1029/2025GL119402.
 - Weinans, E. et al. (2021). Evaluating the performance of multivariate indicators of resilience loss. *Sci. Rep.*
