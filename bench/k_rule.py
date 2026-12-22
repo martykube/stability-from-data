@@ -16,7 +16,7 @@ from scoring import score_run
 warnings.filterwarnings('ignore')
 B = list(csv.DictReader(open('truth/benchmark_set.csv'))); FAIR = {(r['system'], int(r['fp'])) for r in B}
 NAMES = sorted({r['system'] for r in B} - held_out())
-KS = (120, 240, 480, 960, 1920); NOISE = (0., .01, .03); TURNS = (100, 300, 1000); SPP = 100; WINDOW = 13; GAP = 25
+KS = tuple(int(x) for x in os.environ.get('SFD_KS', '120,240,480,960,1920').split(',')); NOISE = (0., .01, .03); TURNS = (100, 300, 1000); SPP = 100; WINDOW = 13; GAP = 25
 
 
 def job(a):
@@ -53,5 +53,5 @@ if __name__ == '__main__':
     J.sort(key=lambda a: -a[2])                      # long records first, so the pool ends on short jobs
     with ProcessPoolExecutor(14) as ex:
         d = pd.DataFrame(sum(ex.map(job, J), []))
-    d.to_csv('../results/k_rule.csv', index=False)
+    d.to_csv(os.environ.get('SFD_OUT', '../results/k_rule.csv'), index=False)
     print(len(d), 'rows;', d.groupby(['noise', 'turns']).size().to_string())
