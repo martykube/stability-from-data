@@ -1,5 +1,6 @@
 """Does the confidence radius (confidence.py) cover the truth? All 59 DEVELOPMENT systems, noise 0 / 1 / 3 %, 2 seeds,
-LQN candidates as in rematch.py (window 13, k 480, hover, >= 3 votes of 40), fair points only.
+LQN candidates as in rematch.py (window 13, k 480, hover, >= 3 votes of 40), fair points only. With SFD_KRULE=1 (default
+since 2026-12-21) each point is refitted at the k from krule.pick_k, neighbourhood checks at k/2 and 3k/4.
 -> results/confidence-calibration.{csv,txt}. One row per true eigenvalue of every found point."""
 import os, itertools, warnings
 for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS'): os.environ[v] = '1'
@@ -9,6 +10,8 @@ from protocol import observe, held_out
 from scan import find_candidates
 from scoring import pair, RADIUS, share
 from confidence import confidence
+from krule import pick_k
+KRULE = os.environ.get('SFD_KRULE', '1') == '1'; TAG = '-krule' if KRULE else ''
 warnings.filterwarnings('ignore'); B = list(csv.DictReader(open('truth/benchmark_set.csv'))); FAIR = {(r['system'], int(r['fp'])) for r in B}; NAMES = sorted({r['system'] for r in B} - held_out())
 
 
@@ -21,7 +24,8 @@ def job(a):
             if (name, j) not in FAIR or not C: continue
             y, te = np.array(p['y']), np.array(p['eig'], complex); d = [np.linalg.norm((c[0] - y) / s) for c in C]
             if min(d) >= RADIUS: continue
-            r = confidence(ds.t, ds.Y, C[int(np.argmin(d))][0], seed=seed); e = pair(te, r['eig'])
+            c0 = C[int(np.argmin(d))][0]; k = pick_k(ds.t, ds.Y, c0) if KRULE else 480
+            r = confidence(ds.t, ds.Y, c0, seed=seed, k=k, hoods=(k // 2, 3 * k // 4)); e = pair(te, r['eig'])
             ix = [list(r['eig']).index(v) for v in e]
             for q, (tv, ev, i) in enumerate(zip(te, e, ix)):
                 out.append(dict(system=name, noise=z, seed=seed, point=j, k=q, true_re=tv.real, true_im=tv.imag, est_re=ev.real, est_im=ev.imag,
@@ -33,8 +37,8 @@ def job(a):
 
 
 if __name__ == '__main__':
-    with ProcessPoolExecutor(14) as ex: d = pd.DataFrame(sum(ex.map(job, itertools.product(NAMES, (0., .01, .03), (3, 4))), []))
-    d.to_csv('../results/confidence-calibration.csv', index=False)
+    with ProcessPoolExecutor(12) as ex: d = pd.DataFrame(sum(ex.map(job, itertools.product(NAMES, (0., .01, .03), (3, 4))), []))
+    d.to_csv(f'../results/confidence-calibration{TAG}.csv', index=False)
     lines = []
     for z, g in d.groupby('noise'):
         lines.append(f'noise {z:.0%}: {len(g)} eigenvalues of {g.groupby(["system", "seed", "point"]).ngroups} found points')
@@ -46,4 +50,4 @@ if __name__ == '__main__':
         for which, m in (('noisy (1% and 3%)', d.noise > 0), ('all noise levels', d.noise >= 0)):
             F = np.quantile((d.err / rad)[m], .9); lines.append(f'factor for 90%, {lab}, fitted on {which}: {F:.2f}; coverage by noise ' +
                 ', '.join(f'{z:.0%} {np.mean((d.err <= F * rad)[d.noise == z]):.0%}' for z in sorted(d.noise.unique())))
-    open('../results/confidence-calibration.txt', 'w').write('\n'.join(lines) + '\n'); print('\n'.join(lines))
+    open(f'../results/confidence-calibration{TAG}.txt', 'w').write('\n'.join(lines) + '\n'); print('\n'.join(lines))

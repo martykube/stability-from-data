@@ -11,14 +11,16 @@ Two parts, because resampling cannot see bias:
             Radius = largest |e_w - e| over the other windows.
 Settings match scan.find_candidates: k nearest, one per pass, Gaussian weights, quadratic, position and velocity
 from the same sliding cubic.
-Reported radius = WIDEN * (scatter + bias + hood), WIDEN = 1: no fitted factor. On the development systems this covers
-the truth 83% / 94% / 90% of the time at noise 0 / 1 / 3% (results/confidence-calibration.txt, notebooks/confidence.ipynb).
-Scatter + bias alone covered 55% / 85% / 78%."""
+Reported radius = WIDEN * (scatter + bias + hood). With fixed k 480 and WIDEN = 1 this covered the truth 83% / 94% / 90%
+at noise 0 / 1 / 3% (results/confidence-calibration.txt). With the frozen k rule (krule.py; neighbourhood checks at k/2 and
+3k/4) the estimates are better and the radius about 3x tighter under noise, but WIDEN = 1 covers only 79% / 82% / 86%
+(results/confidence-calibration-krule.txt). One factor for all noise levels, fitted on the development systems, restores
+nominal 90%: 1.46 (91% / 89% / 89%). Frozen 2026-12-21 at WIDEN = 1.5. Use it together with the k rule."""
 import numpy as np
 from estimators.local import Local
 from scoring import pair
 
-WIDEN = 1.0
+WIDEN = 1.5
 
 
 def quad_slope(est, c, idx, w):

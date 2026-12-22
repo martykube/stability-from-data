@@ -1,0 +1,25 @@
+noise 0%: 533 eigenvalues of 171 found points
+   scatter only       covers the truth  15% [10%-19%]   median radius / |eig| 0.005   factor for 90% 12.55
+   bias only          covers the truth  16% [11%-22%]   median radius / |eig| 0.005   factor for 90% 25.78
+   hood only          covers the truth  36% [29%-42%]   median radius / |eig| 0.006   factor for 90% 12.53
+   larger of the two  covers the truth  25% [19%-31%]   median radius / |eig| 0.007   factor for 90% 4.25
+   sum                covers the truth  56% [47%-65%]   median radius / |eig| 0.011   factor for 90% 3.71
+   sum + hood         covers the truth  79% [72%-86%]   median radius / |eig| 0.017   factor for 90% 1.36
+noise 1%: 490 eigenvalues of 158 found points
+   scatter only       covers the truth  35% [28%-42%]   median radius / |eig| 0.019   factor for 90% 8.13
+   bias only          covers the truth  50% [42%-58%]   median radius / |eig| 0.023   factor for 90% 10.39
+   hood only          covers the truth  40% [32%-48%]   median radius / |eig| 0.018   factor for 90% 17.45
+   larger of the two  covers the truth  53% [45%-61%]   median radius / |eig| 0.028   factor for 90% 5.92
+   sum                covers the truth  66% [56%-75%]   median radius / |eig| 0.044   factor for 90% 3.79
+   sum + hood         covers the truth  82% [74%-89%]   median radius / |eig| 0.075   factor for 90% 1.54
+noise 3%: 388 eigenvalues of 127 found points
+   scatter only       covers the truth  36% [29%-44%]   median radius / |eig| 0.030   factor for 90% 6.20
+   bias only          covers the truth  53% [46%-61%]   median radius / |eig| 0.047   factor for 90% 6.86
+   hood only          covers the truth  40% [33%-49%]   median radius / |eig| 0.029   factor for 90% 14.94
+   larger of the two  covers the truth  58% [51%-66%]   median radius / |eig| 0.051   factor for 90% 4.87
+   sum                covers the truth  74% [65%-82%]   median radius / |eig| 0.078   factor for 90% 3.09
+   sum + hood         covers the truth  86% [78%-92%]   median radius / |eig| 0.136   factor for 90% 1.50
+factor for 90%, sum, fitted on noisy (1% and 3%): 3.49; coverage by noise 0% 89%, 1% 89%, 3% 91%
+factor for 90%, sum, fitted on all noise levels: 3.60; coverage by noise 0% 89%, 1% 90%, 3% 91%
+factor for 90%, sum + hood, fitted on noisy (1% and 3%): 1.53; coverage by noise 0% 92%, 1% 90%, 3% 90%
+factor for 90%, sum + hood, fitted on all noise levels: 1.46; coverage by noise 0% 91%, 1% 89%, 3% 89%
