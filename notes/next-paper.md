@@ -11,6 +11,7 @@ Parking lot. Nothing here gets worked on before the first draft (2027-01-29).
 - **Lorenz board,** if working boards miss the Jan 18 cutoff.
 - **Rossler board (Marty, 2026-12-16).** Completes the pair Kobayashi et al. use (Lorenz and Rossler). Only one product term (x z), so one multiplier instead of two; much of the Lorenz board should carry over. Also links to Marty's 1993 work, which used Rossler data.
 
+- **Noise-driven steady records** (decided out, 2026-12-21): a stable fixed point kicked by random forcing; the scanner should label it "not our case".
 - **Stubborn eigenvalues** (Marty, 2026-12-16): what is the limit on recovering a strongly contracting eigenvalue from data? The trajectory spends almost no time off the sheet, so noise and smoothing hide that direction. Is there a bound, given noise, sampling rate and record length, below which no method can do it? This paper only reports where we fail; the bound is the next one.
 
 - **Online edition** (Marty, 2026-12-16): after the traditional paper, maybe a web version where the text, figures and running notebooks are one thing. The paper comes first. The notebooks already in the repo are the starting material.

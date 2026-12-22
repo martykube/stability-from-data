@@ -114,3 +114,15 @@ TISEAN's `upo` (Hegger, Kantz & Schreiber) is a full competitor: same developmen
 **TISEAN source (Marty, 2026-12-17):** this repository builds TISEAN from the fork https://github.com/martykube/tisean (Sydney's version plus our open pull requests), pinned by commit in `bench/tisean/build-upo.sh`. This replaces "we do not publish our own copy" above. `upo` output is byte-identical to the Sydney build.
 
 **TISEAN source (Marty, 2026-12-19):** build `upo` from the maintained repository https://github.com/DynamicsAndNeuralSystems/tisean, pinned at 9677d01 (`bench/tisean/build-upo.sh`). This replaces the fork pin above; the only Fortran difference was `--version` help text, and `upo` gives the same results. For reproducing an older paper, fall back to the archive repository (martykube/tisean-archive).
+
+## Plan to the freeze (Marty, 2026-12-21 evening)
+
+Claude's work lands by Mon Dec 28 (review week Dec 29 - Jan 3). Order:
+1. Freeze the k rule (long-record k, hybrid), rerun confidence calibration.
+2. Single-signal (delay) embedding for LQN: moved up, because ECG, ENSO and the laser are single signals and TISEAN upo sees one.
+3. So estimator: least-squares S, delay structure, kappa / matrix-count check (trim to least-squares S if short on time).
+4. Wild-type check thresholds, tested on development systems.
+5. Laser / ECG / ENSO predictions written before running.
+
+**Decided:** a steady record kicked by random forcing (stable fixed point) is OUT: label it "not our case"; listed in next-paper.md.
+**Open, to discuss with Marty:** Ramiro's review. Marty: a review package is only an exercise; a real paper draft is what to send him. Plan to be revisited.
