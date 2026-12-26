@@ -78,6 +78,8 @@ One list of every work the paper cites or may cite: whether we have it, where th
 
 | Work | Status | Where | Read | Why we cite it |
 |---|---|---|---|---|
+| Klishin, Bakarji, Kutz & Manohar (2025), Statistical mechanics of dynamical system identification, *Phys. Rev. Research*, doi:10.1103/4d98-tdlp | open | APS | abs | Framing for the introduction: system identification as the larger problem; uncertainty in the low-data limit; noise-induced transitions between correct and incorrect identification. |
+| Dabholkar & Barak (2025), When predict can also explain: few-shot prediction to select better neural latents, *PLoS Comput. Biol.* | open | PLoS | abs | Prediction alone doesn't select models whose inferred dynamics match the true ones (neuroscience). |
 | Park, Yang & Chandramoorthy (2024), NeurIPS; arXiv:2411.06311 | open | arXiv | full | Generalization doesn't preserve Lyapunov exponents; Jacobian matching helps. |
 | Tian, Holdaway & Kleist (2026), *GRL* 53(2), doi:10.1029/2025GL119402 | ? | — | abs | ML weather models: unphysical tangent-linear sensitivities. |
 | Hakim & Masanam (2024), arXiv:2309.10867 | open | arXiv | abs | Dynamical tests of a deep-learning weather model. |
