@@ -15,7 +15,7 @@ Marty Kube, Beaver Creek Consulting, Reston, Virginia, USA (corresponding author
   - an open-hardware chaotic circuit whose fixed point and eigenvalues follow from its component values, with a stated uncertainty;
   - ⟨a real-data demonstration (ENSO)⟩.
 - **What we compare:** local estimators, and learned global models that are linearized after fitting.
-- **Headline findings [TBD]:** where each family works; which eigenvalue is biased and why; whether reported uncertainty is calibrated; whether forecast skill predicts fixed-point accuracy.
+- **Headline findings [TBD]:** where each family works, classical, fitted-modern and pretrained zero-shot; which eigenvalue is biased and why; whether reported uncertainty is calibrated; whether forecast skill predicts fixed-point accuracy.
 - **Release:** code, data and hardware designs.
 
 ## 1. Introduction [draft, reframed 2026-12-15 from Marty's dictation, notes/motivation-dictated-2026-12-15.md]
@@ -85,6 +85,7 @@ For $\dot{\mathbf x} = \mathbf f(\mathbf x)$, a fixed point $\mathbf x^*$ has $\
   - neural ODE;
   - reservoir computer;
   - PLRNN.
+- **Zero-shot (adopted 2026-12-25; a core family):** a pretrained dynamical-systems foundation model (DynaMix; Panda optional) that is given a record as context and never trained on it; fixed points and Jacobians taken from the map it generates. One representative, with an equal-effort budget. Report test systems in and out of its training corpus separately.
 - **Uncertainty:** bootstrap for local methods; ensembles for global ones.
 
 ### 2.3 Related work [draft, to finish in Phase 0]
@@ -92,8 +93,12 @@ For $\dot{\mathbf x} = \mathbf f(\mathbf x)$, a fixed point $\mathbf x^*$ has $\
 | Area | Work | Why it is not this benchmark |
 |---|---|---|
 | Benchmarks | Kaptanoglu et al. (2023) | Uses the dysts chaos database to benchmark sparse identification, scored on coefficients and forecasts, not fixed-point stability. |
-| Method comparisons | Weinans et al. (2021); Williamson & Lenton (2015); Barter et al. (2021) | Compare leading-eigenvalue and Jacobian methods for stable equilibria under noise. |
+| Benchmarks | Versteeg et al. (2026), CtDToolkit | Benchmark for models of neural-population dynamics; scores inferred trajectories, not fixed points or the flow field, and shows fixed points only qualitatively. |
+| Method comparisons | Weinans et al. (2021) | Compare twelve indicators of critical slowing down ahead of a fold or transcritical bifurcation of a stable equilibrium, on one model, by whether each indicator trends the right way; no eigenvalue is estimated. |
+| Stable equilibria | Williamson & Lenton (2015); Barter et al. (2021) | Estimate eigenvalues or Jacobians of stable equilibria driven by noise. |
+| Learned models | Sedler et al. (2023) | The closest precedent: compare the fixed-point eigenvalues of two kinds of sequential autoencoder with the analytic truth on five dysts systems, by eye, with no uncertainty and no focus on unstable points. |
 | Learned models | Kobayashi et al. (2021) | Analyse the fixed points of a reservoir model of Lorenz, one system and no uncertainty. |
+| Learned models | Wang, Chen & Thuerey (2026) | A neural emulator plus an automatic-differentiation Jacobian gives stability of equilibria and orbits from data: the global route as one pipeline, demonstrated on its own examples; [check: error against exact truth? uncertainty?]. |
 | Learned models | Eisenmann et al. (2023) | Find all fixed points and cycles of PLRNNs, with evaluation centred on attractor geometry. |
 | Uncertainty | Cenci et al. (2018) | Quantify S-map Jacobian uncertainty in ecology. |
 
@@ -105,13 +110,13 @@ For $\dot{\mathbf x} = \mathbf f(\mathbf x)$, a fixed point $\mathbf x^*$ has $\
 
 **Integrator-embedded networks.** Rico-Martinez, Krischer, Kevrekidis, Kube and Hudson (1992) compared discrete- and continuous-time network models of copper electrodissolution data (Chem. Eng. Comm. 118, 25–48). Farber, Lapedes, Rico-Martinez and Kevrekidis (1993) trained a network inside an explicit or implicit integrator, so that the model is an ODE vector field rather than a delay map, and then ran bifurcation analysis on it; on a van der Pol-type oscillator the model recovered the unstable steady state at the origin with both eigenvalues positive. This is the earliest version we know of the "learn the system, then analyse the model" route that Kobayashi et al. (2021) take with a reservoir, and the direct ancestor of neural ODEs. Rico-Martinez, Adomaitis and Kevrekidis (2000) later showed that discrete-time network maps fitted to time series can be noninvertible, and so qualitatively wrong even when the one-step error is small, which bears on every map-based estimator here. The same group's equation-free methods (Kelley, Kevrekidis and Qiao 2004; Siettos et al. 2003, 2004) find unstable fixed points by Newton-Krylov iteration around a simulator that can be restarted from any state; we assume instead a single passive recording, so those methods are a contrast, not a competitor.
 
-**Bias of local Jacobians.** Kawatsu (2024) shows that S-map Jacobians are systematically biased because local neighbourhoods are stretched unevenly by the dynamics, and proposes a manifold-distance weighting. This bears directly on the eigenvalue bias in §5.
+**Bias of local Jacobians.** Kawatsu (2024) shows that S-map Jacobians are systematically biased: the Jacobian changes at different rates along different coordinates, so the region where a linear fit holds is stretched, while the S-map weights neighbours the same in every direction. A per-coordinate weighting (LMDr) reduces the bias, least so for continuous-time systems with observation noise. His scores are correlations with the true Jacobian along trajectories, not errors at fixed points. Our local estimators also use neighbourhoods that are the same in every direction, so this bears directly on the eigenvalue bias in §5.
 
 **Learned models.** Forecast skill does not guarantee correct invariants: Park et al. (2024) show that generalization does not preserve Lyapunov exponents and that Jacobian matching helps. Learned models can also get the stability wrong where data near the fixed point are sparse (arXiv:2212.03771).
 
 **Experimental circuits.** We found no study that estimates saddle-focus eigenvalues from measured circuit data and scores them against the values implied by the components.
 
-Details are in `notes/lit-phase0-2026-12-14.md`. **Still to do:** full reads of So et al., Kobayashi et al., Kawatsu, Bohner & Sahani, and Weinans et al.; and "cited by" lists from Google Scholar.
+Details are in `notes/lit-phase0-2026-12-14.md` and `notes/lit-relevance-2026-12-25.md`; the reference tracker is `paper/refs.md`. Full reads done (So et al. and Kobayashi et al. also reproduced); 2025–26 forward citations checked through OpenAlex. **Still to do:** a Google Scholar cross-check of the forward citations.
 
 ### 2.4 Which methods we compare, and why [draft, 2026-12-16]
 
@@ -314,6 +319,7 @@ Niño 3.4 SST plus warm-water volume (monthly, since 1980), compared with rechar
 - **Practical guidance:** which method, at what noise and sampling, and how much data.
 - **What the bias means:** for published stability estimates.
 - **Validating learned emulators:** fixed-point checks as a test for weather and climate emulators.
+- **Pretraining for local stability (the next paper):** pretrain a dynamical-systems model ourselves, aimed at fixed points: oversample trajectories near saddles, add a loss on Jacobians and eigenvalues (the simulated systems have exact ones), and test on held-out systems and the circuits. This paper's zero-shot results set the baseline and show where it fails.
 - **Limitations:**
   - low dimension: mostly 3-D, few 4–10-D;
   - hyperbolic points only;
@@ -352,9 +358,11 @@ The author used Claude (Anthropic), an AI assistant, throughout. Reviewing the 1
 - Siettos, C. I., Maroudas, D. & Kevrekidis, I. G. (2004). Coarse bifurcation diagrams via microscopic simulators: a state-feedback control-based approach. arXiv:nlin/0302005.
 - Sussillo, D. & Barak, O. (2013). Opening the black box: low-dimensional dynamics in high-dimensional recurrent neural networks. *Neural Comput.*
 - Tian, X., Holdaway, D. & Kleist, D. (2026). Evaluating machine learning weather models for data assimilation: fundamental limitations in tangent linear and adjoint properties. *Geophys. Res. Lett.* 53(2). doi:10.1029/2025GL119402.
-- Weinans, E. et al. (2021). Evaluating the performance of multivariate indicators of resilience loss. *Sci. Rep.*
+- Sedler, A. R., Versteeg, C. & Pandarinath, C. (2023). Expressive architectures enhance interpretability of dynamics-based neural population models. *Neurons, Behavior, Data analysis and Theory* [verify volume]. arXiv:2212.03771.
+- Versteeg, C., McCart, J., Ostrow, M., Zoltowski, D. M. et al. (2026). Computation-through-Dynamics Toolkit: simulated datasets and quality metrics for dynamical models of neural activity. *PLoS Comput. Biol.* 22(10), e1014755. doi:10.1371/journal.pcbi.1014755.
+- Weinans, E., Quax, R., van Nes, E. H. & van de Leemput, I. A. (2021). Evaluating the performance of multivariate indicators of resilience loss. *Sci. Rep.* 11, 9148. doi:10.1038/s41598-021-87839-y.
 - Williamson, M. S. & Lenton, T. M. (2015). Detection of bifurcations in noisy coupled systems from multiple time series. *Chaos.*
-- Kawatsu, K. (2024). Local-manifold-distance-based regression: an estimation method for quantifying dynamic biological interactions with empirical time series. *R. Soc. Open Sci.* doi:10.1098/rsos.231795.
+- Kawatsu, K. (2024). Local-manifold-distance-based regression: an estimation method for quantifying dynamic biological interactions with empirical time series. *R. Soc. Open Sci.* 11, 231795. doi:10.1098/rsos.231795.
 - Lathrop, D. P. & Kostelich, E. J. (1989). Characterization of an experimental strange attractor by periodic orbits. *Phys. Rev. A* 40, 4028. [verify]
 - Park, J., Yang, N. T. & Chandramoorthy, N. (2024). When are dynamical systems learned from time series data statistically accurate? *NeurIPS.*
 - So, P., Ott, E., Schiff, S. J., Kaplan, D. T., Sauer, T. & Grebogi, C. (1996). Detecting unstable periodic orbits in chaotic experimental data. *Phys. Rev. Lett.* 76, 4705.

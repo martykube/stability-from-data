@@ -24,3 +24,11 @@ bench/tisean/build.log
 results/*.log
 results/*-quick.*
 data/wild/raw/
+
+# Jupyter state (JupyterLab, jupyter-collaboration)
+.ipynb_checkpoints/
+.jupyter_ystore.db
+notebooks/.jupyter/
+
+# personal scratch notebooks, kept local by choice
+*_tmp.ipynb
