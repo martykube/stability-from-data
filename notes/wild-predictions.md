@@ -75,3 +75,5 @@ What ENSO teaches: the gaps, in order: too few cycles, noise-driven, seasonally 
 - [ ] Probabilities edited as Marty sees fit.
 
 Signed: ____________________ (Marty), date ________
+
+**Decided (Marty, 2026-12-26):** both wild checks required (surrogates and split-half), so the probabilities below stand as written for that rule.
