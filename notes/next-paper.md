@@ -34,3 +34,11 @@ Paper 1 assumes the fixed point's initial guess, because in low dimension it is 
 ## Synthetic chaotic systems as unlimited benchmark truth (2026-12-26, cucumber)
 
 Panda's skew-product systems (about 2 x 10^4, evolved from 129 founders) have known equations, so their fixed points and eigenvalues can be computed exactly: a nearly unlimited supply of benchmark systems with ground truth. Paper 2.
+
+## Self-training with pretrained teachers, anchored to truth (2026-12-26, cucumber)
+
+The OWLv2 recipe (Minderer et al. 2023: a pretrained model pseudo-labels a huge pool, a student trains on it, scale beats label noise) applied to dynamics: DynaMix/Panda label fixed points and eigenvalues on thousands of systems or recordings, a student trains on them. Catch, seen on Lorenz on Dec 26: self-training averages out noise, not bias; DynaMix called an unstable spiral damped, and more pseudo-labels would make that confidently wrong. Anchor it: score teachers on paper 1's benchmark, keep pseudo-labels only where a teacher is shown right, check students on the circuit boards.
+
+## Data-center Chaos Rack (2026-12-26, cucumber)
+
+For CHIPS-scale circuit data: a 19-inch rackmount version of martykube/chaos-rack: 3U card-cage shelves, redundant low-voltage power, Ethernet per shelf instead of USB, a shared sample clock across shelves (V2 backplane), remote management. After paper 1 and after the desk-top rack is built and tested.
