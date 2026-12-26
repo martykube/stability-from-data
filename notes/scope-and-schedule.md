@@ -147,3 +147,5 @@ Claude's work lands by Mon Dec 28 (review week Dec 29 - Jan 3). Order:
 2. ENSO: the anomaly column, monthly as given.
 3. Wild checks: a candidate fixed point counts only if it beats 19 of 20 IAAFT surrogates and the two halves of the record agree within their error bars. Laser outside knowledge: published Lorenz–Haken fits, values written down with sources before running.
 4. DynaMix (and Panda if in) run on all three with the same rules.
+
+**Initial guess assumed (Marty, 2026-12-26).** The paper takes the fixed point's initial guess as given and explains why it is easy in low dimension (slow flow near the point, many near passes, a small space to scan; development scan results support it). Where that breaks (high dimension, heavy noise, few visits) goes in the gaps, with the wild data.
