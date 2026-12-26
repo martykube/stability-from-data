@@ -161,3 +161,5 @@ Claude's work lands by Mon Dec 28 (review week Dec 29 - Jan 3). Order:
 | 3 % | 32 | 50 % | 25 % | 9 % | 0.02 (of 0.29) |
 
 The two-check rule almost never passes a false fixed point, but it also throws away three quarters of the real ones (nine tenths at 3 % noise): a "not found" on wild data is weak evidence of absence. The surrogate check alone keeps about half the true points with 0.05-0.13 false per record. **Decision for Marty (review week):** keep both checks (conservative, proposed: a wild-data claim should be hard to make) or surrogate check only; either way the wild-predictions note should say what a pass and a miss mean, using these rates.
+
+**Decided (Marty, 2026-12-26):** wild-data candidates must pass both checks (beat 19 of 20 IAAFT surrogates and split-half agreement within 0.3 std, same stability type). Surrogate-only rejected.
