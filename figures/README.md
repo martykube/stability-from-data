@@ -10,7 +10,7 @@ One script per figure, written before its data exists (freeze item 7, 2026-12-26
 | Fig. 1 benchmark: fixed points per flow, distance to attractor, nu | 4.1 | `fig01_benchmark.py` | truth tables | **real data now** |
 | Fig. 2 headline: all eigenvalues within 10 %, per method, noise, set | 5 | `fig02_headline.py` | scores.csv | script ready |
 | Fig. 3a/3b accuracy against distance to attractor and nu | 5 | `fig03_accuracy_map.py` | scores.csv + truth | script ready |
-| Fig. 4 the biased eigenvalue: signed errors of lambda_r, Re, Im | 5 | `fig04_biased_eigenvalue.py` | scores.csv (err_* columns) | needs err_* from the final runner |
+| Fig. 4 the biased eigenvalue: signed errors of lambda_r, Re, Im | 5 | `fig04_biased_eigenvalue.py` | scores.csv (err_* columns) | script ready (scorer gives err_* since 2026-12-26) |
 | Fig. 5 forecast skill against fixed-point accuracy | 6 | `fig05_skill_vs_accuracy.py` | forecast.csv + scores.csv | script ready |
 | Fig. 6 found and false fixed points | 5-6 | `fig06_precision.py` | scores.csv | script ready |
 | Fig. 7 interval coverage | 5 (RQ3) | `fig07_coverage.py` | scores.csv (covered) | needs intervals from the methods that give them |

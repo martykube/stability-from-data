@@ -15,9 +15,9 @@ directory is stamped **FAKE DATA** across the plot. Real inputs go in `figures/d
 | noise, seed | measurement noise (fraction of std), seed |
 | found, type_ok | booleans from `bench/scoring.py:score_run` |
 | loc, worst, growth | from `score_run` (NaN when not found) |
-| err_real, err_cre, err_cim | **signed** relative errors of the real eigenvalue of a saddle-focus, of Re and of Im of its complex pair (NaN for saddles or not found). **Not yet produced by `score_run`: the final runner must add them.** |
+| err_real, err_cre, err_cim | **signed** relative errors of the real eigenvalue of a saddle-focus, of Re and of Im of its complex pair (NaN for saddles or not found). Produced by `score_run` (`signed_errors`) since 2026-12-26; the runner writes them out. |
 | false | false candidates in this record (same on every row of a record) |
-| covered | the method's nominal 90 % interval on the worst eigenvalue covers the truth (NaN if the method gives none) |
+| covered | the method's nominal 90 % interval on the worst eigenvalue covers the truth (NaN if the method gives none). The method hands the interval to `score_run` as a 4th candidate element; it comes back as `interval` with `eig_true`/`eig_est`, so the runner can decide coverage. |
 | seconds | wall time for the record |
 
 ## forecast.csv: learned models only, one row per (method, set, system, noise, seed)
@@ -30,3 +30,5 @@ directory is stamped **FAKE DATA** across the plot. Real inputs go in `figures/d
 ## wild.csv
 `dataset, claim, prediction, outcome, note`; `claim` is the id in `notes/wild-predictions.md` (L1..L6, E1..E4, N1..N3),
 `outcome` one of `pass`, `fail`, `no call`.
+
+**Rule for the Jan 15 run (side-agent review, 2026-12-26):** the held-out run is scored once, so the runner must save every `score_run` field, including `eig_true`, `eig_est` and `interval`, so any later figure can be drawn without a rerun.
