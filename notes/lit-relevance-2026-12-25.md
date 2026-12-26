@@ -49,15 +49,33 @@ Other 2026 titles worth a glance later (no abstract in OpenAlex): Li et al., "Ga
 
 **Reading of the field:** the neighbouring communities (neural-population dynamics, reservoir computing, sparse identification) are all moving toward "does the learned model have the right dynamics, not just the right forecast?" Each scores it inside its own family and mostly through trajectories or Lyapunov spectra. A cross-family, fixed-point-level benchmark with exact truth and calibrated uncertainty is still open, and the field's direction makes it more timely, not less.
 
-## Not read (blocked)
+## Kawatsu 2024 and Weinans 2021 (read in full from PDFs Marty downloaded, 2026-12-25)
 
-- **Kawatsu 2024** (R. Soc. Open Sci., 10.1098/rsos.231795): publisher returned 403 to the fetcher. Needs Chrome or a saved PDF. Still important: it is the S-map Jacobian bias paper our §5 bias discussion leans on.
-- **Weinans et al. 2021** (Sci. Rep.): nature.com returned 503 (site-side, retry later).
+**Kawatsu, K. (2024).** "Local-manifold-distance-based regression: an estimation method for quantifying dynamic biological interactions with empirical time series." *R. Soc. Open Sci.* 11: 231795. doi:10.1098/rsos.231795. CC BY. Code: R package `andsr` (GitHub + Zenodo).
+- **The bias mechanism, stated precisely:** the Jacobian changes faster along some coordinates than others, so the neighbourhood over which a linear fit is valid is stretched (anisotropic) in state space. The S-map and its variants use a single scalar locality parameter, i.e. an isotropic weighting, which "may limit the ability of S-maps to estimate the relative contribution to ecological nonlinearity", introducing systematic bias in Jacobian elements.
+- **Fix (LMDr):** a per-coordinate locality matrix Θ (diagonal in practice) in the distance, plus ridge regularization; Θ and the ridge λ chosen by temperature-parallel simulated annealing to minimize leave-one-out forecast RMSE.
+- **Evaluation:** 5 chaotic systems with known equations (Lorenz-63, a 5-species food chain, a 1-prey-2-predator map, a 5-species coupled logistic map, a 20-species Ricker model); 4 distance measures (LMD, multi-view, geodesic, Euclidean); process and observation noise 0.001/0.051/0.101 × SD; 10 repeats; 200-300 points. Score: Pearson correlation between true and estimated Jacobian elements **along the trajectory**. Then a Paramecium-Didinium experiment scored against expected signs and functional-response shape.
+- **Results:** LMDr most robust to noise, then multi-view, geodesic, Euclidean. **The advantage is smallest for the continuous-time systems (Lorenz-63, food chain) under observation error.**
+- **Overlap with us: no.** Jacobians along trajectories, not at fixed points; no eigenvalues; correlation scores; no calibrated uncertainty; ecology.
+- **For us:** (1) correct the draft's one-line description (below). (2) LQN uses an isotropic neighbourhood (k nearest neighbours). A per-coordinate scaling of the neighbourhood is a candidate fix for the known weakness on strongly curved systems (the k rule over-widens on Arneodo under noise). After the Jan 4 freeze at the earliest; it's a method change. (3) Their scoring by correlation is weaker than our exact-truth error; worth saying in the metrics section.
+
+**Weinans, E., Quax, R., van Nes, E. H. & van de Leemput, I. A. (2021).** "Evaluating the performance of multivariate indicators of resilience loss." *Sci. Rep.* 11: 9148. doi:10.1038/s41598-021-87839-y. (Article number from the DOI record; check.)
+- **What they compare:** 12 indicators of critical slowing down (average/max autocorrelation and variance, degenerate fingerprinting, PCA and MAF variants, maximum covariance, explained variance, mutual information, cross-correlation) ahead of a **zero-eigenvalue (fold/transcritical) bifurcation of a stable equilibrium**.
+- **Test system:** one plant-pollinator model (4-D, and two 20-D versions with full and partial network collapse). Six scenarios: short data, low resolution, measurement noise, multiplicative noise, partial observation, reactivity.
+- **Score:** Kendall τ between the indicator and the bifurcation parameter, i.e. whether the indicator *trends* the right way, not whether it estimates an eigenvalue.
+- **Findings:** "there is not one method outperforming the others"; which is best depends on the scenario; they end with practical guidelines (Box 1). With length fixed, lower sampling resolution can help (longer span).
+- **Overlap with us: no.** Stable equilibria, one model, trend scores, no eigenvalue estimates, no unstable points.
+- **For us:** (1) correct the draft's description (below). (2) Their design is a good template for our results: a scenario grid (length, resolution, noise type, partial observation) and a closing "which method when" guideline box. (3) The resolution-vs-span finding is worth checking in our observation protocol.
+
+**Suggested draft fixes (section 2.3), not yet applied:**
+- Related-work table, method comparisons: Weinans et al. (2021) compare indicators of critical slowing down (trend scores ahead of a fold/transcritical bifurcation of a stable equilibrium, one model); they do not estimate eigenvalues. Keep Williamson & Lenton and Barter under "stable equilibria under noise".
+- "Bias of local Jacobians": Kawatsu (2024) shows S-map Jacobians are biased because the S-map weights neighbours isotropically while the Jacobian varies at different rates along different coordinates; a per-coordinate locality matrix (LMDr) reduces the bias, least so for continuous-time systems with observation noise. Scored along trajectories by correlation, not at fixed points.
+- Remove Kawatsu, Bohner & Sahani and Weinans from "Still to do: full reads".
 
 ## Still to do for the relevance check
 
 1. ~~Forward citations~~ done via OpenAlex (above). Optional: repeat on Google Scholar by hand as a cross-check (Scholar CAPTCHAs automated browsing).
-2. Read Kawatsu 2024 and Weinans 2021.
+2. ~~Read Kawatsu 2024 and Weinans 2021.~~ Done (above).
 3. ~~Ask someone in the field early.~~ **Decided (Marty, 2026-12-25): no early question to Ramiro.** Contact him with a finished-looking package around the first draft (Jan 29), for credibility. Prepare the "Ramiro package" alongside the draft.
    - Ramiro Rico-Martínez (OpenAlex, 2026-12-25): Tecnológico Nacional de México / Instituto Tecnológico de Celaya; 18 works since 2018, 2-4 a year, latest 2026. Current work is applied chemical engineering, much of it neural-network dynamic models (solar dryers 2022-24, ruminal fermentation 2026), plus a 2020 *Ecological Modelling* paper on resilience. Active, still using networks for dynamic modelling, no longer publishing nonlinear-dynamics theory.
    - Publishing without a university affiliation is possible (independent researcher or Beaver Creek Consulting); see the chat of 2026-12-25 and decide later whether any co-author is warranted.
