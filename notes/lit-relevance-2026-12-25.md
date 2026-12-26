@@ -97,3 +97,15 @@ Other 2026 titles worth a glance later (no abstract in OpenAlex): Li et al., "Ga
 3. ~~Ask someone in the field early.~~ **Decided (Marty, 2026-12-25): no early question to Ramiro.** Contact him with a finished-looking package around the first draft (Jan 29), for credibility. Prepare the "Ramiro package" alongside the draft.
    - Ramiro Rico-Martínez (OpenAlex, 2026-12-25): Tecnológico Nacional de México / Instituto Tecnológico de Celaya; 18 works since 2018, 2-4 a year, latest 2026. Current work is applied chemical engineering, much of it neural-network dynamic models (solar dryers 2022-24, ruminal fermentation 2026), plus a 2020 *Ecological Modelling* paper on resilience. Active, still using networks for dynamic modelling, no longer publishing nonlinear-dynamics theory.
    - Publishing without a university affiliation is possible (independent researcher or Beaver Creek Consulting); see the chat of 2026-12-25 and decide later whether any co-author is warranted.
+
+## Zero-shot family (proposed 2026-12-25, late)
+
+Marty wants a zero-shot model in the benchmark: the modern contrast to fitting each record.
+- **Pick:** DynaMix (Hemmer & Durstewitz 2025; Python code, GPL-3.0). It is an ALRNN, so piecewise linear, which makes fixed points and Jacobians nearly exact, as with SCYFI. Panda (Gilpin group, MIT licence) is the optional second.
+- **Effort:** about a day to install and get forecasts on our data, then a few days to extract fixed points and eigenvalues properly:
+  - the latent dimension is larger than the observed one, so match the latent eigenvalues to the observed dynamics;
+  - convert discrete-time multipliers μ to rates with ln μ / Δt;
+  - check whether the extracted map depends on the context window.
+- **The scientific hook:** a training-corpus check. Score systems inside its pretraining corpus separately from those outside (the circuits are surely outside). This separates "truly learned dynamics" from "memorized Lorenz".
+- **Licence:** use it as an optional, separately installed adapter; don't vendor GPL code into the repo.
+- **Scope guard:** one model, one family, no tuning beyond the equal-effort budget. Add it in the crawl phase after the core families run.

@@ -85,6 +85,7 @@ For $\dot{\mathbf x} = \mathbf f(\mathbf x)$, a fixed point $\mathbf x^*$ has $\
   - neural ODE;
   - reservoir computer;
   - PLRNN.
+- **Zero-shot (proposed 2026-12-25):** a pretrained dynamical-systems foundation model (DynaMix; Panda optional) that is given a record as context and never trained on it; fixed points and Jacobians taken from the map it generates. One representative, with an equal-effort budget. Report test systems in and out of its training corpus separately.
 - **Uncertainty:** bootstrap for local methods; ensembles for global ones.
 
 ### 2.3 Related work [draft, to finish in Phase 0]
@@ -97,6 +98,7 @@ For $\dot{\mathbf x} = \mathbf f(\mathbf x)$, a fixed point $\mathbf x^*$ has $\
 | Stable equilibria | Williamson & Lenton (2015); Barter et al. (2021) | Estimate eigenvalues or Jacobians of stable equilibria driven by noise. |
 | Learned models | Sedler et al. (2023) | The closest precedent: compare the fixed-point eigenvalues of two kinds of sequential autoencoder with the analytic truth on five dysts systems, by eye, with no uncertainty and no focus on unstable points. |
 | Learned models | Kobayashi et al. (2021) | Analyse the fixed points of a reservoir model of Lorenz, one system and no uncertainty. |
+| Learned models | Wang, Chen & Thuerey (2026) | A neural emulator plus an automatic-differentiation Jacobian gives stability of equilibria and orbits from data: the global route as one pipeline, demonstrated on its own examples; [check: error against exact truth? uncertainty?]. |
 | Learned models | Eisenmann et al. (2023) | Find all fixed points and cycles of PLRNNs, with evaluation centred on attractor geometry. |
 | Uncertainty | Cenci et al. (2018) | Quantify S-map Jacobian uncertainty in ecology. |
 
