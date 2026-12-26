@@ -1,0 +1,4 @@
+noise 0%  LQN on true record         found  88%  type right  83%  all within 10%  51% [41%-62%]  median worst   3.6%  false/record 0.1
+noise 0%  LQN on DynaMix trajectory  found  37%  type right  34%  all within 10%   5% [1%-9%]  median worst  21.8%  false/record 0.3
+noise 1%  LQN on true record         found  80%  type right  73%  all within 10%  45% [34%-57%]  median worst   7.5%  false/record 0.1
+noise 1%  LQN on DynaMix trajectory  found  37%  type right  36%  all within 10%   5% [1%-9%]  median worst  20.8%  false/record 0.4

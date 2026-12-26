@@ -30,3 +30,18 @@ Paper 1 assumes the fixed point's initial guess, because in low dimension it is 
 **C**ontrastive **H**amiltonian, **I**mage, **P**hase-space and **S**ymbolic pretraining: CLIP for dynamical systems (named after the TV show; also, the boards are made of chips). Each training example pairs a system's time series (phase space) with its equations (symbolic), a picture (phase portrait or plot) and a text description, fixed points and eigenvalues included. Contrastive training puts a recording near its own equations in a shared space, so a wild time series could be asked for its nearest equations and their saddle. Data: unlimited simulated pairs with exact answers, plus board-farm pairs with real noise and known equations.
 
 **CHIPS prior art, first look (2026-12-26, two web searches, abstracts unread; verify before citing):** none found combining all four (time series, equations, images, text) with stability. Closest: SymTime, series-symbol contrastive pretraining of a time-series foundation model (arXiv 2502.15466, 2510.08445); a CLIP-style trimodal alignment of time series, plots and text (arXiv 2602.19367); PICL, contrastive pretraining across PDEs (arXiv 2401.16327); contrastive cartography of trajectories (Romeo et al., PRX Life 2025; arXiv 2502.09628); trajectory-to-equation transformers NSODE (arXiv 2307.12617), ODEFormer, FIM-ODE (arXiv 2602.08733). The gap CHIPS would fill: stability (fixed points, eigenvalues) as part of the paired description, and real-noise pairs from boards.
+
+## Synthetic chaotic systems as unlimited benchmark truth (2026-12-26, cucumber)
+
+Panda's skew-product systems (about 2 x 10^4, evolved from 129 founders) have known equations, so their fixed points and eigenvalues can be computed exactly: a nearly unlimited supply of benchmark systems with ground truth. Paper 2.
+
+## Self-training with pretrained teachers, anchored to truth (2026-12-26, cucumber)
+
+The OWLv2 recipe (Minderer et al. 2023: a pretrained model pseudo-labels a huge pool, a student trains on it, scale beats label noise) applied to dynamics: DynaMix/Panda label fixed points and eigenvalues on thousands of systems or recordings, a student trains on them. Catch, seen on Lorenz on Dec 26: self-training averages out noise, not bias; DynaMix called an unstable spiral damped, and more pseudo-labels would make that confidently wrong. Anchor it: score teachers on paper 1's benchmark, keep pseudo-labels only where a teacher is shown right, check students on the circuit boards.
+
+## Data-center Chaos Rack (2026-12-26, cucumber)
+
+For CHIPS-scale circuit data: a 19-inch rackmount version of martykube/chaos-rack: 3U card-cage shelves, redundant low-voltage power, Ethernet per shelf instead of USB, a shared sample clock across shelves (V2 backplane), remote management. After paper 1 and after the desk-top rack is built and tested.
+
+## Distil stability: the kite-detector recipe (Marty, 2026-12-26)
+Marty's precedent: a kite detector labelled by OWLv2 (expensive, general), then a much cheaper YOLO trained on those labels did the job. Paper 2 version: exact truth on synthetic systems (no teacher error) plus classical-pipeline labels with error bars on real records -> train a small model that reads fixed points and eigenvalues straight off a record. Motivation from paper 1: DynaMix, trained only to forecast, forecasts well but recovers stability poorly (type right ~35 %, eigenvalues median 21 % off via the trajectory readout), so stability has to be the training target. Caveat: on real data the student inherits the classical teacher's bias; score it against exact truth (paper 1's benchmark) as the referee.
