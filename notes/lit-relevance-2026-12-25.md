@@ -58,4 +58,6 @@ Other 2026 titles worth a glance later (no abstract in OpenAlex): Li et al., "Ga
 
 1. ~~Forward citations~~ done via OpenAlex (above). Optional: repeat on Google Scholar by hand as a cross-check (Scholar CAPTCHAs automated browsing).
 2. Read Kawatsu 2024 and Weinans 2021.
-3. Ask someone in the field. The draft already goes to Ramiro on Jan 29; a two-line "is anyone doing this?" question earlier would settle relevance sooner. Marty's call.
+3. ~~Ask someone in the field early.~~ **Decided (Marty, 2026-12-25): no early question to Ramiro.** Contact him with a finished-looking package around the first draft (Jan 29), for credibility. Prepare the "Ramiro package" alongside the draft.
+   - Ramiro Rico-Martínez (OpenAlex, 2026-12-25): Tecnológico Nacional de México / Instituto Tecnológico de Celaya; 18 works since 2018, 2-4 a year, latest 2026. Current work is applied chemical engineering, much of it neural-network dynamic models (solar dryers 2022-24, ruminal fermentation 2026), plus a 2020 *Ecological Modelling* paper on resilience. Active, still using networks for dynamic modelling, no longer publishing nonlinear-dynamics theory.
+   - Publishing without a university affiliation is possible (independent researcher or Beaver Creek Consulting); see the chat of 2026-12-25 and decide later whether any co-author is warranted.
