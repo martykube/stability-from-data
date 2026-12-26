@@ -135,3 +135,15 @@ Claude's work lands by Mon Dec 28 (review week Dec 29 - Jan 3). Order:
 
 **Known weakness found 2026-12-21 (rknet notebook, section 6):** the frozen k rule over-widens on strongly curved systems under noise. Arneodo, 1% noise, 300 turns: LQN worst error ~80% at the k the rule picks, 3-7% at k 240 (results/k_rule.csv). The rule still wins on the pooled development systems; report the per-system losers. Not reopened before the freeze unless the network sweep shows it is typical.
 **Kevrekidis network, first results:** bench/estimators/rknet.py + notebooks/rknet.ipynb (cross-check passes, bit-identical). Arneodo full state: all 3 points, 1-5% worst error clean and at 1% noise. Their 1993 van der Pol test: location right every time, stability sign right in 3 of 6 seeds, rotation 5-6x too fast (data only on the cycle, so the origin is extrapolation). Tuning sweep: bench/rknet_tune.py (12 settings, logged), queued after the embedding sweep.
+
+## Wild data: the philosophy (Marty, 2026-12-26)
+
+- **Validation happens on known answers.** Simulated systems and the two circuits are where models are torture-tested and scored, existing ones and the latest pretrained ones alike.
+- **Wild data is the real test, and it is exploratory.** The ladder is: works (Santa Fe laser A), maybe works (ECG), no way it works (ENSO). The point is not a score but to show where the field wants to go, characterising real systems from their data, and what is missing to get there.
+- **The wild-data section of the paper reports what happens and names the gaps.** It makes no accuracy claims beyond the pre-registered checks.
+
+**Settings proposed by Claude for the freeze (Marty deferred, 2026-12-26; revisit in review week):**
+1. ECG: lead 1, hour 2 of record 16265 (skip the first hour), 460,800 samples, chosen by rule before opening.
+2. ENSO: the anomaly column, monthly as given.
+3. Wild checks: a candidate fixed point counts only if it beats 19 of 20 IAAFT surrogates and the two halves of the record agree within their error bars. Laser outside knowledge: published Lorenz–Haken fits, values written down with sources before running.
+4. DynaMix (and Panda if in) run on all three with the same rules.
