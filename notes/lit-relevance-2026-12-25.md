@@ -111,3 +111,5 @@ Marty wants a zero-shot model in the benchmark: the modern contrast to fitting e
 - **Decision (Marty):** a must-have. The paper assesses classical against modern approaches, and pretrained models are the most modern. GO on notebooks, on simulated systems and on the circuits.
 - **Hypothesis to test:** "if pretraining works as it does for images and language, it will shine." The honest counterpoint: trajectories pass close to unstable fixed points only rarely, so the context holds little information about the saddle. A pretrained prior might fill that gap (and shine) or impose a generic one (and miss). Either result is publishable.
 - **Scope guard:** DynaMix first, Panda second; equal-effort budget; added in the crawl phase alongside the core families.
+
+**Paper 2 (Marty, 2026-12-25):** do a proper pretraining ourselves, aimed at local stability. Parked until this paper is drafted. Paper 1's zero-shot scores are its baseline and its motivation. Listed under future directions in the draft.

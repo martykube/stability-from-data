@@ -319,6 +319,7 @@ Niño 3.4 SST plus warm-water volume (monthly, since 1980), compared with rechar
 - **Practical guidance:** which method, at what noise and sampling, and how much data.
 - **What the bias means:** for published stability estimates.
 - **Validating learned emulators:** fixed-point checks as a test for weather and climate emulators.
+- **Pretraining for local stability (the next paper):** pretrain a dynamical-systems model ourselves, aimed at fixed points: oversample trajectories near saddles, add a loss on Jacobians and eigenvalues (the simulated systems have exact ones), and test on held-out systems and the circuits. This paper's zero-shot results set the baseline and show where it fails.
 - **Limitations:**
   - low dimension: mostly 3-D, few 4–10-D;
   - hyperbolic points only;
