@@ -168,3 +168,5 @@ Claude's work lands by Mon Dec 28 (review week Dec 29 - Jan 3). Order:
 | 1 % | DynaMix trajectory | 37 % | 36 % | 5 % | 20.8 % |
 
 So DynaMix's own dynamics carry partial stability information (the right type for about a third of fixed points) that the slow-point readout loses entirely. Its eigenvalues are still poor: off by a median 21 % against 4-8 % from the true record, and within 10 % for only 5 %. **Revised candidate headline:** a pretrained forecaster reproduces the motion well and the fixed-point structure only partly; how much you recover depends on how you read it. **Decision for Marty:** which readout the paper scores for DynaMix (the trajectory readout is the fairer, method-independent one; proposed: report both).
+
+**Decided (Marty, 2026-12-26):** the paper reports **both** DynaMix readouts, the slow-point readout and the trajectory readout (classical LQN on DynaMix's generated trajectory, matched against LQN on the true record).
