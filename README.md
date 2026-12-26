@@ -15,7 +15,7 @@ To run the notebook: `pip install jupyterlab numpy scipy matplotlib`, then `jupy
 
 Before any evaluation run, and before pushing: `./check.sh`. It runs every notebook and checks each method's notebook against the evaluation code in `bench/`.
 
-## An open research kit
+## Related repositories
 
 These repositories are parts of one larger project: testing how well the stability of a system can be estimated from its data. Each is useful on its own. All are work in progress: the boards have just arrived and are not yet brought up, and the paper is a draft.
 
