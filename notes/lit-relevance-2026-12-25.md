@@ -113,3 +113,9 @@ Marty wants a zero-shot model in the benchmark: the modern contrast to fitting e
 - **Scope guard:** DynaMix first, Panda second; equal-effort budget; added in the crawl phase alongside the core families.
 
 **Paper 2 (Marty, 2026-12-25):** do a proper pretraining ourselves, aimed at local stability. Parked until this paper is drafted. Paper 1's zero-shot scores are its baseline and its motivation. Listed under future directions in the draft.
+- **Paper 2 data (Marty: "more circuit boards, 10x data?"):** most pretraining data should be simulated, which is free, unlimited and comes with exact labels. Circuits are for fine-tuning and testing, i.e. simulation to real hardware. To scale the hardware:
+  - **parameter sweeps on one board:** swap fixed resistors for digital potentiometers driven by the Pi, giving many systems per board, unattended, around the clock;
+  - **jerk-family variants:** swap the nonlinearity module (diode, absolute value, piecewise);
+  - **programmable analog chips (FPAA):** one chip, many ODEs;
+  - **parallel acquisition:** several Picos on the hub.
+  - Labels on hardware are weaker (component tolerance), so calibrate each configuration. Parked until paper 1 is drafted.
