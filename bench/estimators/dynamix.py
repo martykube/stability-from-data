@@ -122,7 +122,10 @@ class DynaMixFP:
             if v < min_votes: continue
             z = s / v; E = []
             for w in range(len(self.windows)):
-                zz, _ = self.slow_point(z, w); E.append(self.eig(zz, w, select))
-            E = np.array(E); e = E.mean(0)
-            out.append((self.mu + self.sd * z[:self.N], v, e, np.abs(E - e).max(0), res / speed))
+                zz, _ = self.slow_point(z, w)
+                E.append([self.eig(zz, w, sl) for sl in (select if isinstance(select, (list, tuple)) else [select])])
+            E = np.array(E)                      # (windows, selections, N)
+            e = E.mean(0); sp = np.abs(E - e).max(0)
+            if not isinstance(select, (list, tuple)): e, sp = e[0], sp[0]
+            out.append((self.mu + self.sd * z[:self.N], v, e, sp, res / speed))
         return out
