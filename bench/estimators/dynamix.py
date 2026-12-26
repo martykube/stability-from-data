@@ -80,9 +80,11 @@ class DynaMixFP:
         with torch.no_grad():
             for k in range(n):
                 z2 = self.F(z, w)
+                if not torch.isfinite(z2).all(): break       # the free run blew up: keep the states before it
                 if k >= burn and k % every == 0: S.append(z2.numpy().copy())
                 z = z2
-        S = np.array(S)
+        S = np.array(S).reshape(-1, self.M)
+        if len(S) == 0: return S, np.nan
         with torch.no_grad():
             speed = np.median([np.linalg.norm((self.F(torch.tensor(v), w) - torch.tensor(v)).numpy()) for v in S])
         return S, speed
@@ -108,8 +110,11 @@ class DynaMixFP:
         windows, spread over windows, residual / median step)."""
         S, speed = self.free_run(0); rng = np.random.default_rng(seed)
         land = []
+        if len(S) == 0 or not np.isfinite(speed): return []   # no usable free run: nothing found (scored as a miss)
         for i in rng.choice(len(S), min(n_starts, len(S)), replace=False):
-            z, res = self.slow_point(S[i], 0)
+            try: z, res = self.slow_point(S[i], 0)
+            except ValueError: continue                          # non-finite residual along the way
+            if not np.isfinite(res): continue
             x = z[:self.N]; lo, hi = self.Z.min(0), self.Z.max(0); rg = hi - lo
             if res < slow_frac * speed and np.all(x > lo - .5 * rg) and np.all(x < hi + .5 * rg): land.append((z, res))
         C = []
