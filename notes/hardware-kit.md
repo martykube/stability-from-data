@@ -10,4 +10,12 @@ Goal (Marty): each board is a product, open source and reproducible, and present
 
 ## Next boards
 1. **Rössler with known dynamical noise:** step 1 done (`~/chaotic-rossler-circuit`, local repo). Waits for lessons from jerk rev 1.
-2. **"Global weather on a circuit" (idea, Marty):** the Lorenz-96 model, Lorenz's 1996 toy atmosphere. N variables on a circle of latitude, x_i' = (x_{i+1} − x_{i−2}) x_{i−1} − x_i + F, chaotic at F = 8 for N ≥ 4 or so. It is the standard test bed for weather data assimilation and for ML weather emulators, which ties straight into the "validating learned emulators" direction in the paper. Each node is one integrator and one multiplier, so a ring of 5–8 identical cells makes a modular, tileable board. Its fixed point x_i = F is unstable with a whole spectrum of eigenvalues: a high-dimensional test of the benchmark. Check the literature for analog Lorenz-96 builds first.
+2. **Lorenz-96 "weather board": queued (Marty, 2026-12-25). Not needed for paper 1.** Part of the simulation board farm.
+   - Model: N variables on a circle of latitude, x_i' = (x_{i+1} − x_{i−2}) x_{i−1} − x_i + F; F = 8 is the standard chaotic setting. Lorenz's 1996 toy atmosphere, and the standard test bed for weather data assimilation and ML weather emulators.
+   - **Why it fits analog hardware so well:** the AD633 computes W = (X1 − X2)(Y1 − Y2)/10 + Z. Its differential inputs give the advection term (x_{i+1} − x_{i−2}) · x_{i−1} directly, and its Z input can add −x_i + F. That makes each cell one AD633 plus one integrator: a ring of identical cells, modular and tileable (5, 6 or 8 cells).
+   - **Exact truth in closed form:** the fixed point is x_i = F for all i. The Jacobian is circulant, so its eigenvalues are λ_k = −1 + F(ω^k − ω^{−2k}), ω = e^{2πi/N}, k = 0…N−1 (checked numerically to 1e−14). At F = 8: N = 5 has 2 unstable directions (7.94 ± 12.31i); N = 8 has 4 (7 ± 8i, 4.66 ± 13.66i). That makes it a high-dimensional test, with several unstable directions at once, and the answer is still exact.
+   - Calibration: per-cell freeze-and-release, as on the Lorenz board. Noise block: the shared design from REV2.md.
+   - First steps: check the literature for analog Lorenz-96 builds; then an idealised SPICE check like `rossler_core.py`.
+
+## The simulation board farm
+Jerk (piecewise-linear, 3-D), Lorenz (quadratic, 3-D, self-calibrating), Rössler (spiral chaos, known dynamical noise), Lorenz-96 (N-D ring, several unstable directions). Each is open, reproducible, has an exact or measured truth, and shares one Pico 2 firmware and protocol, the noise block and the JLC flow. A rack of these (the 3D-printed-rack side project) is the data source for paper 2.
