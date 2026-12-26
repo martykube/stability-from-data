@@ -157,3 +157,14 @@ Claude's work lands by Mon Dec 28 (review week Dec 29 - Jan 3). Order:
 **DynaMix development grid (2026-12-26, Claude; AWS c7i.8xlarge, 13 min).** `bench/dynamix_tune.py`, 55 3-D development systems, 86 fixed points, noise 0/1/3 %, stride 1/4 x context 512/2000, both eigenvalue rules, slow-point thresholds 0.05-0.5; table `results/dynamix_tune.txt`. Best settings locate 14-17 % of fixed points; **none has every eigenvalue within 10 % and none gets the stability type right** (median worst error 111-115 %). Marty's open decisions barely matter: the two eigenvalue rules give identical scores, the threshold moves "located" from 5 % to 11 %. Control before believing it: DynaMix forecast quality on the same records (running next). Five runs whose free run blew up were rerun with the fix and count as misses where nothing was found.
 
 **DynaMix control: forecasting (2026-12-26, AWS, `bench/dynamix_forecast_check.py`).** Same 55 development systems and records, context 2000, stride 4, published forecaster. Short term: median error over one turn 0.27 std vs 0.99 for persistence (beats persistence on 87-89 % of systems), over five turns 0.95-0.97 vs 1.08 (chaos). Long term: attractor overlap (Hellinger, 3-D histograms) median 0.38-0.40, under 0.3 on 20-24 %. Never blew up. **So DynaMix forecasts these systems reasonably and partly reproduces their attractors, yet gets no fixed point's stability right: it learns to move like the system without learning its fixed-point structure.** Candidate headline for the pretrained part of the paper; one model, one extraction method (slow points), development systems only.
+
+**Correction (2026-12-26, prompted by a side-agent review): the slow-point readout was part of the zero.** Independent check, `bench/dynamix_trajectory_check.py`: DynaMix generates 300 turns, and our full-state LQN pipeline reads fixed points off that trajectory; reference = the same LQN on the true record at the same sampling and length. 55 development systems:
+
+| noise | LQN on | found | type right | all within 10 % | median worst |
+|---|---|---|---|---|---|
+| 0 % | true record | 88 % | 83 % | 51 % | 3.6 % |
+| 0 % | DynaMix trajectory | 37 % | 34 % | 5 % | 21.8 % |
+| 1 % | true record | 80 % | 73 % | 45 % | 7.5 % |
+| 1 % | DynaMix trajectory | 37 % | 36 % | 5 % | 20.8 % |
+
+So DynaMix's own dynamics carry partial stability information (the right type for about a third of fixed points) that the slow-point readout loses entirely. Its eigenvalues are still poor: off by a median 21 % against 4-8 % from the true record, and within 10 % for only 5 %. **Revised candidate headline:** a pretrained forecaster reproduces the motion well and the fixed-point structure only partly; how much you recover depends on how you read it. **Decision for Marty:** which readout the paper scores for DynaMix (the trajectory readout is the fairer, method-independent one; proposed: report both).
