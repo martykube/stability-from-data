@@ -74,7 +74,9 @@ Other 2026 titles worth a glance later (no abstract in OpenAlex): Li et al., "Ga
 
 ## Still to do for the relevance check
 
-1. ~~Forward citations~~ done via OpenAlex (above). Optional: repeat on Google Scholar by hand as a cross-check (Scholar CAPTCHAs automated browsing).
+1. ~~Forward citations~~ done via OpenAlex (above). Google Scholar cross-check by hand (Marty, screenshots), since 2025:
+   - Kobayashi 2021: 25 results, all three pages checked (the top one or two of page 2 were cut off in the screenshot). Same picture as OpenAlex: reservoir forecasting and theory (Hart 2025 *Chaos*; Hara & Kokubu 2026 *SIADS*; Kulagin et al. 2025 *PRE*; Kobayashi, Nakai, Saiki et al. 2026 *Chaos*, Lyapunov analysis of reservoir dynamics), plus Abbajee 2026 and Chen & Inubushi 2026 (already listed) and unrelated physics. **No competitor.**
+   - Still to check: Sedler, Kaptanoglu, Eisenmann, Weinans, and the plain keyword searches.
 2. ~~Read Kawatsu 2024 and Weinans 2021.~~ Done (above).
 3. ~~Ask someone in the field early.~~ **Decided (Marty, 2026-12-25): no early question to Ramiro.** Contact him with a finished-looking package around the first draft (Jan 29), for credibility. Prepare the "Ramiro package" alongside the draft.
    - Ramiro Rico-Martínez (OpenAlex, 2026-12-25): Tecnológico Nacional de México / Instituto Tecnológico de Celaya; 18 works since 2018, 2-4 a year, latest 2026. Current work is applied chemical engineering, much of it neural-network dynamic models (solar dryers 2022-24, ruminal fermentation 2026), plus a 2020 *Ecological Modelling* paper on resilience. Active, still using networks for dynamic modelling, no longer publishing nonlinear-dynamics theory.
