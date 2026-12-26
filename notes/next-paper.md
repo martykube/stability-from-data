@@ -42,3 +42,6 @@ The OWLv2 recipe (Minderer et al. 2023: a pretrained model pseudo-labels a huge 
 ## Data-center Chaos Rack (2026-12-26, cucumber)
 
 For CHIPS-scale circuit data: a 19-inch rackmount version of martykube/chaos-rack: 3U card-cage shelves, redundant low-voltage power, Ethernet per shelf instead of USB, a shared sample clock across shelves (V2 backplane), remote management. After paper 1 and after the desk-top rack is built and tested.
+
+## Distil stability: the kite-detector recipe (Marty, 2026-12-26)
+Marty's precedent: a kite detector labelled by OWLv2 (expensive, general), then a much cheaper YOLO trained on those labels did the job. Paper 2 version: exact truth on synthetic systems (no teacher error) plus classical-pipeline labels with error bars on real records -> train a small model that reads fixed points and eigenvalues straight off a record. Motivation from paper 1: DynaMix, trained only to forecast, forecasts well but recovers stability poorly (type right ~35 %, eigenvalues median 21 % off via the trajectory readout), so stability has to be the training target. Caveat: on real data the student inherits the classical teacher's bias; score it against exact truth (paper 1's benchmark) as the referee.
