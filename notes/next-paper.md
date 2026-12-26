@@ -24,3 +24,7 @@ A Fortran fix for the robustness problems found in the first code review, writte
 ## The initial guess in high dimension (Marty, 2026-12-26)
 
 Paper 1 assumes the fixed point's initial guess, because in low dimension it is easy. In high dimension nobody knows how to make it: slow stretches drown in noise, near passes are rare, and the space is too big to scan. A candidate idea for the next paper: let a pretrained model make the guess. DynaMix is built from piecewise-linear RNN experts, and the fixed points of such a network can be found exactly (SCYFI, Eisenmann et al. 2023), so a pretrained model fitted in context to a record could propose candidates for free, and a local method could then refine them on the data. Paper 1's zero-shot runs will show whether the model's fixed points land anywhere near the true ones in low dimension, the first evidence for or against.
+
+## CHLIMP (Marty, 2026-12-26; scope creep, cucumber)
+
+**C**ontrastive **H**amiltonian–**L**anguage–**I**mage–**M**ath **P**retraining: CLIP for dynamical systems. Each training example pairs a system's time series with its equations, a picture (phase portrait or plot) and a text description, fixed points and eigenvalues included. Contrastive training puts a recording near its own equations in a shared space, so a wild time series could be asked for its nearest equations and their saddle. Data: unlimited simulated pairs with exact answers, plus board-farm pairs with real noise and known equations.
