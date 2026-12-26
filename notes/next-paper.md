@@ -20,3 +20,7 @@ Parking lot. Nothing here gets worked on before the first draft (2027-01-29).
 ## TISEAN Fortran patch (binned 2026-12-17, Marty)
 A Fortran fix for the robustness problems found in the first code review, written in FORTRAN 77 and built with f2c/fort77 only. Details are kept outside this public repository until the maintainers say how they want them reported (issue DynamicsAndNeuralSystems/tisean#3). Upstream: PR #2.
 - **Board blog posts** (Marty, 2026-12-21): the jerk and Lorenz boards each deserve a post (unboxing and first-power footage). After the first draft.
+
+## The initial guess in high dimension (Marty, 2026-12-26)
+
+Paper 1 assumes the fixed point's initial guess, because in low dimension it is easy. In high dimension nobody knows how to make it: slow stretches drown in noise, near passes are rare, and the space is too big to scan. A candidate idea for the next paper: let a pretrained model make the guess. DynaMix is built from piecewise-linear RNN experts, and the fixed points of such a network can be found exactly (SCYFI, Eisenmann et al. 2023), so a pretrained model fitted in context to a record could propose candidates for free, and a local method could then refine them on the data. Paper 1's zero-shot runs will show whether the model's fixed points land anywhere near the true ones in low dimension, the first evidence for or against.
