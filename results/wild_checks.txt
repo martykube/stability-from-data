@@ -1,0 +1,12 @@
+noise 0%: 55 records, 86 true points, 46 found
+   surrogate check   keeps  59% of found true points; false candidates kept per record 0.05 (of 0.35)
+   split-half check  keeps  41% of found true points; false candidates kept per record 0.05 (of 0.35)
+   BOTH (the rule)   keeps  26% of found true points; false candidates kept per record 0.02 (of 0.35)
+noise 1%: 55 records, 86 true points, 36 found
+   surrogate check   keeps  50% of found true points; false candidates kept per record 0.07 (of 0.38)
+   split-half check  keeps  61% of found true points; false candidates kept per record 0.05 (of 0.38)
+   BOTH (the rule)   keeps  25% of found true points; false candidates kept per record 0.00 (of 0.38)
+noise 3%: 55 records, 86 true points, 32 found
+   surrogate check   keeps  50% of found true points; false candidates kept per record 0.13 (of 0.29)
+   split-half check  keeps  25% of found true points; false candidates kept per record 0.07 (of 0.29)
+   BOTH (the rule)   keeps   9% of found true points; false candidates kept per record 0.02 (of 0.29)

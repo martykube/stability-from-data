@@ -151,3 +151,13 @@ Claude's work lands by Mon Dec 28 (review week Dec 29 - Jan 3). Order:
 **Initial guess assumed (Marty, 2026-12-26).** The paper takes the fixed point's initial guess as given and explains why it is easy in low dimension (slow flow near the point, many near passes, a small space to scan; development scan results support it). Where that breaks (high dimension, heavy noise, few visits) goes in the gaps, with the wild data.
 
 **Pretrained models: corpus labels before the freeze (2026-12-26).** Our 90 systems come from dysts, which is likely in both DynaMix's and Panda's training data. Before Jan 4: get each model's training-system list (Panda: `training_info.json` on Hugging Face; DynaMix: paper or Julia training repo), pin it in `bench/truth/pretrained_corpus.csv`, and label every benchmark system **in-corpus**, **in-corpus equations at unseen parameters** (the fresh-parameter set) or **out-of-corpus** (circuits, wild data, anything absent from the lists). The pretrained family is reported in those three columns, never blended. Raised by a side-agent review; matches the in/out-of-corpus split decided 2026-12-25.
+
+**Item 4, wild-data checks tested on development systems (2026-12-26, Claude; AWS, 18 min).** `bench/wild_checks.py`: the frozen single-signal pipeline (m 3, lag 0.25 tau0, first coordinate) on 55 3-D development systems; a candidate counts only if it beats 19 of 20 IAAFT surrogates AND both halves of the record give a matching candidate (within 0.3 std, same stability type). Table `results/wild_checks.txt`.
+
+| noise | true points found | surrogate check keeps | split-half keeps | BOTH keeps | false kept / record (both) |
+|---|---|---|---|---|---|
+| 0 % | 46 of 86 | 59 % | 41 % | 26 % | 0.02 (of 0.35) |
+| 1 % | 36 | 50 % | 61 % | 25 % | 0.00 (of 0.38) |
+| 3 % | 32 | 50 % | 25 % | 9 % | 0.02 (of 0.29) |
+
+The two-check rule almost never passes a false fixed point, but it also throws away three quarters of the real ones (nine tenths at 3 % noise): a "not found" on wild data is weak evidence of absence. The surrogate check alone keeps about half the true points with 0.05-0.13 false per record. **Decision for Marty (review week):** keep both checks (conservative, proposed: a wild-data claim should be hard to make) or surrogate check only; either way the wild-predictions note should say what a pass and a miss mean, using these rates.
