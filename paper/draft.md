@@ -15,7 +15,7 @@ Marty Kube, Beaver Creek Consulting, Reston, Virginia, USA (corresponding author
   - an open-hardware chaotic circuit whose fixed point and eigenvalues follow from its component values, with a stated uncertainty;
   - ⟨a real-data demonstration (ENSO)⟩.
 - **What we compare:** local estimators, and learned global models that are linearized after fitting.
-- **Headline findings [TBD]:** where each family works; which eigenvalue is biased and why; whether reported uncertainty is calibrated; whether forecast skill predicts fixed-point accuracy.
+- **Headline findings [TBD]:** where each family works, classical, fitted-modern and pretrained zero-shot; which eigenvalue is biased and why; whether reported uncertainty is calibrated; whether forecast skill predicts fixed-point accuracy.
 - **Release:** code, data and hardware designs.
 
 ## 1. Introduction [draft, reframed 2026-12-15 from Marty's dictation, notes/motivation-dictated-2026-12-15.md]
@@ -85,7 +85,7 @@ For $\dot{\mathbf x} = \mathbf f(\mathbf x)$, a fixed point $\mathbf x^*$ has $\
   - neural ODE;
   - reservoir computer;
   - PLRNN.
-- **Zero-shot (proposed 2026-12-25):** a pretrained dynamical-systems foundation model (DynaMix; Panda optional) that is given a record as context and never trained on it; fixed points and Jacobians taken from the map it generates. One representative, with an equal-effort budget. Report test systems in and out of its training corpus separately.
+- **Zero-shot (adopted 2026-12-25; a core family):** a pretrained dynamical-systems foundation model (DynaMix; Panda optional) that is given a record as context and never trained on it; fixed points and Jacobians taken from the map it generates. One representative, with an equal-effort budget. Report test systems in and out of its training corpus separately.
 - **Uncertainty:** bootstrap for local methods; ensembles for global ones.
 
 ### 2.3 Related work [draft, to finish in Phase 0]
