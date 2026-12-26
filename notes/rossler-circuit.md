@@ -31,4 +31,4 @@ Status: idea, worth starting. **Not a blocker** for paper 1 (draft 2026-01-29). 
 4. Firmware: add the DAC noise output and a mode that streams the noise channel.
 5. Order 5 boards (~$100–150 assembled, judging by the other two; 1–2 weeks).
 
-**Timing:** start step 1 any time as background work. Hold the order until the jerk and Lorenz boards are up (from 2026-12-27), so their lessons go into the third design. Natural home: paper 2 (noise and pretraining on hardware); optional extra system for paper 1 if ready.
+**Decision (Marty, 2026-12-25):** yes to the Rössler board. Sequence: bring up jerk rev 1 first, write down what it teaches, then start the design. SPICE work (step 1) as resources allow. **Timing:** start step 1 any time as background work. Hold the order until the jerk and Lorenz boards are up (from 2026-12-27), so their lessons go into the third design. Natural home: paper 2 (noise and pretraining on hardware); optional extra system for paper 1 if ready.

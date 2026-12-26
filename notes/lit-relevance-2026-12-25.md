@@ -131,3 +131,9 @@ Marty wants a zero-shot model in the benchmark: the modern contrast to fitting e
 - Gallo, Anselmi & Lazzari (2026), "Attractor geometry determines the identifiability limits of system discovery", arXiv:2607.18490: what the long-run dynamics visit limits what can be identified. Directly relevant: unstable fixed points sit in sparsely visited regions. Cite in the motivation or discussion.
 - Vrabel (2026), "Structural non-identifiability and quantitative certification of nonlinear dynamics from trajectory data", preprints.org: exact trajectory agreement can leave asymptotic properties undetermined. This supports "good forecasts ≠ right fixed points".
 - Peng citers are all about stability guarantees and boundedness for quadratic models (Goyal/Duff/Benner 2025, Liao et al.). Not our question.
+
+## Paper 2: pieces collected so far (2026-12-25)
+- Our own pretraining aimed at local stability: oversample near saddles, a loss on Jacobians and eigenvalues, exact labels from simulation.
+- Paper 1's zero-shot scores (DynaMix, Panda) as baseline and motivation.
+- Hardware: a Rössler board with exactly known injected dynamical noise (`notes/rossler-circuit.md`); scaling circuit data with digital-pot parameter sweeps, plug-in nonlinearities, FPAAs and parallel Picos.
+- Framing: identifiability (Gallo et al. 2026; Vrabel 2026): well-visited versus rarely-visited saddles.
