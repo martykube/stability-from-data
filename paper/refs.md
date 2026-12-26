@@ -17,7 +17,7 @@ One list of every work the paper cites or may cite: whether we have it, where th
 
 | Work | Status | Where | Read | Why we cite it |
 |---|---|---|---|---|
-| Kube, Pride & Hudson (1993), *Chaos, Solitons & Fractals* (the 1993 paper; check title, volume, pages) | have | beelink `refs/` | full | Background: the 1993 method LQN grew from. Fresh-eyes paper, no retrospective. |
+| Kube, Pride & Hudson (1993), Local analysis of time series from the oscillatory electrocatalytic reduction of hydrogen peroxide, *Chaos, Solitons & Fractals* 3(5), 495–507 (per Marty's Scholar profile) | have | beelink `refs/` | full | Background: the 1993 method LQN grew from. Fresh-eyes paper, no retrospective. |
 | Rico-Martinez, Krischer, Kevrekidis, Kube & Hudson (1992), Discrete- vs. continuous-time nonlinear signal processing of Cu electrodissolution data, *Chem. Eng. Comm.* 118, 25–48 | paywalled | — | abs | Integrator-embedded networks on the copper data; citation confirmed from Farber et al. 1993. |
 | Farber, Lapedes, Rico-Martinez & Kevrekidis (1993), arXiv:comp-gas/9305001 | have | beelink `refs/` | full | Network inside an integrator; recovers an unstable steady state; ancestor of neural ODEs and of our `rknet` method. |
 | Rico-Martinez, Adomaitis & Kevrekidis (2000), Noninvertibility in neural networks (verify venue) | need | — | abs | Discrete-time network maps can be noninvertible: a caution for every map-based estimator. |
