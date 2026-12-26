@@ -19,6 +19,7 @@ Status: idea, worth starting. **Not a blocker** for paper 1 (draft 2026-01-29). 
   - An analog switch turns it off for clean runs.
   - Amplitude: DAC scaling, plus a digital pot for range.
   - **Key property: the noise is known exactly.** Same seed, same sequence, and the firmware can stream the injected values alongside X, Y, Z. That gives a recording whose dynamical-noise realization is known: a test no simulation-only benchmark offers on hardware.
+- **No hand soldering:** design for full JLC assembly from the start: an SMT supply module (or JLC through-hole assembly), and the Pico 2 mounted by its castellated edge as an SMT part. The other two boards still need a few parts soldered by hand; this one should arrive ready to plug in.
 - **Calibration:** reuse the Lorenz board's freeze-and-release scheme (switches hold two signals and release the third) to measure each equation. Calibrate the noise path with a step input.
 - **Reuse:** Pico 2 firmware and USB protocol, `capture.py`, `live.py`, `fit_cal.py`, the KiCad generator scripts (`gen_sch.py`, `gen_pcb.py`, `export_jlc.py`), the badge, and the JLC flow.
 

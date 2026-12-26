@@ -30,6 +30,6 @@ Each repository stands on its own, and together they hold everything needed to r
 
 The circuit repositories make a board, record it, and give its true answer with an uncertainty. The estimators that try to recover that answer from the recording, and the scoring, live in stability-from-data.
 
-**Hardware:** each circuit repository has what you need to have the board made by a PCB fabricator (KiCad design plus JLCPCB Gerber, BOM and placement files; only a few parts to hand-solder), its Pico 2 firmware, capture and live-view tools, and the derivation and uncertainty of its true fixed points and eigenvalues. Recordings land in `data/bench/` here. (The jerk circuit moved out of this repo on 2026-12-14 with its history.)
+**Hardware:** each circuit repository has what you need to have the board made by a PCB fabricator (KiCad design plus JLCPCB Gerber, BOM and placement files; only a few parts to hand-solder, and the next revisions aim for none), its Pico 2 firmware, capture and live-view tools, and the derivation and uncertainty of its true fixed points and eigenvalues. Recordings land in `data/bench/` here. (The jerk circuit moved out of this repo on 2026-12-14 with its history.)
 
 **Planned:** a Rössler circuit with controlled noise injection (see `notes/rossler-circuit.md`); not needed for the first paper.
