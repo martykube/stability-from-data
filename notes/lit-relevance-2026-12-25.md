@@ -94,7 +94,7 @@ Other 2026 titles worth a glance later (no abstract in OpenAlex): Li et al., "Ga
    - Extra keyword searches by Marty: `"unstable fixed point" eigenvalues "time series" benchmark` (pages 1-3) and `eigenvalues estimated experimental circuit` (quantum computing noise). No competitor. Worth a look: Wang, Chen & Thuerey (2026), "A neural operator framework for data-driven discovery of stability and receptivity in physical systems", *PNAS*: learns stability from data and compares with ground truth. Read the abstract to see how close it comes. Also Sisodia & Jalan (2026), reservoir computing near crises, *PRE*; Trabocchi et al. (2026), CSF.
    - **Scholar cross-check: done.** Across all five forward searches and the keyword searches there is no cross-family, fixed-point-level benchmark with exact truth. The gap holds.
    - Kaptanoglu redo (proper Cited-by list, 75 citers; search within them was typed as `"fixed point" or equlibrium eigenvalues`. Lowercase "or" is not an operator and "equilibrium" was misspelled, so this was a narrow AND search). 5 results, no competitor:
-     - Delgado-Cano, Kracht, Fasel et al. (2025), "SINDy on slow manifolds", arXiv: their dataset includes equilibria and their eigenvalues for stability analysis. **Check:** this may be a ready-made table of fixed-point truth for dysts systems that we can cross-check against our own.
+     - Delgado-Cano, Kracht, Fasel et al. (2025), "SINDy on slow manifolds", arXiv: slow-manifold SINDy; examples are a snap-through beam and a NACA 0012 airfoil. Checked the abstract (later the same night): the "equilibria and eigenvalues" are only for their own examples, **not** a dysts truth table. Not useful as a cross-check. A journal version is "SINDy on attracting manifolds", *Nonlinear Dyn.* 2026.
      - Liu, Axås & Haller (2024), forecasting chaos on spectral-submanifold inertial manifolds, *Chaos*. The Haller group again (see Marraffa 2026).
      - Peng, Kaptanoglu, Hansen et al. (2025), local stability guarantees for quadratic models (trapping theorem), *Phys. Plasmas*.
      - Shumaylov et al. (2025), "When is a system discoverable from data? Discovery requires chaos": already known from OpenAlex.
@@ -126,3 +126,8 @@ Marty wants a zero-shot model in the benchmark: the modern contrast to fitting e
   - **programmable analog chips (FPAA):** one chip, many ODEs;
   - **parallel acquisition:** several Picos on the hub.
   - Labels on hardware are weaker (component tolerance), so calibrate each configuration. Parked until paper 1 is drafted.
+
+**Odds-and-ends follow-ups (2026-12-25, late):** cited-by lists for Peng et al. (8 citers) and Shumaylov et al. (12 citers), plus the Delgado-Cano abstract. No competitor. Two papers on identifiability support our "few visits near the saddle" argument:
+- Gallo, Anselmi & Lazzari (2026), "Attractor geometry determines the identifiability limits of system discovery", arXiv:2607.18490: what the long-run dynamics visit limits what can be identified. Directly relevant: unstable fixed points sit in sparsely visited regions. Cite in the motivation or discussion.
+- Vrabel (2026), "Structural non-identifiability and quantitative certification of nonlinear dynamics from trajectory data", preprints.org: exact trajectory agreement can leave asymptotic properties undetermined. This supports "good forecasts ≠ right fixed points".
+- Peng citers are all about stability guarantees and boundedness for quadratic models (Goyal/Duff/Benner 2025, Liao et al.). Not our question.
