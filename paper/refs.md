@@ -2,7 +2,7 @@
 
 One list of every work the paper cites or may cite: whether we have it, where the PDF is, and why we cite it. Started 2026-12-25 (citation-tracker card, step 1).
 
-**Where the PDFs live (decided 2026-12-25):** one OneDrive folder, `stability-from-data/refs/`. Not in git: the repo will be public and paywalled PDFs can't be shared there. The beelink's `refs/` (`/data/marty/stability-from-data/refs/`, gitignored) should sync with that folder. Name files `FirstAuthorYear-short-title.pdf`, e.g. `Kawatsu2024-LMDr.pdf`.
+**Where the PDFs live (decided 2026-12-25):** one OneDrive folder, `Documents/stability-from-data/refs/`. Not in git: the repo will be public and paywalled PDFs can't be shared there. The beelink's `refs/` (`/data/marty/stability-from-data/refs/`, gitignored) should sync with that folder. Name files `FirstAuthorYear-short-title.pdf`, e.g. `Kawatsu2024-LMDr.pdf`.
 
 **Status codes:**
 - **have**: PDF saved; the column says where.
@@ -59,7 +59,7 @@ One list of every work the paper cites or may cite: whether we have it, where th
 
 | Work | Status | Where | Read | Why we cite it |
 |---|---|---|---|---|
-| Kawatsu (2024), *R. Soc. Open Sci.* 11: 231795, doi:10.1098/rsos.231795 (CC BY) | have | x1prime `~/Downloads/rsos.231795.pdf` → move to OneDrive | full | S-map Jacobian bias from isotropic weighting; per-coordinate fix (LMDr). Section 5 bias discussion. |
+| Kawatsu (2024), *R. Soc. Open Sci.* 11: 231795, doi:10.1098/rsos.231795 (CC BY) | have | OneDrive `Documents/stability-from-data/refs/` (`rsos.231795.pdf`) | full | S-map Jacobian bias from isotropic weighting; per-coordinate fix (LMDr). Section 5 bias discussion. |
 | Miki et al. (2024/25), How to quantify interaction strengths?, arXiv:2411.09030; *Physica D* (2025, per OpenAlex) | open | arXiv | abs | The "truth" Jacobian must be the same object the estimator estimates. |
 | Cenci et al. (2018), regularized S-map | ? | — | abs | S-map Jacobian uncertainty. |
 | Deyle et al. (2016), *Proc. R. Soc. B* | ? | — | abs | S-map Jacobians in ecology. |
@@ -68,7 +68,7 @@ One list of every work the paper cites or may cite: whether we have it, where th
 
 | Work | Status | Where | Read | Why we cite it |
 |---|---|---|---|---|
-| Weinans, Quax, van Nes & van de Leemput (2021), *Sci. Rep.* 11: 9148, doi:10.1038/s41598-021-87839-y | have | x1prime `~/Downloads/Evaluating_the_performance_of_multivariate_indicat.pdf` → move to OneDrive | full | Compares 12 early-warning indicators (trend scores) on one model; template for a scenario grid and a "which method when" box. |
+| Weinans, Quax, van Nes & van de Leemput (2021), *Sci. Rep.* 11: 9148, doi:10.1038/s41598-021-87839-y | have | OneDrive `Documents/stability-from-data/refs/` (`Evaluating_the_performance_of_multivariate_indicat.pdf`) | full | Compares 12 early-warning indicators (trend scores) on one model; template for a scenario grid and a "which method when" box. |
 | Williamson & Lenton (2015), *Chaos* | ? | — | abs | Eigenvalues from fitted AR models; stable, noise-driven. |
 | Barter et al. (2021), *Proc. R. Soc. A* | ? | — | abs | Jacobian from covariances; stable, noise-driven. |
 | Morr et al. (2024), *Phys. Rev. Research* | ? | — | abs | Local Jacobian eigenvalues near transitions. |
@@ -92,7 +92,6 @@ Jin 1997 (recharge oscillator); Shilnikov; Sprott (jerk circuits); Lorenz 1996; 
 
 ## To do
 
-- Move the two PDFs from `~/Downloads` on x1prime into the OneDrive folder (Marty).
 - Check every **?** against the beelink's `refs/` once the LAN is back, and copy that folder to OneDrive.
 - Save the **open** papers we cite in full: Sedler, Bohner & Sahani, Eisenmann, Park, Kaptanoglu, CtDToolkit.
 - Paywalled: Rico-Martinez et al. 1992 (UVA access). Need: Rico-Martinez, Adomaitis & Kevrekidis 2000; Lathrop & Kostelich 1989.
