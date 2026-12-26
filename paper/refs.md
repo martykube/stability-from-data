@@ -1,0 +1,98 @@
+# References tracker
+
+One list of every work the paper cites or may cite: whether we have it, where the PDF is, and why we cite it. Started 2026-12-25 (citation-tracker card, step 1).
+
+**Where the PDFs live (decided 2026-12-25):** one OneDrive folder, `stability-from-data/refs/`. Not in git: the repo will be public and paywalled PDFs can't be shared there. The beelink's `refs/` (`/data/marty/stability-from-data/refs/`, gitignored) should sync with that folder. Name files `FirstAuthorYear-short-title.pdf`, e.g. `Kawatsu2024-LMDr.pdf`.
+
+**Status codes:**
+- **have**: PDF saved; the column says where.
+- **open**: free online, not saved yet.
+- **need**: not found yet.
+- **paywalled**: needs library access (Marty: UVA).
+- **?**: probably have, but not checked against `refs/` on the beelink (unreachable 2026-12-25).
+
+**Read:** *full* = read in full; *repro* = reproduced in this repo; *abs* = abstract or search result only.
+
+## Our own and direct ancestors
+
+| Work | Status | Where | Read | Why we cite it |
+|---|---|---|---|---|
+| Kube, Pride & Hudson (1993), *Chaos, Solitons & Fractals* (the 1993 paper; check title, volume, pages) | have | beelink `refs/` | full | Background: the 1993 method LQN grew from. Fresh-eyes paper, no retrospective. |
+| Rico-Martinez, Krischer, Kevrekidis, Kube & Hudson (1992), Discrete- vs. continuous-time nonlinear signal processing of Cu electrodissolution data, *Chem. Eng. Comm.* 118, 25–48 | paywalled | — | abs | Integrator-embedded networks on the copper data; citation confirmed from Farber et al. 1993. |
+| Farber, Lapedes, Rico-Martinez & Kevrekidis (1993), arXiv:comp-gas/9305001 | have | beelink `refs/` | full | Network inside an integrator; recovers an unstable steady state; ancestor of neural ODEs and of our `rknet` method. |
+| Rico-Martinez, Adomaitis & Kevrekidis (2000), Noninvertibility in neural networks (verify venue) | need | — | abs | Discrete-time network maps can be noninvertible: a caution for every map-based estimator. |
+
+## Methods we compare
+
+| Work | Status | Where | Read | Why we cite it |
+|---|---|---|---|---|
+| So, Ott, Schiff, Kaplan, Sauer & Grebogi (1996), *Phys. Rev. Lett.* 76, 4705 | ? | beelink `refs/`? | repro | The transform estimator, a method in the benchmark. `reproductions/so-1996.md` |
+| So, Ott, Sauer, Gluckman, Grebogi & Schiff (1997), *Phys. Rev. E* 55, 5398 | ? | beelink `refs/`? | repro | Least-squares S, delay structure, second-order transform (a precursor of LQN). |
+| Kobayashi, Nakai, Saiki & Tsutsumi (2021), *Phys. Rev. E* 104, 044215; arXiv:2102.13475 | ? (arXiv open) | beelink `refs/`? | repro | Reservoir method in the benchmark; the claim we test. `reproductions/kobayashi-2021.md` |
+| Lathrop & Kostelich (1989), *Phys. Rev. A* 40, 4028 (verify) | need | — | abs | Early unstable periodic orbits from experimental data. |
+
+## Equation-free / time-stepper (contrast, not competitors)
+
+| Work | Status | Where | Read | Why we cite it |
+|---|---|---|---|---|
+| Kelley, Kevrekidis & Qiao (2004), arXiv:math/0404374 | have | beelink `refs/` | full | Newton-Krylov around a restartable simulator; we assume a passive recording. |
+| Siettos, Pantelides & Kevrekidis (2003), arXiv:math/0302040 | have | beelink `refs/` | full | Same. |
+| Siettos, Maroudas & Kevrekidis (2004), arXiv:nlin/0302005 | have | beelink `refs/` | full | Same. |
+| Tsoumanis & Siettos (2010), arXiv:1010.5119 | have | beelink `refs/` | full | Same (not yet in the draft's list). |
+
+## Closest related work
+
+| Work | Status | Where | Read | Why we cite it |
+|---|---|---|---|---|
+| Sedler, Versteeg & Pandarinath (2023), Expressive architectures enhance interpretability of dynamics-based neural population models, arXiv:2212.03771 (accepted to *Neurons, Behavior, Data analysis and Theory*; verify) | open | arXiv | full | **Closest precedent:** learned fixed-point eigenvalues vs analytic truth on 5 dysts systems; compared by eye, 2 model types, no error bars. |
+| Versteeg, McCart, Ostrow, Zoltowski et al. (2026), Computation-through-Dynamics Toolkit, *PLoS Comput. Biol.* 22(10), e1014755 | open | PLoS | full (partly via summary) | Neighbouring benchmark (neural dynamics); scores trajectories, not fixed points or the flow field. |
+| Bohner & Sahani (2018), Empirical fixed point bifurcation analysis, arXiv:1807.01486 | open | arXiv | full | Probabilistic fixed points + Jacobians from data; maps, 2 toy systems, scored by eye. |
+| Eisenmann, Monfared, Göring & Durstewitz (2023), Bifurcations and loss jumps in RNN training, NeurIPS; arXiv:2310.17561 | open | arXiv | full | SCYFI: exact fixed points of trained PLRNNs; candidate global-model baseline. |
+| Durstewitz (2017), *PLoS Comput. Biol.* | open | — | abs | PLRNN state-space models. |
+| Sussillo & Barak (2013), *Neural Comput.* | ? | — | abs | Fixed points of trained RNNs by minimizing speed (the standard recipe). |
+| Kaptanoglu, Zhang, Nicolaou, Fasel & Brunton (2023), *Nonlinear Dyn.*, doi:10.1007/s11071-023-08525-4; arXiv:2302.10787 | open | arXiv | abs | dysts + sparse-identification benchmark; scores coefficients and forecasts, not fixed points. |
+| Gilpin (2021), dysts, NeurIPS Datasets and Benchmarks | open | — | abs | The simulated systems. |
+| Abbajee, Anderson, Bhamjee & Visaya (2026), arXiv 2611.35155 | open | arXiv | abs | Reservoir periodic points vs the true map's (maps only). |
+| Chen & Inubushi (2026), arXiv 2610.34471 | open | arXiv | abs | Reservoir extrapolation of fixed-point branches and their stability. |
+
+## Bias, uncertainty and local Jacobians
+
+| Work | Status | Where | Read | Why we cite it |
+|---|---|---|---|---|
+| Kawatsu (2024), *R. Soc. Open Sci.* 11: 231795, doi:10.1098/rsos.231795 (CC BY) | have | x1prime `~/Downloads/rsos.231795.pdf` → move to OneDrive | full | S-map Jacobian bias from isotropic weighting; per-coordinate fix (LMDr). Section 5 bias discussion. |
+| Miki et al. (2024/25), How to quantify interaction strengths?, arXiv:2411.09030; *Physica D* (2025, per OpenAlex) | open | arXiv | abs | The "truth" Jacobian must be the same object the estimator estimates. |
+| Cenci et al. (2018), regularized S-map | ? | — | abs | S-map Jacobian uncertainty. |
+| Deyle et al. (2016), *Proc. R. Soc. B* | ? | — | abs | S-map Jacobians in ecology. |
+
+## Stable equilibria, tipping, resilience (the neighbouring literature)
+
+| Work | Status | Where | Read | Why we cite it |
+|---|---|---|---|---|
+| Weinans, Quax, van Nes & van de Leemput (2021), *Sci. Rep.* 11: 9148, doi:10.1038/s41598-021-87839-y | have | x1prime `~/Downloads/Evaluating_the_performance_of_multivariate_indicat.pdf` → move to OneDrive | full | Compares 12 early-warning indicators (trend scores) on one model; template for a scenario grid and a "which method when" box. |
+| Williamson & Lenton (2015), *Chaos* | ? | — | abs | Eigenvalues from fitted AR models; stable, noise-driven. |
+| Barter et al. (2021), *Proc. R. Soc. A* | ? | — | abs | Jacobian from covariances; stable, noise-driven. |
+| Morr et al. (2024), *Phys. Rev. Research* | ? | — | abs | Local Jacobian eigenvalues near transitions. |
+| Boers (2021), *Nat. Clim. Change* | ? | — | abs | AMOC early warning: why stability from data matters. |
+
+## Learned models: forecast skill ≠ right dynamics (motivation)
+
+| Work | Status | Where | Read | Why we cite it |
+|---|---|---|---|---|
+| Park, Yang & Chandramoorthy (2024), NeurIPS; arXiv:2411.06311 | open | arXiv | full | Generalization doesn't preserve Lyapunov exponents; Jacobian matching helps. |
+| Tian, Holdaway & Kleist (2026), *GRL* 53(2), doi:10.1029/2025GL119402 | ? | — | abs | ML weather models: unphysical tangent-linear sensitivities. |
+| Hakim & Masanam (2024), arXiv:2309.10867 | open | arXiv | abs | Dynamical tests of a deep-learning weather model. |
+| Tsutsumi, Nakai & Saiki (2026), arXiv 2604.10550 | open | arXiv | abs | Data-driven models rarely reconstruct negative Lyapunov exponents (Kobayashi group). |
+| Shumaylov et al. (2025), arXiv:2511.08860 | open | arXiv | abs | Discoverability from data requires chaos. |
+| Pacifico et al. (2026), arXiv:2605.10613 | open | arXiv | full (via HTML) | Optional: prescribed fixed points in neural ODEs. |
+| Kang, Nguyen & Bui-Thanh (2026), arXiv:2606.01596 | open | arXiv | full (via HTML) | Optional: Jacobian matching for chaotic dynamics. |
+
+## Systems and wild data (to fill in)
+
+Jin 1997 (recharge oscillator); Shilnikov; Sprott (jerk circuits); Lorenz 1996; Charney & DeVore 1979; laser, ECG and ENSO data sources.
+
+## To do
+
+- Move the two PDFs from `~/Downloads` on x1prime into the OneDrive folder (Marty).
+- Check every **?** against the beelink's `refs/` once the LAN is back, and copy that folder to OneDrive.
+- Save the **open** papers we cite in full: Sedler, Bohner & Sahani, Eisenmann, Park, Kaptanoglu, CtDToolkit.
+- Paywalled: Rico-Martinez et al. 1992 (UVA access). Need: Rico-Martinez, Adomaitis & Kevrekidis 2000; Lathrop & Kostelich 1989.
