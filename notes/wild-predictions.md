@@ -9,6 +9,7 @@ The ladder (Marty, 2026-12-26): **laser works, ECG maybe, ENSO no way.** The poi
 - **Methods:** the frozen development settings: LQN with the k rule (item 1); for one signal, delay embedding m = 3, lag 0.25 tau0 (item 2, if Marty confirms); DynaMix with the settings Marty picks from the development grid; Panda if it is in.
 - **A candidate fixed point counts only if** it beats 19 of 20 IAAFT surrogates and the two halves of the record agree within their error bars. Otherwise it is reported as "not found", whatever the estimate.
 - **Units:** eigenvalues per sample unless a physical sampling interval is given; predictions below are stated as unit-free ratios where possible.
+- **How strict the checks are** (measured 2026-12-26 on 55 development systems, `results/wild_checks.txt`): of the true fixed points the single-signal pipeline finds, both checks together keep 26 % at 0 % noise, 25 % at 1 %, 9 % at 3 %, and pass almost no false ones (0.00-0.02 per record). The surrogate check alone keeps 50-59 %, with 0.05-0.13 false per record. So **a miss is the expected outcome even where a fixed point exists**, and is weak evidence of absence; a pass is strong evidence. The probabilities below are set with these rates. If Marty loosens the rule to the surrogate check alone, L2 rises to about 0.5 and N1/E2 fall accordingly.
 - **What we know about our tools going in** (development systems, one signal): at best about half the fixed points are found; eigenvalues within 10 % in 19 % of cases without noise, 6 % at 1 % noise, about 0 % at 3 %. Rotation rates are measured far better than growth rates. So even where the physics predicts a clean answer, a miss is the likely outcome for growth rates, and is not evidence against the physics.
 
 ## 1. Santa Fe laser A ("works")
@@ -32,7 +33,7 @@ The ladder (Marty, 2026-12-26): **laser works, ECG maybe, ENSO no way.** The poi
 **Predictions (P = Claude's stated probability, for Marty to edit):**
 
 - **L1. One fixed point, not two.** Intensity is proportional to x², so C+ and C- give the same intensity: a delay embedding of intensity should show one saddle-focus candidate. *P = 0.8.*
-- **L2. Found.** That candidate passes the surrogate and split-half checks. *P = 0.6.*
+- **L2. Found.** That candidate passes the surrogate and split-half checks. *P = 0.3* (was 0.6 before the checks were measured: they keep only 9-26 % of real fixed points on development systems; the laser is cleaner and more periodic than most, hence above that range). **L3-L5 are conditional on L2.**
 - **L3. Type.** It is a saddle-focus: one real stable eigenvalue and a complex pair. *P = 0.6.*
 - **L4. Rotation vs decay.** abs(lambda_r) / Im lambda_c falls in [1.0, 2.0] (the prior gives 1.26-1.60). *P = 0.4.*
 - **L5. Growth.** Re lambda_c > 0 with growth per turn in [1.0, 1.3]. *P = 0.25*: the instability is tiny, and our tools measure growth worst.
