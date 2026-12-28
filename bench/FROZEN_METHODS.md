@@ -1,0 +1,53 @@
+# Frozen methods (DRAFT, 2026-12-28; to be signed by Marty with PROTOCOL.md on Jan 4)
+
+Every method that will be scored on the held-out systems, the new-parameter systems, the two boards and the wild data,
+with the settings it runs at. All settings were chosen on the 59 development systems only. After Marty signs this
+file, nothing in it changes; the final runs use the commit named at the bottom.
+
+Status: **FROZEN** (decided, date and who), **PROPOSED** (a development result points to it; Marty decides),
+**OPEN** (not decided yet), **NOT TUNED** (the tuning run has not been done).
+
+## Shared steps (used by several methods)
+
+| Step | Settings | Status | Evidence |
+|---|---|---|---|
+| Where to look: patch detector | k 480, Gaussian weights, local quadratic, derivative window 5 (at 25 samples a turn), Theiler gap 7, settle 'hover', 40 starts, >= 3 votes | FROZEN (used in every check since 2026-12-16) | `bench/scan.py` `find_candidates`; `notebooks/patch_detector.ipynb` |
+| Neighbourhood size: the k rule | target radius 0.75 + 400 sigma (std units), k from the grid, capped at a fifth of the record | FROZEN (2026-12-21) | `bench/krule.py`; `results/k_rule*.csv` |
+| Confidence per eigenvalue | scatter + neighbourhood parts, widened by 1.5 | FROZEN (2026-12-21) | `bench/confidence.py`; `notebooks/confidence.ipynb` |
+| One signal only: delay embedding | m = 3, lag 0.25 tau0 (first autocorrelation minimum) | FROZEN (Marty, 2026-12-26) | `bench/embed_rule.py`; `results/embed_rule.txt` |
+| "Not our case" check | steady / trending / periodic thresholds | FROZEN (2026-12-18) | `bench/scan.py` `record_check`; `bench/not_our_case.py` |
+| Scoring | found = within 0.2 std; all eigenvalues within 10 %; ranges by resampling whole systems | FROZEN | `bench/scoring.py`; `notebooks/scoring.ipynb` |
+
+## Methods
+
+| # | Method | Sees | Settings | Status | Evidence |
+|---|---|---|---|---|---|
+| 1 | Straight-line local fit (baseline) | full state | local affine fit at the k rule | OPEN: confirm it uses the shared steps as written | `bench/estimators/local.py` (fit 'ols') |
+| 2 | **LQN** (local quadratic) | full state; one signal via the embedding rule | shared steps above | FROZEN | `notebooks/lqn_step_by_step.ipynb` |
+| 3 | So et al. transform | full state | lag 3, 60 neighbours, kappa 0.03, top 8 piles (used in the 2026-12-16 rematch) | PROPOSED | `results/so-flow-tune.txt`, `notes/results-rematch-2026-12-16.md` |
+| 4 | So to locate, LQN to measure | full state | So as in 3, then LQN at the pile | OPEN: keep or drop | `bench/so_plus_lqn.py` |
+| 5 | TISEAN `upo` | one signal | step 10, m 5, v 0.1 (best of `results/upo-tune.txt`); build pinned at 9677d01 | PROPOSED | `results/upo-tune.txt`; `notebooks/tisean_upo.ipynb` |
+| 6 | **SINDy** | full state | polynomial degree 3, STLSQ threshold 0.01, alpha 0.05, derivative window 5, 40 Newton starts, >= 3 votes, merge 0.2 | FROZEN (Marty, 2026-12-28) | `results/sindy_tune.txt`; `notebooks/models_review.ipynb` 6 |
+| 7 | Kevrekidis network (RKNet) | full state | stride x width x epochs, from the 12-setting grid | **NOT TUNED**: `bench/rknet_tune.py` written 2026-12-21, never run | `notebooks/rknet.ipynb` |
+| 8 | Kobayashi reservoir | full state | the paper's settings (N 2000, rho 0.99, alpha 0.3, beta 0.002, delay 0.11) | OPEN: reproduction only so far; decide whether it runs on the benchmark, and which readout | `bench/kobayashi.py`; `notebooks/kobayashi_reservoir.ipynb` |
+| 9 | Reservoir denoising, then LQN | full state | | OPEN: on the Dec 16 list; keep or drop | |
+| 10 | DynaMix, slow points | full state | stride 4, context 2000, eigenvalue rule 'observed', threshold 0.2, gate noise off | PROPOSED (all settings score 0 %) | `results/dynamix_tune.txt`; `models_review` 1 |
+| 11 | DynaMix forecast, read by LQN | full state | 300-turn free run from 2000 points of context; LQN as 2 | FROZEN in design (Marty, 2026-12-26, "report both") | `results/dynamix_trajectory_check.txt` |
+| 12 | DynaMix short forecasts, read by LQN | full state | pieces of 1 turn (25 samples), 2000 points of context | PROPOSED | `results/short_forecast_check.txt` |
+| 13 | Panda forecast, read by LQN | full state | panda-72M, 512 points of context, 300-turn forecast; LQN as 2 | PROPOSED | `results/panda_trajectory_check.txt` |
+| 14 | Panda short forecasts, read by LQN | full state | pieces of 0.4 turn (10 samples), 512 points of context | PROPOSED | `results/short_forecast_check.txt` |
+
+Pretrained models use fixed external code and weights: DynaMix-python at 39cc555 with `dynamix-3d-alrnn-v1.0`;
+Panda (github.com/abao1999/panda) at c229e7c with `GilpinLab/panda-72M`. Panda runs in its own environment
+(`~/ext/panda/.venv`, from its `uv.lock`); records are always made by the main environment.
+
+## Not run, and why (one line each in the paper)
+
+- **Koopman / DMD.** Near a fixed point it reduces to a local linear fit of the flow, which methods 1 and 2 already do.
+- **Neural ODEs in general.** The Kevrekidis network (7) is the one representative (Marty, 2026-12-21).
+- **Further pretrained models.** Two (DynaMix, Panda), read three ways each; scope closed (Marty, 2026-12-28).
+
+## Signed
+
+Commit: (filled in on Jan 4)
+Signed: (Marty, Jan 4)

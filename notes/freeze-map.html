@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freeze map</title>
+<meta name="claude:search" content="A one-page map of a fixed-point benchmark study: which methods run on which data sets, and which runs happen before or after the Jan 4 freeze. A timeline band with a freeze line sits over a grid of methods against data sets, with each method's freeze status. Like a study design chart or test matrix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf6);--soft:light-dark(#5b6785,#9aa6c4);--band:#0b1f4b;--line:light-dark(#d6dbe7,#22305a);--panel:light-dark(#f2f4f9,#0e1a3a);--hot:#e0115f;--ok:light-dark(#0b1f4b,#e8ecf6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{background:var(--band);color:#fff}
+h1{font:700 clamp(32px,5vw,50px)/1.05 "Red Hat Display",system-ui,sans-serif;margin:0 0 10px;max-width:22ch}
+h2{font:700 24px/1.15 "Red Hat Display",system-ui,sans-serif;margin:0 0 6px}
+.lede{max-width:68ch;margin:0;color:#cfd6ea}
+.wrap{max-width:1240px;margin:0 auto}
+figure{margin:22px 0 0}
+figcaption{font-size:14px;color:#cfd6ea;margin-top:6px;max-width:70ch}
+svg{display:block;width:100%;height:auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+th{font-weight:600;font-size:13px;color:var(--soft);vertical-align:bottom}
+th.pre,td.pre{background:var(--panel)}
+td.name,th.name{text-align:left}
+td.name{font-weight:600}
+td.name small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.freeze{border-left:3px solid var(--hot)!important}
+tr.group td{background:none;text-align:left;font:700 15px "Red Hat Display",sans-serif;padding-top:18px;color:var(--ink)}
+.c{display:inline-block;min-width:28px;font-weight:600}
+.y{color:var(--ok)}
+.n{color:var(--soft);font-weight:400}
+.q{color:var(--hot)}
+.st{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.st.frozen{background:var(--ink);color:var(--bg)}
+.st.proposed{border:1px solid var(--ink)}
+.st.open,.st.nottuned{background:var(--hot);color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;font-size:14px;color:var(--soft)}
+.key b{color:var(--ink)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 40px;margin-top:8px}
+.notes p{margin:4px 0 0;max-width:62ch}
+.big{font:700 40px/1 "Red Hat Display",sans-serif;color:var(--hot)}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<h1>Tune on development systems, freeze Jan 4, then score everything once</h1>
+<p class="lede">Every method is tuned only on the 59 development systems. After the Jan 4 freeze no setting changes: each method runs once on the held-out and new-parameter systems, the two circuit boards and the wild data.</p>
+<figure>
+<svg viewBox="0 0 1000 150" role="img" aria-label="Timeline: tuning on development systems until the freeze on Jan 4; then boards Jan 8, final simulated runs and board recordings Jan 15, wild data Jan 22, first draft Jan 29." fill="none">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+<rect x="0" y="40" width="380" height="44" fill="#ffffff" fill-opacity=".12"/>
+<text x="16" y="67" fill="#fff" font-size="15" font-weight="600">Before the freeze: tune, decide, write predictions</text>
+<line x1="380" y1="62" x2="990" y2="62" stroke="#fff" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="380" y1="18" x2="380" y2="118" stroke="#e0115f" stroke-width="5"/>
+<text x="380" y="140" fill="#e0115f" font-size="15" font-weight="700" text-anchor="middle">Freeze, Mon Jan 4</text>
+<g fill="#fff" font-size="13">
+<circle cx="490" cy="62" r="6" fill="#fff"/><text x="490" y="34" text-anchor="middle">Jan 8</text><text x="490" y="104" text-anchor="middle">boards up</text>
+<circle cx="620" cy="62" r="6" fill="#fff"/><text x="620" y="34" text-anchor="middle">Jan 15</text><text x="620" y="104" text-anchor="middle">final sims run once;</text><text x="620" y="120" text-anchor="middle">boards recorded</text>
+<circle cx="760" cy="62" r="6" fill="#fff"/><text x="760" y="34" text-anchor="middle">Jan 22</text><text x="760" y="104" text-anchor="middle">boards and wild</text><text x="760" y="120" text-anchor="middle">data analysed</text>
+<circle cx="900" cy="62" r="6" fill="#fff"/><text x="900" y="34" text-anchor="middle">Jan 29</text><text x="900" y="104" text-anchor="middle">first draft</text>
+<text x="16" y="34" font-size="13">Dec 14 to Jan 3</text>
+</g>
+</svg>
+<figcaption>Dates from the schedule in notes/scope-and-schedule.md. Board data recorded before the freeze (Dec 27–28) is bring-up data: it may test the pipeline, never tune a method.</figcaption>
+</figure>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>Which method runs on which data</h2>
+<p style="margin:0;color:var(--soft);max-width:70ch">Shaded column: before the freeze. Everything right of the red line runs after it, once, at the frozen settings. Status is from the draft bench/FROZEN_METHODS.md.</p>
+<div class="key"><span><b class="c y">●</b> scored</span><span><b class="c y">◐</b> one signal, via delay embedding</span><span><b class="c n">–</b> not applicable</span><span><b class="c q">?</b> not decided</span></div>
+<div class="scroll" style="margin-top:12px">
+<table id="t">
+<thead><tr>
+<th class="name">Method</th>
+<th class="pre">59 development systems<br>tuning</th>
+<th class="freeze">31 held-out + 90 new-parameter systems</th>
+<th>Jerk boards<br>0006, 0004</th>
+<th>Lorenz boards<br>1, 2</th>
+<th>Wild: Santa Fe laser A</th>
+<th>Wild: human ECG</th>
+<th>Wild: ENSO</th>
+</tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+<div class="wrap notes">
+<div><div class="big">3 channels</div><p>Simulated systems and both boards give the full state (three channels), so every full-state method runs there. The wild records are single signals, so only methods that work from one signal, through the frozen delay embedding (m = 3, lag 0.25 tau0), can run on them.</p></div>
+<div><div class="big">Once</div><p>Held-out systems, new-parameter systems and the scored board records are opened only after the freeze, and each method runs on them once. Wild-data predictions are written and signed before the wild data is opened.</p></div>
+<div><div class="big">Open</div><p>Decided today or in review week: RKNet tuning (never run), the Kobayashi reservoir and the reservoir-then-LQN pair (keep or drop), So and TISEAN settings (proposed), the pretrained-model settings (proposed), and which methods run on the wild data.</p></div>
+</div>
+</section>
+
+<script>
+{
+const S={F:['frozen','frozen'],P:['proposed','proposed'],O:['open','open'],N:['nottuned','not tuned']};
+const G=[
+ ['Local and global fits',[
+  ['LQN (local quadratic)','full state','F','●●●●–––'],
+  ['LQN, one signal','delay embedding','F','◐◐◐◐◐◐◐'],
+  ['Straight-line local fit','baseline','O','●●●●???'],
+  ['SINDy','cubic, threshold 0.01','F','●●●●–––'],
+  ['Kevrekidis network (RKNet)','vector field in an RK4 step','N','●●●●???'],
+ ]],
+ ['Periodic-orbit and transform methods',[
+  ['So et al. transform','','P','●●●●???'],
+  ['So to locate, LQN to measure','keep or drop','O','●●●●???'],
+  ['TISEAN upo','one signal; growth rate only','P','◐◐◐◐◐◐◐'],
+ ]],
+ ['Reservoir computing',[
+  ['Kobayashi reservoir','paper settings','O','●●●●???'],
+  ['Reservoir denoising, then LQN','keep or drop','O','???????'],
+ ]],
+ ['Pretrained forecasters',[
+  ['DynaMix, slow points','','P','●●●●???'],
+  ['DynaMix forecast, read by LQN','300 turns','F','●●●●???'],
+  ['DynaMix short forecasts, read by LQN','1 turn pieces','P','●●●●???'],
+  ['Panda forecast, read by LQN','300 turns','P','●●●●???'],
+  ['Panda short forecasts, read by LQN','0.4 turn pieces','P','●●●●???'],
+ ]]];
+const cls=c=>c==='?'?'q':c==='–'?'n':'y';
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+document.querySelector('#t tbody').innerHTML=G.map(([g,rows])=>
+ `<tr class="group"><td colspan="8">${esc(g)}</td></tr>`+rows.map(([n,sub,s,cells])=>
+  `<tr><td class="name">${esc(n)}<span class="st ${S[s][0]}">${S[s][1]}</span>${sub?`<small>${esc(sub)}</small>`:''}</td>`+
+  [...cells].map((c,i)=>`<td class="${i===0?'pre':''}${i===1?' freeze':''}"><span class="c ${cls(c)}">${c}</span></td>`).join('')+'</tr>').join('')).join('');
+}
+</script>
+</body>
+</html>
