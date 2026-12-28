@@ -78,7 +78,7 @@ Data: `data/bench/board<N>/` in each repo's pi5 clone, one `.npz` per record wit
 
 Why these rules exist: the jerk answer key comes from the circuit equation, so the data must be read in the same volts the equation uses, and anything the equation does not explain must be reported, not hidden.
 
-1. **Offset correction.** All three jerk ADC channels read about −47 mV when the circuit nodes are at 0 V (measured in the RST segment that starts every calibration record: jerk 0006, 20 records, X −46.5, YM −45.2, Z −48.1 mV, spread under 1 mV; noise floor above agrees for both boards). For each board, subtract the per-channel mean of the RST segment (frames 50 to the RST-release event minus 20) of that session's calibration records from every record in the session, before any method sees the data. The answer key (x* = −1.005 V and its eigenvalues) is in these corrected volts. Without the correction every estimate of x* would be off by about 47 mV.
+1. **Offset correction.** All three jerk ADC channels read about −47 mV when the circuit nodes are at 0 V (measured in the RST segment that starts every calibration record: jerk 0006, 20 records, X −46.5, YM −45.2, Z −48.1 mV, spread under 1 mV; noise floor above agrees for both boards). For each board, subtract the per-channel mean of the RST segment (frames 50 to the RST-release event minus 20) of that session's calibration records from every record in the session, before any method sees the data (`bench/fit_eq.py offsets`). Per session the offsets so far: jerk 0006 −47.3/−46.0/−48.8 and −45.7/−44.5/−47.4 mV, jerk 0004 −46.6/−50.0/−51.3 mV (X/YM/Z). The answer key (x* = −1.005 V and its eigenvalues) is in these corrected volts. Without the correction every estimate of x* would be off by about 47 mV.
 2. **No masking, no filtering.** The bottom of X (X below about −2.15 V, about 9 % of the time) carries a ~3 kHz ripple of about 40 mV rms and an effect the equation does not explain (see 6). The data stay as recorded: no samples dropped, no filters added. Every method's delay span (how far back in time one embedding vector reaches) is reported, so a reader can see which methods could have touched that region. Near x* the ripple is absent (noise about 1 mV); a point near x* is typically 18 ms from the ripple region, and 5 % of them are under 4 ms away.
 3. **What the jerk claim is.** The jerk boards follow their design equation in the region the benchmark uses (6). Far from the fixed point, at the bottom of X, there is an effect we have not explained, and it makes the attractor smaller than the equation predicts. Paper 1 states both.
 4. **Bring-up data.** Records taken 2026-12-27/28 are bring-up data: they may be used to test the pipeline and to check the circuit (as in 6), never to tune a method. The scored records are taken after the freeze with this protocol.
@@ -93,11 +93,13 @@ From the recordings themselves: smooth X, Y (= −YM), Z with a Savitzky-Golay f
 | A | table value | +0.6 to +0.8 % | +0.6 % |
 | \|x\|, positive half | 1 | 0.998 to 1.000 | 1.000 |
 | \|x\|, negative half | 1 | 1.007 | 1.007 |
-| V0 | 1.004 V | 1.005 to 1.009 V | 1.009 V |
+| V0 | 1.004 V | 1.022-1.023 V after the offset correction (1.005-1.009 V raw, where the Y and Z offsets leak into the constant) | 1.023 V corrected (1.009 raw) |
 | 1/τ, each integrator (dx/dt vs y, dy/dt vs z, the b term) | equal | 211 /s each | 211-212 /s |
 | Variance left unexplained | | 0.01 % | 0.04 % |
 
-Repeat runs agree to ±0.001. With the bend fixed at 0 instead, the positive half came out 7-10 % strong; that was the offset, not the circuit.
+Repeat runs agree to ±0.001. With the bend fixed at 0 instead, the positive half came out 7-10 % strong; that was the offset, not the circuit. After the offset correction (rule 1) the fitted bend is 0.000 to −0.005 V, as it should be. Script: chaotic-jerk-circuit `bench/fit_eq.py` (`offsets` and `fit`).
+
+**V0 is 1.8 % high in ADC volts.** Two explanations, not yet told apart: the circuit's V0 is high (but it is set by 0.1 % resistors and the 2.5 V reference, which read 2.50 V), or the ADC's scale is off by 1.8 % (the volts conversion assumes the ADC reference is exactly 3.3 V; on the Pico 2 it is the 3.3 V supply, typically within a few %). A uniform ADC scale error cancels in A, the |x| halves and the timing, so **the eigenvalues are unaffected**, but it scales the fixed point's position (x* = −V0). To settle it: measure the Pico's 3V3 pin (or ADC_VREF) with the DMM and scale the volts by 3.3 / reading.
 
 **Not explained:** a simulation of the fitted equation swings 0.15-0.2 V wider than the boards at both ends (sel 4: fitted equation X −2.44 to +1.16 V; board, offset-corrected, about −2.27 to +0.96 V). Binned by X, every equation's residual is near zero except one: below X = −2.1 V the X integrator stops following dx/dt = y/τ (mean residual +0.09 to +0.15, against about 0.001 elsewhere). That is where the ripple starts. Ruled out: the −3.9 V rail (SPICE with the op-amps limited at −3.8 V: no change, no node goes below −2.5 V), ADC clipping (X stays well inside the range), and the RP2350 ADC-pin leakage erratum (the SDK's `adc_gpio_init` disables the pad's digital input). Next step: probe the X node and the ADC pin together with the DHO814 (ordered 2026-12-28). A cause found after the freeze is reported; it does not change the frozen rules.
 
@@ -110,6 +112,7 @@ Both jerk boards show the same thing (two-band attractor at sel 0-6, the ripple,
 - [ ] Temperature and humidity sensor wired and logged in every record (4).
 - [ ] Commit the offset correction (rule 1) and the equation fit (6) as scripts in chaotic-jerk-circuit `bench/`, so they are not one-off code.
 - [ ] Confirm the warm-up time (3).
+- [ ] DMM the Pico 3V3 / ADC_VREF on each jerk board (and Lorenz board); add the ADC scale correction to rule 1 if it explains V0 (6).
 - [ ] Marty signs off this file.
 
 ## Deviations after the freeze
