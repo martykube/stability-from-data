@@ -6,7 +6,7 @@ from many data points (as RKNet does), Jacobian by central differences of the fi
 Coordinates are standardized before fitting (so one threshold means the same in every system) and mapped back;
 eigenvalues are unaffected by the scaling. Derivatives: the same sliding cubic as LQN (local.derivative 'both').
 
-Options (development-system grid in bench/sindy_tune.py; frozen before the held-out set and the boards):
+Options (development-system grid in bench/sindy_tune.py). FROZEN (Marty, 2026-12-28): degree 3, threshold 0.01, alpha 0.05:
   degree    : polynomial library degree (2 or 3)
   threshold : STLSQ threshold in standardized units
   alpha     : ridge penalty inside STLSQ
@@ -16,7 +16,7 @@ from .local import derivative
 
 
 class SINDy:
-    def __init__(self, t, Y, degree=2, threshold=0.05, alpha=0.05, window=5):
+    def __init__(self, t, Y, degree=3, threshold=0.01, alpha=0.05, window=5):   # frozen 2026-12-28
         import pysindy as ps
         Y = np.asarray(Y, float); self.mu, self.sd = Y.mean(0), Y.std(0)
         Z, dZ, _ = derivative(t, (Y - self.mu) / self.sd, order='both', window=window)
