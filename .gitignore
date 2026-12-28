@@ -34,3 +34,4 @@ notebooks/.jupyter/
 *_tmp.ipynb
 figures/out-fake/
 figures/fake/
+results/panda_cache/

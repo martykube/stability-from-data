@@ -1,0 +1,4 @@
+noise 0%  LQN on true record         found  87%  type right  81%  all within 10%  51% [41%-62%]  median worst   3.6%  false/record 0.1
+noise 0%  LQN on Panda trajectory    found   2%  type right   0%  all within 10%   0% [0%-0%]  median worst 121.8%  false/record 0.8
+noise 1%  LQN on true record         found  80%  type right  73%  all within 10%  45% [34%-57%]  median worst   7.5%  false/record 0.1
+noise 1%  LQN on Panda trajectory    found   6%  type right   2%  all within 10%   0% [0%-0%]  median worst  97.1%  false/record 0.9
