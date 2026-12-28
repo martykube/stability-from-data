@@ -11,7 +11,15 @@ circuits, and real-world records. Goal: a paper of peer-reviewed journal quality
 - `reproductions/`: reports reproducing published methods that came without code ([So et al. 1996](reproductions/so-1996.md), [Kobayashi et al. 2021](reproductions/kobayashi-2021.md))
 - `notebooks/`: `lqn_step_by_step.ipynb`, the LQN method built one equation at a time, and how it can mislead
 
-To run the notebook: `pip install jupyterlab numpy scipy matplotlib`, then `jupyter lab notebooks/lqn_step_by_step.ipynb`.
+To run the notebooks:
+
+```
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt -r requirements-notebooks.txt
+jupyter lab notebooks/
+```
+
+`requirements-notebooks.txt` adds JupyterLab and real-time collaboration (several people, or a person and an assistant, editing one notebook at once; changes made to the file on disk show up in the open notebook).
 
 Before any evaluation run, and before pushing: `./check.sh`. It runs every notebook and checks each method's notebook against the evaluation code in `bench/`.
 

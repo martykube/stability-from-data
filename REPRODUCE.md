@@ -1,0 +1,16 @@
+# Reproduce every number and figure
+
+One line per figure or number: command, settings, data, expected value, run time. Lines marked TBD are filled in
+when the final runs exist (held-out run Jan 15; circuit and wild data after).
+
+| item | command | settings / data | expected | run time |
+|---|---|---|---|---|
+| Fig. 1 | `figures/fig01_benchmark.py` | `bench/truth/dysts_fixed_points.json`, `benchmark_set.csv` | 175 flows; 144 points (21 saddles, 123 saddle-foci); 108 of 115 with nu < 1 | < 10 s |
+| Fig. 2 | `figures/fig02_headline.py` | `figures/data/scores.csv` from the frozen methods | TBD | TBD |
+| Fig. 3a, 3b | `figures/fig03_accuracy_map.py held_out` | scores.csv + truth | TBD | TBD |
+| Fig. 4 | `figures/fig04_biased_eigenvalue.py held_out` | scores.csv | TBD | TBD |
+| Fig. 5 | `figures/fig05_skill_vs_accuracy.py held_out` | forecast.csv, scores.csv | TBD | TBD |
+| Fig. 6 | `figures/fig06_precision.py held_out` | scores.csv | TBD | TBD |
+| Fig. 7 | `figures/fig07_coverage.py` | scores.csv | TBD | TBD |
+| Fig. 8 | `figures/fig08_circuit.py` | circuit.csv, circuit_truth.csv | TBD | TBD |
+| Table 1 | `figures/tab01_wild.py` | wild.csv | TBD | TBD |

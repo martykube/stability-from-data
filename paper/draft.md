@@ -184,6 +184,16 @@ Keeping the second-order term is not a new idea: So et al. (1997, §II G) did so
 
 ## 4. The benchmark [draft]
 
+**Three kinds of data, three levels of knowledge.** For any system the answer (where the fixed points are, and their eigenvalues) can be known at three levels: (1) from its equations; (2) from those equations with their coefficients fitted to the system itself; (3) estimated from a recording alone, by a method that does not know the equations. Level 3 is what every method in this paper does. The three kinds of data differ in which of the other levels exist:
+
+| Data | Level 1: equations | Level 2: fitted to the system | Level 3: estimate from the recording |
+|---|---|---|---|
+| Simulations (4.1) | exact | the same as level 1 | tested |
+| Circuit boards (4.4) | derived from the circuit | measured on each board | tested |
+| Wild data (7.2) | none | none | the only level |
+
+Simulations test the methods against a perfect answer key, with noise we choose. In the circuits the gap between levels 1 and 2 is the experiment: real parts, offsets and unmodelled effects, yet the answer key is measured on each board rather than assumed. Wild data have only level 3, so their predictions are written down before the data are opened. The circuits are the bridge: real hardware, like wild data, with a known answer, like simulations.
+
 ### 4.1 Simulated systems and exact truth [draft]
 
 **Source:** the dysts collection of published chaotic flows (v1.0).
