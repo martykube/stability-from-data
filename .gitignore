@@ -32,3 +32,5 @@ notebooks/.jupyter/
 
 # personal scratch notebooks, kept local by choice
 *_tmp.ipynb
+figures/out-fake/
+figures/fake/
