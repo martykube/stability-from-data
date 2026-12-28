@@ -79,5 +79,5 @@ def summary():
 if __name__ == '__main__':
     if '--summary' in sys.argv: summary(); sys.exit()
     J = list(itertools.product(NAMES, NOISE))
-    with ProcessPoolExecutor(12) as ex: d = pd.DataFrame(sum(ex.map(job, J), []))
+    with ProcessPoolExecutor(int(os.environ.get("WORKERS", os.cpu_count()))) as ex: d = pd.DataFrame(sum(ex.map(job, J), []))
     d.to_csv(OUT, index=False); summary()
