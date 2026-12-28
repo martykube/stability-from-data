@@ -1,0 +1,7 @@
+# Notebooks and shared editing, on top of requirements.txt (Python 3.12).
+#   python3 -m venv .venv && . .venv/bin/activate
+#   pip install -r requirements.txt -r requirements-notebooks.txt
+#   jupyter lab            # real-time collaboration is on when jupyter-collaboration is installed
+jupyterlab==4.7.0
+jupyter-collaboration==5.0.4
+ipykernel==7.4.0
