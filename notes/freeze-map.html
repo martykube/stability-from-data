@@ -99,7 +99,7 @@ tr.group td{background:none;text-align:left;font:700 15px "Red Hat Display",sans
 <div class="wrap notes">
 <div><div class="big">3 channels</div><p>Simulated systems and both boards give the full state (three channels), so every full-state method runs there. The wild records are single signals, so only methods that work from one signal, through the frozen delay embedding (m = 3, lag 0.25 tau0), can run on them.</p></div>
 <div><div class="big">Once</div><p>Held-out systems, new-parameter systems and the scored board records are opened only after the freeze, and each method runs on them once. Wild-data predictions are written and signed before the wild data is opened.</p></div>
-<div><div class="big">Open</div><p>Decided today or in review week: the reservoir-then-LQN row (propose drop), training noise for the reservoir, So and TISEAN settings (proposed), the pretrained-model settings (proposed), and which methods run on the wild data.</p></div>
+<div><div class="big">Open</div><p>Decided today or in review week: training noise for the reservoir, So and TISEAN settings (proposed), the pretrained-model settings (proposed), and which methods run on the wild data.</p></div>
 </div>
 </section>
 
@@ -122,7 +122,6 @@ const G=[
  ['Reservoir computing',[
   ['Kobayashi reservoir, read by LQN (pieces)','25-sample pieces','F','●●●●???'],
   ['Kobayashi reservoir, free run read by SINDy','300 turns','F','●●●●???'],
-  ['Reservoir denoising, then LQN','propose drop: covered by pieces','O','???????'],
  ]],
  ['Pretrained forecasters',[
   ['DynaMix, slow points','','P','●●●●???'],

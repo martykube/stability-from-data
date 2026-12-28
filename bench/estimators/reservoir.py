@@ -24,10 +24,12 @@ class Reservoir:
         """Input at sample s (s >= lag): (Y_s, Y_{s-lag}) in std units; row i is sample i + lag."""
         return np.c_[Y[self.lag:], Y[:-self.lag]] / self.sd
 
-    def train(self, Y, washout=2000, chunk=4000):
-        U = self.U(Y); r = np.zeros(N); G = np.zeros((N, N)); K = np.zeros((N, 6)); B, V = [], []
+    def train(self, Y, washout=2000, chunk=4000, tn=0.0, seed=0):
+        """Ridge fit of the next input. tn > 0: Gaussian noise of tn std added to the driving inputs only (targets
+        clean), the training-noise regularization tested in bench/reservoir_check.py (TRAIN_NOISE)."""
+        U = self.U(Y); Ui = U + tn * np.random.default_rng(seed + 1).standard_normal(U.shape) if tn else U; r = np.zeros(N); G = np.zeros((N, N)); K = np.zeros((N, 6)); B, V = [], []
         for t in range(len(U) - 1):
-            r = self.step(r, U[t])
+            r = self.step(r, Ui[t])
             if t >= washout: B.append(r); V.append(U[t + 1])
             if len(B) == chunk or (t == len(U) - 2 and B):
                 M = np.array(B); G += M.T @ M; K += M.T @ np.array(V); B, V = [], []
@@ -79,10 +81,10 @@ class Reservoir:
         return out
 
 
-def fit(Y, lag, seed=0):
+def fit(Y, lag, seed=0, tn=0.0):
     """Train at every sig on the first 80 %, keep the one with the longest forecast on the last 20 %."""
     n = int(.8 * len(Y)); sd = Y[:n].std(0); best = None
     for sig in SIGS:
-        R = Reservoir(sig, lag, sd, seed).train(Y[:n]); v = R.valid_time(Y[n:])
+        R = Reservoir(sig, lag, sd, seed).train(Y[:n], tn=tn, seed=seed); v = R.valid_time(Y[n:])
         if best is None or v > best[0]: best = (v, sig, R)
     return best

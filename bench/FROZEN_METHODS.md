@@ -30,7 +30,7 @@ Status: **FROZEN** (decided, date and who), **PROPOSED** (a development result p
 | 6 | **SINDy** | full state | polynomial degree 3, STLSQ threshold 0.01, alpha 0.05, derivative window 5, 40 Newton starts, >= 3 votes, merge 0.2 | FROZEN (Marty, 2026-12-28) | `results/sindy_tune.txt`; `notebooks/models_review.ipynb` 6 |
 | 7 | Kevrekidis network (RKNet) | full state | stride 5, width 32, 150 epochs (steadiest of the 12-setting grid: 41 / 39 / 20 % at 0 / 1 / 3 % noise) | FROZEN (Marty, 2026-12-28) | `results/rknet_tune.txt`; `models_review` 9 |
 | 8 | Kobayashi reservoir, read by LQN or SINDy | full state | N 2000, rho 0.99, leak 0.3, ridge 0.002, input (state, state 0.15 turn back), input scale from (0.03, 0.1, 0.3, 1) by valid time on the last 20 %. Readouts: **pieces** (LQN on 25-sample pieces of driven one-step predictions) and **free run SINDy** (SINDy as 6 on a 300-turn free run); the reservoir's own fixed points ('exact', 2-3 %) reported as a negative result | FROZEN: readouts 'pieces' and 'free run SINDy' (Marty, 2026-12-28); still open: add training noise? (free run 10 % at 0 % noise, 44 % at 1 %) | `bench/estimators/reservoir.py`; `results/reservoir_check.txt`; `models_review` 10 |
-| 9 | Reservoir denoising, then LQN | full state | | OPEN: likely covered by 8 ('pieces' is reservoir-cleaned data read by LQN); propose drop | |
+| 9 | Reservoir denoising, then LQN | full state | | DROPPED (Marty, 2026-12-28): covered by 8, whose 'pieces' readout is reservoir-cleaned data read by LQN | |
 | 10 | DynaMix, slow points | full state | stride 4, context 2000, eigenvalue rule 'observed', threshold 0.2, gate noise off | PROPOSED (all settings score 0 %) | `results/dynamix_tune.txt`; `models_review` 1 |
 | 11 | DynaMix forecast, read by LQN | full state | 300-turn free run from 2000 points of context; LQN as 2 | FROZEN in design (Marty, 2026-12-26, "report both") | `results/dynamix_trajectory_check.txt` |
 | 12 | DynaMix short forecasts, read by LQN | full state | pieces of 1 turn (25 samples), 2000 points of context | PROPOSED | `results/short_forecast_check.txt` |
@@ -46,6 +46,7 @@ Panda (github.com/abao1999/panda) at c229e7c with `GilpinLab/panda-72M`. Panda r
 
 - **Koopman / DMD.** Near a fixed point it reduces to a local linear fit of the flow, which methods 1 and 2 already do.
 - **Neural ODEs in general.** The Kevrekidis network (7) is the one representative (Marty, 2026-12-21).
+- **Reservoir denoising, then LQN (9).** Dropped: the frozen reservoir readout 'pieces' already is LQN on reservoir-cleaned data (Marty, 2026-12-28).
 - **Further pretrained models.** Two (DynaMix, Panda), read three ways each; scope closed (Marty, 2026-12-28).
 
 ## Signed

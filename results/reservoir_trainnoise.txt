@@ -1,0 +1,11 @@
+noise 0%  train noise 0.3%  true record     found  87%  type right  81%  all within 10%  51% [41%-62%]  median worst   3.6%  false/record 0.1
+noise 0%  train noise 0.3%  exact           found  69%  type right  47%  all within 10%  13% [7%-19%]  median worst  63.7%  false/record 1.4
+noise 0%  train noise 0.3%  free run        found  73%  type right  69%  all within 10%  42% [30%-54%]  median worst   7.0%  false/record 0.3
+noise 0%  train noise 0.3%  free run SINDy  found  72%  type right  72%  all within 10%  53% [41%-66%]  median worst   2.8%  false/record 0.7
+noise 0%  train noise 0.3%  pieces          found  76%  type right  74%  all within 10%  45% [34%-57%]  median worst   3.8%  false/record 0.3
+noise 0%  train noise 1.0%  true record     found  87%  type right  81%  all within 10%  51% [41%-62%]  median worst   3.6%  false/record 0.1
+noise 0%  train noise 1.0%  exact           found  66%  type right  52%  all within 10%   6% [2%-10%]  median worst  75.8%  false/record 1.2
+noise 0%  train noise 1.0%  free run        found  74%  type right  67%  all within 10%  43% [32%-55%]  median worst   4.3%  false/record 0.2
+noise 0%  train noise 1.0%  free run SINDy  found  74%  type right  72%  all within 10%  56% [43%-68%]  median worst   2.8%  false/record 0.6
+noise 0%  train noise 1.0%  pieces          found  80%  type right  78%  all within 10%  48% [36%-59%]  median worst   4.1%  false/record 0.3
+free run collapsed (std < 0.2 of the record) on 5% of records; sig picked: {0.3: 28, 1.0: 16, 0.1: 9, 0.03: 2}
