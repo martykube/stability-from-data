@@ -45,5 +45,5 @@ def summary():
 if __name__ == '__main__':
     if '--summary' in sys.argv: summary(); sys.exit()
     J = [(n, z, g) for g in GRID for z in NOISE for n in NAMES]
-    with ProcessPoolExecutor(12) as ex: d = pd.DataFrame(sum(ex.map(job, J), []))
+    with ProcessPoolExecutor(int(os.environ.get('WORKERS', 12))) as ex: d = pd.DataFrame(sum(ex.map(job, J, chunksize=1), []))
     d.to_csv(OUT, index=False); summary()

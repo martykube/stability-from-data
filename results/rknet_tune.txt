@@ -1,0 +1,39 @@
+noise 0%
+   stride  2 width 16 epochs  60  found  66%  all within 10%  17% [10%-25%]  median worst  17.7%  false/record 0.8  30 s
+   stride  2 width 16 epochs 150  found  78%  all within 10%  40% [31%-49%]  median worst   9.3%  false/record 0.6  78 s
+   stride  2 width 32 epochs  60  found  82%  all within 10%  34% [23%-44%]  median worst  15.4%  false/record 0.5  49 s
+   stride  2 width 32 epochs 150  found  85%  all within 10%  48% [37%-57%]  median worst   7.2%  false/record 0.4  123 s
+   stride  5 width 16 epochs  60  found  66%  all within 10%  20% [12%-27%]  median worst  15.5%  false/record 0.8  31 s
+   stride  5 width 16 epochs 150  found  76%  all within 10%  38% [28%-48%]  median worst  10.1%  false/record 0.7  75 s
+   stride  5 width 32 epochs  60  found  79%  all within 10%  32% [21%-42%]  median worst  15.5%  false/record 0.6  50 s
+   stride  5 width 32 epochs 150  found  80%  all within 10%  41% [30%-52%]  median worst   9.7%  false/record 0.5  122 s
+   stride 10 width 16 epochs  60  found  60%  all within 10%  13% [7%-20%]  median worst  27.0%  false/record 0.9  30 s
+   stride 10 width 16 epochs 150  found  64%  all within 10%  25% [17%-33%]  median worst  16.3%  false/record 0.7  75 s
+   stride 10 width 32 epochs  60  found  70%  all within 10%  21% [14%-28%]  median worst  18.1%  false/record 0.7  49 s
+   stride 10 width 32 epochs 150  found  70%  all within 10%  30% [22%-40%]  median worst  11.8%  false/record 0.7  124 s
+noise 1%
+   stride  2 width 16 epochs  60  found  67%  all within 10%  16% [9%-23%]  median worst  17.1%  false/record 0.8  30 s
+   stride  2 width 16 epochs 150  found  77%  all within 10%  35% [25%-43%]  median worst  11.8%  false/record 0.7  85 s
+   stride  2 width 32 epochs  60  found  82%  all within 10%  32% [21%-41%]  median worst  13.1%  false/record 0.5  50 s
+   stride  2 width 32 epochs 150  found  90%  all within 10%  36% [26%-45%]  median worst  14.9%  false/record 0.4  124 s
+   stride  5 width 16 epochs  60  found  66%  all within 10%  20% [12%-27%]  median worst  15.8%  false/record 0.9  30 s
+   stride  5 width 16 epochs 150  found  75%  all within 10%  37% [27%-46%]  median worst  10.3%  false/record 0.7  75 s
+   stride  5 width 32 epochs  60  found  79%  all within 10%  29% [19%-40%]  median worst  15.0%  false/record 0.6  50 s
+   stride  5 width 32 epochs 150  found  82%  all within 10%  39% [28%-49%]  median worst  10.2%  false/record 0.4  122 s
+   stride 10 width 16 epochs  60  found  61%  all within 10%  14% [8%-21%]  median worst  27.3%  false/record 0.9  30 s
+   stride 10 width 16 epochs 150  found  64%  all within 10%  25% [17%-34%]  median worst  14.7%  false/record 0.7  75 s
+   stride 10 width 32 epochs  60  found  70%  all within 10%  24% [17%-32%]  median worst  17.2%  false/record 0.7  50 s
+   stride 10 width 32 epochs 150  found  70%  all within 10%  34% [25%-43%]  median worst  10.0%  false/record 0.6  122 s
+noise 3%
+   stride  2 width 16 epochs  60  found  66%  all within 10%  15% [8%-22%]  median worst  24.6%  false/record 0.8  32 s
+   stride  2 width 16 epochs 150  found  78%  all within 10%  15% [8%-23%]  median worst  30.5%  false/record 0.6  75 s
+   stride  2 width 32 epochs  60  found  77%  all within 10%  15% [8%-23%]  median worst  31.8%  false/record 0.6  50 s
+   stride  2 width 32 epochs 150  found  79%  all within 10%   8% [1%-15%]  median worst  70.7%  false/record 0.5  119 s
+   stride  5 width 16 epochs  60  found  68%  all within 10%  16% [9%-24%]  median worst  21.3%  false/record 0.8  30 s
+   stride  5 width 16 epochs 150  found  75%  all within 10%  20% [11%-29%]  median worst  16.7%  false/record 0.7  75 s
+   stride  5 width 32 epochs  60  found  79%  all within 10%  24% [14%-34%]  median worst  21.6%  false/record 0.7  49 s
+   stride  5 width 32 epochs 150  found  79%  all within 10%  20% [10%-29%]  median worst  24.0%  false/record 0.5  124 s
+   stride 10 width 16 epochs  60  found  62%  all within 10%  13% [8%-20%]  median worst  28.7%  false/record 0.8  31 s
+   stride 10 width 16 epochs 150  found  62%  all within 10%  15% [9%-22%]  median worst  22.5%  false/record 0.7  74 s
+   stride 10 width 32 epochs  60  found  70%  all within 10%  22% [14%-29%]  median worst  16.8%  false/record 0.7  49 s
+   stride 10 width 32 epochs 150  found  67%  all within 10%  16% [9%-24%]  median worst  23.5%  false/record 0.8  120 s

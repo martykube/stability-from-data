@@ -1,0 +1,11 @@
+noise 0%  true record        found  87%  type right  81%  all within 10%  51% [41%-62%]  median worst   3.6%  false/record 0.1
+noise 0%  true restarts      found  86%  type right  85%  all within 10%  56% [44%-67%]  median worst   3.8%  false/record 0.1
+noise 0%  dynamix restarts   found  48%  type right  41%  all within 10%   9% [4%-15%]  median worst  26.7%  false/record 0.4
+noise 0%  panda restarts     found  51%  type right  48%  all within 10%   7% [2%-12%]  median worst  29.7%  false/record 0.5
+noise 0%  reservoir restarts found  60%  type right  59%  all within 10%  36% [26%-48%]  median worst   3.9%  false/record 0.3
+noise 1%  true record        found  80%  type right  73%  all within 10%  45% [34%-57%]  median worst   7.5%  false/record 0.1
+noise 1%  true restarts      found  79%  type right  76%  all within 10%  49% [38%-60%]  median worst   7.0%  false/record 0.2
+noise 1%  dynamix restarts   found  51%  type right  49%  all within 10%   9% [4%-16%]  median worst  28.8%  false/record 0.3
+noise 1%  panda restarts     found  49%  type right  45%  all within 10%   9% [4%-15%]  median worst  24.8%  false/record 0.5
+noise 1%  reservoir restarts found  79%  type right  79%  all within 10%  51% [40%-63%]  median worst   4.2%  false/record 0.2
+restarts per record: median 120

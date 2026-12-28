@@ -28,14 +28,15 @@ Status: **FROZEN** (decided, date and who), **PROPOSED** (a development result p
 | 4 | So to locate, LQN to measure | full state | So as in 3, then LQN at the pile | OPEN: keep or drop | `bench/so_plus_lqn.py` |
 | 5 | TISEAN `upo` | one signal | step 10, m 5, v 0.1 (best of `results/upo-tune.txt`); build pinned at 9677d01 | PROPOSED | `results/upo-tune.txt`; `notebooks/tisean_upo.ipynb` |
 | 6 | **SINDy** | full state | polynomial degree 3, STLSQ threshold 0.01, alpha 0.05, derivative window 5, 40 Newton starts, >= 3 votes, merge 0.2 | FROZEN (Marty, 2026-12-28) | `results/sindy_tune.txt`; `notebooks/models_review.ipynb` 6 |
-| 7 | Kevrekidis network (RKNet) | full state | stride x width x epochs, from the 12-setting grid | **NOT TUNED**: `bench/rknet_tune.py` written 2026-12-21, never run | `notebooks/rknet.ipynb` |
-| 8 | Kobayashi reservoir | full state | the paper's settings (N 2000, rho 0.99, alpha 0.3, beta 0.002, delay 0.11) | OPEN: reproduction only so far; decide whether it runs on the benchmark, and which readout | `bench/kobayashi.py`; `notebooks/kobayashi_reservoir.ipynb` |
-| 9 | Reservoir denoising, then LQN | full state | | OPEN: on the Dec 16 list; keep or drop | |
+| 7 | Kevrekidis network (RKNet) | full state | stride 5, width 32, 150 epochs (steadiest of the 12-setting grid: 41 / 39 / 20 % at 0 / 1 / 3 % noise) | PROPOSED (sweep run 2026-12-28) | `results/rknet_tune.txt`; `models_review` 9 |
+| 8 | Kobayashi reservoir, read by LQN or SINDy | full state | N 2000, rho 0.99, leak 0.3, ridge 0.002, input (state, state 0.15 turn back), input scale from (0.03, 0.1, 0.3, 1) by valid time on the last 20 %. Readouts: **pieces** (LQN on 25-sample pieces of driven one-step predictions) and **free run SINDy** (SINDy as 6 on a 300-turn free run); the reservoir's own fixed points ('exact', 2-3 %) reported as a negative result | PROPOSED (run 2026-12-28); open: add training noise? (free run 10 % at 0 % noise, 44 % at 1 %) | `bench/estimators/reservoir.py`; `results/reservoir_check.txt`; `models_review` 10 |
+| 9 | Reservoir denoising, then LQN | full state | | OPEN: likely covered by 8 ('pieces' is reservoir-cleaned data read by LQN); propose drop | |
 | 10 | DynaMix, slow points | full state | stride 4, context 2000, eigenvalue rule 'observed', threshold 0.2, gate noise off | PROPOSED (all settings score 0 %) | `results/dynamix_tune.txt`; `models_review` 1 |
 | 11 | DynaMix forecast, read by LQN | full state | 300-turn free run from 2000 points of context; LQN as 2 | FROZEN in design (Marty, 2026-12-26, "report both") | `results/dynamix_trajectory_check.txt` |
 | 12 | DynaMix short forecasts, read by LQN | full state | pieces of 1 turn (25 samples), 2000 points of context | PROPOSED | `results/short_forecast_check.txt` |
 | 13 | Panda forecast, read by LQN | full state | panda-72M, 512 points of context, 300-turn forecast; LQN as 2 | PROPOSED | `results/panda_trajectory_check.txt` |
 | 14 | Panda short forecasts, read by LQN | full state | pieces of 0.4 turn (10 samples), 512 points of context | PROPOSED | `results/short_forecast_check.txt` |
+| 15 | Restarts, read by LQN | full state | for each patch-detector candidate on the true record, up to 60 closest passes; start 12 samples before closest approach, keep 25 samples; sources: true record, DynaMix, Panda, reservoir | PROPOSED (run 2026-12-28) | `bench/restart_check.py`; `results/restart_check.txt`; `models_review` 11 |
 
 Pretrained models use fixed external code and weights: DynaMix-python at 39cc555 with `dynamix-3d-alrnn-v1.0`;
 Panda (github.com/abao1999/panda) at c229e7c with `GilpinLab/panda-72M`. Panda runs in its own environment
