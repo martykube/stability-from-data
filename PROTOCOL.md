@@ -144,14 +144,14 @@ Both jerk boards show the same thing (two-band attractor at sel 0-6, the ripple,
 
 - Known limit: the held-out systems were seen by sweeps 1-3 (before the split), which led to the quadratic fit. The split protects every later choice; the new-parameter systems are the cleaner test (`notes/evaluation-plan.md`).
 - The learned-model and delay-embedding comparisons use the 3-D systems (the pretrained model and the frozen embedding are 3-D); LQN and the classical methods are scored on all.
-- Records: dysts 1.0 through `bench/protocol.py` `observe`, 100 samples a period, 400 periods, noise 0 / 1 / 3 %. Development used seed 3; the scored runs use new seeds, PROPOSED 11, 12 and 13 (three records per system and noise level), fixed now, before any scored record exists.
+- Records: dysts 1.0 through `bench/protocol.py` `observe`, 100 samples a period, 400 periods, noise 0 / 1 / 3 %. Development used seed 3; the scored runs use new seeds 11, 12 and 13 (three records per system and noise level), fixed 2026-12-29, before any scored record exists.
 
 **Boards** (truth from each board's own key, sections 5 and 6):
 
 - Scored records: sessions taken after the freeze under section 3 only. Firmware filter: jerk `fw` 0.3, Lorenz `fw` 0.2 (from each record's `meta`); a record with any other version, or missing channels, is excluded and counted.
 - Split: rep 0 of each setting is the jerk key record, reps 1-4 are scored; Lorenz is keyed from its calibration (`fit_cal.py`).
 - Excluded: all bring-up records (2026-12-27/28, rule 5.4).
-- PROPOSED: two sessions per board on different days, so day-to-day drift is measured, not assumed.
+- Two sessions per board on different days (agreed 2026-12-29), so day-to-day drift is measured, not assumed.
 - Manifest: before scoring, `bench/make_manifest.py` (PENDING) writes every scored record's path, board, session, setting, rep, firmware and SHA-256 to `data/bench/MANIFEST.csv`; the manifest is committed before any method is run on those records. The nightly sync already checks every file's SHA-256 against pi5.
 
 **Wild data** (no truth): Santa Fe laser A, human ECG, ENSO, as in `data/wild/README.md`, checked against `data/wild/SHA256SUMS`. Opened only after `notes/wild-predictions.md` is signed (tag `wild-predictions-signed`).
