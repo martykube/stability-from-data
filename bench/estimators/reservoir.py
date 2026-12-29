@@ -10,6 +10,7 @@ trajectories (a long free run, or short forecasts from the reservoir driven by t
 import numpy as np, scipy.sparse as sp, scipy.linalg as sl
 
 N, RHO, AL, BETA, SIGS = 2000, 0.99, 0.3, 0.002, (0.03, 0.1, 0.3, 1.0)
+TN = 0.01  # training noise on the driving inputs, std units; frozen (Marty, 2026-12-28), results/reservoir_trainnoise.txt
 
 
 class Reservoir:
@@ -81,7 +82,7 @@ class Reservoir:
         return out
 
 
-def fit(Y, lag, seed=0, tn=0.0):
+def fit(Y, lag, seed=0, tn=TN):
     """Train at every sig on the first 80 %, keep the one with the longest forecast on the last 20 %."""
     n = int(.8 * len(Y)); sd = Y[:n].std(0); best = None
     for sig in SIGS:

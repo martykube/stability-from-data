@@ -7,6 +7,7 @@ same records as the pretrained checks (spp 100, 400 periods, seed 3; LQN at stri
   free run SINDy: the paper's own route (a cubic fit to the model's trajectory), done with the frozen SINDy
 The reservoir is trained per record (first 80 %), so it sees the record it is scored on, like LQN and SINDy and
 unlike the pretrained models. Noise 0 / 1 %. -> results/reservoir_check.csv, summary .txt
+Default training noise is the frozen 1 % (TN in estimators/reservoir.py); results/reservoir_check.csv was made at 0.
 Training-noise check: TRAIN_NOISE=0.003,0.01 NOISE=0 OUT=../results/reservoir_trainnoise.csv adds that much Gaussian
 noise (in std units) to the reservoir's driving inputs during training only; the records themselves stay clean."""
 import os, sys, csv, warnings, itertools, time
@@ -69,7 +70,7 @@ if __name__ == '__main__':
     if '--summary' in sys.argv: summary(); sys.exit()
     names = NAMES[:int(os.environ['FIRST'])] if 'FIRST' in os.environ else NAMES
     nz = [float(x) for x in os.environ.get('NOISE', '0,0.01').split(',')]
-    tns = [float(x) for x in os.environ.get('TRAIN_NOISE', '0').split(',')]
+    tns = [float(x) for x in os.environ.get('TRAIN_NOISE', '0.01').split(',')]
     jobs = list(itertools.product(names, nz, tns))
     with ProcessPoolExecutor(int(os.environ.get('WORKERS', os.cpu_count()))) as ex:
         d = pd.DataFrame(sum(ex.map(job, jobs, chunksize=1), []))
