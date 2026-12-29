@@ -15,8 +15,9 @@ Rules, from PROTOCOL.md section 9:
 - Jerk runs: rep 0 of each setting is the key record ('key'), reps 1-4 are 'scored', any further rep is excluded.
 - Lorenz runs are 'scored' (the key comes from the calibration, fit_cal.py). Calibrations are 'cal'; noise-floor and other
   records are 'diagnostic'.
-- Session: the files carry no session id, so a board's records are grouped by start time: a gap of more than --gap minutes
-  (default 30) between consecutive records starts a new session. The session is named <board>-<start of its first record>.
+- Session: the id capture.py writes in the meta (since 2026-12-29, both board repos). A record without one (older
+  captures, a single cal or run) is grouped by start time: a gap of more than --gap minutes (default 30) between
+  consecutive such records starts a new session, named <circuit>-<board>-<start of its first record>.
 """
 import argparse, csv, glob, hashlib, json, os, sys
 from datetime import datetime, timezone
@@ -51,7 +52,7 @@ def read(p, root):
         name = os.path.basename(p); r['started'] = datetime.strptime(name[:15], '%Y%m%d-%H%M%S').replace(tzinfo=timezone.utc).isoformat()
         return r
     r.update(board=meta.get('board', ''), kind=meta.get('kind', ''), setting=meta.get('sel', ''), rep=meta.get('rep', ''),
-             fw=meta.get('fw', ''), started=when(meta['started']).isoformat())
+             fw=meta.get('fw', ''), started=when(meta['started']).isoformat(), session=meta.get('session') or '')
     if circuit not in FW: r.update(use='excluded', reason=f'unknown circuit {circuit}')
     elif r['fw'] != FW[circuit]: r.update(use='excluded', reason=f"firmware {r['fw'] or 'missing'}, not {FW[circuit]}")
     elif ncol != 3 or not have.all(): r.update(use='excluded', reason=f'missing channels in {int((~have).sum())} frames')
@@ -71,8 +72,9 @@ def sessions(rows, gap_min):
         rs.sort(key=lambda r: r['started']); last = name = None
         for r in rs:
             t = when(r['started'])
+            if r['session']: last = None; continue  # id written by capture.py
             if last is None or (t - last).total_seconds() > 60 * gap_min:
-                name = f"{circuit}-{os.path.basename(folder)}-{t.strftime('%Y%m%dT%H%M')}"
+                name = f"{circuit}-{os.path.basename(folder)}-{t.astimezone(timezone.utc):%Y%m%dT%H%MZ}"
             r['session'] = name; last = t
 
 
