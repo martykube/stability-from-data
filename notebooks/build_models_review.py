@@ -192,7 +192,7 @@ C.append(code(TABLE + r"""print(table(sf, ['noise', 'source', 'h']).to_string(in
 C.append(md(r"""Cutting the true record into pieces costs nothing (about 53 % against 51 % whole), so the method is sound; the models' pieces score 7-13 %. Their forecasts are good step by step, but not in the derivatives LQN needs near a fixed point."""))
 C.append(md(r"""## 9. RKNet: an integrator-embedded network
 
-**RKNet** (Kevrekidis group) learns the vector field with a small network placed inside a Runge-Kutta step, trained on pairs of samples `stride` apart; fixed points by Newton on the network (`bench/rknet_tune.py`). Grid: stride x width x epochs, at three noise levels."""))
+**RKNet**, the integrator-embedded network of Farber, Lapedes, Rico-Martinez & Kevrekidis (1993), learns the vector field with a small network placed inside a Runge-Kutta step, trained on pairs of samples `stride` apart; fixed points by Newton on the network (`bench/rknet_tune.py`). Grid: stride x width x epochs, at three noise levels."""))
 C.append(code(r"""K = table(rk, ['noise', 'stride', 'width', 'epochs'])
 print(K.to_string(index=False, float_format=fmt))
 fig, ax = plt.subplots(figsize=(7, 3.4))

@@ -12,7 +12,7 @@ Marty Kube, Beaver Creek Consulting, Reston, Virginia, USA (corresponding author
 - **Problem:** unstable fixed points organize chaotic dynamics, but estimating their location and eigenvalues from data has no common yardstick.
 - **What we built:** a benchmark scored against exact truth. It has three tiers:
   - 144 saddles and saddle-foci in 90 published chaotic flows;
-  - an open-hardware chaotic circuit whose fixed point and eigenvalues follow from its component values, with a stated uncertainty;
+  - two open-hardware chaotic circuits (a jerk circuit and a Lorenz circuit, two boards each) whose fixed points and eigenvalues are known independently of the methods, with a stated uncertainty;
   - ⟨a real-data demonstration (ENSO)⟩.
 - **What we compare:** local estimators, and learned global models that are linearized after fitting.
 - **Headline findings [TBD]:** where each family works, classical, fitted-modern and pretrained zero-shot; which eigenvalue is biased and why; whether reported uncertainty is calibrated; whether forecast skill predicts fixed-point accuracy.
@@ -150,7 +150,7 @@ This is the simplest consistent local estimator, and every other local method is
 
 ### 3.2 Local Quadratic Newton, and where it came from [draft, 2026-12-16]
 
-LQN grew out of a method in the author's dissertation (Kube 1993, ch. 6), one change at a time. Each change answered a specific failure.
+LQN grew out of a method in the author's dissertation (Kube 1993, ch. 6 ⟨Marty: does Kube, Pride & Hudson 1993 describe the same method? if so cite both⟩), one change at a time. Each change answered a specific failure.
 
 | Step | What changed | Why |
 |---|---|---|
@@ -284,7 +284,7 @@ Plan:
 - **Breakdown regime:** where each local method breaks down.
 - **The biased eigenvalue:** its mechanism, and a correction.
 
-*All scores below are DEVELOPMENT scores: the same 90 systems were used to design and to score the methods. Final numbers come from the held-out systems and the circuit (`notes/evaluation-plan.md`).*
+*All scores below are DEVELOPMENT scores. Sweeps 1-3 and the predictor ran on all 90 systems, before 31 of them (52 fixed points) were held out on 2026-12-15 (`bench/truth/split.csv`); so the held-out systems were seen by those early sweeps, which led to the quadratic fit, and the split protects only the choices made after it. Everything since uses the 59 development systems (92 fixed points), and the learned-model and delay-embedding comparisons use their 55 three-dimensional systems (86 fixed points), since the pretrained model and the frozen embedding (m = 3) are three-dimensional. Final numbers come from the held-out systems, the new-parameter systems and the circuits (`notes/evaluation-plan.md`).*
 
 *Preliminary results (sweep 2, 2026-12-15; two seeds, untuned estimators; see `notes/results-sweep2-2026-12-15.md` and `results/fig-sweep2.png`):*
 
@@ -366,6 +366,7 @@ The author used Claude (Anthropic), an AI assistant, throughout. Reviewing the 1
 - Rico-Martinez, R., Krischer, K., Kevrekidis, I. G., Kube, M. C. & Hudson, J. L. (1992). Discrete- vs. continuous-time nonlinear signal processing of Cu electrodissolution data. *Chem. Eng. Comm.* 118, 25–48. (Confirmed from the reference list of Farber et al. 1993.)
 - Rico-Martinez, R., Adomaitis, R. A. & Kevrekidis, I. G. (2000). Noninvertibility in neural networks. [verify venue]
 - Kelley, C. T., Kevrekidis, I. G. & Qiao, L. (2004). Newton-Krylov solvers for time-steppers. arXiv:math/0404374.
+- Kube, M. C. (1993). *Neural Network Modeling of Copper Electrodissolution.* PhD dissertation, Chemical Engineering, University of Virginia.
 - Siettos, C. I., Pantelides, C. C. & Kevrekidis, I. G. (2003). Enabling dynamic process simulators to perform alternative tasks: a time-stepper based toolkit. arXiv:math/0302040.
 - Siettos, C. I., Maroudas, D. & Kevrekidis, I. G. (2004). Coarse bifurcation diagrams via microscopic simulators: a state-feedback control-based approach. arXiv:nlin/0302005.
 - Sussillo, D. & Barak, O. (2013). Opening the black box: low-dimensional dynamics in high-dimensional recurrent neural networks. *Neural Comput.*
