@@ -24,7 +24,7 @@ Status: **FROZEN** (decided, date and who), **PROPOSED** (a development result p
 | # | Method | Sees | Settings | Status | Evidence |
 |---|---|---|---|---|---|
 | 1 | Straight-line local fit (baseline) | full state | local affine fit at the k rule | FROZEN (Marty, 2026-12-29): LQN's shared steps with a straight-line fit; no tuning of its own | `bench/estimators/local.py` (fit 'ols') |
-| 2 | **LQN** (local quadratic) | full state; one signal via the embedding rule | shared steps above | FROZEN | `notebooks/lqn_step_by_step.ipynb` |
+| 2 | **LQN** (local quadratic) | full state; one signal via the embedding rule | shared steps above | FROZEN; on the wild data, the primary method (the one in the signed predictions) | `notebooks/lqn_step_by_step.ipynb` |
 | 3 | So et al. transform | full state | lag 3, 60 neighbours, kappa 0.03, top 8 piles (used in the 2026-12-16 rematch); no surrogate filter (it changes nothing: `results/so-surrogates.txt`) | FROZEN (Marty, 2026-12-29) | `results/so-flow-tune.txt`, `notes/results-rematch-2026-12-16.md` |
 | 4 | So to locate, LQN to measure | full state | So as in 3, then LQN at the pile | DROPPED (Marty, 2026-12-29): reported as tried on development data, no gain over LQN alone | `bench/so_plus_lqn.py` |
 | 5 | TISEAN `upo` | one signal | step 10, m 5, v 0.1 (best of `results/upo-tune.txt`); build pinned at 9677d01 | FROZEN (Marty, 2026-12-29) | `results/upo-tune.txt`; `notebooks/tisean_upo.ipynb` |
@@ -34,10 +34,12 @@ Status: **FROZEN** (decided, date and who), **PROPOSED** (a development result p
 | 9 | Reservoir denoising, then LQN | full state | | DROPPED (Marty, 2026-12-28): covered by 8, whose 'pieces' readout is reservoir-cleaned data read by LQN | |
 | 10 | DynaMix, slow points | full state | stride 4, context 2000, eigenvalue rule 'observed', threshold 0.2, gate noise off | FROZEN (Marty, 2026-12-29); reported as a negative result (all settings score 0 %) | `results/dynamix_tune.txt`; `models_review` 1 |
 | 11 | DynaMix forecast, read by LQN | full state | 300-turn free run from 2000 points of context; LQN as 2 | FROZEN in design (Marty, 2026-12-26, "report both") | `results/dynamix_trajectory_check.txt` |
-| 12 | DynaMix short forecasts, read by LQN | full state | pieces of 1 turn (25 samples), 2000 points of context | PROPOSED | `results/short_forecast_check.txt` |
-| 13 | Panda forecast, read by LQN | full state | panda-72M, 512 points of context, 300-turn forecast; LQN as 2 | PROPOSED | `results/panda_trajectory_check.txt` |
-| 14 | Panda short forecasts, read by LQN | full state | pieces of 0.4 turn (10 samples), 512 points of context | PROPOSED | `results/short_forecast_check.txt` |
-| 15 | Restarts, read by LQN | full state | for each patch-detector candidate on the true record, up to 60 closest passes; start 12 samples before closest approach, keep 25 samples; sources: true record, DynaMix, Panda, reservoir | PROPOSED (run 2026-12-28) | `bench/restart_check.py`; `results/restart_check.txt`; `models_review` 11 |
+| 12 | DynaMix short forecasts, read by LQN | full state | pieces of 1 turn (25 samples), 2000 points of context | FROZEN (Marty, 2026-12-29) | `results/short_forecast_check.txt` |
+| 13 | Panda forecast, read by LQN | full state | panda-72M, 512 points of context, 300-turn forecast; LQN as 2 | FROZEN (Marty, 2026-12-29); the forecast's collapse is reported (median end 0.90 std from the nearest fixed point) | `results/panda_trajectory_check.txt` |
+| 14 | Panda short forecasts, read by LQN | full state | pieces of 0.4 turn (10 samples), 512 points of context | FROZEN (Marty, 2026-12-29) | `results/short_forecast_check.txt` |
+| 15 | Restarts, read by LQN | full state | for each patch-detector candidate on the true record, up to 60 closest passes; start 12 samples before closest approach, keep 25 samples; sources: true record, DynaMix, Panda, reservoir | FROZEN (Marty, 2026-12-29): a secondary readout, reported as helping a little (true record 51 -> 56 %) | `bench/restart_check.py`; `results/restart_check.txt`; `models_review` 11 |
+
+**Wild data** (decision 9, Marty, 2026-12-29): every frozen full-state method that needs no pretrained model runs on the wild records through the frozen delay embedding, at its frozen settings: LQN (2, primary), SINDy (6), RKNet (7) and the reservoir readouts (8); TISEAN `upo` (5) works from one signal anyway. The pretrained models (10-15), the straight-line fit (1) and So (3) do not run on the wild data. Development check on one signal: `bench/embed_models_check.py`, `results/embed_models_check.txt` (all within 10 % at 0 / 1 % noise: LQN 12 / 3 %, SINDy 10 / 9 %, RKNet 17 / 9 %, reservoir pieces 7 / 5 %, free run SINDy 10 / 9 %).
 
 Pretrained models use fixed external code and weights: DynaMix-python at 39cc555 with `dynamix-3d-alrnn-v1.0`
 (Hugging Face `DurstewitzLab/dynamix` at revision 32f5adb);

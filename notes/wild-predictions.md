@@ -6,7 +6,7 @@ The ladder (Marty, 2026-12-26): **laser works, ECG maybe, ENSO no way.** The poi
 
 ## Rules for all three (proposed, from scope-and-schedule.md)
 
-- **Methods:** the frozen development settings: LQN with the k rule (item 1); for one signal, delay embedding m = 3, lag 0.25 tau0 (item 2, if Marty confirms); DynaMix with the settings Marty picks from the development grid; Panda if it is in.
+- **Methods** (decision 9, Marty, 2026-12-29): delay embedding m = 3, lag 0.25 tau0, then **LQN** with the k rule, the primary method and the one these predictions are about. As a comparison, at their frozen settings on the same embedding: SINDy, RKNet, the reservoir read by LQN (pieces) and by SINDy (free run), and TISEAN `upo`. On one signal in development (`results/embed_models_check.txt`) no comparison method is clearly better than LQN (all within 10 %: 7-17 % without noise, 3-9 % at 1 %). The pretrained models (DynaMix, Panda) do not run on the wild data, so L6, E4 and N3 are dropped unless Marty restores them before signing.
 - **A candidate fixed point counts only if** it beats 19 of 20 IAAFT surrogates and the two halves of the record agree within their error bars. Otherwise it is reported as "not found", whatever the estimate.
 - **Units:** eigenvalues per sample unless a physical sampling interval is given; predictions below are stated as unit-free ratios where possible.
 - **How strict the checks are** (measured 2026-12-26 on 55 development systems, `results/wild_checks.txt`): of the true fixed points the single-signal pipeline finds, both checks together keep 26 % at 0 % noise, 25 % at 1 %, 9 % at 3 %, and pass almost no false ones (0.00-0.02 per record). The surrogate check alone keeps 50-59 %, with 0.05-0.13 false per record. So **a miss is the expected outcome even where a fixed point exists**, and is weak evidence of absence; a pass is strong evidence. The probabilities below are set with these rates. If Marty loosens the rule to the surrogate check alone, L2 rises to about 0.5 and N1/E2 fall accordingly.
@@ -37,7 +37,7 @@ The ladder (Marty, 2026-12-26): **laser works, ECG maybe, ENSO no way.** The poi
 - **L3. Type.** It is a saddle-focus: one real stable eigenvalue and a complex pair. *P = 0.6.*
 - **L4. Rotation vs decay.** abs(lambda_r) / Im lambda_c falls in [1.0, 2.0] (the prior gives 1.26-1.60). *P = 0.4.*
 - **L5. Growth.** Re lambda_c > 0 with growth per turn in [1.0, 1.3]. *P = 0.25*: the instability is tiny, and our tools measure growth worst.
-- **L6. DynaMix** finds a slow point near the same place, gets the rotation within 20 %, and calls the spiral damped (as on Lorenz, Dec 26). *P = 0.5.*
+- ~~**L6. DynaMix** finds a slow point near the same place, gets the rotation within 20 %, and calls the spiral damped (as on Lorenz, Dec 26). *P = 0.5.*~~ Dropped with decision 9.
 
 ## 2. ECG ("maybe")
 
@@ -50,7 +50,7 @@ The ladder (Marty, 2026-12-26): **laser works, ECG maybe, ENSO no way.** The poi
 - **E1. Candidates appear near the baseline** (the slowest part of each beat). *P = 0.8.*
 - **E2. None passes both checks**: either the halves disagree (heart rate drifts) or surrogates match it. *P = 0.7.*
 - **E3. If one does pass, it is stable or a slow node, not an unstable saddle-focus.** *P = 0.7.*
-- **E4. DynaMix** produces slow points near the baseline that fail the checks. *P = 0.6.*
+- ~~**E4. DynaMix** produces slow points near the baseline that fail the checks. *P = 0.6.*~~ Dropped with decision 9.
 
 What the ECG teaches if E2 holds: a slow region is not a fixed point; real systems need a test that tells them apart.
 
@@ -64,7 +64,7 @@ What the ECG teaches if E2 holds: a slow region is not a fixed point; real syste
 
 - **N1. No candidate passes both checks.** *P = 0.85.*
 - **N2. If one does, its rotation period is 2-7 years.** *P = 0.6 (conditional).*
-- **N3. DynaMix** forecasts plausibly but its slow points fail the checks. *P = 0.6.*
+- ~~**N3. DynaMix** forecasts plausibly but its slow points fail the checks. *P = 0.6.*~~ Dropped with decision 9.
 
 What ENSO teaches: the gaps, in order: too few cycles, noise-driven, seasonally forced, and an observation (one index) of a high-dimensional system.
 
