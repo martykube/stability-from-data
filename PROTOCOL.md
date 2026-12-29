@@ -1,6 +1,6 @@
 # PROTOCOL: what is frozen for paper 1 (draft 2026-12-28; frozen Mon 2027-01-04)
 
-This file is the freeze record. Hardware first (below); the software and dataset sections get added before Jan 4.
+This file is the freeze record: hardware, software, datasets, expected results, and the rules for what happens after the freeze.
 
 Status: **DRAFT until Jan 4.** Items marked PENDING must be filled in before the freeze. After Jan 4 nothing here changes; a change after the freeze is a deviation, logged at the bottom with its date and reason.
 
@@ -114,7 +114,84 @@ Both jerk boards show the same thing (two-band attractor at sel 0-6, the ripple,
 - [ ] Confirm the warm-up time (3).
 - [ ] DMM the Pico 3V3 / ADC_VREF on each jerk board, to tell circuit from ADC for the 1.8 % V0 (6). Not needed for scoring.
 - [x] Key record = rep 0 of each setting, reps 1-4 scored (rule 1; Marty 2026-12-28).
+- [ ] Software (8): record the tag SHA; create the GitHub releases.
+- [ ] Datasets (9): confirm the new seeds and the number of board sessions; write `bench/make_manifest.py`.
+- [ ] Expected results (11): Marty edits and signs.
 - [ ] Marty signs off this file.
+
+# Software
+
+## 8. Methods and code
+
+- **Methods:** `bench/FROZEN_METHODS.md` is part of this protocol: every method, its settings, the shared steps, the failure rule and the external pins. A method not listed there is not run on the scored data.
+- **Code:** the commit tagged `bench-freeze-2027-01-04` in stability-from-data (SHA written here on Jan 4: PENDING). The scored runs use that tag, or a later `bench-freeze-2027-01-04.N` made under the bug rule (12).
+- **Environment:** Python 3.12 with `requirements.txt` (exact versions, CPU torch); Panda in its own environment from its `uv.lock` at c229e7c. Pretrained weights at the Hugging Face revisions in `FROZEN_METHODS.md`. Records are made by the main environment only.
+- **Boards:** firmware and capture code as in 2 and 3, under the same tag name in both board repos, with GitHub releases carrying the `.uf2` images and their SHA-256.
+- **Archive (proposed):** a GitHub release of all three repos at the tag, archived with a DOI (Zenodo), so a reader can fetch exactly what ran.
+
+# Datasets
+
+## 9. What is scored
+
+**Simulated systems** (truth exact, from the equations):
+
+| Set | Systems / fixed points | Use |
+|---|---|---|
+| Benchmark set (`bench/truth/benchmark_set.csv`) | 90 / 144 | rule in the draft, 4.1 |
+| Development (`bench/truth/split.csv`, split 2026-12-15) | 59 / 92; 3-D: 55 / 86 | all design and tuning |
+| Held out | 31 / 52; 3-D: 30 / 50 | scored once, after the freeze (`SFD_FINAL=1`) |
+| New parameters (`bench/truth/fresh_params.py`) | all 90 at new parameter values (each x U(0.9, 1.1), fixed seed) | scored once, after the freeze; truth computed after the freeze |
+
+- Known limit: the held-out systems were seen by sweeps 1-3 (before the split), which led to the quadratic fit. The split protects every later choice; the new-parameter systems are the cleaner test (`notes/evaluation-plan.md`).
+- The learned-model and delay-embedding comparisons use the 3-D systems (the pretrained model and the frozen embedding are 3-D); LQN and the classical methods are scored on all.
+- Records: dysts 1.0 through `bench/protocol.py` `observe`, 100 samples a period, 400 periods, noise 0 / 1 / 3 %. Development used seed 3; the scored runs use new seeds, PROPOSED 11, 12 and 13 (three records per system and noise level), fixed now, before any scored record exists.
+
+**Boards** (truth from each board's own key, sections 5 and 6):
+
+- Scored records: sessions taken after the freeze under section 3 only. Firmware filter: jerk `fw` 0.3, Lorenz `fw` 0.2 (from each record's `meta`); a record with any other version, or missing channels, is excluded and counted.
+- Split: rep 0 of each setting is the jerk key record, reps 1-4 are scored; Lorenz is keyed from its calibration (`fit_cal.py`).
+- Excluded: all bring-up records (2026-12-27/28, rule 5.4).
+- PROPOSED: two sessions per board on different days, so day-to-day drift is measured, not assumed.
+- Manifest: before scoring, `bench/make_manifest.py` (PENDING) writes every scored record's path, board, session, setting, rep, firmware and SHA-256 to `data/bench/MANIFEST.csv`; the manifest is committed before any method is run on those records. The nightly sync already checks every file's SHA-256 against pi5.
+
+**Wild data** (no truth): Santa Fe laser A, human ECG, ENSO, as in `data/wild/README.md`, checked against `data/wild/SHA256SUMS`. Opened only after `notes/wild-predictions.md` is signed (tag `wild-predictions-signed`).
+
+## 10. Jerk: drift without a closing calibration
+
+The jerk session has no closing calibration (long CAL holds are not allowed on these boards, section 3). Drift is handled by the key: each setting's key record is rep 0 of the same session, taken minutes before reps 1-4, so slow drift between sessions cancels. What is left, drift within a session, is measured: the key is also fitted on every scored rep (a check, never used for scoring) and the spread across reps 0-4 is reported per setting. Bring-up check (2026-12-29, `bench/jerk_key_check.py`, both jerk boards, all 8 settings, firmware 0.2 bring-up records): the key from rep 0 and the mean of reps 1-4 agree within 0.11 % in every eigenvalue (16 board-settings); the two halves of one record agree within 0.05 %; the fit is well conditioned (column-scaled condition number 7-36, highest at sel 7). So rep 0 is a sound key, and within-session drift is about 0.1 % at most.
+
+# Expected results
+
+## 11. Written before any scored record exists (DRAFT by Claude, for Marty to edit and sign)
+
+Each is stated so the scored run can prove it wrong. P is the stated probability; ranges are the development 90 % ranges (`notebooks/models_review.ipynb`).
+
+**Simulated, held-out and new-parameter systems:**
+- S1. LQN (full state) all-eigenvalues-within-10 % falls inside its development range: 41-62 % at 0 % noise, 34-57 % at 1 %. *P = 0.7*
+- S2. At 1 % noise the order is SINDy, then the reservoir (free run SINDy) and LQN together, then RKNet, then the pretrained models. *P = 0.5*
+- S3. DynaMix and Panda score at most 15 % on every readout. *P = 0.85*
+- S4. Every method scores lower from one signal (delay embedding) than from the full state. *P = 0.9*
+- S5. Scores on the new-parameter systems are within the held-out systems' ranges. *P = 0.7*
+
+**Boards:**
+- B1. The jerk ripple region (X below -2.1 V) does not affect the local methods, since x* is typically 18 ms from it; global fits (SINDy, RKNet, reservoir) see it in their training data and do worse on jerk than on the simulated jerk-like systems. *P = 0.5*
+- B2. The two boards of each design agree within their resampling ranges. *P = 0.7*
+- B3. LQN finds x* within 0.2 std on every jerk setting, from the full state. *P = 0.6*
+
+**Wild data:** `notes/wild-predictions.md` (signed separately).
+
+# After the freeze
+
+## 12. Bugs, deviations and diagnostics
+
+The rule that keeps this honest: **the protocol can be corrected, but not tuned.** A change is a bug fix only if the code does not do what this protocol and `FROZEN_METHODS.md` say it does. A change because a result looks bad, or because a better setting is found, is not a bug fix.
+
+- **Bug fix:** fix it, tag `bench-freeze-2027-01-04.N`, log it below (date, what was wrong, what changed, which results it touches), and rerun everything it touches. Both the old and the new numbers are reported. If the held-out or new-parameter systems were already scored, they are rescored once with the fix, and the paper says so.
+- **Method change** (anything that is not a bug): allowed only as an extra, labelled post-hoc analysis, reported next to the frozen result and never replacing it.
+- **Test for which is which:** would we make this change if the result had come out the way we hoped? If not, it is a bug fix; if only because of the result, it is a method change.
+- **Crash or failure on a scored record:** scored by the failure rule in `FROZEN_METHODS.md` (no candidates), counted and reported; not retried with other settings.
+- **Diagnostics (allowed, noted in the board's `LOG.md`, not a deviation):** DMM readings and scope probing between sessions, reading records and metadata, the nightly sync and backup.
+- **Deviations (logged below with date and reason):** reflashing, re-seating a Pico or board, moving or changing boards, cables, hub, power or location, probing during a scored session, any change to capture code, rerunning a held-out score, opening wild data before the predictions are signed.
 
 ## Deviations after the freeze
 

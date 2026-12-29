@@ -17,6 +17,7 @@ Status: **FROZEN** (decided, date and who), **PROPOSED** (a development result p
 | One signal only: delay embedding | m = 3, lag 0.25 tau0 (first autocorrelation minimum) | FROZEN (Marty, 2026-12-26) | `bench/embed_rule.py`; `results/embed_rule.txt` |
 | "Not our case" check | steady / trending / periodic thresholds | FROZEN (2026-12-18) | `bench/scan.py` `record_check`; `bench/not_our_case.py` |
 | Scoring | found = within 0.2 std; all eigenvalues within 10 %; ranges by resampling whole systems | FROZEN | `bench/scoring.py`; `notebooks/scoring.ipynb` |
+| Failures | a method that crashes, returns NaN or infinite values, fails to converge, or whose model output blows up or collapses scores as **no candidates** for that record: every fixed point not found, no false points. Never dropped, never retried with other settings; the failure is counted and reported per method | FROZEN (written down 2026-12-29; what the code has always done) | `bench/scoring.py` `score_run` on an empty list; each check's `try`/`FAILED` lines |
 
 ## Methods
 
@@ -38,8 +39,9 @@ Status: **FROZEN** (decided, date and who), **PROPOSED** (a development result p
 | 14 | Panda short forecasts, read by LQN | full state | pieces of 0.4 turn (10 samples), 512 points of context | PROPOSED | `results/short_forecast_check.txt` |
 | 15 | Restarts, read by LQN | full state | for each patch-detector candidate on the true record, up to 60 closest passes; start 12 samples before closest approach, keep 25 samples; sources: true record, DynaMix, Panda, reservoir | PROPOSED (run 2026-12-28) | `bench/restart_check.py`; `results/restart_check.txt`; `models_review` 11 |
 
-Pretrained models use fixed external code and weights: DynaMix-python at 39cc555 with `dynamix-3d-alrnn-v1.0`;
-Panda (github.com/abao1999/panda) at c229e7c with `GilpinLab/panda-72M`. Panda runs in its own environment
+Pretrained models use fixed external code and weights: DynaMix-python at 39cc555 with `dynamix-3d-alrnn-v1.0`
+(Hugging Face `DurstewitzLab/dynamix` at revision 32f5adb);
+Panda (github.com/abao1999/panda) at c229e7c with `GilpinLab/panda-72M` (Hugging Face revision 7c6e971). Each model gets its own published preprocessing and nothing of ours: DynaMix `forecast(..., preprocessing_method='pos_embedding', standardize=True)`; Panda `PatchTSTPipeline.predict` (`sliding_context=True` for the long forecast), on the record in its own units. Context lengths are each model's: 2000 points for DynaMix, 512 for Panda. Panda runs in its own environment
 (`~/ext/panda/.venv`, from its `uv.lock`); records are always made by the main environment.
 
 ## Not run, and why (one line each in the paper)
