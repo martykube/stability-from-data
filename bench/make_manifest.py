@@ -17,7 +17,7 @@ Rules, from PROTOCOL.md section 9:
   records are 'diagnostic'.
 - Session: the id capture.py writes in the meta (since 2026-12-29, both board repos). A record without one (older
   captures, a single cal or run) is grouped by start time: a gap of more than --gap minutes (default 30) between
-  consecutive such records starts a new session, named <circuit>-<board>-<start of its first record>.
+  consecutive such records starts a new session, named <circuit>-<board>-<start of its first record>-bytime.
 """
 import argparse, csv, glob, hashlib, json, os, sys
 from datetime import datetime, timezone
@@ -74,7 +74,7 @@ def sessions(rows, gap_min):
             t = when(r['started'])
             if r['session']: last = None; continue  # id written by capture.py
             if last is None or (t - last).total_seconds() > 60 * gap_min:
-                name = f"{circuit}-{os.path.basename(folder)}-{t.astimezone(timezone.utc):%Y%m%dT%H%MZ}"
+                name = f"{circuit}-{os.path.basename(folder)}-{t.astimezone(timezone.utc):%Y%m%dT%H%MZ}-bytime"
             r['session'] = name; last = t
 
 
