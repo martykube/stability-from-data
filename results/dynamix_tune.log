@@ -1,0 +1,108 @@
+ACTAttractor 0.01 1 512 FAILED Initial guess is outside of provided bounds
+Gissinger 0.03 4 512 FAILED Initial guess is outside of provided bounds
+LarterBreakspear 0.0 4 2000 FAILED Initial guess is outside of provided bounds
+LarterBreakspear 0.01 4 512 FAILED Initial guess is outside of provided bounds
+LarterBreakspear 0.01 4 2000 FAILED Initial guess is outside of provided bounds
+noise 0%
+   stride 1 context  512 observed res<0.05  found   1%  all within 10%   0% [0%-0%]  type ok   0%  median worst 979.2%  false/record 0.1
+   stride 1 context  512 observed res<0.1   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 650.3%  false/record 0.1
+   stride 1 context  512 observed res<0.2   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 650.3%  false/record 0.2
+   stride 1 context  512 observed res<0.5   found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 491.1%  false/record 1.1
+   stride 1 context  512 slowest  res<0.05  found   1%  all within 10%   0% [0%-0%]  type ok   0%  median worst 979.2%  false/record 0.1
+   stride 1 context  512 slowest  res<0.1   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 650.3%  false/record 0.1
+   stride 1 context  512 slowest  res<0.2   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 650.3%  false/record 0.2
+   stride 1 context  512 slowest  res<0.5   found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 491.1%  false/record 1.1
+   stride 1 context 2000 observed res<0.05  found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 657.0%  false/record 0.0
+   stride 1 context 2000 observed res<0.1   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 657.0%  false/record 0.1
+   stride 1 context 2000 observed res<0.2   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 657.0%  false/record 0.1
+   stride 1 context 2000 observed res<0.5   found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 491.1%  false/record 1.2
+   stride 1 context 2000 slowest  res<0.05  found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 657.0%  false/record 0.0
+   stride 1 context 2000 slowest  res<0.1   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 657.0%  false/record 0.1
+   stride 1 context 2000 slowest  res<0.2   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 657.0%  false/record 0.1
+   stride 1 context 2000 slowest  res<0.5   found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 491.1%  false/record 1.2
+   stride 4 context  512 observed res<0.05  found  10%  all within 10%   0% [0%-0%]  type ok   0%  median worst 126.1%  false/record 0.0
+   stride 4 context  512 observed res<0.1   found  10%  all within 10%   0% [0%-0%]  type ok   0%  median worst 126.1%  false/record 0.0
+   stride 4 context  512 observed res<0.2   found  13%  all within 10%   0% [0%-0%]  type ok   0%  median worst 126.1%  false/record 0.3
+   stride 4 context  512 observed res<0.5   found  15%  all within 10%   0% [0%-0%]  type ok   0%  median worst 114.6%  false/record 1.6
+   stride 4 context  512 slowest  res<0.05  found  10%  all within 10%   0% [0%-0%]  type ok   0%  median worst 126.1%  false/record 0.0
+   stride 4 context  512 slowest  res<0.1   found  10%  all within 10%   0% [0%-0%]  type ok   0%  median worst 126.1%  false/record 0.0
+   stride 4 context  512 slowest  res<0.2   found  13%  all within 10%   0% [0%-0%]  type ok   0%  median worst 126.1%  false/record 0.3
+   stride 4 context  512 slowest  res<0.5   found  15%  all within 10%   0% [0%-0%]  type ok   0%  median worst 114.6%  false/record 1.6
+   stride 4 context 2000 observed res<0.05  found   8%  all within 10%   0% [0%-0%]  type ok   0%  median worst 110.4%  false/record 0.0
+   stride 4 context 2000 observed res<0.1   found  12%  all within 10%   0% [0%-0%]  type ok   0%  median worst 110.7%  false/record 0.1
+   stride 4 context 2000 observed res<0.2   found  12%  all within 10%   0% [0%-0%]  type ok   0%  median worst 110.7%  false/record 0.4
+   stride 4 context 2000 observed res<0.5   found  15%  all within 10%   0% [0%-0%]  type ok   0%  median worst 111.3%  false/record 1.8
+   stride 4 context 2000 slowest  res<0.05  found   8%  all within 10%   0% [0%-0%]  type ok   0%  median worst 110.4%  false/record 0.0
+   stride 4 context 2000 slowest  res<0.1   found  12%  all within 10%   0% [0%-0%]  type ok   0%  median worst 110.7%  false/record 0.1
+   stride 4 context 2000 slowest  res<0.2   found  12%  all within 10%   0% [0%-0%]  type ok   0%  median worst 110.7%  false/record 0.4
+   stride 4 context 2000 slowest  res<0.5   found  15%  all within 10%   0% [0%-0%]  type ok   0%  median worst 111.3%  false/record 1.8
+noise 1%
+   stride 1 context  512 observed res<0.05  found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 649.6%  false/record 0.1
+   stride 1 context  512 observed res<0.1   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 649.6%  false/record 0.1
+   stride 1 context  512 observed res<0.2   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 649.6%  false/record 0.1
+   stride 1 context  512 observed res<0.5   found   8%  all within 10%   0% [0%-0%]  type ok   0%  median worst 336.6%  false/record 1.2
+   stride 1 context  512 slowest  res<0.05  found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 649.6%  false/record 0.1
+   stride 1 context  512 slowest  res<0.1   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 649.6%  false/record 0.1
+   stride 1 context  512 slowest  res<0.2   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 649.6%  false/record 0.1
+   stride 1 context  512 slowest  res<0.5   found   8%  all within 10%   0% [0%-0%]  type ok   0%  median worst 336.6%  false/record 1.2
+   stride 1 context 2000 observed res<0.05  found   1%  all within 10%   0% [0%-0%]  type ok   0%  median worst 978.5%  false/record 0.0
+   stride 1 context 2000 observed res<0.1   found   1%  all within 10%   0% [0%-0%]  type ok   0%  median worst 978.5%  false/record 0.1
+   stride 1 context 2000 observed res<0.2   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 657.1%  false/record 0.1
+   stride 1 context 2000 observed res<0.5   found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 491.0%  false/record 1.2
+   stride 1 context 2000 slowest  res<0.05  found   1%  all within 10%   0% [0%-0%]  type ok   0%  median worst 978.5%  false/record 0.0
+   stride 1 context 2000 slowest  res<0.1   found   1%  all within 10%   0% [0%-0%]  type ok   0%  median worst 978.5%  false/record 0.1
+   stride 1 context 2000 slowest  res<0.2   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 657.1%  false/record 0.1
+   stride 1 context 2000 slowest  res<0.5   found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 491.0%  false/record 1.2
+   stride 4 context  512 observed res<0.05  found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 118.4%  false/record 0.1
+   stride 4 context  512 observed res<0.1   found   8%  all within 10%   0% [0%-0%]  type ok   0%  median worst 112.1%  false/record 0.1
+   stride 4 context  512 observed res<0.2   found  11%  all within 10%   0% [0%-0%]  type ok   0%  median worst 114.5%  false/record 0.2
+   stride 4 context  512 observed res<0.5   found  14%  all within 10%   0% [0%-0%]  type ok   0%  median worst 111.7%  false/record 1.7
+   stride 4 context  512 slowest  res<0.05  found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 118.4%  false/record 0.1
+   stride 4 context  512 slowest  res<0.1   found   8%  all within 10%   0% [0%-0%]  type ok   0%  median worst 112.1%  false/record 0.1
+   stride 4 context  512 slowest  res<0.2   found  11%  all within 10%   0% [0%-0%]  type ok   0%  median worst 114.5%  false/record 0.2
+   stride 4 context  512 slowest  res<0.5   found  14%  all within 10%   0% [0%-0%]  type ok   0%  median worst 111.7%  false/record 1.7
+   stride 4 context 2000 observed res<0.05  found  11%  all within 10%   0% [0%-0%]  type ok   0%  median worst 111.0%  false/record 0.0
+   stride 4 context 2000 observed res<0.1   found  13%  all within 10%   0% [0%-0%]  type ok   0%  median worst 113.5%  false/record 0.1
+   stride 4 context 2000 observed res<0.2   found  15%  all within 10%   0% [0%-0%]  type ok   0%  median worst 113.5%  false/record 0.3
+   stride 4 context 2000 observed res<0.5   found  18%  all within 10%   0% [0%-0%]  type ok   0%  median worst 112.3%  false/record 1.6
+   stride 4 context 2000 slowest  res<0.05  found  11%  all within 10%   0% [0%-0%]  type ok   0%  median worst 111.0%  false/record 0.0
+   stride 4 context 2000 slowest  res<0.1   found  13%  all within 10%   0% [0%-0%]  type ok   0%  median worst 113.5%  false/record 0.1
+   stride 4 context 2000 slowest  res<0.2   found  15%  all within 10%   0% [0%-0%]  type ok   0%  median worst 113.5%  false/record 0.3
+   stride 4 context 2000 slowest  res<0.5   found  18%  all within 10%   0% [0%-0%]  type ok   0%  median worst 112.3%  false/record 1.6
+noise 3%
+   stride 1 context  512 observed res<0.05  found   0%  all within 10%   0% [0%-0%]  type ok   0%  median worst   nan%  false/record 0.0
+   stride 1 context  512 observed res<0.1   found   0%  all within 10%   0% [0%-0%]  type ok   0%  median worst   nan%  false/record 0.1
+   stride 1 context  512 observed res<0.2   found   0%  all within 10%   0% [0%-0%]  type ok   0%  median worst   nan%  false/record 0.3
+   stride 1 context  512 observed res<0.5   found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 398.6%  false/record 1.7
+   stride 1 context  512 slowest  res<0.05  found   0%  all within 10%   0% [0%-0%]  type ok   0%  median worst   nan%  false/record 0.0
+   stride 1 context  512 slowest  res<0.1   found   0%  all within 10%   0% [0%-0%]  type ok   0%  median worst   nan%  false/record 0.1
+   stride 1 context  512 slowest  res<0.2   found   0%  all within 10%   0% [0%-0%]  type ok   0%  median worst   nan%  false/record 0.3
+   stride 1 context  512 slowest  res<0.5   found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 398.6%  false/record 1.7
+   stride 1 context 2000 observed res<0.05  found   0%  all within 10%   0% [0%-0%]  type ok   0%  median worst   nan%  false/record 0.1
+   stride 1 context 2000 observed res<0.1   found   0%  all within 10%   0% [0%-0%]  type ok   0%  median worst   nan%  false/record 0.1
+   stride 1 context 2000 observed res<0.2   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 330.8%  false/record 0.2
+   stride 1 context 2000 observed res<0.5   found   6%  all within 10%   0% [0%-0%]  type ok   0%  median worst 336.0%  false/record 1.4
+   stride 1 context 2000 slowest  res<0.05  found   0%  all within 10%   0% [0%-0%]  type ok   0%  median worst   nan%  false/record 0.1
+   stride 1 context 2000 slowest  res<0.1   found   0%  all within 10%   0% [0%-0%]  type ok   0%  median worst   nan%  false/record 0.1
+   stride 1 context 2000 slowest  res<0.2   found   2%  all within 10%   0% [0%-0%]  type ok   0%  median worst 330.8%  false/record 0.2
+   stride 1 context 2000 slowest  res<0.5   found   6%  all within 10%   0% [0%-0%]  type ok   0%  median worst 336.0%  false/record 1.4
+   stride 4 context  512 observed res<0.05  found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 142.5%  false/record 0.0
+   stride 4 context  512 observed res<0.1   found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 142.5%  false/record 0.1
+   stride 4 context  512 observed res<0.2   found   8%  all within 10%   0% [0%-0%]  type ok   0%  median worst 126.4%  false/record 0.2
+   stride 4 context  512 observed res<0.5   found  11%  all within 10%   0% [0%-0%]  type ok   0%  median worst 110.9%  false/record 1.8
+   stride 4 context  512 slowest  res<0.05  found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 142.5%  false/record 0.0
+   stride 4 context  512 slowest  res<0.1   found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 142.5%  false/record 0.1
+   stride 4 context  512 slowest  res<0.2   found   8%  all within 10%   0% [0%-0%]  type ok   0%  median worst 126.4%  false/record 0.2
+   stride 4 context  512 slowest  res<0.5   found  11%  all within 10%   0% [0%-0%]  type ok   0%  median worst 110.9%  false/record 1.8
+   stride 4 context 2000 observed res<0.05  found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 113.0%  false/record 0.0
+   stride 4 context 2000 observed res<0.1   found   9%  all within 10%   0% [0%-0%]  type ok   0%  median worst 113.0%  false/record 0.1
+   stride 4 context 2000 observed res<0.2   found  12%  all within 10%   0% [0%-0%]  type ok   0%  median worst 112.2%  false/record 0.3
+   stride 4 context 2000 observed res<0.5   found  14%  all within 10%   0% [0%-0%]  type ok   0%  median worst 111.1%  false/record 1.8
+   stride 4 context 2000 slowest  res<0.05  found   7%  all within 10%   0% [0%-0%]  type ok   0%  median worst 113.0%  false/record 0.0
+   stride 4 context 2000 slowest  res<0.1   found   9%  all within 10%   0% [0%-0%]  type ok   0%  median worst 113.0%  false/record 0.1
+   stride 4 context 2000 slowest  res<0.2   found  12%  all within 10%   0% [0%-0%]  type ok   0%  median worst 112.2%  false/record 0.3
+   stride 4 context 2000 slowest  res<0.5   found  14%  all within 10%   0% [0%-0%]  type ok   0%  median worst 111.1%  false/record 1.8
+
+real	10m14.977s
+user	316m57.518s
+sys	0m11.581s

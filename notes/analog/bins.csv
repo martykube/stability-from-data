@@ -1,0 +1,223 @@
+system,dim,kind,forced,products,functions,piecewise
+AnishchenkoAstakhov,1,not parsed,False,,,False
+BeerRNN,1,not parsed,False,,,False
+BlinkingRotlet,1,not parsed,False,,,False
+BlinkingVortex,1,not parsed,False,,,False
+CaTwoPlus,1,not parsed,False,,,False
+CaTwoPlusQuasiperiodic,1,not parsed,False,,,False
+CellCycle,1,not parsed,False,,,False
+CellularNeuralNetwork,1,not parsed,False,,,False
+CircadianRhythm,1,not parsed,False,,,False
+Colpitts,1,not parsed,False,,,False
+ExcitableCell,1,not parsed,False,,,False
+Hopfield,1,not parsed,False,,,False
+InteriorSquirmer,1,not parsed,False,,,False
+LidDrivenCavityFlow,1,not parsed,False,,,False
+Lorenz96,1,not parsed,False,,,False
+MacArthur,1,not parsed,False,,,False
+MultiChua,1,not parsed,False,,,False
+CarrollRossler,3,piecewise-linear,False,,,True
+Chua,3,piecewise-linear,False,,,True
+DengLoladze,3,piecewise-linear,False,,,True
+DoubleScrollJerk,3,piecewise-linear,False,,,True
+LinzSprott,3,piecewise-linear,False,,,True
+WienBridge,3,piecewise-linear,False,,,True
+ACTAttractor,3,polynomial,False,4.0,,False
+ArecchiFeedbackLaser,3,polynomial,False,2.0,,False
+Arneodo,3,polynomial,False,1.0,,False
+ArneodoVolterra,3,polynomial,False,6.0,,False
+AtmosphericRegime,3,polynomial,False,5.0,,False
+Bouali,3,polynomial,False,3.0,,False
+Bouali2,3,polynomial,False,3.0,,False
+BurkeShaw,3,polynomial,False,2.0,,False
+Chen,3,polynomial,False,2.0,,False
+ChenLee,3,polynomial,False,3.0,,False
+ChuaCubic,3,polynomial,False,1.0,,False
+ConsecutiveAutocatalator,3,polynomial,False,2.0,,False
+Coullet,3,polynomial,False,1.0,,False
+Dadras,3,polynomial,False,3.0,,False
+DequanLi,3,polynomial,False,3.0,,False
+Finance,3,polynomial,False,2.0,,False
+GaspardNicolis,3,polynomial,False,9.0,,False
+GenesioTesi,3,polynomial,False,1.0,,False
+Gissinger,3,polynomial,False,3.0,,False
+GlukhovskyDolzhansky,3,polynomial,False,3.0,,False
+GuckenheimerHolmes,3,polynomial,False,8.0,,False
+Hadley,3,polynomial,False,4.0,,False
+Halvorsen,3,polynomial,False,3.0,,False
+HideSkeldonAcheson,3,polynomial,False,2.0,,False
+HindmarshRose,3,polynomial,False,2.0,,False
+InertialFitzHughNagumo,3,polynomial,False,1.0,,False
+InjectedLaser,3,polynomial,False,6.0,,False
+IsothermalChemical,3,polynomial,False,1.0,,False
+IteratedPrisonersDilemma,3,polynomial,False,16.0,,False
+JafariSprott,3,polynomial,False,3.0,,False
+KawczynskiStrizhak,3,polynomial,False,1.0,,False
+KeynesianGrowthCycle,3,polynomial,False,3.0,,False
+Langford,3,polynomial,False,8.0,,False
+Laser,3,polynomial,False,3.0,,False
+Liu,3,polynomial,False,2.0,,False
+LiuChen,3,polynomial,False,3.0,,False
+Lorenz,3,polynomial,False,2.0,,False
+Lorenz84,3,polynomial,False,4.0,,False
+LorenzBounded,3,polynomial,False,17.0,,False
+LuChen,3,polynomial,False,2.0,,False
+LuChenCheng,3,polynomial,False,3.0,,False
+Malasoma,3,polynomial,False,1.0,,False
+MooreSpiegel,3,polynomial,False,1.0,,False
+NewtonLiepnik,3,polynomial,False,3.0,,False
+NoseHoover,3,polynomial,False,2.0,,False
+PanXuZhou,3,polynomial,False,3.0,,False
+ParallelAutocatalator,3,polynomial,False,2.0,,False
+PehlivanWei,3,polynomial,False,3.0,,False
+PikovskyRabinovich,3,polynomial,False,1.0,,False
+QIFAdaptation,3,polynomial,False,3.0,,False
+QiChen,3,polynomial,False,3.0,,False
+Rabinovich,3,polynomial,False,3.0,,False
+RabinovichFabrikant,3,polynomial,False,5.0,,False
+RayleighBenard,3,polynomial,False,2.0,,False
+RikitakeDynamo,3,polynomial,False,3.0,,False
+Rossler,3,polynomial,False,1.0,,False
+RosslerPrototype4,3,polynomial,False,1.0,,False
+Rucklidge,3,polynomial,False,2.0,,False
+Sakarya,3,polynomial,False,3.0,,False
+ShimizuMorioka,3,polynomial,False,2.0,,False
+SprottA,3,polynomial,False,2.0,,False
+SprottB,3,polynomial,False,2.0,,False
+SprottC,3,polynomial,False,2.0,,False
+SprottD,3,polynomial,False,2.0,,False
+SprottE,3,polynomial,False,2.0,,False
+SprottF,3,polynomial,False,1.0,,False
+SprottG,3,polynomial,False,1.0,,False
+SprottH,3,polynomial,False,1.0,,False
+SprottI,3,polynomial,False,1.0,,False
+SprottJ,3,polynomial,False,1.0,,False
+SprottJerk,3,polynomial,False,1.0,,False
+SprottK,3,polynomial,False,1.0,,False
+SprottL,3,polynomial,False,1.0,,False
+SprottM,3,polynomial,False,1.0,,False
+SprottN,3,polynomial,False,1.0,,False
+SprottO,3,polynomial,False,1.0,,False
+SprottP,3,polynomial,False,1.0,,False
+SprottQ,3,polynomial,False,1.0,,False
+SprottR,3,polynomial,False,1.0,,False
+SprottS,3,polynomial,False,1.0,,False
+SprottTorus,3,polynomial,False,5.0,,False
+StretchTwistFold,3,polynomial,False,6.0,,False
+Tigan,3,polynomial,False,2.0,,False
+Tsucs2,3,polynomial,False,3.0,,False
+UnifiedChaotic,3,polynomial,False,2.0,,False
+VallisElNino,3,polynomial,False,2.0,,False
+WangChen,3,polynomial,False,2.0,,False
+WangSun,3,polynomial,False,3.0,,False
+Wei,3,polynomial,False,2.0,,False
+WillamowskiRossler,3,polynomial,False,5.0,,False
+ZhouChen,3,polynomial,False,3.0,,False
+HenonHeiles,4,polynomial,False,3.0,,False
+HyperBao,4,polynomial,False,3.0,,False
+HyperCai,4,polynomial,False,2.0,,False
+HyperJha,4,polynomial,False,2.0,,False
+HyperLorenz,4,polynomial,False,2.0,,False
+HyperLu,4,polynomial,False,2.0,,False
+HyperPang,4,polynomial,False,2.0,,False
+HyperQi,4,polynomial,False,3.0,,False
+HyperRossler,4,polynomial,False,1.0,,False
+HyperWang,4,polynomial,False,2.0,,False
+HyperXu,4,polynomial,False,2.0,,False
+HyperYan,4,polynomial,False,3.0,,False
+HyperYangChen,4,polynomial,False,2.0,,False
+LorenzStenflo,4,polynomial,False,2.0,,False
+Qi,4,polynomial,False,4.0,,False
+LorenzCoupled,6,polynomial,False,4.0,,False
+AFMCantilever,3,smooth function,False,,trig,False
+ArnoldBeltramiChildress,3,smooth function,False,,trig,False
+AzizAlaouiLeslieGower,3,smooth function,False,,exp/log,False
+BateHilker,3,smooth function,False,,exp/log,False
+BelousovZhabotinsky,3,smooth function,False,,power/root,True
+BetaCellBurster,3,smooth function,False,,exp/log,False
+BickleyJet,3,smooth function,False,,exp/log + tanh + trig,False
+Blasius,3,smooth function,False,,division by state,False
+BlasiusHuppertStone,3,smooth function,False,,division by state,False
+CoevolvingPredatorPrey,3,smooth function,False,,division by state,False
+ConsecutiveReactionCSTR,3,smooth function,False,,exp/log,False
+DarukaDitlevsen,3,smooth function,False,,trig,False
+DoubleGyre,3,smooth function,False,,trig,False
+DrivenAlfven,3,smooth function,False,,trig,False
+DrivenPendulum,3,smooth function,False,,trig,False
+Duffing,3,smooth function,False,,trig,False
+DynamicHallInstability,3,smooth function,False,,exp/log + power/root,False
+DynasticCycle,3,smooth function,False,,division by state,False
+ElectrostaticMEMS,3,smooth function,False,,trig,False
+FluidTrampoline,3,smooth function,False,,trig,True
+ForcedBrusselator,3,smooth function,False,,trig,False
+ForcedFitzHughNagumo,3,smooth function,False,,trig,False
+ForcedGlycolysis,3,smooth function,False,,trig,True
+ForcedMPR,3,smooth function,False,,trig,False
+ForcedMorrisLecar,3,smooth function,False,,exp/log + tanh + trig,False
+ForcedRosenzweigMacArthur,3,smooth function,False,,trig,False
+ForcedToda,3,smooth function,False,,exp/log + trig,False
+ForcedVanDerPol,3,smooth function,False,,trig,False
+ForcedWilsonCowan,3,smooth function,False,,exp/log + trig,False
+GearRattle,3,smooth function,False,,trig,True
+GeneRegulatoryMotif,3,smooth function,False,,division by state,False
+GilpinSpiral,3,smooth function,False,,exp/log,False
+GlycolyticOscillation,3,smooth function,False,,division by state,False
+HaimNickel,3,smooth function,False,,exp/log,False
+HastingsPowell,3,smooth function,False,,division by state,False
+Hyperion,3,smooth function,False,,power/root + trig,False
+IceAgeVdPDuffing,3,smooth function,False,,trig,False
+IkeuchiTomita,3,smooth function,False,,exp/log + trig,False
+IntraguildPredation,3,smooth function,False,,division by state,False
+ItikBanksTumor,3,smooth function,False,,division by state,False
+JerkCircuit,3,smooth function,False,,exp/log,False
+JosephsonRCL,3,smooth function,False,,tanh + trig,True
+KarneyIonHeating,3,smooth function,False,,trig,False
+KlebanoffHastings,3,smooth function,False,,division by state,False
+KrischerElectrochemical,3,smooth function,False,,exp/log,False
+LarterBreakspear,3,smooth function,False,,tanh,False
+MankinHudson,3,smooth function,False,,exp/log + trig,False
+MarhlCalcium,3,smooth function,False,,division by state,False
+McCannYodzis,3,smooth function,False,,division by state,False
+ModulatedLossLaser,3,smooth function,False,,exp/log + trig,False
+MuraliLakshmananChua,3,smooth function,False,,trig,True
+NMRFeedbackBloch,3,smooth function,False,,trig,False
+NaPKKMBurster,3,smooth function,False,,exp/log,False
+OneZonePulsator,3,smooth function,False,,division by state,False
+OscillatingFlow,3,smooth function,False,,trig,False
+ParallelReactionCSTR,3,smooth function,False,,exp/log,False
+ParametricPendulum,3,smooth function,False,,trig,False
+PendularCavity,3,smooth function,False,,division by state,False
+RayleighDuffing,3,smooth function,False,,trig,False
+RedQueen,3,smooth function,False,,exp/log,False
+RfSquid,3,smooth function,False,,trig,False
+SaltonSea,3,smooth function,False,,division by state,False
+SanUmSrisuchinwong,3,smooth function,False,,tanh,True
+SaturableAbsorberLaser,3,smooth function,False,,division by state,False
+SchefferDaphnia,3,smooth function,False,,trig,False
+SeasonalSIR,3,smooth function,False,,exp/log + trig,False
+ShawVanDerPol,3,smooth function,False,,trig,False
+ShenLarter,3,smooth function,False,,division by state,False
+SpinValveOscillator,3,smooth function,False,,trig,False
+SprottMore,3,smooth function,False,,exp/log,True
+StickSlipOscillator,3,smooth function,False,,trig,True
+StokesDrop,3,smooth function,False,,trig,False
+SugamaHorton,3,smooth function,False,,exp/log + power/root,False
+SugunaSinha,3,smooth function,False,,division by state,False
+SymmetricGyro,3,smooth function,False,,trig,False
+Thomas,3,smooth function,False,,trig,False
+ThomasLabyrinth,3,smooth function,False,,trig,False
+ThreeWaveDecay,3,smooth function,False,,exp/log,False
+TimmermannJin,3,smooth function,False,,tanh,False
+Torus,3,smooth function,True,,trig,False
+TurchinHanski,3,smooth function,False,,trig,False
+TwoWaveParticle,3,smooth function,False,,trig,False
+UedaAkamatsu,3,smooth function,False,,trig,False
+UpadhyayRai,3,smooth function,False,,division by state,False
+WattGovernor,3,smooth function,False,,trig,False
+WindmiReduced,3,smooth function,False,,power/root + tanh,False
+YuWang,3,smooth function,False,,exp/log,False
+YuWang2,3,smooth function,False,,exp/log,False
+DoublePendulum,4,smooth function,False,,trig,False
+NuclearQuadrupole,4,smooth function,False,,power/root,False
+SwingingAtwood,4,smooth function,False,,trig,False
+ArnoldWeb,5,smooth function,False,,trig,False

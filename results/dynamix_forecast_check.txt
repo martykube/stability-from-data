@@ -1,0 +1,2 @@
+noise 0%: 55 systems; median error over 1 turn 0.27 std (persistence 0.99), over 5 turns 0.97 (persistence 1.08); beats persistence over 1 turn in 87%; attractor overlap Hellinger median 0.38, < 0.3 in 24%; blew up 0%
+noise 1%: 55 systems; median error over 1 turn 0.26 std (persistence 0.99), over 5 turns 0.95 (persistence 1.08); beats persistence over 1 turn in 89%; attractor overlap Hellinger median 0.40, < 0.3 in 20%; blew up 0%

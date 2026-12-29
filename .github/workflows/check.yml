@@ -1,10 +1,11 @@
-# Every push: a fresh machine installs the pinned packages, then check.sh runs every
+# Every push to main and every pull request: a fresh machine installs the pinned packages, then check.sh runs every
 # cross-check (notebook against evaluation code) and every notebook from scratch.
 # A red mark means a notebook and the code that produces the paper's numbers disagree.
 name: check
 
 on:
   push:
+    branches: [main]      # branches with a PR are checked by the pull_request run; one run per push, not two
   pull_request:
   workflow_dispatch:
 
