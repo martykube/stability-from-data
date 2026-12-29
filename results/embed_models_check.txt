@@ -1,0 +1,10 @@
+noise 0%  LQN                       found  43%  type right  35%  all within 10%  12% [5%-20%]  median worst  51.0%  false/record 0.5
+noise 0%  SINDy                     found  51%  type right  44%  all within 10%  10% [4%-18%]  median worst  48.2%  false/record 1.1
+noise 0%  RKNet                     found  67%  type right  64%  all within 10%  17% [9%-27%]  median worst  36.6%  false/record 1.3
+noise 0%  reservoir pieces          found  38%  type right  29%  all within 10%   7% [2%-13%]  median worst  64.5%  false/record 0.7
+noise 0%  reservoir free run SINDy  found  50%  type right  45%  all within 10%  10% [4%-18%]  median worst  40.9%  false/record 1.1
+noise 1%  LQN                       found  41%  type right  33%  all within 10%   3% [1%-7%]  median worst  64.6%  false/record 0.5
+noise 1%  SINDy                     found  50%  type right  44%  all within 10%   9% [3%-17%]  median worst  47.2%  false/record 1.1
+noise 1%  RKNet                     found  67%  type right  64%  all within 10%   9% [3%-16%]  median worst  51.0%  false/record 1.0
+noise 1%  reservoir pieces          found  35%  type right  28%  all within 10%   5% [1%-9%]  median worst  65.7%  false/record 0.9
+noise 1%  reservoir free run SINDy  found  48%  type right  44%  all within 10%   9% [3%-17%]  median worst  41.6%  false/record 1.2
