@@ -115,7 +115,7 @@ Both jerk boards show the same thing (two-band attractor at sel 0-6, the ripple,
 - [ ] DMM the Pico 3V3 / ADC_VREF on each jerk board, to tell circuit from ADC for the 1.8 % V0 (6). Not needed for scoring.
 - [x] Key record = rep 0 of each setting, reps 1-4 scored (rule 1; Marty 2026-12-28).
 - [ ] Software (8): record the tag SHA; create the GitHub releases.
-- [ ] Datasets (9): confirm the new seeds and the number of board sessions; write `bench/make_manifest.py`.
+- [x] Datasets (9): seeds 11/12/13 and two sessions per board (2026-12-29); `bench/make_manifest.py` written (checked on the bring-up records with `--after 2026-12-27`).
 - [ ] Expected results (11): Marty edits and signs.
 - [ ] Marty signs off this file.
 
@@ -152,7 +152,7 @@ Both jerk boards show the same thing (two-band attractor at sel 0-6, the ripple,
 - Split: rep 0 of each setting is the jerk key record, reps 1-4 are scored; Lorenz is keyed from its calibration (`fit_cal.py`).
 - Excluded: all bring-up records (2026-12-27/28, rule 5.4).
 - Two sessions per board on different days (agreed 2026-12-29), so day-to-day drift is measured, not assumed.
-- Manifest: before scoring, `bench/make_manifest.py` (PENDING) writes every scored record's path, board, session, setting, rep, firmware and SHA-256 to `data/bench/MANIFEST.csv`; the manifest is committed before any method is run on those records. The nightly sync already checks every file's SHA-256 against pi5.
+- Manifest: before scoring, `bench/make_manifest.py` writes every record taken on or after 2027-01-04 to `data/bench/MANIFEST.csv`, with its path, board, session, setting, rep, firmware, use (key / scored / cal / diagnostic / excluded, with the reason) and SHA-256. The manifest is committed before any method is run on those records, and `--check` confirms that the files still match it. The session is the ID `capture.py` writes into each record (added 2026-12-29); a record without one is grouped by time, a gap of more than 30 minutes starting a new session. The nightly sync already checks every file's SHA-256 against pi5.
 
 **Wild data** (no truth): Santa Fe laser A, human ECG, ENSO, as in `data/wild/README.md`, checked against `data/wild/SHA256SUMS`. Opened only after `notes/wild-predictions.md` is signed (tag `wild-predictions-signed`).
 
