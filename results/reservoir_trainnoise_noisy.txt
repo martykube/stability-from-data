@@ -1,0 +1,6 @@
+noise 1%  train noise 1.0%  true record     found  80%  type right  73%  all within 10%  45% [34%-57%]  median worst   7.5%  false/record 0.1
+noise 1%  train noise 1.0%  exact           found  64%  type right  49%  all within 10%   6% [2%-11%]  median worst  85.7%  false/record 1.2
+noise 1%  train noise 1.0%  free run        found  73%  type right  70%  all within 10%  43% [31%-55%]  median worst   7.0%  false/record 0.2
+noise 1%  train noise 1.0%  free run SINDy  found  73%  type right  72%  all within 10%  53% [41%-66%]  median worst   3.0%  false/record 0.5
+noise 1%  train noise 1.0%  pieces          found  81%  type right  78%  all within 10%  51% [40%-62%]  median worst   4.0%  false/record 0.2
+free run collapsed (std < 0.2 of the record) on 2% of records; sig picked: {0.3: 20, 0.1: 16, 1.0: 15, 0.03: 4}

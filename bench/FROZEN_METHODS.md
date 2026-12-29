@@ -22,16 +22,16 @@ Status: **FROZEN** (decided, date and who), **PROPOSED** (a development result p
 
 | # | Method | Sees | Settings | Status | Evidence |
 |---|---|---|---|---|---|
-| 1 | Straight-line local fit (baseline) | full state | local affine fit at the k rule | OPEN: confirm it uses the shared steps as written | `bench/estimators/local.py` (fit 'ols') |
+| 1 | Straight-line local fit (baseline) | full state | local affine fit at the k rule | FROZEN (Marty, 2026-12-29): LQN's shared steps with a straight-line fit; no tuning of its own | `bench/estimators/local.py` (fit 'ols') |
 | 2 | **LQN** (local quadratic) | full state; one signal via the embedding rule | shared steps above | FROZEN | `notebooks/lqn_step_by_step.ipynb` |
-| 3 | So et al. transform | full state | lag 3, 60 neighbours, kappa 0.03, top 8 piles (used in the 2026-12-16 rematch) | PROPOSED | `results/so-flow-tune.txt`, `notes/results-rematch-2026-12-16.md` |
-| 4 | So to locate, LQN to measure | full state | So as in 3, then LQN at the pile | OPEN: keep or drop | `bench/so_plus_lqn.py` |
-| 5 | TISEAN `upo` | one signal | step 10, m 5, v 0.1 (best of `results/upo-tune.txt`); build pinned at 9677d01 | PROPOSED | `results/upo-tune.txt`; `notebooks/tisean_upo.ipynb` |
+| 3 | So et al. transform | full state | lag 3, 60 neighbours, kappa 0.03, top 8 piles (used in the 2026-12-16 rematch); no surrogate filter (it changes nothing: `results/so-surrogates.txt`) | FROZEN (Marty, 2026-12-29) | `results/so-flow-tune.txt`, `notes/results-rematch-2026-12-16.md` |
+| 4 | So to locate, LQN to measure | full state | So as in 3, then LQN at the pile | DROPPED (Marty, 2026-12-29): reported as tried on development data, no gain over LQN alone | `bench/so_plus_lqn.py` |
+| 5 | TISEAN `upo` | one signal | step 10, m 5, v 0.1 (best of `results/upo-tune.txt`); build pinned at 9677d01 | FROZEN (Marty, 2026-12-29) | `results/upo-tune.txt`; `notebooks/tisean_upo.ipynb` |
 | 6 | **SINDy** | full state | polynomial degree 3, STLSQ threshold 0.01, alpha 0.05, derivative window 5, 40 Newton starts, >= 3 votes, merge 0.2 | FROZEN (Marty, 2026-12-28) | `results/sindy_tune.txt`; `notebooks/models_review.ipynb` 6 |
 | 7 | Kevrekidis network (RKNet) | full state | stride 5, width 32, 150 epochs (steadiest of the 12-setting grid: 41 / 39 / 20 % at 0 / 1 / 3 % noise) | FROZEN (Marty, 2026-12-28) | `results/rknet_tune.txt`; `models_review` 9 |
 | 8 | Kobayashi reservoir, read by LQN or SINDy | full state | N 2000, rho 0.99, leak 0.3, ridge 0.002, input (state, state 0.15 turn back), input scale from (0.03, 0.1, 0.3, 1) by valid time on the last 20 %. Training noise 1 % of std on the driving inputs (targets clean). Readouts: **pieces** (LQN on 25-sample pieces of driven one-step predictions) and **free run SINDy** (SINDy as 6 on a 300-turn free run); the reservoir's own fixed points ('exact', 2-3 %) reported as a negative result | FROZEN: readouts 'pieces' and 'free run SINDy' (Marty, 2026-12-28); training noise 1 % frozen (Marty, 2026-12-28; `results/reservoir_trainnoise.txt`: free run SINDy 14 % -> 56 % on clean records) | `bench/estimators/reservoir.py`; `results/reservoir_check.txt`; `models_review` 10 |
 | 9 | Reservoir denoising, then LQN | full state | | DROPPED (Marty, 2026-12-28): covered by 8, whose 'pieces' readout is reservoir-cleaned data read by LQN | |
-| 10 | DynaMix, slow points | full state | stride 4, context 2000, eigenvalue rule 'observed', threshold 0.2, gate noise off | PROPOSED (all settings score 0 %) | `results/dynamix_tune.txt`; `models_review` 1 |
+| 10 | DynaMix, slow points | full state | stride 4, context 2000, eigenvalue rule 'observed', threshold 0.2, gate noise off | FROZEN (Marty, 2026-12-29); reported as a negative result (all settings score 0 %) | `results/dynamix_tune.txt`; `models_review` 1 |
 | 11 | DynaMix forecast, read by LQN | full state | 300-turn free run from 2000 points of context; LQN as 2 | FROZEN in design (Marty, 2026-12-26, "report both") | `results/dynamix_trajectory_check.txt` |
 | 12 | DynaMix short forecasts, read by LQN | full state | pieces of 1 turn (25 samples), 2000 points of context | PROPOSED | `results/short_forecast_check.txt` |
 | 13 | Panda forecast, read by LQN | full state | panda-72M, 512 points of context, 300-turn forecast; LQN as 2 | PROPOSED | `results/panda_trajectory_check.txt` |
