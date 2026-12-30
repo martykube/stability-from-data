@@ -8,6 +8,7 @@ context 2000, the published forecaster (pos_embedding, standardize). Measures, a
 Baseline for the short-term error: persistence (last context point repeated).
 -> results/dynamix_forecast_check.csv, summary .txt"""
 import os, sys, csv, warnings, itertools
+import pinned
 for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[v] = '1'
 import numpy as np, pandas as pd, torch
 from concurrent.futures import ProcessPoolExecutor
@@ -34,8 +35,8 @@ def job(a):
         ds = observe(name, noise=z, samples_per_period=100, n_periods=300, seed=3); Y = ds.Y[::STRIDE]
         if len(Y) < CTX + H: return []
         ctx, fut = Y[-(CTX + H):-H], Y[-H:]
-        f = DynaMixForecaster(load_hf_model('dynamix-3d-alrnn-v1.0'))
-        P = np.asarray(f.forecast(torch.tensor(ctx, dtype=torch.float32), H, preprocessing_method='pos_embedding', standardize=True))
+        f = DynaMixForecaster(pinned.dynamix())
+        torch.manual_seed(pinned.SEED); P = np.asarray(f.forecast(torch.tensor(ctx, dtype=torch.float32), H, preprocessing_method='pos_embedding', standardize=True))
         s = Y.std(0); e = np.sqrt((((P - fut) / s) ** 2).mean(1)); pe = np.sqrt((((ctx[-1] - fut) / s) ** 2).mean(1))
         lo, hi = Y.min(0), Y.max(0); finite = bool(np.isfinite(P).all())
         return [dict(system=name, noise=z, err_1turn=float(e[:25].mean()), err_5turn=float(e[:125].mean()),

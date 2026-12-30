@@ -1,0 +1,5 @@
+faf9e84a6a93b13d929e20ebdcf8963bab7a6dca1d0462e9513f98d74cadf261  DurstewitzLab/dynamix/config_3d-alrnn-v1.0.json
+c950aef03f24e600bb159a05bf64aaea0fc89a6c66310baac624ac4b7e10ed5b  DurstewitzLab/dynamix/dynamix-3d-alrnn-v1.0.safetensors
+908a5e7debb6ff5d358dd3017f0b098d04e096aaca7fd73b55d171ee866f1288  GilpinLab/panda-72M/config.json
+d90f7f1d9ef012f9ec0bd76fdf42e6979d086f157d65910b3b273edfb100e748  GilpinLab/panda-72M/generation_config.json
+7ba12daf0ce4769d64e6d60cfe2962f845125a93651b40927f553402cc1a8ec8  GilpinLab/panda-72M/model.safetensors

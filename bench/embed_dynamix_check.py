@@ -15,6 +15,7 @@ Each piece is forecast 25 + 2 lag samples ahead in 1-D, then embedded, keeping t
 is DynaMix's. The lag is rounded to the stride-4 grid (lag_s = max(1, round(lag / 4))); the controls use the same
 embedding. -> results/embed_dynamix_raw_check.csv, summary .txt"""
 import os, sys, csv, warnings, itertools
+import pinned
 for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[v] = '1'
 import numpy as np, pandas as pd
 from concurrent.futures import ProcessPoolExecutor
@@ -53,20 +54,20 @@ def forecast(a):
     from dynamix.utilities.utilities import load_hf_model
     from dynamix.model.forecaster import DynaMixForecaster
     try:
-        r = np.load(f_in); f = DynaMixForecaster(load_hf_model('dynamix-3d-alrnn-v1.0'))
+        r = np.load(f_in); f = DynaMixForecaster(pinned.dynamix())
         if RAW:
             y1, ls = r['y1'], int(r['ls']); hor = PIECE + 2 * ls
             # y1 has 2 ls extra history: piece j covers states at y1 indices 2 ls + CTX + j .. + 24; its forecast
             # starts 2 ls earlier, at CTX + j, from the CTX true points before it
             C = np.stack([y1[j:CTX + j] for j in range(0, H, PIECE)])[:, :, None]
             with torch.no_grad():
-                P = f.forecast(torch.tensor(C.transpose(1, 0, 2), dtype=torch.float32), hor, preprocessing_method='pos_embedding', standardize=True)
+                torch.manual_seed(pinned.SEED); P = f.forecast(torch.tensor(C.transpose(1, 0, 2), dtype=torch.float32), hor, preprocessing_method='pos_embedding', standardize=True)
             P = np.asarray(P.cpu().numpy(), float).transpose(1, 0, 2)[:, :hor, 0]
             P = np.stack([embed(p, M, ls)[-PIECE:] for p in P])
         else:
             Y = r['Y']; C = np.stack([Y[CTX + j - CTX:CTX + j] for j in range(0, H, PIECE)])
             with torch.no_grad():
-                P = f.forecast(torch.tensor(C.transpose(1, 0, 2), dtype=torch.float32), PIECE, preprocessing_method='pos_embedding', standardize=True)
+                torch.manual_seed(pinned.SEED); P = f.forecast(torch.tensor(C.transpose(1, 0, 2), dtype=torch.float32), PIECE, preprocessing_method='pos_embedding', standardize=True)
             P = np.asarray(P.cpu().numpy(), float).transpose(1, 0, 2)
         np.save(f_out, P)
     except Exception as ex: print(name, z, 'FORECAST FAILED', ex, flush=True)
