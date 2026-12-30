@@ -12,8 +12,9 @@ pretrained forecasting models, against known answers: 144 fixed points in 90 sim
 open chaotic circuit boards with an answer key measured on each board. Everything was tuned on development systems,
 frozen, and run once, from the full state and from one signal. With the full state the best methods recover every
 eigenvalue to 10 % for about half the fixed points ⟨LQN 48 %, SINDy 55 %⟩; from one signal, about one in eight ⟨LQN
-11 %⟩, and pretrained models almost none ⟨1 %⟩. On eight wild records, from a laser to bond yields, ⟨9 of 11⟩ signed
-predictions held, among them every "nothing here" call on the no-way records. Code, data and hardware are public, every
+11 %⟩, and pretrained models almost none ⟨1 %⟩. On seven wild records, from a laser to bond yields, a candidate had to
+beat surrogate records and agree between the record's halves; the method declined on every no-way record, as a method
+should when the data cannot support an answer, and ⟨9 of 11⟩ signed predictions held. Code, data and hardware are public, every
 input pinned by hash.
 
 ## One page
@@ -34,7 +35,8 @@ of data with less truth at each step:
 1. **Simulation:** held-out flows and 90 flows at new parameter values, exact truth.
 2. **Open circuits:** a jerk circuit and a Lorenz circuit, two boards each, keyed from each board's own data.
 3. **Wild records:** a laser, an ECG, EEG, sunspots, ENSO, daily weather and bond yields, from "should work" to "no
-   way", with predictions signed before the data were opened.
+   way", with predictions signed before the data were opened. The test there is whether a method answers only when
+   the record supports it.
 
 Every method runs from the full state where it exists, the best it can do, and from one signal through a frozen delay
 embedding, what an experiment provides.
@@ -48,12 +50,15 @@ embedding, what an experiment provides.
   the full state ⟨≤ 12 %⟩ and from one signal ⟨1 %⟩.
 - **The circuits behave like the simulations.** LQN finds the jerk fixed point on all eight settings and its eigenvalues
   within ⟨3 %⟩ of each board's key from the full state, within 10 % on ⟨2 of 8⟩ settings from one signal.
-- **The wild data mostly said what we predicted** ⟨9 of 11 predictions held⟩. The laser gave the predicted single
-  saddle-focus candidate, which ⟨failed⟩ the split-record check; the ECG gave slow points that are not fixed points; no
-  no-way record produced anything that passed.
+- **On wild data the method knows when to say "not found".** A candidate counts only if it beats surrogate records and
+  the record's two halves agree; on development systems these checks keep a minority of real fixed points and almost
+  no false ones, so a miss was the likely outcome even for the laser (we gave a pass 30 %). ⟨Illustrative: no no-way
+  record produced anything that passed; the ECG's slow points were rejected as not fixed points; the laser gave the
+  predicted single saddle-focus candidate, which failed the split-record check; 9 of 11 signed predictions held.⟩
 
 *Why it matters.* For anyone estimating stability from data, this says what to expect, which tool to use, and that a
-good forecast is no evidence of correct stability.
+good forecast is no evidence of correct stability. A method that declines when the record is thin is worth more than one
+that always answers.
 
 *How.* Public repository from day one, development history included; settings frozen before the scored runs; every
 package, weight file and data file pinned by hash; AI-assisted throughout (Claude, Anthropic), with the author's

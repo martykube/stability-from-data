@@ -15,8 +15,11 @@ Unstable fixed points and their eigenvalues organise chaotic dynamics, and in an
 from a single measured signal. How well that can be done has no common yardstick. We built one: a benchmark scored
 against known answers at three levels of realism. 90 published chaotic flows (144 saddle and saddle-focus fixed points)
 give exact truth; two open-hardware chaotic circuits, a jerk circuit and a Lorenz circuit with two boards each, give
-real noise and drift with an answer key measured on each board; and eight wild records, from a laser to stock-market
-yields, have no answer key and are met with predictions signed before the data were opened. Thirteen methods from four
+real noise and drift with an answer key measured on each board; and seven wild records, from a laser to bond yields,
+have no answer key and are met with predictions signed before the data were opened. There the test is honesty: a
+candidate counts only if it beats surrogate records and agrees between the record's two halves, checks that on
+development systems keep a minority of real fixed points and pass almost none that are false. A method should answer
+where a record supports it and decline everywhere else. Thirteen methods from four
 families (local fits, fitted global models, reservoir computing, and pretrained forecasters) were tuned on development
 systems only, frozen, and then run once on everything, from the full state where it exists and from one signal through
 a frozen delay embedding everywhere. The full state shows what a method can do at best; the gap to one signal is the
@@ -70,12 +73,16 @@ The comparison climbs three steps, each with less ground truth than the last:
 2. **Walk, open circuits.** Two chaotic circuits, two boards each, built to be clean and well characterised. Their
    answer key is measured on each board, not assumed from the schematic. The boards are the bridge: real hardware, like
    wild data, with a known answer, like simulations.
-3. **Run, wild data.** Eight records as nature supplies them, from "should work" to "no way". No answer key: each gets
+3. **Run, wild data.** Seven records as nature supplies them, from "should work" to "no way". No answer key: each gets
    predictions that could fail, written and signed before its data were opened.
 
 The ordering is the argument. A claim on wild data is trusted only if the same method, with the same frozen settings,
-passed the crawl and the walk. Wild data is the point of the exercise; the first two steps exist so that what we say
-about it can be believed, including when it fails.
+passed the crawl and the walk. Wild data is the point of the exercise, and the test it sets is honesty more than
+reach: a method must find a fixed point where the record can support one and decline everywhere else. From one signal,
+and with the two checks we require, the development numbers make a miss the likely outcome even on the "should work"
+rung (we give the laser a 30 % chance of passing). The no-way records test the other half, that the method never
+invents an answer. A pass on the laser would be the bonus, not the claim; the first two steps exist so that a miss,
+or a pass, can be believed.
 
 ### 1.4 What is fixed in advance
 
@@ -99,7 +106,8 @@ than asserted.
 - A benchmark for unstable fixed points from data: systems, exact truth, protocol, metrics, released.
 - Two open chaotic circuits as reusable physical ground truth, with an answer key measured per board.
 - A frozen, pre-registered comparison of 13 methods in four families, each from the full state and from one signal.
-- Signed predictions on eight wild records, from easy to hopeless, reported whatever happens.
+- Signed predictions on seven wild records, from easy to hopeless, reported whatever happens; the hopeless ones test
+  that the methods decline rather than invent an answer.
 - A complete chain of custody: every package, external model, weight file and data file pinned by hash (§6.3), in a
   public repository with the full development history.
 
