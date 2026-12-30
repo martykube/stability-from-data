@@ -61,8 +61,20 @@ Data: `data/bench/board<N>/` in each repo's pi5 clone, one `.npz` per record wit
 
 ## 4. Rig and environment
 
-- Location from 2026-12-28 on: next to the soldering bench and the Fios router. pi5 on Wi-Fi (Ethernet would also do; no change needed). Before that (bring-up, 2026-12-27/28): Marty's desk.
-- Noise floor at this location, 2026-12-28 02:46 UTC, 11 min after power-up, integrators frozen, 10 s at 5 kS/s:
+- **Location from 2026-12-30 on (the farm location for scored sessions):** on the floor next to the soldering bench, on its own power strip (pi5 CanaKit 45 W USB-C supply and the ACASIS hub's supply only). The pi5 and both supplies are as far from the boards as the cables allow; each board is on a short (6 in) USB cable to the hub. pi5 on Wi-Fi.
+- Why it moved: at the previous location (2026-12-28 to 2026-12-30, on the soldering bench next to the Fios router) the jerk X channel carried a ~2.9 kHz ripple below X = -2.15 V and the attractor was smaller; both are gone at every other spot tested (6, "Update 2026-12-30"). Bring-up before that (2026-12-27/28): Marty's desk.
+- Check after any move or rig change: a 10 s sel 4 record at 50 kS/s on each jerk board, ripple below 5 mV rms while X < -2.15 V (`ripple.py`, kept with the diagnostics in beelink `/data/marty/bench-diagnostics/2026-12-29-ripple/`), plus a noise floor (`~/bench/noise_floor.py` on pi5).
+- Noise floor at the floor location: 2026-12-30 03:50 UTC, about 35 min after power-up, integrators frozen, 10 s at 5 kS/s (`noise_floor.py`):
+
+| Board | Frozen how | rms X / YM / Z (mV) | Mean X / YM / Z (mV) |
+|---|---|---|---|
+| Jerk 0006 | RST on | 0.31 / 0.34 / 0.47 | −48.0 / −46.8 / −49.1 |
+| Jerk 0004 | RST on | 2.56 / 2.56 / 2.62 | −49.7 / −51.8 / −53.1 |
+| Lorenz 1 | HOLD 7 | 2.28 / 2.86 / 1.82 | (held values) |
+| Lorenz 2 | HOLD 7 | 0.61 / 0.80 / 1.02 | (held values) |
+
+  Jerk 0004 is the exception: its noise is common to all three channels (correlation 0.99), mostly a ~4.9 Hz tone with ~15 Hz harmonics, so it comes from the ADC reference or ground (Pico 3V3, USB cable or hub port), not the circuit. It was there at the previous location too, smaller (1.0 mV). Still 0.26 % of the jerk signal's standard deviation; under rule 2 the board stays usable and the tone is reported. Next: swap 0004's cable and hub port. The Lorenz rms includes the hold drift (a few mV in 10 s).
+- Noise floor at the previous location (soldering bench / Fios router), kept for the record, 2026-12-28 02:46 UTC, 11 min after power-up, integrators frozen, 10 s at 5 kS/s:
 
 | Board | Frozen how | rms X / YM / Z (mV) | Mean X / YM / Z (mV) |
 |---|---|---|---|
@@ -72,15 +84,15 @@ Data: `data/bench/board<N>/` in each repo's pi5 clone, one `.npz` per record wit
 | Lorenz 2 | HOLD 7 | 1.18 / 1.24 / 1.30 | (held values) |
 
   The jerk signals have a standard deviation of about 1 V, so the measurement noise is about 0.1 % of the signal. The Lorenz held values drift a few mV in 10 s (hold-switch leakage, expected).
-- PENDING (sensor arrives Tue Dec 29): I2C temperature and humidity sensor on pi5; `capture.py` writes a reading into every record's `meta` (the `room_temp_C` field exists and is empty so far). Part of the frozen protocol for the official runs.
+- **Room temperature and humidity (planned rig change, declared before the freeze).** `capture.py` in both board repos reads a Sensirion SHT45 (I2C 0x44 on pi5's `/dev/i2c-1`; Pi pins 1 3V3, 3 SDA, 5 SCL, 6 GND; `bench/roomsensor.py`, no extra packages) at the end of every record and writes `room_temp_C`, `room_rh_pct` and `room_sensor` into its `meta`. If no sensor answers, the two readings are null, `room_sensor` says why, and the record is still valid: a missing sensor never stops a capture or voids a record. The sensor is expected Jan 5 (shipping slipped past the freeze); it is logged in every record from the first session after it is installed. Installing it means: enable I2C on pi5 (`dtparam=i2c_arm=on`, one reboot), wire it away from pi5's heat and near the boards, `python3 bench/roomsensor.py` shows a sane reading, then the ripple check and a noise floor (above) before the next scored session. Records taken before that carry nulls, and the paper says which sessions.
 
 ## 5. Jerk analysis rules
 
 Why these rules exist: the jerk answer key comes from the circuit equation, so the data must be read in the same volts the equation uses, and anything the equation does not explain must be reported, not hidden.
 
-1. **Answer key in raw ADC volts (changed 2026-12-28, replaces the offset correction).** The data are never corrected. The answer key is computed in the same raw ADC volts the methods see, the way the Lorenz calibration (`fit_cal.py`) already works: all three jerk equations, each with its own constant term, are fitted by least squares to each setting's **key record** (rep 0 of the session; reps 1-4 are scored; confirmed by Marty 2026-12-28), and the key is the fixed points and eigenvalues of the fitted equations (chaotic-jerk-circuit `bench/fit_eq.py key`). The channel offsets (about −47 mV at 0 V, seen in every calibration's RST segment) and any ADC scale error are absorbed into the key, so they cancel in scoring; eigenvalues are unaffected by either. First two boards, channel 0: x* = −1.068 / −1.067 V raw (jerk 0006, two sessions), −1.066 V (jerk 0004); eigenvalues within about 0.5 % of the design at every setting. The bottom of the swing (X below −2.1 V) is left out of the fit (rule 2, section 6).
-2. **No masking, no filtering.** The bottom of X (X below about −2.15 V, about 9 % of the time) carries a ~3 kHz ripple of about 40 mV rms and an effect the equation does not explain (see 6). The data stay as recorded: no samples dropped, no filters added. Every method's delay span (how far back in time one embedding vector reaches) is reported, so a reader can see which methods could have touched that region. Near x* the ripple is absent (noise about 1 mV); a point near x* is typically 18 ms from the ripple region, and 5 % of them are under 4 ms away.
-3. **What the jerk claim is.** The jerk boards follow their design equation in the region the benchmark uses (6). Far from the fixed point, at the bottom of X, there is an effect we have not explained, and it makes the attractor smaller than the equation predicts. Paper 1 states both.
+1. **Answer key in raw ADC volts (changed 2026-12-28, replaces the offset correction).** The data are never corrected. The answer key is computed in the same raw ADC volts the methods see, the way the Lorenz calibration (`fit_cal.py`) already works: all three jerk equations, each with its own constant term, are fitted by least squares to each setting's **key record** (rep 0 of the session; reps 1-4 are scored; confirmed by Marty 2026-12-28), and the key is the fixed points and eigenvalues of the fitted equations (chaotic-jerk-circuit `bench/fit_eq.py key`). The channel offsets (about −47 mV at 0 V, seen in every calibration's RST segment) and any ADC scale error are absorbed into the key, so they cancel in scoring; eigenvalues are unaffected by either. First two boards, channel 0: x* = −1.068 / −1.067 V raw (jerk 0006, two sessions), −1.066 V (jerk 0004); eigenvalues within about 0.5 % of the design at every setting. The whole swing is used (Marty, 2026-12-30): the bottom of X (below −2.1 V), left out while it carried the old location's disturbance, is back in, since on the first clean session the fit is unchanged with it (6) and the key moves by at most 0.001 in the eigenvalues and 0.5 mV in x* (3 mV at sel 7's positive fixed point). `fit_eq.py` now fits all samples by default (`--xmin` keeps the old cut as an option).
+2. **No masking, no filtering; the rig state goes with every record (rewritten 2026-12-30 for clean data).** The data stay as recorded: no samples dropped, no filters added. Scored records are taken at the farm location after the ripple check passes (4); every session's `LOG.md` and record `meta` say where and on which rig it ran. If a rig disturbance turns up anyway (like the 2.9 kHz X-bottom ripple at the old location, 6), the records are still usable: they are kept and scored as recorded, never cleaned after the fact, the disturbance and its size (rms, where in the swing) are reported as a deviation (12), and a clean repeat session is taken if time allows, with both reported. Every method's delay span (how far back in time one embedding vector reaches) is reported either way.
+3. **What the jerk claim is (rewritten 2026-12-30).** On a clean rig the jerk boards follow their design equation over the whole swing, not only near the fixed point (6; to be confirmed by `fit_eq.py fit` on a session from the floor location). The X-bottom ripple and the smaller attractor in the 2026-12-27/30 records were a rig artifact of the old location (6, "Update 2026-12-30"), not the circuit; paper 1 says so in one line and gives the ripple check as part of the method. Any disturbance found later is reported the same way (rule 2).
 4. **Bring-up data.** Records taken 2026-12-27/28 are bring-up data: they may be used to test the pipeline and to check the circuit (as in 6), never to tune a method. The scored records are taken after the freeze with this protocol.
 
 ## 6. Evidence: the jerk equation fitted from the board data (2026-12-28)
@@ -105,11 +117,16 @@ Repeat runs agree to ±0.001. With the bend fixed at 0 instead, the positive hal
 
 Both jerk boards show the same thing (two-band attractor at sel 0-6, the ripple, the offset), so it belongs to the design, not to one assembly.
 
+**Update 2026-12-30: the ripple was the location, not the design.** With the Rigol DHO804 on the beelink (2026-12-29), the X node (J1-1) and the ADC pin (Pico pin 31) were both smooth to the bottom of the swing, and a record on the beelink had 1.2 mV rms ripple. The same board on pi5 at the soldering bench had 74 mV at 2.9 kHz, through the hub or straight into pi5's USB3 port, with the attractor shrunk (X top +0.89 V against +1.16 V). With pi5 moved to the scope desk the ripple was gone on either USB-C supply (CanaKit or another), so it was neither pi5, its supply, the hub nor the firmware, but something at that spot (its outlet or strip, or nearby gear). At the floor location (4): jerk 0006 1.2 mV, jerk 0004 1.7 mV, X -2.54 to +1.15/+1.17 V raw, i.e. the full swing of the fitted equation above. Diagnostics: beelink `/data/marty/bench-diagnostics/2026-12-29-ripple/`; details in each board's `LOG.md`.
+
+**Confirmed on the first clean session (jerk 0006, floor location, 2026-12-30 03:51 UTC, 50 records, 0 frames missing):** the X-integrator residual below X = -2.1 V is gone (-0.001 V in every X bin, against +0.07 to +0.14 V at the old location, same analysis, sel 4); X swings -2.48 to +1.18 V offset-corrected, matching the fitted equation's -2.44 to +1.16 V; `fit_eq.py fit` gives the same coefficients with or without the bottom of X (sel 4: A 0.628 vs 0.625 nominal, |x| halves 0.996 / 1.006, V0 1.023 V, 1/tau 211 /s, unexplained variance 8.4e-5 either way). So the "Not explained" swing deficit and residual above were the old location's disturbance. The two-band attractor at sel 0-6 is NOT settled: a first pass on the clean session finds a gap in the X maxima at sel 3 and 5 but mostly not at the others, and the old-location records are a poor comparison (ripple bumps at the bottom of X count as peaks). Needs a proper return-map check on clean data. Rules 2 and 3 (5) were rewritten for clean data (Marty, 2026-12-30: still before the freeze; boards usable with the disturbance or without). The bring-up records from the old location stay as they are.
+
 ## 7. Open before Jan 4
 
 - [ ] Rebuild both firmware images from source and confirm the hashes (2).
 - [ ] Tag `bench-freeze-2027-01-04` in both board repos; update the pi5 clones (3).
-- [ ] Temperature and humidity sensor wired and logged in every record (4).
+- [x] Temperature and humidity logging code in `capture.py` (both board repos, `bench/roomsensor.py`); null-safe, tested without hardware (4).
+- [ ] SHT45 installed on pi5 (expected Jan 5, after the freeze; declared as a planned rig change in 4).
 - [x] Answer key and equation fit committed as chaotic-jerk-circuit `bench/fit_eq.py` (86314c4, e316868).
 - [ ] Confirm the warm-up time (3).
 - [ ] DMM the Pico 3V3 / ADC_VREF on each jerk board, to tell circuit from ADC for the 1.8 % V0 (6). Not needed for scoring.
@@ -174,7 +191,7 @@ Each is stated so the scored run can prove it wrong. P is the stated probability
 - S5. Scores on the new-parameter systems are within the held-out systems' ranges. *P = 0.7*
 
 **Boards:**
-- B1. The jerk ripple region (X below -2.1 V) does not affect the local methods, since x* is typically 18 ms from it; global fits (SINDy, RKNet, reservoir) see it in their training data and do worse on jerk than on the simulated jerk-like systems. *P = 0.5*
+- B1. (Rewritten 2026-12-30: the ripple was a rig artifact, rule 3.) On clean records, global fits (SINDy, RKNet, reservoir) do as well on jerk as on the simulated jerk-like systems at matched noise. *P = 0.5* (Marty to set)
 - B2. The two boards of each design agree within their resampling ranges. *P = 0.7*
 - B3. LQN finds x* within 0.2 std on every jerk setting, from the full state. *P = 0.6*
 
