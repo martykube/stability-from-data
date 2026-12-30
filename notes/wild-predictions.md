@@ -4,7 +4,7 @@ Drafted by Claude, 2026-12-26. **Not signed.** Nothing here has looked at the da
 
 The ladder (Marty, 2026-12-26): **laser works, ECG maybe, ENSO no way.** The point is to show what happens and name the gaps, not to score.
 
-## Rules for all three (proposed, from scope-and-schedule.md)
+## Rules for all records (proposed, from scope-and-schedule.md)
 
 - **Methods** (decision 9, Marty, 2026-12-29; widened 2026-12-30): the frozen embedding rule, then **LQN** with the k rule, the primary method and the only one these predictions are about. Every other frozen method also runs on the wild data at its frozen settings and is reported as a comparison, with no predictions (`bench/FROZEN_METHODS.md`, Table 2). On one signal in development no comparison method is clearly better than LQN (`results/embed_models_check.txt`: all within 10 % on 3-17 % of systems), and DynaMix short forecasts score 1 % (`results/embed_dynamix_check.txt`), so L6, E4 and N3 stay dropped unless Marty restores them before signing.
 - **A candidate fixed point counts only if** it beats 19 of 20 IAAFT surrogates and the two halves of the record agree within their error bars. Otherwise it is reported as "not found", whatever the estimate.
@@ -68,10 +68,77 @@ What the ECG teaches if E2 holds: a slow region is not a fixed point; real syste
 
 What ENSO teaches: the gaps, in order: too few cycles, noise-driven, seasonally forced, and an observation (one index) of a high-dimensional system.
 
+## 4. Sunspots ("edge")
+
+Added 2026-12-30 (Claude's draft, data not opened: downloaded and hashed only, `data/wild/README.md`).
+
+**Data:** SILSO monthly mean total sunspot number, version 2.0, `sunspots-silso-SN_m_tot_V2.0.csv`, **column 4** (the
+monthly mean), the whole file from 1749, in order. Months marked missing (−1) are dropped and counted; no smoothing,
+no square-root transform.
+
+**Physics prior:** the solar dynamo gives a cycle of about 11 years (22 for the magnetic field) with irregular
+amplitude. Whether that irregularity is low-dimensional chaos or a noisy, nonlinear oscillator has been argued for
+decades (claims of low-dimensional chaos from the 1980s-90s; stochastic oscillator models since), and the record holds
+only about 24 cycles in about 3,300 samples. Oscillator models (van der Pol-like) have an unstable focus at zero
+amplitude, and the sunspot number lingers near zero at each minimum.
+
+**Predictions:**
+
+- **S1. Candidates appear near solar minimum** (low counts, the slowest part of each cycle). *P = 0.6.*
+- **S2. None passes both checks:** with about 24 cycles and noise-driven amplitudes, either the halves disagree or the
+  surrogates match it. *P = 0.8.*
+- **S3. If one does pass, it is an unstable focus whose rotation period is 9-13 years.** *P = 0.5 (conditional).*
+
+What sunspots teach if S2 holds: a record this short cannot settle the old chaos-or-noise question by this route either.
+
+## 5. New York Central Park daily temperature ("no way")
+
+Added 2026-12-30 (draft; data not opened).
+
+**Data:** GHCN-Daily station USW00094728, `ghcnd-USW00094728.csv.gz`, **element TMAX** (daily maximum temperature,
+tenths of °C), the whole record, in date order. Days without a TMAX value are dropped and counted; observation flags
+are kept as given (a value with a quality flag set is dropped and counted).
+
+**Physics prior:** daily temperature at one place is the yearly cycle plus weather noise. Weather has no
+low-dimensional fixed point that a single station's maximum temperature could resolve, and the yearly forcing makes the
+record a driven oscillation, not an autonomous flow.
+
+**Predictions:**
+
+- **W1. Nothing passes both checks.** *P = 0.95.*
+- **W2. The "not our case" record check flags the record (periodic or steady)** before any method runs. *P = 0.4*: the
+  yearly line dominates, but daily weather adds a large broadband part, so the check may let it through.
+
+What the weather record teaches: whether the checks hold on a long, noisy, strongly forced record with plenty of data.
+
+## 6. 10-year U.S. Treasury yield ("no way")
+
+Added 2026-12-30 (draft; data not opened).
+
+**Data:** FRED series DGS10 (Federal Reserve H.15, 10-year constant-maturity yield, percent), `fred-DGS10.csv`, **the
+level**, the whole file from 1962, in date order. Days with no value (holidays, marked ".") are dropped and counted.
+
+**Physics prior:** a market rate is close to a random walk with slow regime changes (policy eras, inflation); there is
+no autonomous low-dimensional dynamics to have a fixed point.
+
+**Predictions:**
+
+- **T1. Nothing passes both checks.** *P = 0.95.*
+- **T2. The record check flags the record as trending** (a straight line explains most of its variance). *P = 0.3*:
+  the long rise to 1981 and fall afterwards is a hump, not a line.
+
+What the Treasury record teaches: whether slow regime changes in a random walk can pass for a fixed point.
+
+## 7. Bonn epilepsy EEG ("edge"): to come
+
+Waiting for the files (downloaded by hand: the host sits behind a browser check). Predictions to be drafted before the
+files are opened, in the same form.
+
 ## Sign-off
 
 - [ ] The 1994 Hübner et al. chapter checked, or the sister-laser values accepted as the prior.
 - [ ] ECG lead and window, ENSO column confirmed.
+- [ ] Sunspot column, GHCN element and flag rule, Treasury level (not daily change) confirmed.
 - [ ] Probabilities edited as Marty sees fit.
 
 Signed: ____________________ (Marty), date ________
