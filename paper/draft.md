@@ -289,11 +289,11 @@ floors after the move are 0.3-2.9 mV.
 |---|---|---|---|
 | Should work | Santa Fe laser A (Hübner et al.; Weigend & Gershenfeld 1994) | a far-infrared laser with Lorenz-Haken physics and measured dimension about 2 | predictions drafted (L1-L5) |
 | Edge | Human ECG, MIT-BIH normal sinus rhythm 16265 | a noisy limit cycle; slow regions that are not fixed points | predictions drafted (E1-E3) |
-| Edge | Sunspots, SILSO monthly, 1749 onward | the classic contested case | ⟨predictions to draft⟩ |
+| Edge | Sunspots, SILSO monthly, 1749 onward | the classic contested case | predictions drafted |
 | Edge | Bonn epilepsy EEG (Andrzejak et al. 2001), sets A and E | the standard nonlinear-analysis EEG | ⟨to download by hand; predictions to draft⟩ |
 | No way | ENSO, Niño 3.4 monthly | about 20 cycles, noise-driven, seasonally forced | predictions drafted (N1-N2) |
-| No way | New York Central Park daily temperature (GHCN-Daily) | dominated by the yearly cycle | ⟨predictions to draft⟩ |
-| No way | 10-year Treasury yield, daily (Federal Reserve H.15) | noise-like | ⟨predictions to draft⟩ |
+| No way | New York Central Park daily temperature (GHCN-Daily) | dominated by the yearly cycle | predictions drafted |
+| No way | 10-year Treasury yield, daily (Federal Reserve H.15) | noise-like | predictions drafted |
 
 ⟨A second "should work" record is still wanted: public low-dimensional laboratory recordings are rare, which is part of
 why the circuits exist. The NMR laser was dropped: no public source, and it is stroboscopic map data.⟩
@@ -384,7 +384,10 @@ forecasters forecast well and carry poor stability information, from the full st
 | Laser | L1 one saddle-focus candidate, not two (P 0.8); L2 it passes both checks (0.3); L3-L5 its type, rotation-to-decay ratio and growth per turn, conditional on L2 |
 | ECG | E1 candidates near the baseline (0.8); E2 none passes both checks (0.7); E3 if one does, it is stable or a slow node (0.7) |
 | ENSO | N1 nothing passes both checks (0.85); N2 if something does, its period is 2-7 years (0.6) |
-| Sunspots, EEG, weather, Treasury | ⟨to draft⟩ |
+| Sunspots | S1 candidates near solar minimum (0.6); S2 none passes both checks (0.8); S3 if one does, an unstable focus with a 9-13 year period (0.5) |
+| Central Park temperature | W1 nothing passes (0.95); W2 the record check flags it before any method runs (0.4) |
+| Treasury yield | T1 nothing passes (0.95); T2 the record check flags it as trending (0.3) |
+| Bonn EEG | ⟨to draft once downloaded⟩ |
 
 ## 8. Results [TBD after the scored runs]
 
