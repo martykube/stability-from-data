@@ -97,7 +97,7 @@ Why these rules exist: the jerk answer key comes from the circuit equation, so t
 
 ## 6. Evidence: the jerk equation fitted from the board data (2026-12-28)
 
-From the recordings themselves: smooth X, Y (= −YM), Z with a Savitzky-Golay filter, take dz/dt, and fit by least squares dz/dt = a·z + b·y + c·max(x − d, 0) + e·min(x − d, 0) + f, using samples with X above −2.1 V. In design units the ideal is a/b = A, c/b = 1, e/b = −1, f/b = −V0, d = 0. The two halves of |x| get separate coefficients so a bend in the wrong place would show.
+From the recordings themselves: smooth X, Y (= −YM), Z with a Savitzky-Golay filter, take dz/dt, and fit by least squares dz/dt = a·z + b·y + c·max(x − d, 0) + e·min(x − d, 0) + f, using samples with X above −2.1 V (the cut used for this table, 2026-12-28; since 2026-12-30 the key is fitted to the whole swing, `fit_eq.py`'s default, see the confirmation at the end of this section). In design units the ideal is a/b = A, c/b = 1, e/b = −1, f/b = −V0, d = 0. The two halves of |x| get separate coefficients so a bend in the wrong place would show.
 
 | | Design | Jerk 0006 (sel 0, 1, 4, 5) | Jerk 0004 (sel 4) |
 |---|---|---|---|
