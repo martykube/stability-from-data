@@ -309,8 +309,8 @@ why the circuits exist. The NMR laser was dropped: no public source, and it is s
 Each record was chosen by rule, downloaded and hashed before the freeze, and not opened until its predictions were
 signed. With no answer key, a candidate counts only if it beats 19 of 20 IAAFT surrogates and the two halves of the
 record agree within 0.3 std with the same stability type (`bench/wild_checks.py`; Marty, 2026-12-26). On development
-systems these two checks keep 9-26 % of the true fixed points the one-signal pipeline finds and pass almost no false ones
-(0.00-0.02 per record; `results/wild_checks.txt`), so **a miss is the expected outcome even
+systems these two checks keep 9-25 % of the true fixed points the one-signal pipeline finds and pass almost no false ones
+(at most 0.02 per record; `results/wild_checks.txt`), so **a miss is the expected outcome even
 where a fixed point exists**, and a pass is strong evidence. The no-way records test the other half: they should
 produce nothing that passes.
 

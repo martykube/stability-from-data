@@ -191,6 +191,8 @@ So DynaMix's own dynamics carry partial stability information (the right type fo
 | 1 % | 36 | 50 % | 61 % | 25 % | 0.00 (of 0.38) |
 | 3 % | 32 | 50 % | 25 % | 9 % | 0.02 (of 0.29) |
 
+*Rerun 2026-12-31 (beelink, with the shared `bench/lqn.py`): BOTH keeps 23 / 25 / 9 %, 0.00 false per record at every noise; found 48 / 36 / 33. The code gives identical rows with and without the LQN change on the same machine; the small shift from the AWS run is most likely floating-point differences between machines flipping borderline candidates (same code and pinned libraries; not confirmed). `results/wild_checks.txt` now holds the rerun.*
+
 The two-check rule almost never passes a false fixed point, but it also throws away three quarters of the real ones (nine tenths at 3 % noise): a "not found" on wild data is weak evidence of absence. The surrogate check alone keeps about half the true points with 0.05-0.13 false per record. **Decision for Marty (review week):** keep both checks (conservative, proposed: a wild-data claim should be hard to make) or surrogate check only; either way the wild-predictions note should say what a pass and a miss mean, using these rates.
 
 **Decided (Marty, 2026-12-26):** wild-data candidates must pass both checks (beat 19 of 20 IAAFT surrogates and split-half agreement within 0.3 std, same stability type). Surrogate-only rejected.
