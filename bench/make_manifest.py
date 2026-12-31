@@ -21,6 +21,7 @@ Rules, from PROTOCOL.md section 9:
 """
 import argparse, csv, glob, hashlib, json, os, sys
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 import numpy as np
 
 FW = {'jerk': '0.3', 'lorenz': '0.2'}
@@ -49,7 +50,9 @@ def read(p, root):
         meta = json.loads(str(z['meta'])); have = z['have']; ncol = z['codes'].shape[1]
     except Exception as e:  # unreadable record: listed and excluded, never dropped silently
         r.update(use='excluded', reason=f'does not load: {type(e).__name__}')
-        name = os.path.basename(p); r['started'] = datetime.strptime(name[:15], '%Y%m%d-%H%M%S').replace(tzinfo=timezone.utc).isoformat()
+        # names end ...Z (UTC, capture.py from 2026-12-31) or are pi5 local time (Europe/London) before that
+        name = os.path.basename(p); tz = timezone.utc if name[15:16] == 'Z' else ZoneInfo('Europe/London')
+        r['started'] = datetime.strptime(name[:15], '%Y%m%d-%H%M%S').replace(tzinfo=tz).isoformat()
         return r
     r.update(board=meta.get('board', ''), kind=meta.get('kind', ''), setting=meta.get('sel', ''), rep=meta.get('rep', ''),
              fw=meta.get('fw', ''), started=when(meta['started']).isoformat(), session=meta.get('session') or '')
