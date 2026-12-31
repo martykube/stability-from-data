@@ -49,6 +49,7 @@ def forecast(a, model):
             if model == 'panda':
                 sys.path.insert(0, os.path.expanduser('~/ext/panda'))
                 from panda.patchtst.pipeline import PatchTSTPipeline
+                pinned.seed_panda()
                 f = PatchTSTPipeline.from_pretrained(mode='predict', **pinned.PANDA, device_map='cpu')
                 with torch.no_grad():
                     P = f.predict(torch.tensor(C, dtype=torch.float32), h, limit_prediction_length=False)
