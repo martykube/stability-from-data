@@ -39,7 +39,7 @@ Built with Pico SDK 2.2.0 on beelink. Jerk 0.3 = the Lorenz switch-timestamp fix
 
 ## 3. Capture software and protocol
 
-Capture runs on pi5 from clones of the board repos. At 2026-12-28 the clones were at jerk 42b271d and Lorenz 9cfd406; `bench/` is identical at today's heads (jerk 08ffc9e, Lorenz 417bb64; last change to `bench/` 2026-12-16 in both). PENDING: tag `bench-freeze-2027-01-04` in both repos and update the pi5 clones to that tag.
+Capture runs on pi5 from clones of the board repos. At 2026-12-28 the clones were at jerk 42b271d and Lorenz 9cfd406; `bench/` is identical at today's heads (jerk 08ffc9e, Lorenz 417bb64; last change to `bench/` 2026-12-16 in both). PENDING: tag `v1.0.0` in both repos and update the pi5 clones to that tag.
 
 pi5: Raspberry Pi 5 8 GB, NVMe, Debian 12, kernel 6.12.119+rpt-rpi-2712, Python 3.11.2, numpy 1.24.2, pyserial 3.5. Boards on a powered Genesys USB 3.2 hub; each opened by its serial-number path (`/dev/serial/by-id/...<Pico ID>...`), so the port order does not matter.
 
@@ -124,7 +124,7 @@ Both jerk boards show the same thing (two-band attractor at sel 0-6, the ripple,
 ## 7. Open before Jan 4
 
 - [ ] Rebuild both firmware images from source and confirm the hashes (2).
-- [ ] Tag `bench-freeze-2027-01-04` in both board repos; update the pi5 clones (3).
+- [ ] Tag `v1.0.0` in both board repos; update the pi5 clones (3).
 - [x] Temperature and humidity logging code in `capture.py` (both board repos, `bench/roomsensor.py`); null-safe, tested without hardware (4).
 - [ ] SHT45 installed on pi5 (expected Jan 5, after the freeze; declared as a planned rig change in 4).
 - [x] Answer key and equation fit committed as chaotic-jerk-circuit `bench/fit_eq.py` (86314c4, e316868).
@@ -141,7 +141,8 @@ Both jerk boards show the same thing (two-band attractor at sel 0-6, the ripple,
 ## 8. Methods and code
 
 - **Methods:** `bench/FROZEN_METHODS.md` is part of this protocol: every method, its settings, the shared steps, the failure rule and the external pins. A method not listed there is not run on the scored data.
-- **Code:** the commit tagged `bench-freeze-2027-01-04` in stability-from-data (SHA written here on Jan 4: PENDING). The scored runs use that tag, or a later `bench-freeze-2027-01-04.N` made under the bug rule (12).
+- **Code:** the commit tagged `v1.0.0` in stability-from-data (SHA written here on Jan 4: PENDING). The scored runs use that tag, or a later patch release `v1.0.N` made under the bug rule (12).
+- **Versions** (semantic versioning, Marty, 2026-12-30): `v1.0.0` is the freeze, in all three repos; it includes the signed wild-data predictions. A **patch** (`v1.0.1`, ...) is a bug fix under 12. A **minor** release (`v1.1.0`) adds something that leaves every frozen result unchanged: a data set, a figure, a document. A **major** release (`v2.0.0`) changes a frozen method, setting or the scoring; under 12 that is only ever a labelled post-hoc analysis next to the v1 results, never a replacement. Hardware revisions keep their own tags (`board-v1.1` jerk, `board-v1.0` Lorenz).
 - **Environment:** Python 3.12 with `requirements.txt` (exact versions, CPU torch); Panda in its own environment from its `uv.lock` at c229e7c. Pretrained weights at the Hugging Face revisions in `FROZEN_METHODS.md`. Records are made by the main environment only.
 - **Boards:** firmware and capture code as in 2 and 3, under the same tag name in both board repos, with GitHub releases carrying the `.uf2` images and their SHA-256.
 - **Archive (proposed):** a GitHub release of all three repos at the tag, archived with a DOI (Zenodo), so a reader can fetch exactly what ran.
@@ -171,7 +172,7 @@ Both jerk boards show the same thing (two-band attractor at sel 0-6, the ripple,
 - Two sessions per board on different days (agreed 2026-12-29), so day-to-day drift is measured, not assumed.
 - Manifest: before scoring, `bench/make_manifest.py` writes every record taken on or after 2027-01-04 to `data/bench/MANIFEST.csv`, with its path, board, session, setting, rep, firmware, use (key / scored / cal / diagnostic / excluded, with the reason) and SHA-256. The manifest is committed before any method is run on those records, and `--check` confirms that the files still match it. The session is the ID `capture.py` writes into each record (added 2026-12-29); a record without one is grouped by time, a gap of more than 30 minutes starting a new session. The nightly sync already checks every file's SHA-256 against pi5.
 
-**Wild data** (no truth): Santa Fe laser A, human ECG, ENSO, as in `data/wild/README.md`, checked against `data/wild/SHA256SUMS`. Opened only after `notes/wild-predictions.md` is signed (tag `wild-predictions-signed`).
+**Wild data** (no truth): Santa Fe laser A, human ECG, ENSO, as in `data/wild/README.md`, checked against `data/wild/SHA256SUMS`. Opened only after `notes/wild-predictions.md` is signed and tagged `v1.0.0`.
 
 ## 10. Jerk: drift without a closing calibration
 
@@ -203,7 +204,7 @@ Each is stated so the scored run can prove it wrong. P is the stated probability
 
 The rule that keeps this honest: **the protocol can be corrected, but not tuned.** A change is a bug fix only if the code does not do what this protocol and `FROZEN_METHODS.md` say it does. A change because a result looks bad, or because a better setting is found, is not a bug fix.
 
-- **Bug fix:** fix it, tag `bench-freeze-2027-01-04.N`, log it below (date, what was wrong, what changed, which results it touches), and rerun everything it touches. Both the old and the new numbers are reported. If the held-out or new-parameter systems were already scored, they are rescored once with the fix, and the paper says so.
+- **Bug fix:** fix it, tag the next patch release (`v1.0.1`, `v1.0.2`, ...), log it below (date, what was wrong, what changed, which results it touches), and rerun everything it touches. Both the old and the new numbers are reported. If the held-out or new-parameter systems were already scored, they are rescored once with the fix, and the paper says so.
 - **Method change** (anything that is not a bug): allowed only as an extra, labelled post-hoc analysis, reported next to the frozen result and never replacing it.
 - **Test for which is which:** would we make this change if the result had come out the way we hoped? If not, it is a bug fix; if only because of the result, it is a method change.
 - **Crash or failure on a scored record:** scored by the failure rule in `FROZEN_METHODS.md` (no candidates), counted and reported; not retried with other settings.
