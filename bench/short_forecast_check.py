@@ -47,7 +47,7 @@ def forecast(a, model):
         try:
             C = contexts(Y, h, CTX_MODEL[model])
             if model == 'panda':
-                sys.path.insert(0, os.path.expanduser('~/ext/panda'))
+                pinned.use('panda')
                 from panda.patchtst.pipeline import PatchTSTPipeline
                 pinned.seed_panda()
                 f = PatchTSTPipeline.from_pretrained(mode='predict', **pinned.PANDA, device_map='cpu')
@@ -55,8 +55,7 @@ def forecast(a, model):
                     P = f.predict(torch.tensor(C, dtype=torch.float32), h, limit_prediction_length=False)
                 P = np.asarray(P.cpu().numpy(), float).reshape(len(C), -1, Y.shape[1])[:, :h]
             else:
-                sys.path.insert(0, os.path.expanduser('~/ext/DynaMix-python/src'))
-                from dynamix.utilities.utilities import load_hf_model
+                pinned.use('dynamix')
                 from dynamix.model.forecaster import DynaMixForecaster
                 f = DynaMixForecaster(pinned.dynamix())
                 with torch.no_grad():
@@ -118,6 +117,7 @@ if __name__ == '__main__':
     names = NAMES[:int(os.environ['FIRST'])] if 'FIRST' in os.environ else NAMES
     jobs = list(itertools.product(names, (0., .01))); step = sys.argv[1] if len(sys.argv) > 1 else 'score'
     os.makedirs(CACHE, exist_ok=True)
+    pinned.check_cache(CACHE, step)
     with ProcessPoolExecutor(int(os.environ.get('WORKERS', os.cpu_count()))) as ex:
         if step == 'make': list(ex.map(make, jobs))
         elif step.startswith('forecast-'): list(ex.map(forecast, jobs, itertools.repeat(step.split('-')[1])))

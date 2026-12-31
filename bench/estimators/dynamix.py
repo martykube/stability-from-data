@@ -25,7 +25,9 @@ Uncertainty: the spread over n_windows context windows from the record (each its
 import copy, os, sys
 import numpy as np, torch
 
-sys.path.insert(0, os.path.expanduser('~/ext/DynaMix-python/src'))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import pinned
+pinned.use('dynamix')
 MODEL_ID = 'dynamix-3d-alrnn-v1.0'
 _MODEL = None
 

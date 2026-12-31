@@ -3,12 +3,12 @@ noise 0%  true pieces    h 10  found  85%  type right  83%  all within 10%  53% 
 noise 0%  true pieces    h 25  found  86%  type right  81%  all within 10%  53% [43%-64%]  median worst   4.4%  false/record 0.1
 noise 0%  dynamix pieces h 10  found  50%  type right  45%  all within 10%   9% [4%-16%]  median worst  32.3%  false/record 0.4
 noise 0%  dynamix pieces h 25  found  55%  type right  47%  all within 10%  12% [6%-19%]  median worst  32.6%  false/record 0.5
-noise 0%  panda pieces   h 10  found  49%  type right  48%  all within 10%  10% [5%-17%]  median worst  33.2%  false/record 0.4
-noise 0%  panda pieces   h 25  found  51%  type right  48%  all within 10%   7% [3%-12%]  median worst  38.8%  false/record 0.4
+noise 0%  panda pieces   h 10  found  53%  type right  51%  all within 10%  10% [5%-16%]  median worst  34.7%  false/record 0.4
+noise 0%  panda pieces   h 25  found  49%  type right  48%  all within 10%   7% [3%-12%]  median worst  37.2%  false/record 0.4
 noise 1%  true record    h  0  found  80%  type right  73%  all within 10%  45% [34%-57%]  median worst   7.5%  false/record 0.1
 noise 1%  true pieces    h 10  found  84%  type right  81%  all within 10%  49% [38%-59%]  median worst   7.0%  false/record 0.1
 noise 1%  true pieces    h 25  found  83%  type right  78%  all within 10%  53% [43%-64%]  median worst   6.1%  false/record 0.1
 noise 1%  dynamix pieces h 10  found  51%  type right  49%  all within 10%  10% [4%-18%]  median worst  30.2%  false/record 0.3
 noise 1%  dynamix pieces h 25  found  60%  type right  51%  all within 10%  13% [7%-20%]  median worst  37.8%  false/record 0.3
-noise 1%  panda pieces   h 10  found  53%  type right  50%  all within 10%  10% [5%-17%]  median worst  35.1%  false/record 0.5
-noise 1%  panda pieces   h 25  found  50%  type right  49%  all within 10%   8% [3%-14%]  median worst  34.2%  false/record 0.4
+noise 1%  panda pieces   h 10  found  45%  type right  43%  all within 10%   7% [3%-12%]  median worst  36.2%  false/record 0.4
+noise 1%  panda pieces   h 25  found  52%  type right  51%  all within 10%   9% [5%-15%]  median worst  38.8%  false/record 0.5

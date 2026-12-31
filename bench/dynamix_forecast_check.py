@@ -14,7 +14,7 @@ import numpy as np, pandas as pd, torch
 from concurrent.futures import ProcessPoolExecutor
 from protocol import observe, held_out
 warnings.filterwarnings('ignore')
-sys.path.insert(0, os.path.expanduser('~/ext/DynaMix-python/src'))
+pinned.use('dynamix')
 B = list(csv.DictReader(open('truth/benchmark_set.csv'))); NAMES = sorted({r['system'] for r in B if r['dim'] == '3'} - held_out())
 OUT = '../results/dynamix_forecast_check.csv'; STRIDE, CTX, H = 4, 2000, 2000
 
@@ -30,7 +30,6 @@ def job(a):
     name, z = a
     try:
         torch.set_num_threads(1)
-        from dynamix.utilities.utilities import load_hf_model
         from dynamix.model.forecaster import DynaMixForecaster
         ds = observe(name, noise=z, samples_per_period=100, n_periods=300, seed=3); Y = ds.Y[::STRIDE]
         if len(Y) < CTX + H: return []

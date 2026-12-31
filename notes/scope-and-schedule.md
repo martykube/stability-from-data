@@ -182,3 +182,15 @@ So DynaMix's own dynamics carry partial stability information (the right type fo
 **Framing (Marty, 2026-12-28):**
 - LQN is classical local analysis (local quadratic fit, Newton step, Jacobian), rediscovered rather than invented. That is its strength: anyone can work through the math, its failure modes are understood, and it needs only good data near the fixed point. The paper sells the benchmark and the findings; LQN is the transparent baseline, and the learned models are asked to supply it better data (trajectories, short forecasts, restarts near the fixed point).
 - Possible overlap between the development/evaluation systems and the pretrained models' training corpora is acknowledged up front. We cannot measure it, because neither model's training list is fully reported (DynaMix's names appear only in a figure; Panda's 20 held-out founders are not named). Labels we cannot verify are "unknown", not guessed (notes/pretrained-corpus.md).
+
+**Item 4, wild-data checks tested on development systems (2026-12-26, Claude; AWS, 18 min).** `bench/wild_checks.py`: the frozen single-signal pipeline (m 3, lag 0.25 tau0, first coordinate) on 55 3-D development systems; a candidate counts only if it beats 19 of 20 IAAFT surrogates AND both halves of the record give a matching candidate (within 0.3 std, same stability type). Table `results/wild_checks.txt`.
+
+| noise | true points found | surrogate check keeps | split-half keeps | BOTH keeps | false kept / record (both) |
+|---|---|---|---|---|---|
+| 0 % | 46 of 86 | 59 % | 41 % | 26 % | 0.02 (of 0.35) |
+| 1 % | 36 | 50 % | 61 % | 25 % | 0.00 (of 0.38) |
+| 3 % | 32 | 50 % | 25 % | 9 % | 0.02 (of 0.29) |
+
+The two-check rule almost never passes a false fixed point, but it also throws away three quarters of the real ones (nine tenths at 3 % noise): a "not found" on wild data is weak evidence of absence. The surrogate check alone keeps about half the true points with 0.05-0.13 false per record. **Decision for Marty (review week):** keep both checks (conservative, proposed: a wild-data claim should be hard to make) or surrogate check only; either way the wild-predictions note should say what a pass and a miss mean, using these rates.
+
+**Decided (Marty, 2026-12-26):** wild-data candidates must pass both checks (beat 19 of 20 IAAFT surrogates and split-half agreement within 0.3 std, same stability type). Surrogate-only rejected.

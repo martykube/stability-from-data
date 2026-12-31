@@ -161,6 +161,11 @@ Both jerk boards show the same thing (two-band attractor at sel 0-6, the ripple,
 | New parameters (`bench/truth/fresh_params.py`) | all 90 at new parameter values (each x U(0.9, 1.1), fixed seed) | scored once, after the freeze; truth computed after the freeze |
 
 - Known limit: the held-out systems were seen by sweeps 1-3 (before the split), which led to the quadratic fit. The split protects every later choice; the new-parameter systems are the cleaner test (`notes/evaluation-plan.md`).
+- **Reported splits (review of 2026-12-30):** every score is also reported by system family (the dysts classes, and
+  exactly quadratic against not) and, for the boards, board by board, so no aggregate can rest on one family or one board.
+  Pretrained scores (10-15) are reported in three columns, never blended: in the model's training corpus, the same system
+  at unseen parameters, out of corpus, by `bench/truth/pretrained_corpus.csv`, committed before the freeze ("unknown"
+  where it cannot be verified).
 - The learned-model and delay-embedding comparisons use the 3-D systems (the pretrained model and the frozen embedding are 3-D); LQN and the classical methods are scored on all.
 - Records: dysts 1.0 through `bench/protocol.py` `observe`, 100 samples a period, 400 periods, noise 0 / 1 / 3 %. Development used seed 3; the scored runs use new seeds 11, 12 and 13 (three records per system and noise level), fixed 2026-12-29, before any scored record exists.
 
@@ -172,7 +177,7 @@ Both jerk boards show the same thing (two-band attractor at sel 0-6, the ripple,
 - Two sessions per board on different days (agreed 2026-12-29), so day-to-day drift is measured, not assumed.
 - Manifest: before scoring, `bench/make_manifest.py` writes every record taken on or after 2027-01-04 to `data/bench/MANIFEST.csv`, with its path, board, session, setting, rep, firmware, use (key / scored / cal / diagnostic / excluded, with the reason) and SHA-256. The manifest is committed before any method is run on those records, and `--check` confirms that the files still match it. The session is the ID `capture.py` writes into each record (added 2026-12-29); a record without one is grouped by time, a gap of more than 30 minutes starting a new session. The nightly sync already checks every file's SHA-256 against pi5.
 
-**Wild data** (no truth): Santa Fe laser A, human ECG, ENSO, as in `data/wild/README.md`, checked against `data/wild/SHA256SUMS`. Opened only after `notes/wild-predictions.md` is signed and tagged `v1.0.0`.
+**Wild data** (no truth): six records, Santa Fe laser A, human ECG (MIT-BIH NSR 16265), ENSO (Nino 3.4), monthly sunspots (SILSO), Central Park daily maximum temperature (GHCN-Daily USW00094728) and the 10-year Treasury yield (FRED DGS10), as in `data/wild/README.md` and `data/wild/fetch.py`, checked against `data/wild/SHA256SUMS`. Opened only after `notes/wild-predictions.md` is signed and tagged `v1.0.0`. A candidate counts only if it passes both checks of `bench/wild_checks.py` (beats 19 of 20 IAAFT surrogates; the two halves of the record agree within 0.3 std with the same stability type; Marty, 2026-12-26). Time scale and minimum record lengths: `bench/FROZEN_METHODS.md` Table 3. The Bonn EEG is not part of `v1.0.0` unless it is downloaded, hashed and predicted before the tag; otherwise it can come in a minor release (`v1.1.0`) with its own predictions signed before it is opened.
 
 ## 10. Jerk: drift without a closing calibration
 

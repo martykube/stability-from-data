@@ -71,6 +71,9 @@ def job(a):
 
 def summary():
     d = pd.read_csv(OUT); lines = []
+    # a system that produced no rows would leave the denominator and raise the score: stop instead (failure rule)
+    want = len(NAMES[:int(os.environ['FIRST'])] if 'FIRST' in os.environ else NAMES); got = d.system.nunique()
+    if got != want: sys.exit(f'{OUT}: {got} systems scored, {want} expected; a missing system must count as misses')
     d['setting'] = np.where(d.kind == 'delay', 'delay m 3, lag 0.25 tau0 (frozen)',
                             'BK  span ' + d.r.map('{:.1f}'.format) + ' tau0, d ' + d.d.astype(str))
     for z, g in d.groupby('noise'):
