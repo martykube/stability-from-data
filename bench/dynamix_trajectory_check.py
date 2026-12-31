@@ -14,10 +14,8 @@ for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.envi
 import numpy as np, pandas as pd
 from concurrent.futures import ProcessPoolExecutor
 from protocol import observe, held_out
-from estimators.local import Local
-from scan import find_candidates
+import lqn as LQN
 from scoring import score_run, share
-from krule import pick_k
 warnings.filterwarnings('ignore')
 pinned.use('dynamix')
 B = list(csv.DictReader(open('truth/benchmark_set.csv'))); FAIR = {(r['system'], int(r['fp'])) for r in B}
@@ -25,16 +23,7 @@ NAMES = sorted({r['system'] for r in B if r['dim'] == '3'} - held_out())
 OUT = '../results/dynamix_trajectory_check.csv'; STRIDE, CTX, H, WIN, GAP, K0 = 4, 2000, 7500, 5, 7, 480
 
 
-def lqn(Y, dt):
-    t = np.arange(len(Y)) * dt; C = [c for c in find_candidates(Y, dt, WIN, K0, GAP, 40, 0, settle='hover') if c[1] >= 3]; K = []
-    if not C: return K
-    base = Local(t, Y, k=K0, theiler=GAP, weight='gauss', fit='quad', deriv='both', window=WIN, settle='hover')
-    for p, v in C:
-        k = pick_k(t, Y, p, WIN, GAP, est=base)
-        e = Local(t, Y, k=k, theiler=GAP, weight='gauss', fit='quad', deriv='both', window=WIN, settle='hover')
-        r = e.iterate(p); q = r[0] if r is not None else p
-        K.append((q, v, np.linalg.eigvals(e.fit_affine(q)[0])))
-    return K
+def lqn(Y, dt): return LQN.lqn(Y, dt, WIN, GAP, K0)   # the frozen method, bench/lqn.py
 
 
 def job(a):

@@ -19,10 +19,9 @@ for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.envi
 import numpy as np, pandas as pd
 from concurrent.futures import ProcessPoolExecutor
 from protocol import observe, held_out
-from estimators.local import Local, embed
-from scan import find_candidates
+from estimators.local import embed
 from scoring import score_run, share
-from krule import pick_k
+import lqn as LQN
 from embed_rule import tau0
 warnings.filterwarnings('ignore')
 B = list(csv.DictReader(open('truth/benchmark_set.csv'))); FAIR = {(r['system'], int(r['fp'])) for r in B}
@@ -41,19 +40,10 @@ def iaaft(y, rng, iters=100):
 
 
 def detect(y, dt, lag):
-    Y = embed(y, M, lag); return Y, [c for c in find_candidates(Y, dt, WINDOW, K0, GAP, STARTS, 0, settle='hover') if c[1] >= VOTES]
+    Y = embed(y, M, lag); return Y, LQN.candidates(Y, dt, WINDOW, GAP, K0, STARTS, VOTES)
 
 
-def refine(Y, dt, C):
-    t = np.arange(len(Y)) * dt; out = []
-    if not C: return out
-    base = Local(t, Y, k=K0, theiler=GAP, weight='gauss', fit='quad', deriv='both', window=WINDOW, settle='hover')
-    for p, v in C:
-        k = pick_k(t, Y, p, WINDOW, GAP, est=base)
-        e = Local(t, Y, k=k, theiler=GAP, weight='gauss', fit='quad', deriv='both', window=WINDOW, settle='hover')
-        r = e.iterate(p); q = r[0] if r is not None else p
-        out.append((q, v, np.linalg.eigvals(e.fit_affine(q)[0])))
-    return out
+def refine(Y, dt, C): return LQN.refine(Y, dt, C, WINDOW, GAP, K0)   # the frozen method, bench/lqn.py
 
 
 def sign_type(e): return tuple(sorted(np.sign(np.real(e)).astype(int)))
