@@ -9,7 +9,6 @@ stride 4, last 7500 points. LQN at 25 samples a turn: derivative window 5, Theil
 Scored in the true record's std units against the truth (flow eigenvalues, so dt = 4 x the record's step).
 -> results/dynamix_trajectory_check.csv, summary .txt"""
 import os, sys, csv, warnings, itertools
-import pinned
 for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[v] = '1'
 import numpy as np, pandas as pd
 from concurrent.futures import ProcessPoolExecutor
@@ -46,8 +45,8 @@ def job(a):
         ds = observe(name, noise=z, samples_per_period=100, n_periods=400, seed=3); Y = ds.Y[::STRIDE]; dt = ds.dt * STRIDE
         if len(Y) < CTX + H: return []
         ref, ctx = Y[-H:], Y[-(CTX + H):-H]
-        f = DynaMixForecaster(pinned.dynamix())
-        torch.manual_seed(pinned.SEED); P = np.asarray(f.forecast(torch.tensor(ctx, dtype=torch.float32), H, preprocessing_method='pos_embedding', standardize=True), float)
+        f = DynaMixForecaster(load_hf_model('dynamix-3d-alrnn-v1.0'))
+        P = np.asarray(f.forecast(torch.tensor(ctx, dtype=torch.float32), H, preprocessing_method='pos_embedding', standardize=True), float)
         truth = [(np.array(p['y']), np.array(p['eig'], complex)) for p in ds.fixed_points]; sd = Y.std(0)
         for src, R in (('true record', ref), ('DynaMix trajectory', P)):
             if not np.isfinite(R).all() or R.std(0).min() < 1e-6 * sd.min():

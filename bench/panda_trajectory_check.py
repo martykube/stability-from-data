@@ -10,7 +10,6 @@ stride 4, last 7500 points. LQN at 25 samples a turn: derivative window 5, Theil
 Scored in the true record's std units against the truth (flow eigenvalues, so dt = 4 x the record's step).
 -> results/panda_trajectory_check.csv, summary .txt"""
 import os, sys, csv, warnings, itertools
-import pinned
 for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[v] = '1'
 import numpy as np, pandas as pd
 from concurrent.futures import ProcessPoolExecutor
@@ -58,7 +57,7 @@ def forecast(a):
         import torch; torch.set_num_threads(int(os.environ.get('TORCH_THREADS', '1')))
         from panda.patchtst.pipeline import PatchTSTPipeline
         ctx = np.load(f_in)['ctx']
-        f = PatchTSTPipeline.from_pretrained(mode='predict', pretrain_path=MODEL, revision=None if 'PANDA_MODEL' in os.environ else pinned.PANDA_HF[1], device_map='cpu')
+        f = PatchTSTPipeline.from_pretrained(mode='predict', pretrain_path=MODEL, device_map='cpu')
         with torch.no_grad():
             P = f.predict(torch.tensor(ctx, dtype=torch.float32), H, limit_prediction_length=False, sliding_context=True)
         np.save(f_out, np.asarray(P.squeeze().cpu().numpy(), float).reshape(-1, ctx.shape[1])[:H])   # whole patches -> H

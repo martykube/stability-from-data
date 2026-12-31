@@ -10,7 +10,6 @@ Control: the true record cut at the same restarts ('true restarts'): what keepin
 Steps: make (main venv) -> forecast-dynamix, forecast-reservoir (main venv), forecast-panda (Panda venv) -> score.
 Cache in ../results/restart_cache/ (not in git). -> results/restart_check.csv, summary .txt"""
 import os, sys, csv, warnings, itertools, json
-import pinned
 for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[v] = '1'
 import numpy as np, pandas as pd
 from concurrent.futures import ProcessPoolExecutor
@@ -63,16 +62,16 @@ def forecast(a, model):
             if model == 'panda':
                 sys.path.insert(0, os.path.expanduser('~/ext/panda'))
                 from panda.patchtst.pipeline import PatchTSTPipeline
-                f = PatchTSTPipeline.from_pretrained(mode='predict', **pinned.PANDA, device_map='cpu')
+                f = PatchTSTPipeline.from_pretrained(mode='predict', pretrain_path='GilpinLab/panda-72M', device_map='cpu')
                 with torch.no_grad(): P = f.predict(torch.tensor(C, dtype=torch.float32), PIECE, limit_prediction_length=False)
                 P = np.asarray(P.cpu().numpy(), float).reshape(len(C), -1, Y.shape[1])[:, :PIECE]
             else:
                 sys.path.insert(0, os.path.expanduser('~/ext/DynaMix-python/src'))
                 from dynamix.utilities.utilities import load_hf_model
                 from dynamix.model.forecaster import DynaMixForecaster
-                f = DynaMixForecaster(pinned.dynamix())
+                f = DynaMixForecaster(load_hf_model('dynamix-3d-alrnn-v1.0'))
                 with torch.no_grad():
-                    torch.manual_seed(pinned.SEED); P = f.forecast(torch.tensor(C.transpose(1, 0, 2), dtype=torch.float32), PIECE, preprocessing_method='pos_embedding', standardize=True)
+                    P = f.forecast(torch.tensor(C.transpose(1, 0, 2), dtype=torch.float32), PIECE, preprocessing_method='pos_embedding', standardize=True)
                 P = np.asarray(P.cpu().numpy(), float).transpose(1, 0, 2)
         np.save(f_out, P)
     except Exception as ex: print(name, z, model, 'FORECAST FAILED', repr(ex), flush=True)
