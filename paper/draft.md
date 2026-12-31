@@ -87,7 +87,7 @@ or a pass, can be believed.
 ### 1.4 What is fixed in advance
 
 Every method was tuned on 59 development systems only. On 2027-01-04 the methods, their settings, the data sets, the
-scoring and the expected results were frozen and signed (`bench/FROZEN_METHODS.md`, `PROTOCOL.md`, git tag ⟨…⟩).
+scoring and the expected results were frozen and signed (`bench/FROZEN_METHODS.md`, `PROTOCOL.md`, git tag `v1.0.0`).
 After that, each method runs once on the held-out systems, on 90 systems at new parameter values, on board recordings
 taken after the freeze, and on the wild data. Anything changed afterwards is reported as a deviation (PROTOCOL §12).
 
@@ -319,7 +319,7 @@ produce nothing that passes.
 
 Methods and settings (`bench/FROZEN_METHODS.md`), hardware, firmware, capture and rig (`PROTOCOL.md` §§1-4), board
 analysis rules (§5), data sets and seeds (§9), expected results (§11), wild predictions (`notes/wild-predictions.md`,
-tag `wild-predictions-signed`). Signed by the author on 2027-01-04 at commit ⟨…⟩.
+tag `v1.0.0`). Signed by the author on 2027-01-04 at commit ⟨…⟩.
 
 ### 6.2 Run once
 
@@ -419,7 +419,7 @@ reviewed the results. The author takes responsibility for the content.
 
 ## Data and code availability [draft]
 
-Code, truth tables, frozen settings and the hashed environment: ⟨repository, tag⟩. Circuit designs, firmware and
+Code, truth tables, frozen settings and the hashed environment: ⟨repository⟩, tag `v1.0.0` (later patch releases fix bugs only). Circuit designs, firmware and
 capture software: chaotic-jerk-circuit and chaotic-lorenz-circuit repositories (CERN-OHL-S-2.0, MIT). Board recordings
 and wild data: ⟨Zenodo DOI⟩, with the custody record of §6.3.
 
