@@ -7,6 +7,68 @@ file, nothing in it changes; the final runs use the commit named at the bottom.
 Status: **FROZEN** (decided, date and who), **PROPOSED** (a development result points to it; Marty decides),
 **OPEN** (not decided yet), **NOT TUNED** (the tuning run has not been done).
 
+## At a glance (Marty, 2026-12-30)
+
+The 13 methods that are run, from the Methods table below (dropped: 4 and 9). Every method reads a time series; the
+split that matters is **full state** (all three channels: simulated systems and both boards) against **one signal**
+(the first channel through the embedding rule: every data set, and all the wild data has). Full state shows what a
+method can do at best; the gap to one signal is what a single measurement costs.
+
+### Table 1: what each method is
+
+| # | Method | Fitted to the record | Pretrained | Full state | One signal | Local / global | Read by | Tuned on development | Output | Role |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Straight-line local fit | ✓ | | ✓ | ✓ embedding | local | itself | no (LQN's shared steps) | point + eigenvalues | baseline |
+| 2 | **LQN** | ✓ | | ✓ | ✓ embedding | local | itself | shared steps | point + eigenvalues | **primary** |
+| 3 | So et al. transform | ✓ | | ✓ | ✓ embedding | local | itself | ✓ | point + eigenvalues | comparison |
+| 5 | TISEAN `upo` | ✓ | | | ✓ native | local | itself | ✓ | growth rate only | standard tool |
+| 6 | SINDy | ✓ | | ✓ | ✓ embedding | global | itself | ✓ | point + eigenvalues | comparison |
+| 7 | Kevrekidis network (RKNet) | ✓ | | ✓ | ✓ embedding | global | itself | ✓ | point + eigenvalues | comparison |
+| 8a | Kobayashi reservoir, pieces | ✓ | | ✓ | ✓ embedding | global | **LQN** | ✓ | point + eigenvalues | comparison |
+| 8b | Kobayashi reservoir, free run | ✓ | | ✓ | ✓ embedding | global | **SINDy** | ✓ | point + eigenvalues | comparison |
+| 10 | DynaMix, slow points | | ✓ | ✓ | ✓ embedding | global | itself | ✓ | point + eigenvalues | negative result |
+| 11 | DynaMix forecast | | ✓ | ✓ | ✓ embedding | global | **LQN** | design only | point + eigenvalues | comparison |
+| 12 | DynaMix short forecasts | | ✓ | ✓ | ✓ embedding | global | **LQN** | ✓ | point + eigenvalues | comparison |
+| 13 | Panda forecast | | ✓ | ✓ | ✓ embedding | global | **LQN** | ✓ | point + eigenvalues | comparison; collapse reported |
+| 14 | Panda short forecasts | | ✓ | ✓ | ✓ embedding | global | **LQN** | ✓ | point + eigenvalues | comparison |
+| 15 | Restarts | sources of both kinds (true record, reservoir; DynaMix, Panda) | | ✓ | ✓ embedding | – | **LQN** | ✓ | point + eigenvalues | secondary |
+
+### Table 2: methods against data sets
+
+**Every method runs on every data set, in every form the data allow** (Marty, 2026-12-30): on the full state where it
+exists, and on one signal (the first channel, through the frozen embedding rule) everywhere. Only the wild data lack
+truth, so the one-signal question is scored on the simulated systems and the boards, cut to one channel.
+
+Each cell: full state / one signal. ✓ all systems · ✓³ the 3-D systems only (development 55 of 59, held-out 30 of 31)
+· – not run (reason in Table 3)
+
+| Method | Development 59 (tuning) | Held-out 31 | New-parameter 90 | Jerk boards | Lorenz boards | Wild: laser, ECG, ENSO |
+|---|---|---|---|---|---|---|
+| LQN (2) | ✓ / ✓³ | ✓ / ✓³ | ✓ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ **signed predictions** |
+| Straight-line fit (1) | ✓ / ✓³ | ✓ / ✓³ | ✓ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ |
+| So transform (3) | ✓ / ✓³ | ✓ / ✓³ | ✓ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ |
+| TISEAN `upo` (5) | – / ✓³ | – / ✓³ | – / ✓³ | – / ✓ | – / ✓ | – / ✓ |
+| SINDy (6), RKNet (7), reservoir pieces and free run (8) | ✓³ / ✓³ | ✓³ / ✓³ | ✓³ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ |
+| DynaMix (10-12), Panda (13-14), restarts (15) | ✓³ / ✓³ | ✓³ / ✓³ | ✓³ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ |
+
+Signed predictions on the wild data are LQN's only (`notes/wild-predictions.md`); every other method there is reported
+as a comparison. One-signal runs use each method's frozen settings, nothing retuned for one signal.
+
+### Table 3: what is not run, and why
+
+| Not run | Why |
+|---|---|
+| Any method on the full state of the wild data | it does not exist: each wild record is one signal |
+| `upo` (5) on the full state | it reads one signal by design (its own delay embedding, m 5) |
+| One-signal runs on the non-3-D simulated systems (4 development, 1 held-out, and their new-parameter versions) | the frozen embedding is 3-D and the truth pairing assumes 3 eigenvalues (PROTOCOL.md) |
+| Learned and pretrained methods (6-8, 10-15) on the non-3-D simulated systems, full state too | DynaMix is a 3-D model, and the learned-model comparison was tuned on the 3-D systems only (PROTOCOL.md) |
+
+Tested on one signal in development, so what to expect: LQN, SINDy, RKNet and the reservoir readouts within 10 % on
+3-17 % of systems (`results/embed_models_check.txt`); DynaMix short forecasts (12) 1 % / 1 % on the frozen embedding and
+0 % / 0 % reading the signal through its own preprocessing, against 13 % / 10 % on the full state
+(`bench/embed_dynamix_check.py`; `results/embed_dynamix_check.txt`, `results/embed_dynamix_raw_check.txt`). Straight-line
+fit, So, Panda and restarts were not run on one signal in development; they run at their frozen settings.
+
 ## Shared steps (used by several methods)
 
 | Step | Settings | Status | Evidence |
@@ -39,7 +101,7 @@ Status: **FROZEN** (decided, date and who), **PROPOSED** (a development result p
 | 14 | Panda short forecasts, read by LQN | full state | pieces of 0.4 turn (10 samples), 512 points of context | FROZEN (Marty, 2026-12-29) | `results/short_forecast_check.txt` |
 | 15 | Restarts, read by LQN | full state | for each patch-detector candidate on the true record, up to 60 closest passes; start 12 samples before closest approach, keep 25 samples; sources: true record, DynaMix, Panda, reservoir | FROZEN (Marty, 2026-12-29): a secondary readout, reported as helping a little (true record 51 -> 56 %) | `bench/restart_check.py`; `results/restart_check.txt`; `models_review` 11 |
 
-**Wild data** (decision 9, Marty, 2026-12-29): every frozen full-state method that needs no pretrained model runs on the wild records through the frozen delay embedding, at its frozen settings: LQN (2, primary), SINDy (6), RKNet (7) and the reservoir readouts (8); TISEAN `upo` (5) works from one signal anyway. The pretrained models (10-15), the straight-line fit (1) and So (3) are not run on the wild data: none of them was tested on single-signal input in development. Development check on one signal: `bench/embed_models_check.py`, `results/embed_models_check.txt` (all within 10 % at 0 / 1 % noise: LQN 12 / 3 %, SINDy 10 / 9 %, RKNet 17 / 9 %, reservoir pieces 7 / 5 %, free run SINDy 10 / 9 %).
+**Wild data** (decision 9, Marty, 2026-12-29; widened 2026-12-30): every method runs on the wild records through the frozen embedding rule, at its frozen settings (Table 2). LQN (2) is the primary method and the only one with signed predictions; the others are reported as a comparison. Development checks on one signal: `results/embed_models_check.txt` (LQN 12 / 3 %, SINDy 10 / 9 %, RKNet 17 / 9 %, reservoir pieces 7 / 5 %, free run SINDy 10 / 9 % within 10 % at 0 / 1 % noise) and `results/embed_dynamix_check.txt` (DynaMix short forecasts 1 / 1 %).
 
 Pretrained models use fixed external code and weights: DynaMix-python at 39cc555 with `dynamix-3d-alrnn-v1.0`
 (Hugging Face `DurstewitzLab/dynamix` at revision 32f5adb);

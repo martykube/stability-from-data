@@ -9,6 +9,7 @@ the model; plus the uncut true record, as in the other checks. h = 10 and 25 (0.
 Steps (each model in its own venv): make -> forecast-dynamix (main venv) and forecast-panda (Panda venv) -> score.
 Records and forecasts in ../results/short_cache/ (not in git). -> results/short_forecast_check.csv, summary .txt"""
 import os, sys, csv, warnings, itertools
+import pinned
 for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[v] = '1'
 import numpy as np, pandas as pd
 from concurrent.futures import ProcessPoolExecutor
@@ -48,7 +49,7 @@ def forecast(a, model):
             if model == 'panda':
                 sys.path.insert(0, os.path.expanduser('~/ext/panda'))
                 from panda.patchtst.pipeline import PatchTSTPipeline
-                f = PatchTSTPipeline.from_pretrained(mode='predict', pretrain_path='GilpinLab/panda-72M', device_map='cpu')
+                f = PatchTSTPipeline.from_pretrained(mode='predict', **pinned.PANDA, device_map='cpu')
                 with torch.no_grad():
                     P = f.predict(torch.tensor(C, dtype=torch.float32), h, limit_prediction_length=False)
                 P = np.asarray(P.cpu().numpy(), float).reshape(len(C), -1, Y.shape[1])[:, :h]
@@ -56,9 +57,9 @@ def forecast(a, model):
                 sys.path.insert(0, os.path.expanduser('~/ext/DynaMix-python/src'))
                 from dynamix.utilities.utilities import load_hf_model
                 from dynamix.model.forecaster import DynaMixForecaster
-                f = DynaMixForecaster(load_hf_model('dynamix-3d-alrnn-v1.0'))
+                f = DynaMixForecaster(pinned.dynamix())
                 with torch.no_grad():
-                    P = f.forecast(torch.tensor(C.transpose(1, 0, 2), dtype=torch.float32), h, preprocessing_method='pos_embedding', standardize=True)
+                    torch.manual_seed(pinned.SEED); P = f.forecast(torch.tensor(C.transpose(1, 0, 2), dtype=torch.float32), h, preprocessing_method='pos_embedding', standardize=True)
                 P = np.asarray(P.cpu().numpy(), float).transpose(1, 0, 2)
             np.save(f_out, P)
         except Exception as ex: print(name, z, model, h, 'FORECAST FAILED', ex, flush=True)

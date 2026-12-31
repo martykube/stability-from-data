@@ -23,7 +23,13 @@ bench/tisean/build.log
 # scratch output from exploratory runs; results that back the paper are committed by name
 results/*.log
 results/*-quick.*
-data/wild/raw/
+data/wild/raw/*
+!data/wild/raw/ecg-nsrdb-16265.*
+!data/wild/raw/ecg-nsrdb-SHA256SUMS.txt
+!data/wild/raw/enso-nino34-ersstv5.txt
+!data/wild/raw/sunspots-silso-SN_m_tot_V2.0.csv
+!data/wild/raw/ghcnd-USW00094728.csv.gz
+!data/wild/raw/fred-DGS10.csv
 
 # Jupyter state (JupyterLab, jupyter-collaboration)
 .ipynb_checkpoints/

@@ -33,8 +33,8 @@ _MODEL = None
 def load():
     global _MODEL
     if _MODEL is None:
-        from dynamix.utilities.utilities import load_hf_model
-        m = load_hf_model(MODEL_ID)
+        import pinned
+        m = pinned.dynamix(MODEL_ID)
         m = copy.deepcopy(m).double().eval()
         with torch.no_grad(): m.gating_network.sigma.zero_()   # deterministic gate
         for p in m.parameters(): p.requires_grad_(False)
