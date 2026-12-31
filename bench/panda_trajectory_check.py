@@ -58,6 +58,7 @@ def forecast(a):
         import torch; torch.set_num_threads(int(os.environ.get('TORCH_THREADS', '1')))
         from panda.patchtst.pipeline import PatchTSTPipeline
         ctx = np.load(f_in)['ctx']
+        pinned.seed_panda()
         f = PatchTSTPipeline.from_pretrained(mode='predict', pretrain_path=MODEL, revision=None if 'PANDA_MODEL' in os.environ else pinned.PANDA_HF[1], device_map='cpu')
         with torch.no_grad():
             P = f.predict(torch.tensor(ctx, dtype=torch.float32), H, limit_prediction_length=False, sliding_context=True)

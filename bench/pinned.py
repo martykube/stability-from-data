@@ -3,6 +3,7 @@ here, so a fresh machine gets exactly these versions and never Hugging Face's la
 Fetch and verify everything with bench/ext/fetch.sh; weight file hashes are in bench/ext/SHA256SUMS.
 Standard library only at import time: it is used from both the main venv and Panda's own venv."""
 import functools
+import random
 
 DYNAMIX_SRC = ('https://github.com/DurstewitzLab/DynaMix-python.git', '39cc55514a4c5a0c50534c092fd9c3d40abdabc8')
 DYNAMIX_HF = ('DurstewitzLab/dynamix', '32f5adba587aab7b5eef10675f04eed2472dc12a')
@@ -21,3 +22,12 @@ def dynamix(name=DYNAMIX_MODEL):
     from huggingface_hub import hf_hub_download
     U.hf_hub_download = functools.partial(hf_hub_download, revision=DYNAMIX_HF[1])
     return U.load_hf_model(name)
+
+
+def seed_panda():
+    """Seed all random state used while loading and running Panda models."""
+    import numpy as np
+    import torch
+    random.seed(SEED)
+    np.random.seed(SEED)
+    torch.manual_seed(SEED)

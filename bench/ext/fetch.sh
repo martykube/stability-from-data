@@ -17,7 +17,8 @@ checkout() {  # name url commit
 }
 read -r u c <<<"$(pin DYNAMIX_SRC)"; checkout DynaMix-python "$u" "$c"
 read -r u c <<<"$(pin PANDA_SRC)"; checkout panda "$u" "$c"
-(cd "$EXT/panda" && uv sync --frozen -q) && echo "venv   panda from its uv.lock"
+(cd "$EXT/panda" && uv sync --frozen -q)
+echo "venv   panda from its uv.lock"
 "$py" - "$here/SHA256SUMS" <<'PY'
 import sys, hashlib, os
 sys.path.insert(0, os.path.join(os.path.dirname(sys.argv[1]), '..'))
