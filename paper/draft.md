@@ -350,8 +350,8 @@ Each expectation is stated so the scored run can prove it wrong. Development num
 every eigenvalue within 10 % on the 55 3-D development systems, at 0 / 1 % noise. DynaMix forecasts are random draws, and
 Panda draws random polynomial patch indices each time the model is built: the released checkpoint does not store the
 ones it was trained with, so every load is a slightly different model. Both are seeded (seed 0, before every DynaMix
-forecast and before every Panda load); the seeded reruns of 2026-12-30 moved every pretrained score by ⟨at most 3 points,
-inside its range; Panda numbers pending the rerun⟩.
+forecast and before every Panda load); the seeded reruns of 2026-12-30 moved every pretrained score by at most 3 points,
+inside its range, and left every row of the table below unchanged.
 
 ### 7.1 What development shows
 
