@@ -42,14 +42,17 @@ truth, so the one-signal question is scored on the simulated systems and the boa
 Each cell: full state / one signal. ✓ all systems · ✓³ the 3-D systems only (development 55 of 59, held-out 30 of 31)
 · – not run (reason in Table 3)
 
-| Method | Development 59 (tuning) | Held-out 31 | New-parameter 90 | Jerk boards | Lorenz boards | Wild: laser, ECG, ENSO |
+| Method | Development 59 (tuning) | Held-out 31 | New-parameter 90 | Jerk boards | Lorenz boards | Wild: 6 records |
 |---|---|---|---|---|---|---|
 | LQN (2) | ✓ / ✓³ | ✓ / ✓³ | ✓ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ **signed predictions** |
 | Straight-line fit (1) | ✓ / ✓³ | ✓ / ✓³ | ✓ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ |
 | So transform (3) | ✓ / ✓³ | ✓ / ✓³ | ✓ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ |
 | TISEAN `upo` (5) | – / ✓³ | – / ✓³ | – / ✓³ | – / ✓ | – / ✓ | – / ✓ |
 | SINDy (6), RKNet (7), reservoir pieces and free run (8) | ✓³ / ✓³ | ✓³ / ✓³ | ✓³ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ |
-| DynaMix (10-12), Panda (13-14), restarts (15) | ✓³ / ✓³ | ✓³ / ✓³ | ✓³ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ |
+| DynaMix (10-12), Panda (13-14), restarts (15) | ✓³ / ✓³ | ✓³ / ✓³ | ✓³ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ᴸ |
+
+Wild records (PROTOCOL.md section 9): Santa Fe laser A, ECG, ENSO, sunspots, Central Park daily maximum temperature,
+10-year Treasury yield. ✓ᴸ: only where the record is long enough (minimum record lengths, below).
 
 Signed predictions on the wild data are LQN's only (`notes/wild-predictions.md`); every other method there is reported
 as a comparison. One-signal runs use each method's frozen settings, nothing retuned for one signal.
@@ -62,6 +65,18 @@ as a comparison. One-signal runs use each method's frozen settings, nothing retu
 | `upo` (5) on the full state | it reads one signal by design (its own delay embedding, m 5) |
 | One-signal runs on the non-3-D simulated systems (4 development, 1 held-out, and their new-parameter versions) | the frozen embedding is 3-D and the truth pairing assumes 3 eigenvalues (PROTOCOL.md) |
 | Learned and pretrained methods (6-8, 10-15) on the non-3-D simulated systems, full state too | DynaMix is a 3-D model, and the learned-model comparison was tuned on the 3-D systems only (PROTOCOL.md) |
+| Pretrained methods (10-15) on a wild record shorter than their minimum length | the model cannot be given its frozen context; reported as "not run (record too short)", never as "no candidates", so it cannot count as a correct decline on a no-way record |
+
+**Time scale and minimum record lengths on wild data (review of 2026-12-30; Marty, 2026-12-30).** Every frozen setting is
+stated in samples at the simulated records' sampling (100 samples a turn, the pipeline working at 25 a turn after stride 4).
+A wild record has no stated turn, so it is measured on the record itself: one turn = 2 tau0 (first autocorrelation minimum),
+the relation on the development systems (median tau0 50 samples at 100 a turn, quartiles 42-61;
+`results/embed_rule.csv`). The record is then resampled to 100 samples a turn (polyphase, `scipy.signal.resample_poly`)
+and every method runs exactly as on the simulated records. Minimum lengths, in turns of the resampled record: DynaMix
+(10-12) 81 (2000 points of context at 25 a turn, plus one 1-turn piece); Panda (13-14) 21 (512 points, plus one piece);
+restarts (15) as their source model. tau0, the turn and every not-run cell are written to the results, so the decision is
+mechanical and checkable. Expected from the physics priors alone (not from the data): ENSO (about 900 months, a 2-7 year
+cycle) and sunspots (about 3,300 months, an 11-year cycle) are too short for DynaMix; the other records are long enough.
 
 Tested on one signal in development, so what to expect: LQN, SINDy, RKNet and the reservoir readouts within 10 % on
 3-17 % of systems (`results/embed_models_check.txt`); DynaMix short forecasts (12) 2 % / 1 % on the frozen embedding and
@@ -102,7 +117,7 @@ fit, So, Panda and restarts were not run on one signal in development; they run 
 | 14 | Panda short forecasts, read by LQN | full state | pieces of 0.4 turn (10 samples), 512 points of context | FROZEN (Marty, 2026-12-29) | `results/short_forecast_check.txt` |
 | 15 | Restarts, read by LQN | full state | for each patch-detector candidate on the true record, up to 60 closest passes; start 12 samples before closest approach, keep 25 samples; sources: true record, DynaMix, Panda, reservoir | FROZEN (Marty, 2026-12-29): a secondary readout, reported as helping a little (true record 51 -> 56 %) | `bench/restart_check.py`; `results/restart_check.txt`; `models_review` 11 |
 
-**Wild data** (decision 9, Marty, 2026-12-29; widened 2026-12-30): every method runs on the wild records through the frozen embedding rule, at its frozen settings (Table 2). LQN (2) is the primary method and the only one with signed predictions; the others are reported as a comparison. Development checks on one signal: `results/embed_models_check.txt` (LQN 12 / 3 %, SINDy 10 / 9 %, RKNet 17 / 9 %, reservoir pieces 7 / 5 %, free run SINDy 10 / 9 % within 10 % at 0 / 1 % noise) and `results/embed_dynamix_check.txt` (DynaMix short forecasts 1 / 1 %).
+**Wild data** (decision 9, Marty, 2026-12-29; widened 2026-12-30): every method runs on the wild records through the frozen embedding rule, at its frozen settings (Table 2). LQN (2) is the primary method and the only one with signed predictions; the others are reported as a comparison. Development checks on one signal: `results/embed_models_check.txt` (LQN 12 / 3 %, SINDy 10 / 9 %, RKNet 17 / 9 %, reservoir pieces 7 / 5 %, free run SINDy 10 / 9 % within 10 % at 0 / 1 % noise) and `results/embed_dynamix_check.txt` (DynaMix short forecasts 2 / 1 %). Time scale and minimum record lengths: Table 3.
 
 Pretrained models use fixed external code and weights: DynaMix-python at 39cc555 with `dynamix-3d-alrnn-v1.0`
 (Hugging Face `DurstewitzLab/dynamix` at revision 32f5adb);

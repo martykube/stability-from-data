@@ -1,7 +1,7 @@
 # Short versions (drafting aids)
 
-> **ILLUSTRATIVE NUMBERS.** Every result below marked ⟨…⟩ is invented, to test the story's shape before the scored
-> runs exist (Marty, 2026-12-30). None of it is a result. Replace with the scored numbers, or cut the claim, before
+> **ILLUSTRATIVE RESULTS.** Every result in this file is invented, marked ⟨…⟩, to test the story's shape before the
+> scored runs exist (Marty, 2026-12-30). None of it is a result; no scored run exists yet. Replace with the scored numbers, or cut the claim, before
 > this text goes anywhere.
 
 ## One paragraph
@@ -12,9 +12,9 @@ pretrained forecasting models, against known answers: 144 fixed points in 90 sim
 open chaotic circuit boards with an answer key measured on each board. Everything was tuned on development systems,
 frozen, and run once, from the full state and from one signal. With the full state the best methods recover every
 eigenvalue to 10 % for about half the fixed points ⟨LQN 48 %, SINDy 55 %⟩; from one signal, about one in eight ⟨LQN
-11 %⟩, and pretrained models almost none ⟨1 %⟩. On seven wild records, from a laser to bond yields, a candidate had to
-beat surrogate records and agree between the record's halves; the method declined on every no-way record, as a method
-should when the data cannot support an answer, and ⟨9 of 11⟩ signed predictions held. Code, data and hardware are public, every
+11 %⟩, and pretrained models almost none ⟨1 %⟩. On six wild records, from a laser to bond yields, a candidate had to
+beat surrogate records and agree between the record's halves; ⟨the method declined on every no-way record, as a method
+should when the data cannot support an answer, and 9 of 11 signed predictions held⟩. Code, data and hardware are public, every
 input pinned by hash.
 
 ## One page
@@ -43,13 +43,13 @@ embedding, what an experiment provides.
 
 *What we found* ⟨illustrative⟩.
 - **The full state is not the problem.** The best methods recover every eigenvalue within 10 % for about half the
-  held-out fixed points ⟨SINDy 55 %, LQN 48 %, reservoir 50 %⟩; pretrained models stay below 12 %.
-- **One signal costs most of it,** for every method ⟨LQN 11 %, best 15 %⟩, and no method beats LQN there by more than
-  its uncertainty. A smoothed embedding (Broomhead & King) did not help.
+  held-out fixed points ⟨SINDy 55 %, LQN 48 %, reservoir 50 %; pretrained models at most 13 %⟩.
+- **One signal costs most of it,** for every method ⟨LQN 11 %, best 15 %, and no method beats LQN there by more than
+  its uncertainty⟩. A smoothed embedding (Broomhead & King) did not help.
 - **Forecasting is not stability.** The pretrained models forecast well and carry little stability information, from
   the full state ⟨≤ 12 %⟩ and from one signal ⟨1 %⟩.
-- **The circuits behave like the simulations.** LQN finds the jerk fixed point on all eight settings and its eigenvalues
-  within ⟨3 %⟩ of each board's key from the full state, within 10 % on ⟨2 of 8⟩ settings from one signal.
+- **The circuits behave like the simulations.** ⟨LQN finds the jerk fixed point on all eight settings and its eigenvalues
+  within 3 % of each board's key from the full state, within 10 % on 2 of 8 settings from one signal⟩.
 - **On wild data the method knows when to say "not found".** A candidate counts only if it beats surrogate records and
   the record's two halves agree; on development systems these checks keep a minority of real fixed points and almost
   no false ones, so a miss was the likely outcome even for the laser (we gave a pass 30 %). ⟨Illustrative: no no-way

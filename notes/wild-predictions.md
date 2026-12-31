@@ -1,6 +1,6 @@
 # Wild-data predictions: DRAFT for Marty to sign before any wild data is opened
 
-Drafted by Claude, 2026-12-26. **Not signed.** Nothing here has looked at the data: the raw files are not on x1prime (only `data/wild/README.md` and `SHA256SUMS`), and no plot, summary or statistic of them has been made. After Marty signs, this file is frozen (git tag `v1.0.0`, the freeze) and only then are the records opened.
+Drafted by Claude, 2026-12-26. **Not signed.** Nothing here has looked at the data. The records were downloaded and hashed on 2026-12-21 (laser, ECG, ENSO) and 2026-12-30 (sunspots, Central Park, Treasury); the redistributable ones are committed in `data/wild/raw/`, and the laser is fetched by `data/wild/fetch.py`. Only file sizes, types and line counts have been checked: no record has been opened, plotted or summarised. After Marty signs, this file is frozen (git tag `v1.0.0`, the freeze) and only then are the records opened.
 
 The ladder (Marty, 2026-12-26): **laser works, ECG maybe, ENSO no way.** The point is to show what happens and name the gaps, not to score.
 

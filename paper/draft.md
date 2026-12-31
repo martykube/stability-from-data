@@ -15,7 +15,7 @@ Unstable fixed points and their eigenvalues organise chaotic dynamics, and in an
 from a single measured signal. How well that can be done has no common yardstick. We built one: a benchmark scored
 against known answers at three levels of realism. 90 published chaotic flows (144 saddle and saddle-focus fixed points)
 give exact truth; two open-hardware chaotic circuits, a jerk circuit and a Lorenz circuit with two boards each, give
-real noise and drift with an answer key measured on each board; and seven wild records, from a laser to bond yields,
+real noise and drift with an answer key measured on each board; and six wild records, from a laser to bond yields,
 have no answer key and are met with predictions signed before the data were opened. There the test is honesty: a
 candidate counts only if it beats surrogate records and agrees between the record's two halves, checks that on
 development systems keep a minority of real fixed points and pass almost none that are false. A method should answer
@@ -73,7 +73,7 @@ The comparison climbs three steps, each with less ground truth than the last:
 2. **Walk, open circuits.** Two chaotic circuits, two boards each, built to be clean and well characterised. Their
    answer key is measured on each board, not assumed from the schematic. The boards are the bridge: real hardware, like
    wild data, with a known answer, like simulations.
-3. **Run, wild data.** Seven records as nature supplies them, from "should work" to "no way". No answer key: each gets
+3. **Run, wild data.** Six records as nature supplies them, from "should work" to "no way". No answer key: each gets
    predictions that could fail, written and signed before its data were opened.
 
 The ordering is the argument. A claim on wild data is trusted only if the same method, with the same frozen settings,
@@ -106,7 +106,7 @@ than asserted.
 - A benchmark for unstable fixed points from data: systems, exact truth, protocol, metrics, released.
 - Two open chaotic circuits as reusable physical ground truth, with an answer key measured per board.
 - A frozen, pre-registered comparison of 13 methods in four families, each from the full state and from one signal.
-- Signed predictions on seven wild records, from easy to hopeless, reported whatever happens; the hopeless ones test
+- Signed predictions on six wild records, from easy to hopeless, reported whatever happens; the hopeless ones test
   that the methods decline rather than invent an answer.
 - A complete chain of custody: every package, external model, weight file and data file pinned by hash (§6.3), in a
   public repository with the full development history.
@@ -178,7 +178,7 @@ does the model contain the stability information, and can we get it out.
 | So et al. to locate, LQN to measure (4) | run on development systems | no gain over LQN alone (Marty, 2026-12-29) |
 | Reservoir denoising, then LQN (9) | designed | already covered: the reservoir 'pieces' readout is LQN on reservoir-cleaned data (Marty, 2026-12-28) |
 | Reservoir, its own fixed points | run | 2-3 % within 10 %; reported as a negative result, not a method |
-| Broomhead & King embedding (SVD of a 15-delay window, to 3-5 dimensions) | swept 2026-12-30 | no better than the 3-delay rule; 4-5 dimensions only looked better under a scoring that picks eigenvalues with the answer (`results/bk_embed_sweep.txt`) |
+| Broomhead & King embedding (SVD of a 15-delay window, to 3-5 dimensions) | swept 2026-12-30 | no better than the 3-delay rule at d = 3; at d = 4-5 the scores are a little higher (15 and 14 % against 13 % on clean data), but they pair 3 of d eigenvalues with the truth, which flatters them, and the singular values show no clear break (`results/bk_embed_sweep.txt`) |
 | Koopman / DMD | considered | near a fixed point it reduces to a local linear fit, which methods 1 and 2 already are |
 | Neural ODEs in general | considered | RKNet is the one representative (Marty, 2026-12-21) |
 | More pretrained models | considered | two, read three ways each; scope closed (Marty, 2026-12-28) |
@@ -223,7 +223,7 @@ All frozen; settings in `bench/FROZEN_METHODS.md`.
 | 1993 | fit a linear map around a trial point on the delay diagonal; search for the trial point with the smallest prediction error | locate the point, not only characterise it |
 | 1 | fit an intercept, solve for the zero, repeat (Newton) | the 1993 error curve jumped as neighbours came and went, and needed a starting guess by eye |
 | 2 | smoothed derivatives; one neighbour per pass | differences amplify noise; at fine sampling all nearest neighbours come from one pass |
-| 3 | add the second-order terms | on clean data small neighbourhoods beat large ones, pointing to curvature; full recovery rose from 28 % to 74 % on clean development data |
+| 3 | add the second-order terms | on clean data small neighbourhoods beat large ones, pointing to curvature; full recovery rose from 28 % to 74 % on clean data (sweep 3, all 90 systems, before the held-out split and before the 2026-12-16 settling fix; 44 of the 90 are exactly quadratic, which favours this fit, so the gain is reported by class, never pooled alone) |
 | 4 | count an answer only if the search settles near data and several starts agree | curved fits invent fixed points in empty space |
 | 5 | k rule, confidence, patch detector | the steps above, made automatic and calibrated |
 
@@ -308,8 +308,9 @@ why the circuits exist. The NMR laser was dropped: no public source, and it is s
 
 Each record was chosen by rule, downloaded and hashed before the freeze, and not opened until its predictions were
 signed. With no answer key, a candidate counts only if it beats 19 of 20 IAAFT surrogates and the two halves of the
-record agree within their error bars. On development systems these two checks keep 9-26 % of the true fixed points the
-one-signal pipeline finds and pass almost no false ones (0.00-0.02 per record), so **a miss is the expected outcome even
+record agree within 0.3 std with the same stability type (`bench/wild_checks.py`; Marty, 2026-12-26). On development
+systems these two checks keep 9-26 % of the true fixed points the one-signal pipeline finds and pass almost no false ones
+(0.00-0.02 per record; `results/wild_checks.txt`), so **a miss is the expected outcome even
 where a fixed point exists**, and a pass is strong evidence. The no-way records test the other half: they should
 produce nothing that passes.
 
@@ -363,8 +364,9 @@ are seeded (seed 0); the seeded rerun of 2026-12-30 moved every pretrained score
 | Restarts, true record | 56 / 49 % | not run in development |
 | So et al.; TISEAN `upo` | growth rate within 10 %: 24 / 24 %; about 10 % | `upo` is one-signal by design |
 
-Three things stand out before any scored run: (1) one signal costs most of the accuracy, for every method; (2) the
-fitted global models match or beat LQN on the full state, and nobody beats LQN clearly on one signal; (3) the pretrained
+Three things stand out before any scored run: (1) one signal costs most of the accuracy, for every method; (2) on the
+full state SINDy (59 / 60 %) and the reservoir's free run read by SINDy (56 / 52 %) match or beat LQN (51 / 45 %), while
+RKNet scores lower (41 / 39 %), and nobody beats LQN clearly on one signal; (3) the pretrained
 forecasters forecast well and carry poor stability information, from the full state and from one signal alike.
 
 ### 7.2 Expectations for the scored runs
@@ -407,7 +409,11 @@ against the signed predictions. 8.4 Deviations from the protocol, if any.
 - Which method, when: full state against one signal; noise; what the families are good for.
 - What one signal costs, and whether better embeddings could recover it (Broomhead & King did not).
 - Pretrained forecasters: good forecasts, poor stability; what that means for using them as models of a system.
-- Limitations: low dimension (mostly 3-D); hyperbolic points only; one circuit topology per design; held-out systems
+- Training-corpus overlap: DynaMix was trained on 34 systems of the dysts lineage and Panda on descendants of 129
+  founder systems (`notes/pretrained-corpus.md`). Pretrained scores are reported in three columns, never blended: systems
+  in a model's training corpus, the same systems at unseen parameters, and systems out of its corpus, labelled before
+  the freeze in `bench/truth/pretrained_corpus.csv` ("unknown" where it cannot be verified).
+- Limitations: pretrained models may have seen some benchmark systems in training (above); low dimension (mostly 3-D); hyperbolic points only; one circuit topology per design; held-out systems
   seen by early sweeps (the new-parameter set is the cleaner test); few public "should work" wild records.
 - Next: pretraining aimed at fixed points (`notes/next-paper.md`).
 
