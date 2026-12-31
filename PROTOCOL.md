@@ -15,7 +15,7 @@ Status: **DRAFT until Jan 4.** Items marked PENDING must be filled in before the
 | Lorenz 1 | v1.0 (`board-v1.0`, 5fb50b6) | hand label "1" (no JLC serial) | 84ABE3331AAC251C | 2026-12-27 |
 | Lorenz 2 | v1.0 (`board-v1.0`) | hand label "2" | 624207E29EA7BC65 | 2026-12-28 |
 
-The tags match what JLCPCB built: no file under `jlcpcb/` changed after either order. Picos sit in socket strips; J1 debug header fitted. Hand-soldered by Marty; bring-up notes in each board's `LOG.md`.
+The tags match what JLCPCB built: no file under `jlcpcb/` changed after either order. Picos sit in socket strips; J1 debug header fitted. Hand-soldered by Marty; bring-up notes in each board's `LOG.md` (`bench-data/<circuit>/board<N>/LOG.md`, kept and synced with the records, not in git).
 
 Rails measured at J1 with a DMM (pin 10 = GND):
 
@@ -208,7 +208,7 @@ The rule that keeps this honest: **the protocol can be corrected, but not tuned.
 - **Method change** (anything that is not a bug): allowed only as an extra, labelled post-hoc analysis, reported next to the frozen result and never replacing it.
 - **Test for which is which:** would we make this change if the result had come out the way we hoped? If not, it is a bug fix; if only because of the result, it is a method change.
 - **Crash or failure on a scored record:** scored by the failure rule in `FROZEN_METHODS.md` (no candidates), counted and reported; not retried with other settings.
-- **Diagnostics (allowed, noted in the board's `LOG.md`, not a deviation):** DMM readings and scope probing between sessions, reading records and metadata, the nightly sync and backup.
+- **Diagnostics (allowed, noted in the board's `LOG.md` beside its records, not a deviation):** DMM readings and scope probing between sessions, reading records and metadata, the nightly sync and backup.
 - **Deviations (logged below with date and reason):** reflashing, re-seating a Pico or board, moving or changing boards, cables, hub, power or location, probing during a scored session, any change to capture code, rerunning a held-out score, opening wild data before the predictions are signed.
 
 ## Deviations after the freeze
