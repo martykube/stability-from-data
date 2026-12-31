@@ -20,7 +20,7 @@ from scan import find_candidates
 from scoring import score_run, share
 from krule import pick_k
 warnings.filterwarnings('ignore')
-sys.path.insert(0, os.path.expanduser('~/ext/panda'))
+pinned.use('panda')
 MODEL = os.environ.get('PANDA_MODEL', 'GilpinLab/panda-72M')
 B = list(csv.DictReader(open('truth/benchmark_set.csv'))); FAIR = {(r['system'], int(r['fp'])) for r in B}
 NAMES = sorted({r['system'] for r in B if r['dim'] == '3'} - held_out())
@@ -98,6 +98,7 @@ if __name__ == '__main__':
     names = NAMES[:int(os.environ['FIRST'])] if 'FIRST' in os.environ else NAMES
     jobs = list(itertools.product(names, (0., .01))); step = sys.argv[1] if len(sys.argv) > 1 else 'score'
     os.makedirs(CACHE, exist_ok=True)
+    pinned.check_cache(CACHE, step)
     with ProcessPoolExecutor(int(os.environ.get('WORKERS', os.cpu_count()))) as ex:
         if step == 'make': list(ex.map(make, jobs))
         elif step == 'forecast': list(ex.map(forecast, jobs))

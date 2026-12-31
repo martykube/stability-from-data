@@ -50,8 +50,7 @@ def forecast(a):
     name, z = a; f_in = f'{CACHE}/{name}_{z}.npz'; f_out = f_in.replace('.npz', '.dynamix.npy')
     if not os.path.exists(f_in) or os.path.exists(f_out): return
     import torch; torch.set_num_threads(int(os.environ.get('TORCH_THREADS', '1')))
-    sys.path.insert(0, os.path.expanduser('~/ext/DynaMix-python/src'))
-    from dynamix.utilities.utilities import load_hf_model
+    pinned.use('dynamix')
     from dynamix.model.forecaster import DynaMixForecaster
     try:
         r = np.load(f_in); f = DynaMixForecaster(pinned.dynamix())
@@ -95,6 +94,9 @@ def job(a):
 
 def summary():
     d = pd.read_csv(OUT); lines = []
+    # a system that produced no rows would leave the denominator and raise the score: stop instead (failure rule)
+    want = len(NAMES[:int(os.environ['FIRST'])] if 'FIRST' in os.environ else NAMES); got = d.system.nunique()
+    if got != want: sys.exit(f'{OUT}: {got} systems scored, {want} expected; a missing system must count as misses')
     for (z, src), q in d.groupby(['noise', 'source'], sort=False):
         a, lo, hi = share(q.found & (q.worst < .1), q.system); f = share(q.found, q.system)[0]; t = share(q.found & q.type_ok.astype(bool), q.system)[0]
         lines.append(f'noise {z:.0%}  {src:14s}  found {f:4.0%}  type right {t:4.0%}  all within 10% {a:4.0%} [{lo:.0%}-{hi:.0%}]'
@@ -107,6 +109,7 @@ if __name__ == '__main__':
     names = NAMES[:int(os.environ['FIRST'])] if 'FIRST' in os.environ else NAMES
     jobs = list(itertools.product(names, (0., .01))); step = sys.argv[1] if len(sys.argv) > 1 else 'score'
     os.makedirs(CACHE, exist_ok=True)
+    pinned.check_cache(CACHE, step)
     with ProcessPoolExecutor(int(os.environ.get('WORKERS', os.cpu_count()))) as ex:
         if step == 'make': list(ex.map(make, jobs))
         elif step == 'forecast': list(ex.map(forecast, jobs))

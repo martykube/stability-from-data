@@ -337,7 +337,7 @@ Everything a result depends on is pinned by hash:
 | Python environment | `requirements.lock`: all 138 packages with SHA-256, installable with `--require-hashes` |
 | Simulated systems | dysts 1.0 (in the lock); truth computed by us and committed |
 | External code | TISEAN, DynaMix-python and Panda at full commit hashes (`bench/tisean/build-upo.sh`, `bench/pinned.py`, `bench/ext/fetch.sh`) |
-| Pretrained weights | Hugging Face revisions passed at load time; file hashes in `bench/ext/SHA256SUMS` |
+| Pretrained weights | Hugging Face revisions passed at load time; file hashes in `bench/ext/SHA256SUMS`; source checkouts checked against their pinned commits at run time (`bench/pinned.py`); forecast caches stamped with the pins and seed |
 | Randomness | seeds for records, model training and DynaMix's sampled forecasts |
 | Wild data | source URL, retrieval date, licence and SHA-256 per file (`data/wild/fetch.py`); redistributable files committed, because agencies revise living series |
 | Board data | manifest of every post-freeze record with SHA-256; firmware hashes reproducible from source |
@@ -347,8 +347,11 @@ At submission the data and recordings go to a Zenodo deposit with a DOI.
 ## 7. Expected results [draft; mirrors PROTOCOL §11, for Marty to edit and sign]
 
 Each expectation is stated so the scored run can prove it wrong. Development numbers are the share of fixed points with
-every eigenvalue within 10 % on the 55 3-D development systems, at 0 / 1 % noise. DynaMix forecasts are random draws and
-are seeded (seed 0); the seeded rerun of 2026-12-30 moved every pretrained score by at most 3 points, inside its range.
+every eigenvalue within 10 % on the 55 3-D development systems, at 0 / 1 % noise. DynaMix forecasts are random draws, and
+Panda draws random polynomial patch indices each time the model is built: the released checkpoint does not store the
+ones it was trained with, so every load is a slightly different model. Both are seeded (seed 0, before every DynaMix
+forecast and before every Panda load); the seeded reruns of 2026-12-30 moved every pretrained score by ⟨at most 3 points,
+inside its range; Panda numbers pending the rerun⟩.
 
 ### 7.1 What development shows
 

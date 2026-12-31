@@ -19,7 +19,7 @@ from scan import find_candidates
 from scoring import score_run, share
 from krule import pick_k
 warnings.filterwarnings('ignore')
-sys.path.insert(0, os.path.expanduser('~/ext/DynaMix-python/src'))
+pinned.use('dynamix')
 B = list(csv.DictReader(open('truth/benchmark_set.csv'))); FAIR = {(r['system'], int(r['fp'])) for r in B}
 NAMES = sorted({r['system'] for r in B if r['dim'] == '3'} - held_out())
 OUT = '../results/dynamix_trajectory_check.csv'; STRIDE, CTX, H, WIN, GAP, K0 = 4, 2000, 7500, 5, 7, 480
@@ -41,7 +41,6 @@ def job(a):
     name, z = a; out = []
     try:
         import torch; torch.set_num_threads(1)
-        from dynamix.utilities.utilities import load_hf_model
         from dynamix.model.forecaster import DynaMixForecaster
         ds = observe(name, noise=z, samples_per_period=100, n_periods=400, seed=3); Y = ds.Y[::STRIDE]; dt = ds.dt * STRIDE
         if len(Y) < CTX + H: return []
@@ -63,6 +62,9 @@ def job(a):
 
 def summary():
     d = pd.read_csv(OUT); lines = []
+    # a system that produced no rows would leave the denominator and raise the score: stop instead (failure rule)
+    want = len(NAMES[:int(os.environ['FIRST'])] if 'FIRST' in os.environ else NAMES); got = d.system.nunique()
+    if got != want: sys.exit(f'{OUT}: {got} systems scored, {want} expected; a missing system must count as misses')
     for (z, src), q in d.groupby(['noise', 'source'], sort=False):
         a, lo, hi = share(q.found & (q.worst < .1), q.system); f = share(q.found, q.system)[0]; t = share(q.found & q.type_ok.astype(bool), q.system)[0]
         lines.append(f'noise {z:.0%}  LQN on {src:19s} found {f:4.0%}  type right {t:4.0%}  all within 10% {a:4.0%} [{lo:.0%}-{hi:.0%}]'

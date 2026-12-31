@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # External code and weights for the pretrained models, at the versions pinned in bench/pinned.py, then verified
 # against bench/ext/SHA256SUMS. Idempotent; safe to rerun.
-#   bench/ext/fetch.sh            clone/checkout code into $EXT (default ~/ext), build Panda's venv, fetch weights, verify
+#   bench/ext/fetch.sh            clone/checkout code into pinned.EXT (~/ext; set only there), build Panda's venv, fetch weights, verify
 # Needs git, uv (for Panda's own environment, from its uv.lock) and the main venv (.venv) with huggingface_hub.
 set -euo pipefail
-here="$(cd "$(dirname "$0")" && pwd)"; repo="$(cd "$here/../.." && pwd)"; EXT="${EXT:-$HOME/ext}"
-py="$repo/.venv/bin/python"; mkdir -p "$EXT"
+here="$(cd "$(dirname "$0")" && pwd)"; repo="$(cd "$here/../.." && pwd)"
+py="$repo/.venv/bin/python"
 pin() { "$py" -c "import sys; sys.path.insert(0, '$repo/bench'); import pinned; print(*pinned.$1)"; }
+EXT="$(pin EXT)"; mkdir -p "$EXT"
 checkout() {  # name url commit
   local d="$EXT/$1"
   [ -d "$d/.git" ] || git clone -q "$2" "$d"

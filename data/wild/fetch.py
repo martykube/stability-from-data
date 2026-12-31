@@ -52,11 +52,24 @@ def sha(p):
 
 def main():
     fetch = '--fetch' in sys.argv; os.makedirs(RAW, exist_ok=True); bad = 0
+    # SHA256SUMS is the plain-text copy for sha256sum -c; it must say exactly what MANIFEST says
+    sums = dict(l.split()[::-1] for l in open(os.path.join(os.path.dirname(RAW), 'SHA256SUMS')) if l.strip())
+    if sums != {m[0]: m[1] for m in MANIFEST}:
+        print('MISMATCH  SHA256SUMS and fetch.py MANIFEST disagree'); bad += 1
     for name, digest, url, when, in_git, living, lic in MANIFEST:
         p = os.path.join(RAW, name)
+        if not os.path.exists(p) and in_git:
+            print(f'MISSING   {name}  (committed: restore it with git checkout -- data/wild/raw/{name})'); bad += 1; continue
         if not os.path.exists(p) and fetch:
+            # download beside it, check the hash, and only then move it into place: a partial or revised download
+            # never sits in raw/ under the pinned name
+            tmp = p + '.part'
             req = urllib.request.Request(url, headers={'User-Agent': 'stability-from-data-fetch/1.0'})
-            with urllib.request.urlopen(req, timeout=120) as r, open(p, 'wb') as f: f.write(r.read())
+            with urllib.request.urlopen(req, timeout=120) as r, open(tmp, 'wb') as f: f.write(r.read())
+            if sha(tmp) != digest:
+                os.remove(tmp)
+                print(f'MISMATCH  {name}  (download differs from the pinned hash; not kept. Source {url})'); bad += 1; continue
+            os.replace(tmp, p)
         if not os.path.exists(p): print(f'MISSING   {name}  (run with --fetch; source {url})'); bad += 1; continue
         ok = sha(p) == digest
         note = '' if ok else ('  (living source: the agency has revised it since; the committed copy is the record used)' if living else '')
