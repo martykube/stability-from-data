@@ -64,8 +64,9 @@ as a comparison. One-signal runs use each method's frozen settings, nothing retu
 | Learned and pretrained methods (6-8, 10-15) on the non-3-D simulated systems, full state too | DynaMix is a 3-D model, and the learned-model comparison was tuned on the 3-D systems only (PROTOCOL.md) |
 
 Tested on one signal in development, so what to expect: LQN, SINDy, RKNet and the reservoir readouts within 10 % on
-3-17 % of systems (`results/embed_models_check.txt`); DynaMix short forecasts (12) 1 % / 1 % on the frozen embedding and
-0 % / 0 % reading the signal through its own preprocessing, against 13 % / 10 % on the full state
+3-17 % of systems (`results/embed_models_check.txt`); DynaMix short forecasts (12) 2 % / 1 % on the frozen embedding and
+0 % / 0 % reading the signal through its own preprocessing, against 12 % / 13 % on the full state (forecasts seeded,
+`bench/pinned.py` SEED 0; rerun 2026-12-30)
 (`bench/embed_dynamix_check.py`; `results/embed_dynamix_check.txt`, `results/embed_dynamix_raw_check.txt`). Straight-line
 fit, So, Panda and restarts were not run on one signal in development; they run at their frozen settings.
 

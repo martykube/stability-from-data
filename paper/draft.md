@@ -191,7 +191,7 @@ does the model contain the stability information, and can we get it out.
 | | Local fits | Fitted global models | Reservoir | Pretrained |
 |---|---|---|---|---|
 | Needs | many close passes of the fixed point | enough data to fit the whole attractor; a model class that fits | as global, plus a stable surrogate | context the model can read; nothing fitted |
-| One signal | through the embedding; `upo` reads one signal natively | through the embedding | through the embedding | through the embedding: tested, 0-1 % (§7.1) |
+| One signal | through the embedding; `upo` reads one signal natively | through the embedding | through the embedding | through the embedding: tested, 0-2 % (§7.1) |
 | Dimension | any (3-D in the one-signal runs) | any; scored on 3-D systems | as global | 3-D (DynaMix's released model) |
 | Typical failure | false points in empty space (curvature); noise in the derivatives | wrong model class; spurious roots | free runs that collapse or blow up | forecasts that look right and carry wrong stability; Panda's long forecast stops moving |
 | Output | point + eigenvalues (`upo`: growth rate only) | point + eigenvalues | point + eigenvalues | point + eigenvalues |
@@ -346,8 +346,8 @@ At submission the data and recordings go to a Zenodo deposit with a DOI.
 ## 7. Expected results [draft; mirrors PROTOCOL §11, for Marty to edit and sign]
 
 Each expectation is stated so the scored run can prove it wrong. Development numbers are the share of fixed points with
-every eigenvalue within 10 % on the 55 3-D development systems, at 0 / 1 % noise. ⟨DynaMix rows are being rerun with
-seeded forecasts; numbers may move by a point or two.⟩
+every eigenvalue within 10 % on the 55 3-D development systems, at 0 / 1 % noise. DynaMix forecasts are random draws and
+are seeded (seed 0); the seeded rerun of 2026-12-30 moved every pretrained score by at most 3 points, inside its range.
 
 ### 7.1 What development shows
 
@@ -358,8 +358,8 @@ seeded forecasts; numbers may move by a point or two.⟩
 | RKNet | 41 / 39 % (20 % at 3 %) | 17 / 9 % |
 | Reservoir, free run read by SINDy | 56 / 52 % | 10 / 9 % |
 | Reservoir, pieces read by LQN | ⟨check at frozen settings⟩ | 7 / 5 % |
-| DynaMix: slow points / forecast / 1-turn pieces | 0 / 5 / 13 % (clean) | pieces 1 / 1 % |
-| Panda: forecast / 0.4-turn pieces | 0 / 9 % (clean) | not run in development |
+| DynaMix: slow points / forecast / 1-turn pieces | 0 / 5 / 12 % (clean) | pieces 2 / 1 % |
+| Panda: forecast / 0.4-turn pieces | 0 / 10 % (clean) | not run in development |
 | Restarts, true record | 56 / 49 % | not run in development |
 | So et al.; TISEAN `upo` | growth rate within 10 %: 24 / 24 %; about 10 % | `upo` is one-signal by design |
 

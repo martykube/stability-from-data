@@ -1,6 +1,6 @@
 noise 0%  true record     found  43%  type right  35%  all within 10%  12% [5%-20%]  median worst  51.0%  false/record 0.5
 noise 0%  true pieces     found  41%  type right  30%  all within 10%   6% [2%-10%]  median worst  85.8%  false/record 0.6
-noise 0%  dynamix pieces  found  43%  type right  34%  all within 10%   1% [0%-4%]  median worst  59.2%  false/record 0.5
+noise 0%  dynamix pieces  found  44%  type right  36%  all within 10%   2% [0%-5%]  median worst  49.9%  false/record 0.5
 noise 1%  true record     found  41%  type right  33%  all within 10%   3% [1%-7%]  median worst  64.6%  false/record 0.5
 noise 1%  true pieces     found  38%  type right  28%  all within 10%   6% [2%-10%]  median worst  70.6%  false/record 0.6
-noise 1%  dynamix pieces  found  42%  type right  34%  all within 10%   1% [0%-4%]  median worst  64.6%  false/record 0.7
+noise 1%  dynamix pieces  found  47%  type right  41%  all within 10%   1% [0%-4%]  median worst  62.7%  false/record 0.6
