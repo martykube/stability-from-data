@@ -1,0 +1,8 @@
+noise 0%    8 samples/period  tau0 median   4.0  LQN found  38%  type right  30%  all within 10%   8% [2%-15%]  | checks: both keep  14% of 44 found, false passes/record 0.02
+noise 0%   12 samples/period  tau0 median   6.0  LQN found  34%  type right  27%  all within 10%  10% [4%-18%]  | checks: both keep  21% of 38 found, false passes/record 0.00
+noise 0%   16 samples/period  tau0 median   8.0  LQN found  42%  type right  33%  all within 10%  12% [5%-19%]  | checks: both keep  27% of 41 found, false passes/record 0.04
+noise 0%  100 samples/period  tau0 median  51.0  LQN found  40%  type right  29%  all within 10%  13% [6%-21%]  | checks: both keep  37% of 38 found, false passes/record 0.02
+noise 1%    8 samples/period  tau0 median   4.0  LQN found  30%  type right  22%  all within 10%   3% [1%-7%]  | checks: both keep  22% of 36 found, false passes/record 0.02
+noise 1%   12 samples/period  tau0 median   6.0  LQN found  34%  type right  26%  all within 10%   3% [0%-7%]  | checks: both keep  17% of 36 found, false passes/record 0.00
+noise 1%   16 samples/period  tau0 median   8.0  LQN found  37%  type right  29%  all within 10%   6% [1%-12%]  | checks: both keep  25% of 40 found, false passes/record 0.04
+noise 1%  100 samples/period  tau0 median  52.0  LQN found  28%  type right  21%  all within 10%   3% [1%-7%]  | checks: both keep  45% of 31 found, false passes/record 0.00
