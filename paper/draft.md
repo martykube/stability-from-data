@@ -87,7 +87,7 @@ or a pass, can be believed.
 ### 1.4 What is fixed in advance
 
 Every method was tuned on 59 development systems only. On 2027-01-04 the methods, their settings, the data sets, the
-scoring and the expected results were frozen and signed (`bench/FROZEN_METHODS.md`, `PROTOCOL.md`, git tag `v1.0.0`).
+scoring and the expected results were frozen and signed (`bench/METHODS.md`, `PROTOCOL.md`, git tag `v1.0.0`).
 After that, each method runs once on the held-out systems, on 90 systems at new parameter values, on board recordings
 taken after the freeze, and on the wild data. Anything changed afterwards is reported as a deviation (PROTOCOL.md, rules).
 
@@ -157,7 +157,7 @@ Each method got the same budget: tuned on the development systems, by the same s
 
 ### 3.2 The four families
 
-| Family | Idea | Methods (FROZEN_METHODS number) | Why these |
+| Family | Idea | Methods (number in `bench/METHODS.md`) | Why these |
 |---|---|---|---|
 | Local fits | fit the dynamics only near the candidate point | straight-line fit (1), **LQN** (2), So et al. transform (3), TISEAN `upo` (5) | LQN is our method; the straight-line fit is the baseline everything must beat and the closest thing to the 1993 method; So et al. is the classical method built for unstable orbits in experimental data; TISEAN is the standard tool reviewers will ask about |
 | Fitted global models | fit a model of the whole record, then find its fixed points and linearise it | SINDy (6), Kevrekidis integrator network, RKNet (7) | SINDy is the standard sparse-equation fit; RKNet, a network trained inside a Runge-Kutta step, is the original neural route from experimental data to stability (the copper work's sister method), and stands for neural ODEs |
@@ -196,14 +196,14 @@ does the model contain the stability information, and can we get it out.
 | Typical failure | false points in empty space (curvature); noise in the derivatives | wrong model class; spurious roots | free runs that collapse or blow up | forecasts that look right and carry wrong stability; Panda's long forecast stops moving |
 | Output | point + eigenvalues (`upo`: growth rate only) | point + eigenvalues | point + eigenvalues | point + eigenvalues |
 
-The full method-by-data-set table, and the reason for every gap, are Tables 1-3 of `bench/FROZEN_METHODS.md`
+The full method-by-data-set table, and the reason for every gap, are Tables 1-3 of `bench/METHODS.md`
 ⟨reproduce as Table 1 in the paper⟩.
 
 ## 4. Methods [draft]
 
 ### 4.1 Shared steps
 
-All frozen; settings in `bench/FROZEN_METHODS.md`.
+All frozen; settings in `bench/METHODS.md`.
 - **Where to look (patch detector).** Local quadratic fits from 40 starts spread over the record; a candidate needs at
   least 3 starts that agree.
 - **Neighbourhood size (k rule).** k chosen so the neighbourhood reaches a target radius set by the noise level, capped
@@ -233,7 +233,7 @@ points of flows, tested against known answers. ⟨Finish the prior-use search be
 
 ### 4.3 The other methods
 
-One paragraph each in the final draft; settings are FROZEN_METHODS rows 1-15. ⟨Write from the rows: straight-line fit;
+One paragraph each in the final draft; settings are `bench/METHODS.md` section 2, rows 1-15. ⟨Write from the rows: straight-line fit;
 So transform (lag 3, 60 neighbours, κ 0.03, top 8 piles); TISEAN `upo` (step 10, m 5, v 0.1, pinned build 9677d01);
 SINDy (degree 3, threshold 0.01); RKNet (stride 5, width 32, 150 epochs, 3 models); Kobayashi reservoir (N 2000,
 1 % training noise; readouts 'pieces' and 'free run SINDy'); DynaMix (released 3-D model, 2000 points of context, its
@@ -318,7 +318,7 @@ produce nothing that passes.
 
 ### 6.1 What is frozen
 
-Methods and settings (`bench/FROZEN_METHODS.md`), hardware, firmware, capture and rig (`data/HARDWARE.md` §§1-4), board
+Methods and settings (`bench/METHODS.md`), hardware, firmware, capture and rig (`data/HARDWARE.md` §§1-4), board
 analysis rules (§5), data sets and seeds (§9), expected results (§11), wild predictions (`notes/wild-predictions.md`,
 tag `v1.0.0`). Signed by the author on 2027-01-04 at commit ⟨…⟩.
 

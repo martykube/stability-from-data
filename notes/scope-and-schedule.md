@@ -91,7 +91,7 @@ Shot list for each board: (1) unboxing; (2) bare board, both sides, sharp and we
 ### Terse paper, deep backup (Marty, 2026-12-16)
 
 The paper stays terse, in the journal's style. The repository carries everything needed to reproduce it. The reader to write for: the graduate student who has to reproduce this, and that student's AI assistant.
-- Every number and figure in the paper gets one line in `REPRODUCE.md`: the command, the settings, the data, the expected value, the run time.
+- Every number and figure in the paper gets one line in `paper/REPRODUCE.md`: the command, the settings, the data, the expected value, the run time.
 - Every method and every processing step (patch detector, scoring) gets a notebook that shows what worked, what didn't, and what we changed.
 - Mistakes we found stay on the record, with what they did to the results.
 - A short `AGENTS.md` tells an AI assistant where things are, what to run first (`./check.sh`), and the rules (held-out systems).

@@ -1,4 +1,4 @@
-"""Pinned external code and weights for the pretrained models (bench/FROZEN_METHODS.md). Every loader goes through
+"""Pinned external code and weights for the pretrained models (bench/METHODS.md). Every loader goes through
 here, so a fresh machine gets exactly these versions and never Hugging Face's latest 'main'.
 Fetch and verify everything with bench/ext/fetch.sh; weight file hashes are in bench/ext/SHA256SUMS.
 Standard library only at import time: it is used from both the main venv and Panda's own venv."""
