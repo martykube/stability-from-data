@@ -14,7 +14,6 @@ paper draft is `paper/draft.md`; the rules are `PROTOCOL.md`; what is frozen is 
 | every method and setting that runs in the scored runs, with the evidence for each | `bench/FROZEN_METHODS.md` (Tables 1-3 at the top) |
 | the predictions for the real (wild) records, written before they are opened | `notes/wild-predictions.md` |
 | how each number and figure is reproduced | `REPRODUCE.md` |
-| the main method built one equation at a time | `notebooks/lqn_step_by_step.ipynb` |
 
 ## The paper, section by section
 
@@ -75,18 +74,13 @@ These repositories are parts of one larger project: testing how well the stabili
 - **Researchers** working on data-driven dynamics (system identification, fixed-point and eigenvalue estimation, pretrained dynamics models) who want real, noisy data with a known answer.
 - **Teachers** of nonlinear dynamics, control or circuits who want a bench demo of chaos where every equation follows from the parts.
 - **Students and hobbyists** who want to build a chaotic circuit and follow it from schematic to eigenvalues.
-- **Anyone reproducing** older nonlinear time-series results with TISEAN.
 
 | Repository | What it gives you |
 |---|---|
 | [stability-from-data](https://github.com/martykube/stability-from-data) | The benchmark: test systems with exact answers, estimators (classical, fitted-modern, pretrained zero-shot), scoring and calibration checks, and the paper draft |
 | [chaotic-jerk-circuit](https://github.com/martykube/chaotic-jerk-circuit) | A chaotic circuit whose saddle focus and eigenvalues follow from its component values |
 | [chaotic-lorenz-circuit](https://github.com/martykube/chaotic-lorenz-circuit) | An analog Lorenz system that measures its own equations |
-| [tisean-archive](https://github.com/martykube/tisean-archive) | Every TISEAN version since 2007, buildable today, for reproducing published results |
-| [backprop-1993](https://github.com/martykube/backprop-1993) | The 1993 neural-network modelling of copper electrodissolution, rebuilt with today's tools |
 
 The circuit repositories make a board, record it, and give its true answer with an uncertainty. The estimators that try to recover that answer from the recording, and the scoring, live in stability-from-data.
 
 **Hardware:** each circuit repository has what you need to have the board made by a PCB fabricator (KiCad design plus JLCPCB Gerber, BOM and placement files; only a few parts to hand-solder, and the next revisions aim for none), its Pico 2 firmware, capture and live-view tools, and the derivation and uncertainty of its true fixed points and eigenvalues. Recordings stay with each board's capture setup and go to Zenodo at submission; the scored ones are hashed here by `bench/make_manifest.py`. (The jerk circuit moved out of this repo on 2026-12-14 with its history.)
-
-**Planned:** a Rössler circuit with controlled noise injection (see `notes/rossler-circuit.md`); not needed for the first paper.
