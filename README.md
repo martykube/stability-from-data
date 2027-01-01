@@ -21,7 +21,7 @@ paper draft is `paper/draft.md`; the rules are `PROTOCOL.md`; what is frozen is 
 | Draft section | Code | Results and notebooks |
 |---|---|---|
 | 2.1 fixed points from one signal; 4.1 shared steps | delay embedding `bench/embed_rule.py`; patch detector `bench/scan.py`; neighbour rule `bench/krule.py`; confidence `bench/confidence.py` | `results/embed_rule.txt`, `results/confidence-calibration-krule.txt`; notebooks `patch_detector`, `confidence` |
-| 3 choosing the methods; 4.2-4.3 the methods | `bench/estimators/`: `local.py` (straight line, LQN), `so.py` + `so_transform.py`, `tisean_upo.py`, `sindy.py`, `rknet.py`, `reservoir.py`, `dynamix.py`; Panda through `bench/panda_trajectory_check.py`; the frozen LQN pipeline `bench/lqn.py` | one notebook per method (`lqn_step_by_step`, `so_transform`, `tisean_upo`, `rknet`, `kobayashi_reservoir`, `models_review`, `readouts_explained`); tuning evidence in `bench/*_tune.py` and `bench/*_check.py`, cited row by row in FROZEN_METHODS |
+| 3 choosing the methods; 4.2-4.3 the methods | `bench/estimators/`: `local.py` (straight line, LQN), `so.py` + `so_transform.py`, `tisean_upo.py`, `sindy.py`, `rknet.py`, `reservoir.py`, `dynamix.py` (DynaMix's slow points); the pretrained forecasts read by LQN (DynaMix and Panda, methods 11-15) run in their check scripts, `bench/dynamix_trajectory_check.py`, `bench/panda_trajectory_check.py`, `bench/short_forecast_check.py` and `bench/restart_check.py`, until the scored-run harness gathers them in one file; the frozen LQN pipeline `bench/lqn.py` | one notebook per method (`lqn_step_by_step`, `so_transform`, `tisean_upo`, `rknet`, `kobayashi_reservoir`, `models_review`, `readouts_explained`); tuning evidence in `bench/*_tune.py` and `bench/*_check.py`, cited row by row in FROZEN_METHODS |
 | 4.2 LQN against published methods | `bench/so_ikeda*.py`, `bench/kobayashi*.py` | `reproductions/` (So et al. 1996, Kobayashi et al. 2021) |
 | 4.4 scoring | `bench/scoring.py` | notebook `scoring`; cross-check `bench/crosscheck_scoring.py` |
 | 5.1 simulated systems | `bench/protocol.py` (records, noise, sampling; held-out systems locked); truth and split in `bench/truth/` | `bench/truth/benchmark_set.csv`, `split.csv`, `dysts_fixed_points.json` |
@@ -58,6 +58,12 @@ python data/wild/fetch.py --fetch              # the wild records from their pin
 ./check.sh                                     # every notebook and cross-check; run before any evaluation and before pushing
 ```
 
+Time and space: `check.sh` takes about 10 minutes on a GitHub runner. `bench/ext/fetch.sh`
+needs `uv` and downloads about 8 GB, nearly all of it Panda's own PyTorch environment (weights 274 MB; DynaMix is small);
+skip it unless you run the pretrained models. The evidence scripts write regenerable caches under `results/*_cache/`, 40-100
+MB each. Each script's docstring gives its steps and settings; the long ones take `WORKERS` and `FIRST`
+(run on the first few systems only) from the environment.
+
 `requirements-notebooks.txt` adds JupyterLab with real-time collaboration (several people, or a person and an assistant,
 editing one notebook at once).
 
@@ -76,7 +82,6 @@ These repositories are parts of one larger project: testing how well the stabili
 | [stability-from-data](https://github.com/martykube/stability-from-data) | The benchmark: test systems with exact answers, estimators (classical, fitted-modern, pretrained zero-shot), scoring and calibration checks, and the paper draft |
 | [chaotic-jerk-circuit](https://github.com/martykube/chaotic-jerk-circuit) | A chaotic circuit whose saddle focus and eigenvalues follow from its component values |
 | [chaotic-lorenz-circuit](https://github.com/martykube/chaotic-lorenz-circuit) | An analog Lorenz system that measures its own equations |
-| [tisean](https://github.com/martykube/tisean) | TISEAN 3.0.1, the classical nonlinear time-series toolkit, with fixes, modern builds and tests |
 | [tisean-archive](https://github.com/martykube/tisean-archive) | Every TISEAN version since 2007, buildable today, for reproducing published results |
 | [backprop-1993](https://github.com/martykube/backprop-1993) | The 1993 neural-network modelling of copper electrodissolution, rebuilt with today's tools |
 

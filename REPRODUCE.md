@@ -3,6 +3,10 @@
 One line per figure or number: command, settings, data, expected value, run time. Lines marked TBD are filled in
 when the final runs exist (held-out run Jan 15; circuit and wild data after).
 
+On other hardware a rerun can flip a point that sits right at a pass/fail threshold (tiny floating-point differences
+between processors), while the totals agree: rerunning the wild checks on a second machine flipped a few points and left
+every summary number unchanged. The scored-run harness records the CPU, OS and `requirements.lock` hash next to `scores.csv`.
+
 | item | command | settings / data | expected | run time |
 |---|---|---|---|---|
 | Fig. 1 | `figures/fig01_benchmark.py` | `bench/truth/dysts_fixed_points.json`, `benchmark_set.csv` | 175 flows; 144 points (21 saddles, 123 saddle-foci); 108 of 115 with nu < 1 | < 10 s |
