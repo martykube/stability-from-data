@@ -1,20 +1,20 @@
 # PROTOCOL: what is frozen for rev 1 (`v1.0.0`)
 
-The project runs in four steps: **prepare** (build the boards, write and tune the methods on development data, write down the predictions), **freeze** (tag `v1.0.0`: this file, the methods, the settings and the signed predictions), **execute** (take the scored records and run the frozen methods on them once), and **publish** (report every result, good or bad). The freeze is the milestone captured here as PROTOCOL.md. Changes after it follow the rules in 4: a bug fix is a patch release, and a change to a method is a new major version (`v2`), reported next to rev 1, never in place of it. This file is the freeze record: the decisions made before the experimental plan is executed, covering hardware, software, datasets and expected results, and the rules for what happens after the freeze.
+The project runs in four steps: **prepare** (build the boards, write and tune the methods on development data, write down the predictions), **freeze** (tag `v1.0.0`: this file, the methods, the settings and the signed predictions), **execute** (take the scored records and run the frozen methods on them once), and **publish** (report every result, good or bad). The freeze is the milestone captured here as PROTOCOL.md. Changes after it follow the rules in 4: a bug fix is a patch release, and a change to a method is a new major version (`v2`), reported next to rev 1, never in place of it. This file is the freeze record, the decisions made before the experimental plan is executed: the methods and models we selected, how we examine and benchmark them, on which data sets, what we expect, and the rules.
 
 Status: **DRAFT until the freeze** (first draft 2026-12-28). The freeze date and the tag's SHA are written here when it happens (1). Items marked PENDING must be filled in before then. After the freeze nothing here changes; a change is a deviation, logged at the bottom with its date and reason.
 
-Sections: 1 software, 2 data sets (the circuit boards are one of them; their hardware detail is frozen in `PROTOCOL-hardware.md`, signed with this file), 3 expected results, 4 after the freeze, 5 what is still open.
+Sections: 1 methods and models, and how they are run and scored (the full list with settings is `bench/FROZEN_METHODS.md`); 2 data sets (the circuit boards are one of them; their hardware detail is frozen in `PROTOCOL-hardware.md`, signed with this file); 3 expected results; 4 rules after the freeze; 5 what is still open.
 
-# Software
+# Methods and models
 
-## 1. Methods and code
+## 1. Methods, models and code
 
 - **Methods:** `bench/FROZEN_METHODS.md` is part of this protocol: every method, its settings, the shared steps, the failure rule and the external pins. A method not listed there is not run on the scored data.
 - **Code:** the commit tagged `v1.0.0` in stability-from-data (freeze date and SHA written here at the tag: PENDING). The scored runs use that tag, or a later patch release `v1.0.N` made under the bug rule (4).
 - **Versions** (semantic versioning, Marty, 2026-12-30): `v1.0.0` is the freeze, in all three repos; it includes the signed wild-data predictions. A **patch** (`v1.0.1`, ...) is a bug fix under 4. A **minor** release (`v1.1.0`) adds something that leaves every frozen result unchanged: a data set, a figure, a document. A **major** release (`v2.0.0`) changes a frozen method, setting or the scoring; under 4 that is only ever a labelled post-hoc analysis next to the v1 results, never a replacement. Hardware revisions keep their own tags (`board-v1.1` jerk, `board-v1.0` Lorenz).
 - **Environment:** Python 3.12 with `requirements.txt` (exact versions, CPU torch); Panda in its own environment from its `uv.lock` at c229e7c. Pretrained weights at the Hugging Face revisions in `FROZEN_METHODS.md`. Records are made by the main environment only.
-- **Boards:** firmware and capture code as in `PROTOCOL-hardware.md` 2 and 3, under the same tag name in both board repos, with GitHub releases carrying the `.uf2` images and their SHA-256.
+- **Boards:** firmware, capture code and the answer-key fits (`bench/fit_eq.py` jerk, `bench/fit_cal.py` Lorenz, each explained in its repo's `notebooks/`) as in `PROTOCOL-hardware.md` 2, 3 and 5, under the same tag name in both board repos, with GitHub releases carrying the `.uf2` images and their SHA-256.
 - **Archive (proposed):** a GitHub release of all three repos at the tag, archived with a DOI (Zenodo), so a reader can fetch exactly what ran.
 
 # Datasets
@@ -45,7 +45,7 @@ Sections: 1 software, 2 data sets (the circuit boards are one of them; their har
 - Split: rep 0 of each setting is the jerk key record, reps 1-4 are scored; Lorenz is keyed from its calibration (`fit_cal.py`).
 - Excluded: all bring-up records (2026-12-27/28, `PROTOCOL-hardware.md` rule 5.4).
 - Two sessions per board on different days (agreed 2026-12-29), so day-to-day drift is measured, not assumed; drift within a session: `PROTOCOL-hardware.md` 7.
-- Manifest: before scoring, `bench/make_manifest.py` writes every record taken on or after the freeze (by default the commit time of the `v1.0.0` tag; the script stops if there is no tag yet) to `data/bench/MANIFEST.csv`, with its path, board, session, setting, rep, firmware, use (key / scored / cal / diagnostic / excluded, with the reason) and SHA-256. The manifest is committed before any method is run on those records, and `--check` confirms that the files still match it. The session is the ID `capture.py` writes into each record (added 2026-12-29); a record without one is grouped by time, a gap of more than 30 minutes starting a new session. The nightly sync already checks every file's SHA-256 against pi5.
+- Manifest: before scoring, `bench/make_manifest.py` writes every record taken on or after the freeze (by default the time the annotated `v1.0.0` tag was made, not the time of the commit it points to; the script stops if there is no such tag yet). No scored session is recorded before the tag exists to `data/bench/MANIFEST.csv`, with its path, board, session, setting, rep, firmware, use (key / scored / cal / diagnostic / excluded, with the reason) and SHA-256. The manifest is committed before any method is run on those records, and `--check` confirms that the files still match it. The session is the ID `capture.py` writes into each record (added 2026-12-29); a record without one is grouped by time, a gap of more than 30 minutes starting a new session. The nightly sync already checks every file's SHA-256 against pi5.
 
 **Wild data** (no truth): six records, Santa Fe laser A, human ECG (MIT-BIH NSR 16265), ENSO (Nino 3.4), monthly sunspots (SILSO), Central Park daily maximum temperature (GHCN-Daily USW00094728) and the 10-year Treasury yield (FRED DGS10), as in `data/wild/README.md` and `data/wild/fetch.py`, checked against `data/wild/SHA256SUMS`. Opened only after `notes/wild-predictions.md` is signed and tagged `v1.0.0`. A candidate counts only if it passes both checks of `bench/wild_checks.py` (beats 19 of 20 IAAFT surrogates; the two halves of the record agree within 0.3 std with the same stability type; Marty, 2026-12-26). Time scale and minimum record lengths: `bench/FROZEN_METHODS.md` Table 3. The Bonn EEG is not part of `v1.0.0` unless it is downloaded, hashed and predicted before the tag; otherwise it can come in a minor release (`v1.1.0`) with its own predictions signed before it is opened.
 
@@ -69,7 +69,7 @@ Each is stated so the scored run can prove it wrong. P is the stated probability
 
 **Wild data:** `notes/wild-predictions.md` (signed separately).
 
-# After the freeze
+# Rules after the freeze
 
 ## 4. Bugs, deviations and diagnostics
 

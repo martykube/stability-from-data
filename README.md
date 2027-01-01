@@ -24,7 +24,7 @@ paper draft is `paper/draft.md`; the rules are `PROTOCOL.md`; what is frozen is 
 | 4.2 LQN against published methods | `bench/so_ikeda*.py`, `bench/kobayashi*.py` | `reproductions/` (So et al. 1996, Kobayashi et al. 2021) |
 | 4.4 scoring | `bench/scoring.py` | notebook `scoring`; cross-check `bench/crosscheck_scoring.py` |
 | 5.1 simulated systems | `bench/protocol.py` (records, noise, sampling; held-out systems locked); truth and split in `bench/truth/` | `bench/truth/benchmark_set.csv`, `split.csv`, `dysts_fixed_points.json` |
-| 5.2 open circuits | the answer keys: notebooks `jerk_ode_fit`, `lorenz_cal_fit` (cross-checked against the board repos); `bench/make_manifest.py` hashes the scored records | board recordings are not in git (to Zenodo at submission) |
+| 5.2 open circuits | the answer keys come from the board repos at their `v1.0.0` tags (`bench/fit_eq.py` in chaotic-jerk-circuit, `bench/fit_cal.py` in chaotic-lorenz-circuit), each explained in that repo's `notebooks/`; `bench/make_manifest.py` hashes the scored records | board recordings are not in git (to Zenodo at submission) |
 | 5.3 wild data | `data/wild/fetch.py` (source, date, licence, SHA-256); the two checks `bench/wild_checks.py`; the time-scale rule tested in `bench/coarse_check.py` | `data/wild/`, `results/wild_checks.txt`, `results/coarse_check.txt` |
 | 6 protocol, freeze, chain of custody | `requirements.lock` (hashed); external code and weights pinned in `bench/pinned.py`, fetched by `bench/ext/fetch.sh`; `check.sh` (CI) | `PROTOCOL.md` |
 | 7 expected results | the development checks behind each number (FROZEN_METHODS, last column) | `results/` |
@@ -39,7 +39,7 @@ paper draft is `paper/draft.md`; the rules are `PROTOCOL.md`; what is frozen is 
 | `bench/truth/` | exact fixed points and eigenvalues of the simulated systems, the benchmark set, the held-out split |
 | `bench/ext/`, `bench/tisean/` | pinned external code (DynaMix, Panda) and the TISEAN `upo` build |
 | `results/` | outputs of the evidence scripts, each cited by FROZEN_METHODS, PROTOCOL or the draft; `results/history/` holds outputs of the history scripts; model caches (`*_cache/`) are regenerated, not committed |
-| `notebooks/` | one explainer per method and per answer key; `check.sh` runs them all and checks them against `bench/` |
+| `notebooks/` | one explainer per method (the answer-key notebooks live in the board repos); `check.sh` runs them all and checks them against `bench/` |
 | `figures/` | figure and table scripts, written before the data, with fake data to test them |
 | `data/wild/` | the real records (or their fetch script and hashes); `data/bench-fake/` is simulated board data for tests |
 | `notes/` | live notes (wild predictions, schedule, evaluation plan, circuit predictions, pretrained corpus, next paper); `notes/literature/` the literature passes; `notes/history/` dated results notes and the proposal |

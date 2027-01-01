@@ -9,8 +9,8 @@ records; --check later confirms that every listed file is still there with the s
   python bench/make_manifest.py --after 2026-12-27 --out /tmp/m.csv   # dry run on the bring-up records
 
 Rules, from PROTOCOL.md section 2:
-- Only records started on or after --after are listed; by default that is the freeze, the commit time of the v1.0.0 tag
-  (the script stops if the tag does not exist yet). Bring-up records are earlier and only counted.
+- Only records started on or after --after are listed; by default that is the freeze, the time the annotated v1.0.0 tag
+  was made (the script stops if there is no such tag yet). Bring-up records are earlier and only counted.
 - Firmware filter: jerk fw 0.3, Lorenz fw 0.2. Any other version, a record with frames missing a channel (have not all true)
   or a record that does not load is listed with use 'excluded' and the reason.
 - Jerk runs: rep 0 of each setting is the key record ('key'), reps 1-4 are 'scored', any further rep is excluded.
@@ -92,11 +92,15 @@ def check(path, root):
 
 
 def freeze_time(tag='v1.0.0'):
-    """The freeze: commit time of the tag, ISO 8601 with offset."""
+    """The freeze: the time the annotated tag was made (not the time of the commit it points to, which can be older)."""
     import subprocess
-    r = subprocess.run(['git', '-C', HERE, 'log', '-1', '--format=%cI', tag + '^{commit}'], capture_output=True, text=True)
-    if r.returncode: sys.exit(f'no {tag} tag yet: the freeze has not happened, so there are no scored records (pass --after for a dry run)')
-    return r.stdout.strip()
+    r = subprocess.run(['git', '-C', HERE, 'for-each-ref', f'refs/tags/{tag}', '--format=%(objecttype) %(taggerdate:iso-strict)'],
+                       capture_output=True, text=True)
+    out = r.stdout.strip()
+    if r.returncode or not out: sys.exit(f'no {tag} tag yet: the freeze has not happened, so there are no scored records (pass --after for a dry run)')
+    kind, _, when_ = out.partition(' ')
+    if kind != 'tag' or not when_: sys.exit(f'{tag} is a lightweight tag: make the freeze tag annotated (git tag -a), so it carries its own time')
+    return when_
 
 
 def main():
