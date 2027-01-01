@@ -76,8 +76,11 @@ and every method runs exactly as on the simulated records. Tested on coarsely sa
 about 8 samples a turn; `bench/coarse_check.py`, `results/coarse_check.txt`, 55 systems sampled at 8 / 12 / 16 / 100 a
 period): the rule recovers the turn (median tau0 4 samples at 8 a period), and one-signal LQN loses little (every
 eigenvalue within 10 %: 8 / 3 % at 8 a period against 13 / 3 % at 100, 0 / 1 % noise, ranges overlapping); the two wild
-checks pass about half as often (both keep 14-22 % of found true points against 37-45 %), false passes stay at most
-0.04 per record. Minimum lengths, in turns of the resampled record: DynaMix
+checks, paired on the true points found at both rates, pass 20 % at 8 a period against 45 % at 100 with the rule
+(difference 90 % CI -40 to -11 points, bootstrap over systems) but 24 % against 30 % in the native run without resampling
+(`results/wild_checks.txt`; CI -22 to +9): resampling to exactly 100 a turn raises the full-rate pass rate (factors 0.14-6.25
+across systems), so against the rates the wild predictions were set with, coarse sampling costs no detectable pass rate.
+About 45-60 points per comparison. False passes stay at most 0.04 per record. Minimum lengths, in turns of the resampled record: DynaMix
 (10-12) 81 (2000 points of context at 25 a turn, plus one 1-turn piece); Panda (13-14) 21 (512 points, plus one piece);
 restarts (15) as their source model. tau0, the turn and every not-run cell are written to the results, so the decision is
 mechanical and checkable. Expected from the physics priors alone (not from the data): ENSO (about 900 months, a 2-7 year
