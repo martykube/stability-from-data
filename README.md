@@ -3,14 +3,14 @@
 A ground-truth benchmark for recovering unstable fixed points and their eigenvalues from measured data: simulated
 systems with exact answers, two open-hardware chaotic circuits whose answers follow from their own recordings, and real
 records where the answer is unknown. Every method is frozen, with its settings, before any scored data is run. The
-paper draft is `paper/draft.md`; the rules are `PROTOCOL.md`; what is frozen is `bench/FROZEN_METHODS.md`.
+paper draft is `paper/draft.md`; what is frozen, and the rules, start at `PROTOCOL.md`, which links the methods (`bench/FROZEN_METHODS.md`), the data sets (`data/DATASETS.md`) and the expected results (`results/EXPECTED_RESULTS.md`).
 
 ## Where to start
 
 | If you want to | Read |
 |---|---|
 | the paper | `paper/draft.md` (full draft), `paper/short.md` (short version) |
-| the rules, fixed in advance | `PROTOCOL.md`; the circuit boards' detail in `PROTOCOL-hardware.md` |
+| what is fixed before any scored run, and the rules | `PROTOCOL.md` (the index: methods, data sets, expected results, rules); `data/DATASETS.md`; `results/EXPECTED_RESULTS.md`; the circuit boards' detail in `data/HARDWARE.md` |
 | every method and setting that runs in the scored runs, with the evidence for each | `bench/FROZEN_METHODS.md` (Tables 1-3 at the top) |
 | the predictions for the real (wild) records, written before they are opened | `notes/wild-predictions.md` |
 | how each number and figure is reproduced | `REPRODUCE.md` |
@@ -38,10 +38,10 @@ paper draft is `paper/draft.md`; the rules are `PROTOCOL.md`; what is frozen is 
 | `bench/estimators/` | one file per method family |
 | `bench/truth/` | exact fixed points and eigenvalues of the simulated systems, the benchmark set, the held-out split |
 | `bench/ext/`, `bench/tisean/` | pinned external code (DynaMix, Panda) and the TISEAN `upo` build |
-| `results/` | outputs of the evidence scripts, each cited by FROZEN_METHODS, PROTOCOL or the draft; `results/history/` holds outputs of the history scripts; model caches (`*_cache/`) are regenerated, not committed |
+| `results/` | `EXPECTED_RESULTS.md`, the predictions written before any scored run; outputs of the evidence scripts, each cited by FROZEN_METHODS, PROTOCOL or the draft; `results/history/` holds outputs of the history scripts; model caches (`*_cache/`) are regenerated, not committed |
 | `notebooks/` | one explainer per method (the answer-key notebooks live in the board repos); `check.sh` runs them all and checks them against `bench/` |
 | `figures/` | figure and table scripts, written before the data, with fake data to test them |
-| `data/wild/` | the real records (or their fetch script and hashes); `data/bench-fake/` is simulated board data for tests |
+| `data/` | `DATASETS.md`, the frozen data sets; `HARDWARE.md`, the circuit boards behind the circuit data; `wild/`, the real records (or their fetch script and hashes); `bench-fake/`, simulated board data for tests |
 | `notes/` | live notes (wild predictions, schedule, evaluation plan, circuit predictions, pretrained corpus, next paper); `notes/literature/` the literature passes; `notes/history/` dated results notes and the proposal |
 | `paper/` | the draft, the short version, the reference tracker |
 | `reproductions/` | reproductions of published methods that came without code |

@@ -89,7 +89,7 @@ or a pass, can be believed.
 Every method was tuned on 59 development systems only. On 2027-01-04 the methods, their settings, the data sets, the
 scoring and the expected results were frozen and signed (`bench/FROZEN_METHODS.md`, `PROTOCOL.md`, git tag `v1.0.0`).
 After that, each method runs once on the held-out systems, on 90 systems at new parameter values, on board recordings
-taken after the freeze, and on the wild data. Anything changed afterwards is reported as a deviation (PROTOCOL §4).
+taken after the freeze, and on the wild data. Anything changed afterwards is reported as a deviation (PROTOCOL.md, rules).
 
 ### 1.5 How the work was done
 
@@ -288,7 +288,7 @@ Two designs, two boards each, hand-assembled, powered and logged over USB from a
   (`fit_cal.py`).
 
 Scored records are taken after the freeze, two sessions per board on different days. A rig problem found on 2026-12-30
-(a ripple on the jerk boards traced to the bench location, gone after the move) is documented in PROTOCOL-hardware §6; noise
+(a ripple on the jerk boards traced to the bench location, gone after the move) is documented in data/HARDWARE.md §6; noise
 floors after the move are 0.3-2.9 mV.
 
 ### 5.3 Wild data: a ladder from "should work" to "no way"
@@ -318,7 +318,7 @@ produce nothing that passes.
 
 ### 6.1 What is frozen
 
-Methods and settings (`bench/FROZEN_METHODS.md`), hardware, firmware, capture and rig (`PROTOCOL-hardware.md` §§1-4), board
+Methods and settings (`bench/FROZEN_METHODS.md`), hardware, firmware, capture and rig (`data/HARDWARE.md` §§1-4), board
 analysis rules (§5), data sets and seeds (§9), expected results (§11), wild predictions (`notes/wild-predictions.md`,
 tag `v1.0.0`). Signed by the author on 2027-01-04 at commit ⟨…⟩.
 
@@ -344,7 +344,7 @@ Everything a result depends on is pinned by hash:
 
 At submission the data and recordings go to a Zenodo deposit with a DOI.
 
-## 7. Expected results [draft; mirrors PROTOCOL §3, for Marty to edit and sign]
+## 7. Expected results [draft; mirrors results/EXPECTED_RESULTS.md, for Marty to edit and sign]
 
 Each expectation is stated so the scored run can prove it wrong. Development numbers are the share of fixed points with
 every eigenvalue within 10 % on the 55 3-D development systems, at 0 / 1 % noise. DynaMix forecasts are random draws, and

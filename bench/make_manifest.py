@@ -1,4 +1,4 @@
-"""Manifest of the scored board records (PROTOCOL.md section 2).
+"""Manifest of the scored board records (data/DATASETS.md, circuit boards).
 
 Lists every record taken on or after the freeze date under the board data folder, with its board, session, setting, rep,
 firmware, use and SHA-256, and writes data/bench/MANIFEST.csv. The manifest is committed before any method runs on those
@@ -8,7 +8,7 @@ records; --check later confirms that every listed file is still there with the s
   python bench/make_manifest.py --check              # verify the committed manifest against the files
   python bench/make_manifest.py --after 2026-12-27 --out /tmp/m.csv   # dry run on the bring-up records
 
-Rules, from PROTOCOL.md section 2:
+Rules, from data/DATASETS.md:
 - Only records started on or after --after are listed; by default that is the freeze, the time the annotated v1.0.0 tag
   was made (the script stops if there is no such tag yet). Bring-up records are earlier and only counted.
 - Firmware filter: jerk fw 0.3, Lorenz fw 0.2. Any other version, a record with frames missing a channel (have not all true)

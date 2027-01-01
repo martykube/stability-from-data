@@ -1,4 +1,4 @@
-"""Bring-up check of the jerk answer key (PROTOCOL-hardware.md section 7): conditioning of the dz/dt fit (column-scaled), split-half
+"""Bring-up check of the jerk answer key (data/HARDWARE.md section 7): conditioning of the dz/dt fit (column-scaled), split-half
 agreement of the key eigenvalues within one record, and rep 0 key against the mean of reps 1-4 for each board and setting.
 Uses chaotic-jerk-circuit bench/fit_eq.py (JERK_BENCH, default ~/chaotic-jerk-circuit/bench) on /data/marty/bench-data/jerk."""
 import sys, glob, os, numpy as np

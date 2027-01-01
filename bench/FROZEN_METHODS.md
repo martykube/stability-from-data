@@ -1,4 +1,4 @@
-# Frozen methods (DRAFT, 2026-12-28; to be signed by Marty with PROTOCOL.md on Jan 4)
+# Frozen methods (DRAFT, 2026-12-28; signed by Marty with PROTOCOL.md at the freeze)
 
 Every method that will be scored on the held-out systems, the new-parameter systems, the two boards and the wild data,
 with the settings it runs at. All settings were chosen on the 59 development systems only. After Marty signs this
@@ -51,7 +51,7 @@ Each cell: full state / one signal. ✓ all systems · ✓³ the 3-D systems onl
 | SINDy (6), RKNet (7), reservoir pieces and free run (8) | ✓³ / ✓³ | ✓³ / ✓³ | ✓³ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ |
 | DynaMix (10-12), Panda (13-14), restarts (15) | ✓³ / ✓³ | ✓³ / ✓³ | ✓³ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ᴸ |
 
-Wild records (PROTOCOL.md section 2): Santa Fe laser A, ECG, ENSO, sunspots, Central Park daily maximum temperature,
+Wild records (`data/DATASETS.md`): Santa Fe laser A, ECG, ENSO, sunspots, Central Park daily maximum temperature,
 10-year Treasury yield. ✓ᴸ: only where the record is long enough (minimum record lengths, below).
 
 Signed predictions on the wild data are LQN's only (`notes/wild-predictions.md`); every other method there is reported
