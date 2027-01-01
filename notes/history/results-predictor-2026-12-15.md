@@ -1,6 +1,6 @@
 # Scan, trust score and the smoothing window, 2026-12-15
 
-Scripts: `bench/predictor.py` (`results/predictor.csv`, `predictor.txt`), `bench/window_check.py` (`results/window-check.txt`), `bench/walkthrough.py`, `walkthrough_page.py`.
+Scripts: `bench/predictor.py` (`results/predictor.csv`, `predictor.txt`), `bench/history/window_check.py` (`results/history/window-check.txt`), `bench/history/walkthrough.py`, `walkthrough_page.py`.
 Data: 90 systems, noise 0 / 1 %, 100 samples per period, 300 periods, 2 seeds; LQN k = 120, 13-sample window. 3,050 candidates.
 "Real" = within 0.2 std of a true fixed point. "Good" = real and every eigenvalue within 10 %.
 

@@ -1,11 +1,11 @@
 # Sweep 2, 2026-12-15
 
-**Setup.** `bench/sweep.py sweep2`, commit 5b5ad26.
+**Setup.** `bench/history/sweep.py sweep2`, commit 5b5ad26.
 - **Scope:** 144 benchmark fixed points in 90 systems; full-state observation; 300 periods.
 - **Conditions:** noise 0 / 0.3 / 1 / 3 %; 25 / 50 / 100 / 200 samples per period; seeds 0 and 1.
 - **Estimators:** 7 local estimators.
 - **Size:** 32,256 rows, 0 crashes, about 2.4 h on 8 cores.
-- **Figure:** `results/fig-sweep2.png`. "Good" means found (location < 0.2 std) and every eigenvalue within 10 %.
+- **Figure:** `results/history/fig-sweep2.png`. "Good" means found (location < 0.2 std) and every eigenvalue within 10 %.
 
 | Estimator | Found | Good (all eigenvalues < 10 %) | Median complex-pair error | Median real error | s / dataset |
 |---|---|---|---|---|---|
@@ -47,7 +47,7 @@
 - Single-variable delay embedding sweep.
 - Phase 3: learned global models (SINDy, reservoir, neural ODE) on the same conditions. Test Kobayashi et al.'s claim that global models beat direct estimation.
 
-## Mechanism test for finding 4 (`bench/mechanism.py`, `results/mechanism.csv`)
+## Mechanism test for finding 4 (`bench/history/mechanism.py`, `results/history/mechanism.csv`)
 
 **Setup:** 102 3-D saddle-foci; noise 0, 100 samples per period, seed 0; sg-ols-gauss-k30. Neighbourhoods are taken around the true fixed point and projected onto the true eigenvectors. "Thinness" = spread along the real eigenvector ÷ spread in the complex plane.
 
@@ -62,4 +62,4 @@
 2. A time-scale effect: the derivative smoothing window vs 1/|λr|.
 3. Error in eigenvector alignment rather than in the eigenvalues themselves.
 
-*Note (2026-12-15): a parallel resumed session is adding `notes/results-sweep2-checks-2026-12-15.md`. Per that session, the real-eigenvalue gap also holds in absolute error, distance to the attractor interacts with noise (which qualifies my finding 5), and the runs return spurious fixed points that the scores don't count. The next sweep will add a false-positive metric.*
+*Note (2026-12-15): a parallel resumed session is adding `notes/history/results-sweep2-checks-2026-12-15.md`. Per that session, the real-eigenvalue gap also holds in absolute error, distance to the attractor interacts with noise (which qualifies my finding 5), and the runs return spurious fixed points that the scores don't count. The next sweep will add a false-positive metric.*

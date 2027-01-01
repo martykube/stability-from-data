@@ -1,6 +1,6 @@
 # Scanner scores on the development systems
 
-`bench/scan_eval.py` -> `results/scan-dev.{txt,csv}`. 59 systems, 100 samples per period, 300 periods, one seed (3). DEVELOPMENT scores: k and grades were designed on these systems. "Real" = within 0.2 std of a true fixed point.
+`bench/history/scan_eval.py` -> `results/scan-dev.{txt,csv}`. 59 systems, 100 samples per period, 300 periods, one seed (3). DEVELOPMENT scores: k and grades were designed on these systems. "Real" = within 0.2 std of a true fixed point.
 
 | Input | Noise | Points found anywhere | Found as grade A | Grade A that are real | Right type (real A's) | Candidates per run |
 |---|---|---|---|---|---|---|
