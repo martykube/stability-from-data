@@ -10,7 +10,7 @@ paper draft is `paper/draft.md`; the rules are `PROTOCOL.md`; what is frozen is 
 | If you want to | Read |
 |---|---|
 | the paper | `paper/draft.md` (full draft), `paper/short.md` (short version) |
-| the rules, fixed in advance | `PROTOCOL.md` |
+| the rules, fixed in advance | `PROTOCOL.md`; the circuit boards' detail in `PROTOCOL-hardware.md` |
 | every method and setting that runs in the scored runs, with the evidence for each | `bench/FROZEN_METHODS.md` (Tables 1-3 at the top) |
 | the predictions for the real (wild) records, written before they are opened | `notes/wild-predictions.md` |
 | how each number and figure is reproduced | `REPRODUCE.md` |

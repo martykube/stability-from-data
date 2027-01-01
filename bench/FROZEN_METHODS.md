@@ -51,7 +51,7 @@ Each cell: full state / one signal. ✓ all systems · ✓³ the 3-D systems onl
 | SINDy (6), RKNet (7), reservoir pieces and free run (8) | ✓³ / ✓³ | ✓³ / ✓³ | ✓³ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ |
 | DynaMix (10-12), Panda (13-14), restarts (15) | ✓³ / ✓³ | ✓³ / ✓³ | ✓³ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ᴸ |
 
-Wild records (PROTOCOL.md section 9): Santa Fe laser A, ECG, ENSO, sunspots, Central Park daily maximum temperature,
+Wild records (PROTOCOL.md section 2): Santa Fe laser A, ECG, ENSO, sunspots, Central Park daily maximum temperature,
 10-year Treasury yield. ✓ᴸ: only where the record is long enough (minimum record lengths, below).
 
 Signed predictions on the wild data are LQN's only (`notes/wild-predictions.md`); every other method there is reported
