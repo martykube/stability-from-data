@@ -66,7 +66,7 @@ def forecast(a, model):
 
 
 def lqn_pieces(R, dt, seg):
-    """LQN as in dynamix_trajectory_check.lqn, with derivatives taken inside pieces of seg samples (seg=None: uncut)."""
+    """LQN (bench/lqn.py), with derivatives taken inside pieces of seg samples (seg=None: uncut)."""
     import estimators.local as L
     from scipy.signal import savgol_filter
     orig = L.derivative
@@ -78,8 +78,8 @@ def lqn_pieces(R, dt, seg):
         return out[0], out[1], h
     L.derivative = cut
     try:
-        from dynamix_trajectory_check import lqn
-        return lqn(R, dt)
+        import lqn as LQN
+        return LQN.lqn(R, dt, 5, 7)   # the frozen method (bench/lqn.py) at 25 samples a turn: window 5, gap 7
     finally: L.derivative = orig
 
 

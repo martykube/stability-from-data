@@ -19,10 +19,9 @@ for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.envi
 import numpy as np, pandas as pd
 from concurrent.futures import ProcessPoolExecutor
 from protocol import observe, held_out
-from estimators.local import Local, embed
-from scan import find_candidates
+from estimators.local import embed
 from scoring import score_run, share
-from krule import pick_k
+import lqn as LQN
 from embed_rule import tau0
 warnings.filterwarnings('ignore')
 B = list(csv.DictReader(open('truth/benchmark_set.csv'))); FAIR = {(r['system'], int(r['fp'])) for r in B}
@@ -41,44 +40,41 @@ def iaaft(y, rng, iters=100):
 
 
 def detect(y, dt, lag):
-    Y = embed(y, M, lag); return Y, [c for c in find_candidates(Y, dt, WINDOW, K0, GAP, STARTS, 0, settle='hover') if c[1] >= VOTES]
+    Y = embed(y, M, lag); return Y, LQN.candidates(Y, dt, WINDOW, GAP, K0, STARTS, VOTES)
 
 
-def refine(Y, dt, C):
-    t = np.arange(len(Y)) * dt; out = []
-    if not C: return out
-    base = Local(t, Y, k=K0, theiler=GAP, weight='gauss', fit='quad', deriv='both', window=WINDOW, settle='hover')
-    for p, v in C:
-        k = pick_k(t, Y, p, WINDOW, GAP, est=base)
-        e = Local(t, Y, k=k, theiler=GAP, weight='gauss', fit='quad', deriv='both', window=WINDOW, settle='hover')
-        r = e.iterate(p); q = r[0] if r is not None else p
-        out.append((q, v, np.linalg.eigvals(e.fit_affine(q)[0])))
-    return out
+def refine(Y, dt, C): return LQN.refine(Y, dt, C, WINDOW, GAP, K0)   # the frozen method, bench/lqn.py
 
 
 def sign_type(e): return tuple(sorted(np.sign(np.real(e)).astype(int)))
 
 
 def job(a):
-    name, z = a; out = []
+    name, z = a
+    ds = observe(name, noise=z, samples_per_period=100, n_periods=300, seed=3)
+    return check(name, z, ds.Y[:, 0], ds.dt, ds.fixed_points)
+
+
+def check(name, z, y, dt, fixed_points):
+    """Both checks on one signal y (first coordinate, step dt); rows as written to the csv. Also used by coarse_check.py."""
+    out = []
     try:
-        ds = observe(name, noise=z, samples_per_period=100, n_periods=300, seed=3)
-        y = ds.Y[:, 0]; lag = max(1, round(tau0(y) * LAG_FRAC)); rng = np.random.default_rng(7)
-        Y, C = detect(y, ds.dt, lag); K = refine(Y, ds.dt, C); sd = Y.std(0)
+        lag = max(1, round(tau0(y) * LAG_FRAC)); rng = np.random.default_rng(7)
+        Y, C = detect(y, dt, lag); K = refine(Y, dt, C); sd = Y.std(0)
         # surrogate check: the strongest candidate's votes in each surrogate
         top = []
         for _ in range(N_SURR):
-            _, Cs = detect(iaaft(y, rng), ds.dt, lag); top.append(max([c[1] for c in Cs], default=0))
+            _, Cs = detect(iaaft(y, rng), dt, lag); top.append(max([c[1] for c in Cs], default=0))
         top = np.array(top)
         # split-half check
         h = len(y) // 2; halves = []
         for part in (y[:h], y[h:]):
-            Yh, Ch = detect(part, ds.dt, lag); halves.append(refine(Yh, ds.dt, Ch))
+            Yh, Ch = detect(part, dt, lag); halves.append(refine(Yh, dt, Ch))
         def surr_ok(v): return int((v > top).sum()) >= NEED
         def half_ok(q, e):
             return all(any(np.linalg.norm((qh - q) / sd) < AGREE and sign_type(eh) == sign_type(e) for qh, _, eh in H) for H in halves)
         flags = [(surr_ok(v), half_ok(q, e)) for q, v, e in K]
-        truth = [(np.full(M, p['y'][0]), np.array(p['eig'], complex)) for p in ds.fixed_points]
+        truth = [(np.full(M, p['y'][0]), np.array(p['eig'], complex)) for p in fixed_points]
         # which candidates are true (owned by a true point) vs false
         P = np.array([q for q, _, _ in K]).reshape(-1, M); T = np.array([t[0] for t in truth])
         Dm = np.linalg.norm((P[:, None] - T[None]) / sd, axis=2) if len(P) else np.zeros((0, len(T)))

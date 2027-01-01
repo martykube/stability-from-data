@@ -11,10 +11,10 @@ for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS'): os.environ[v] = '1'
 import csv, numpy as np, pandas as pd
 from concurrent.futures import ProcessPoolExecutor
 from protocol import observe, held_out
-from estimators.local import Local, embed
-from scan import find_candidates, period_samples
+from estimators.local import embed
+from scan import period_samples
 from scoring import score_run, share
-from krule import pick_k
+import lqn as LQN
 
 
 def acf(y, most=5000):
@@ -46,15 +46,7 @@ def job(a):
         for m, f in itertools.product(MS, LAGS):
             lag = max(1, round(T0 * f)); Y = embed(y, m, lag); t = np.arange(len(Y)) * ds.dt
             truth = [(np.full(m, p['y'][0]), np.array(p['eig'], complex)) for p in ds.fixed_points]; sd = Y.std(0)
-            C = [c for c in find_candidates(Y, ds.dt, WINDOW, 480, GAP, 40, 0, settle='hover') if c[1] >= 3]
-            K = []
-            if C:
-                base = Local(t, Y, k=480, theiler=GAP, weight='gauss', fit='quad', deriv='both', window=WINDOW, settle='hover')
-                for p, v in C:
-                    k = pick_k(t, Y, p, WINDOW, GAP, est=base)
-                    e = Local(t, Y, k=k, theiler=GAP, weight='gauss', fit='quad', deriv='both', window=WINDOW, settle='hover')
-                    r = e.iterate(p); q = r[0] if r is not None else p
-                    K.append((q, v, np.linalg.eigvals(e.fit_affine(q)[0])))
+            K = LQN.lqn(Y, ds.dt, WINDOW, GAP)   # the frozen method, bench/lqn.py
             rows, cnt = score_run(K, truth, sd)
             for row in rows:
                 if (name, row['point']) in FAIR:

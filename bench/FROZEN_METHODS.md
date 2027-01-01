@@ -72,7 +72,15 @@ stated in samples at the simulated records' sampling (100 samples a turn, the pi
 A wild record has no stated turn, so it is measured on the record itself: one turn = 2 tau0 (first autocorrelation minimum),
 the relation on the development systems (median tau0 50 samples at 100 a turn, quartiles 42-61;
 `results/embed_rule.csv`). The record is then resampled to 100 samples a turn (polyphase, `scipy.signal.resample_poly`)
-and every method runs exactly as on the simulated records. Minimum lengths, in turns of the resampled record: DynaMix
+and every method runs exactly as on the simulated records. Tested on coarsely sampled development records (the laser has
+about 8 samples a turn; `bench/coarse_check.py`, `results/coarse_check.txt`, 55 systems sampled at 8 / 12 / 16 / 100 a
+period): the rule recovers the turn (median tau0 4 samples at 8 a period), and one-signal LQN loses little (every
+eigenvalue within 10 %: 8 / 3 % at 8 a period against 13 / 3 % at 100, 0 / 1 % noise, ranges overlapping); the two wild
+checks, paired on the true points found at both rates, pass 20 % at 8 a period against 45 % at 100 with the rule
+(difference 90 % CI -40 to -11 points, bootstrap over systems) but 24 % against 30 % in the native run without resampling
+(`results/wild_checks.txt`; CI -22 to +9): resampling to exactly 100 a turn raises the full-rate pass rate (factors 0.14-6.25
+across systems), so against the rates the wild predictions were set with, coarse sampling costs no detectable pass rate.
+About 45-60 points per comparison. False passes stay at most 0.04 per record. Minimum lengths, in turns of the resampled record: DynaMix
 (10-12) 81 (2000 points of context at 25 a turn, plus one 1-turn piece); Panda (13-14) 21 (512 points, plus one piece);
 restarts (15) as their source model. tau0, the turn and every not-run cell are written to the results, so the decision is
 mechanical and checkable. Expected from the physics priors alone (not from the data): ENSO (about 900 months, a 2-7 year
@@ -102,7 +110,7 @@ fit, So, Panda and restarts were not run on one signal in development; they run 
 | # | Method | Sees | Settings | Status | Evidence |
 |---|---|---|---|---|---|
 | 1 | Straight-line local fit (baseline) | full state | local affine fit at the k rule | FROZEN (Marty, 2026-12-29): LQN's shared steps with a straight-line fit; no tuning of its own | `bench/estimators/local.py` (fit 'ols') |
-| 2 | **LQN** (local quadratic) | full state; one signal via the embedding rule | shared steps above | FROZEN; on the wild data, the primary method (the one in the signed predictions) | `notebooks/lqn_step_by_step.ipynb` |
+| 2 | **LQN** (local quadratic) | full state; one signal via the embedding rule | shared steps above | FROZEN; on the wild data, the primary method (the one in the signed predictions) | `bench/lqn.py` (the one implementation every script calls); `notebooks/lqn_step_by_step.ipynb` |
 | 3 | So et al. transform | full state | lag 3, 60 neighbours, kappa 0.03, top 8 piles (used in the 2026-12-16 rematch); no surrogate filter (it changes nothing: `results/so-surrogates.txt`) | FROZEN (Marty, 2026-12-29) | `results/so-flow-tune.txt`, `notes/results-rematch-2026-12-16.md` |
 | 4 | So to locate, LQN to measure | full state | So as in 3, then LQN at the pile | DROPPED (Marty, 2026-12-29): reported as tried on development data, no gain over LQN alone | `bench/so_plus_lqn.py` |
 | 5 | TISEAN `upo` | one signal | step 10, m 5, v 0.1 (best of `results/upo-tune.txt`); build pinned at 9677d01 | FROZEN (Marty, 2026-12-29) | `results/upo-tune.txt`; `notebooks/tisean_upo.ipynb` |
