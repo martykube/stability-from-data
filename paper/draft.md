@@ -288,7 +288,7 @@ Two designs, two boards each, hand-assembled, powered and logged over USB from a
   (`fit_cal.py`).
 
 Scored records are taken after the freeze, two sessions per board on different days. A rig problem found on 2026-12-30
-(a ripple on the jerk boards traced to the bench location, gone after the move) is documented in data/HARDWARE.md §6; noise
+(a ripple on the jerk boards traced to the bench location, gone after the move) is documented in data/HARDWARE.md section 5 and chaotic-jerk-circuit doc/results/ripple-and-equation-fit.md; noise
 floors after the move are 0.3-2.9 mV.
 
 ### 5.3 Wild data: a ladder from "should work" to "no way"
@@ -318,7 +318,7 @@ produce nothing that passes.
 
 ### 6.1 What is frozen
 
-Methods and settings (`bench/METHODS.md`), hardware, firmware, capture and rig (`data/HARDWARE.md` §§1-4), board
+Methods and settings (`bench/METHODS.md`), hardware, firmware, capture and rig (`data/HARDWARE.md` sections 3-5), board
 analysis rules (§5), data sets and seeds (§9), expected results (§11), wild predictions (`notes/wild-predictions.md`,
 tag `v1.0.0`). Signed by the author on 2027-01-04 at commit ⟨…⟩.
 

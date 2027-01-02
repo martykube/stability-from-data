@@ -33,8 +33,8 @@ was tuned on.
 **Going in.** The boards are real systems with a known answer: real noise, real drift, a real instrument. The jerk
 board's answer is good to 1 %; the Lorenz board's growth rate only to about 10 % until its bound is settled
 (`data/DATASETS.md` section 2). At the first bench location the jerk recordings carried a 2.9 kHz ripple that shrank the
-attractor; on the clean rig the boards follow their design equations over the whole swing (`data/HARDWARE.md` rules
-3 and 6). So we expect real data from a clean board to behave like simulated data at the same noise, and the two boards
+attractor; on the clean rig the boards follow their design equations over the whole swing (`data/HARDWARE.md`
+section 5). So we expect real data from a clean board to behave like simulated data at the same noise, and the two boards
 of each design to agree.
 
 | | Prediction | P | Proved wrong if |
