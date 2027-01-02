@@ -6,7 +6,7 @@ Nothing here has looked at the data. The records were downloaded and hashed on 2
 
 The ladder (Marty, 2026-12-26): **laser works, ECG maybe, ENSO no way.** The point is to show what happens and name the gaps, not to score.
 
-## Rules for all records (proposed, from scope-and-schedule.md)
+## Rules for all records (proposed, from history/scope-and-schedule.md)
 
 - **Methods** (decision 9, Marty, 2026-12-29; widened 2026-12-30): the frozen embedding rule, then **LQN** with the k rule, the primary method and the only one these predictions are about. Every other frozen method also runs on the wild data at its frozen settings and is reported as a comparison, with no predictions (`bench/METHODS.md`, section 5). On one signal in development no comparison method is clearly better than LQN (`results/embed_models_check.txt`: all within 10 % on 3-17 % of systems), and DynaMix short forecasts score 1 % (`results/embed_dynamix_check.txt`), so L6, E4 and N3 stay dropped unless Marty restores them before signing.
 - **A candidate fixed point counts only if** it beats 19 of 20 IAAFT surrogates and the two halves of the record agree within their error bars. Otherwise it is reported as "not found", whatever the estimate.

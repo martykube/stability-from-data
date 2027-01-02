@@ -1,21 +1,21 @@
 """Builds readouts_explained.ipynb (cells only; run it with nbconvert --execute). Edit here, not in the notebook.
-Explains the three open freeze decisions on the pretrained models (6 short-forecast pieces, 7 Panda's long forecast,
-8 restarts) with pictures from the forecast caches. The caches are not in git (results/*_cache); without them the
+Explains three readouts of the pretrained models (short-forecast pieces, Panda's long forecast, restarts; frozen
+in bench/METHODS.md rows 12 to 15) with pictures from the forecast caches. The caches are not in git (results/*_cache); without them the
 notebook prints the summary tables only, so it still runs in CI."""
 import os
 import nbformat as nbf
 md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 C = []
-C.append(md(r"""# Three open decisions on the pretrained models, explained
+C.append(md(r"""# Three readouts of the pretrained models, explained
 
-Decisions 6, 7 and 8 of `bench/METHODS.md` are about **how** we ask DynaMix and Panda for data, not about their settings. This notebook shows what each readout does, on one system first and then on all 55 development systems, so the choice can be made by looking.
+Three readouts in `bench/METHODS.md` (section 2, rows 12 to 15) are about **how** we ask DynaMix and Panda for data, not about their settings. This notebook shows what each readout does, on one system first and then on all 55 development systems; the choices it led to are in section 4.
 
 The thread through all three: LQN fits the velocity $\dot y \approx J (y - y^*)$ in a small patch around a fixed point $y^*$. **Near a fixed point the true velocity goes to zero**, so a forecast that is excellent step by step can still be useless there: a small absolute error is a large error relative to a velocity that is almost zero.
 
-1. Short forecasts in pieces (decision 6)
-2. Panda's 300-turn forecast (decision 7)
-3. Restarts near the candidates (decision 8)
-4. The decisions
+1. Short forecasts in pieces
+2. Panda's 300-turn forecast
+3. Restarts near the candidates
+4. What was decided
 
 Example system: **Chen** (Lorenz-like, three fixed points), noise 0 %. Records as everywhere: spp 100, 400 periods, seed 3, stride 4 (25 samples a turn)."""))
 C.append(code(r"""import os, sys, glob
@@ -41,7 +41,7 @@ def vel(P, dt):
     # velocity inside each piece (central differences along the piece)
     return np.gradient(P, dt, axis=1)"""))
 
-C.append(md(r"""## 1. Short forecasts in pieces (decision 6)
+C.append(md(r"""## 1. Short forecasts in pieces
 
 Instead of one long forecast, the model is started at every piece boundary with the true history as context and asked for the next `h` samples only (10 samples = 0.4 turn, 25 = 1 turn). LQN then reads the stitched pieces, with derivatives taken inside each piece only. The control is the true record cut into the same pieces.
 
@@ -93,7 +93,7 @@ C.append(md(r"""That is the whole story of the short-forecast readout: far from 
 C.append(code(r"""print(table(pd.read_csv(os.path.join(R, 'short_forecast_check.csv')), ['noise', 'source', 'h']).to_string(index=False, float_format=fmt))"""))
 C.append(md(r"""Cutting the true record into pieces costs nothing (53 % against 51 % uncut), so the readout itself is sound; the models' pieces score 7-13 %. The piece length barely matters: DynaMix 13 % at 25 samples and 9 % at 10, Panda 9 % at 10 and 7 % at 25, with overlapping ranges."""))
 
-C.append(md(r"""## 2. Panda's 300-turn forecast (decision 7)
+C.append(md(r"""## 2. Panda's 300-turn forecast
 
 Panda is given 512 points of context and asked for 7500 points (300 turns), the same length as the record; LQN then reads the forecast as if it were a measured record. **2a. What the forecast does**, Chen and three more systems:"""))
 C.append(code(r"""if HAVE:
@@ -123,7 +123,7 @@ C.append(code(r"""if HAVE:
 C.append(code(r"""print(table(pd.read_csv(os.path.join(R, 'panda_trajectory_check.csv')), ['noise', 'source']).to_string(index=False, float_format=fmt))"""))
 C.append(md(r"""Panda's long forecast mostly settles to a near-constant that is **not** a true fixed point, so LQN has nothing to read (0 %). Two fair readings, which is why this is a decision: (a) it is a real finding about what the model's dynamics carry, at a horizon far beyond what Panda was built and evaluated for; (b) it is an unfair use of a short-horizon forecaster, already covered by the short-forecast and restart readouts that ask Panda only for what it is built to do."""))
 
-C.append(md(r"""## 3. Restarts near the candidates (decision 8)
+C.append(md(r"""## 3. Restarts near the candidates
 
 The short-forecast readout spends most of its pieces far from the fixed points, where LQN does not look. Restarts aim the model at the patch instead: for each candidate the patch detector finds in the true record, take up to 60 passes that come closest to it (at least one turn apart), start the model 12 samples before the closest approach with the true history as context, and keep 25 samples. LQN reads only those pieces. "True restarts" are the same pieces cut from the true record: the ceiling for the idea.
 
@@ -151,14 +151,14 @@ C.append(code(r"""if HAVE:
 C.append(code(r"""print(table(pd.read_csv(os.path.join(R, 'restart_check.csv')), ['noise', 'source']).to_string(index=False, float_format=fmt))"""))
 C.append(md(r"""Restarts help a little, not a lot: the true restarts beat the whole record by about 5 points (56 / 49 % against 51 / 45 %, ranges overlapping), because the pieces are only somewhat closer to the fixed points (3b). The reservoir with the frozen recipe (1 % training noise) matches the true record (51 / 50 %; without training noise it was 36 / 51 %, `results/restart_check_tn0.csv`). DynaMix and Panda stay near 9 %: aiming them at the patch does not help, because the patch is exactly where their velocities are worst (1c)."""))
 
-C.append(md(r"""## 4. The decisions
+C.append(md(r"""## 4. What was decided
 
-| # | Decision | Options | Proposed |
+| # | Decision | Options | Chosen (2026-12-29) |
 |---|---|---|---|
-| 6 | Short-forecast piece length | (a) each model's best on development: DynaMix 25, Panda 10; (b) one length for both (25: one turn); (c) report both lengths | (a); (b) is as defensible, the scores barely move |
-| 7 | Panda's 300-turn forecast | (a) freeze and report, with the horizon caveat; (b) drop it, the short pieces and restarts already ask Panda for what it is built for | (a): it is the same test DynaMix gets, and the caveat is one sentence |
-| 8 | Restart readout | (a) freeze as run (60 passes, start 12 samples early, keep 25), report for truth, DynaMix, Panda, reservoir; (b) drop it | (a): it is the cleanest test of "the model supplies data near the fixed point", and the true-restart ceiling makes it fair |
+| 1 | Short-forecast piece length | (a) each model's best on development: DynaMix 25, Panda 10; (b) one length for both (25: one turn); (c) report both lengths | (a); (b) is as defensible, the scores barely move |
+| 2 | Panda's 300-turn forecast | (a) freeze and report, with the horizon caveat; (b) drop it, the short pieces and restarts already ask Panda for what it is built for | (a): it is the same test DynaMix gets, and the caveat is one sentence |
+| 3 | Restart readout | (a) freeze as run (60 passes, start 12 samples early, keep 25), report for truth, DynaMix, Panda, reservoir; (b) drop it | (a): it is the cleanest test of "the model supplies data near the fixed point", and the true-restart ceiling makes it fair |
 
-Whatever is chosen is fixed before the held-out systems, the boards and the wild data are opened."""))
+All three are frozen in `bench/METHODS.md` (rows 12 to 15), before the held-out systems, the boards and the wild data are opened."""))
 nb = nbf.v4.new_notebook(cells=C, metadata={'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'}})
 nbf.write(nb, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'readouts_explained.ipynb'))

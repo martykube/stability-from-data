@@ -6,7 +6,7 @@
 Files whose licence allows it are committed in raw/ (in git); the rest are fetched from the pinned URL.
 Some sources are living (the agency revises or extends the series): for those, the copy committed here is the
 record used, and a fresh download will not match the hash; that is expected and is reported, never silently accepted.
-Rules (notes/scope-and-schedule.md): every file was downloaded before the Jan 4 2027 freeze and not opened, plotted
+Rules (notes/history/scope-and-schedule.md): every file was downloaded before the Jan 4 2027 freeze and not opened, plotted
 or summarised until its predictions were signed; only size, file type and line count were checked at download.
 Standard library only, so it runs anywhere."""
 import hashlib, os, sys, urllib.request

@@ -47,7 +47,7 @@ print(tune.system.nunique(), 'systems;', tune.groupby('system').point.nunique().
       len(tune.groupby(['noise', 'stride', 'context', 'rule', 'thresh'])), 'settings x noise levels')"""))
 C.append(md(r"""## 1. Readout A: slow points, every setting
 
-The adapter has knobs (open decisions in `bench/estimators/dynamix.py`): the **stride** (subsampling before DynaMix sees the record), the **context** length, which 3 of the 30 eigenvalues count (**rule**: the slowest, or the ones whose eigenvectors live most in the observed coordinates), and **how slow counts as fixed** (the residual threshold, as a fraction of the median step). Every combination, at each noise level:"""))
+The adapter has knobs (parameters in `bench/estimators/dynamix.py`, frozen in `bench/METHODS.md` row 10): the **stride** (subsampling before DynaMix sees the record), the **context** length, which 3 of the 30 eigenvalues count (**rule**: the slowest, or the ones whose eigenvectors live most in the observed coordinates), and **how slow counts as fixed** (the residual threshold, as a fraction of the median step). Every combination, at each noise level:"""))
 C.append(code(r"""rows = []
 for key, q in tune.groupby(['noise', 'stride', 'context', 'rule', 'thresh']):
     a, lo, hi = share(q.good, q.system)

@@ -1,7 +1,7 @@
 # Wild-type data (phase 3)
 
 Downloaded 2026-12-21, before the Jan 4 freeze. **Not opened, plotted or analysed** until the
-selection reasons and predicted outcomes are written (notes/scope-and-schedule.md, wild-data rules).
+selection reasons and predicted outcomes are written (notes/history/scope-and-schedule.md, wild-data rules).
 **Chain of custody:** `fetch.py` pins every file's source URL, retrieval date, licence and SHA-256 (`SHA256SUMS` is
 the same list). `python3 data/wild/fetch.py` verifies `raw/`; `--fetch` downloads what is missing from the pinned
 source. Files whose licence allows redistribution are committed in `raw/`; the Santa Fe files (redistribution not

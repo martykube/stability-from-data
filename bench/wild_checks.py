@@ -2,7 +2,7 @@
 
 The wild records are single signals, so the pipeline is the frozen single-signal one (item 2, as proposed): delay
 embedding m = 3, lag 0.25 tau0 of the first coordinate; LQN detector (k 480, 40 starts, >= 3 votes), refit at the
-k rule. A candidate fixed point COUNTS only if it passes both checks (scope-and-schedule.md, proposed 2026-12-26):
+k rule. A candidate fixed point COUNTS only if it passes both checks (notes/history/scope-and-schedule.md, proposed 2026-12-26):
 
   surrogate check: its detector votes beat the strongest candidate of at least 19 of 20 IAAFT surrogates of the
       signal (same spectrum and value distribution, no determinism), run through the same detector;
