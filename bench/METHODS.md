@@ -73,7 +73,7 @@ Because LQN is a single local fit:
 - **Each eigenvalue carries its own confidence,** from the scatter of the fit and the size of the neighbourhood
   (section 3).
 - **Nothing is trained.** No network, no learned weights: the same record and settings give the same answer.
-- **Every step can be read.** `notebooks/lqn_step_by_step.ipynb` builds it one equation at a time, next to the code;
+- **Every step can be read.** `notebooks/lqn.ipynb` builds it one equation at a time, next to the code;
   `bench/lqn.py` is the single implementation every script calls.
 
 LQN is not new: it continues the local-fit line of So et al. (1996, 1997), whose second-order transform anticipates
@@ -101,7 +101,7 @@ is why the signed wild-data predictions are LQN's.
 | # | Method | Settings | Decision | Evidence |
 |---|---|---|---|---|
 | 1 | Straight-line local fit | local affine fit at the k rule; LQN's shared steps, no tuning of its own | 2026-12-29 | `bench/estimators/local.py` (fit 'ols') |
-| 2 | LQN | the shared steps (section 3) | frozen since 2026-12-16 | `bench/lqn.py` (the one implementation every script calls); `notebooks/lqn_step_by_step.ipynb` |
+| 2 | LQN | the shared steps (section 3) | frozen since 2026-12-16 | `bench/lqn.py` (the one implementation every script calls); `notebooks/lqn.ipynb` |
 | 3 | So et al. transform | lag 3, 60 neighbours, kappa 0.03, top 8 piles; no surrogate filter (it changes nothing: `results/so-surrogates.txt`) | 2026-12-29 | `results/so-flow-tune.txt`, `notes/history/results-rematch-2026-12-16.md` |
 | 5 | TISEAN `upo` | step 10, m 5, v 0.1 (best of the tuning grid); build pinned at 9677d01 | 2026-12-29 | `results/upo-tune.txt`; `notebooks/tisean_upo.ipynb` |
 | 6 | SINDy | polynomial degree 3, STLSQ threshold 0.01, alpha 0.05, derivative window 5, 40 Newton starts, >= 3 votes, merge 0.2 | 2026-12-28 | `results/sindy_tune.txt`; `notebooks/models_review.ipynb` 6 |

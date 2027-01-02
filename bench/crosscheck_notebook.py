@@ -9,7 +9,7 @@ import lqn_helpers as hp
 
 def notebook_functions():
     want = ('def pick_neighbors', 'def fit_velocity', 'def lqn(', 'def smooth('); g = {'np': np, 'hp': hp}
-    for cell in json.load(open('../notebooks/lqn_step_by_step.ipynb'))['cells']:
+    for cell in json.load(open('../notebooks/lqn.ipynb'))['cells']:
         src = ''.join(cell['source'])
         if cell['cell_type'] == 'code' and src.startswith(want):
             exec(src[:min([src.index(s) for s in ('\nc = np.array', '\na, J, Q = fit_velocity(X, V', '\ncurved = lqn') if s in src] or [len(src)])], g)

@@ -1,4 +1,4 @@
-"""Data and plots for lqn_step_by_step.ipynb. The method itself is in the notebook, not here."""
+"""Data and plots for lqn.ipynb. The method itself is in the notebook, not here."""
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.integrate import solve_ivp
