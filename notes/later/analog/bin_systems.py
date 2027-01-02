@@ -8,7 +8,7 @@ is read from its source and sorted into bins by the circuit parts it would need:
   not parsed      : state passed as one array (vector or network systems such as Lorenz96); read by hand
 (dysts 1.0 has no delay equations; they were removed after 0.99.)
 For polynomial systems the number of distinct product terms (state monomials of degree >= 2) estimates the
-multiplier count. Run with the main venv from bench/: python ../notes/analog/bin_systems.py"""
+multiplier count. Run with the main venv from bench/: python ../notes/later/analog/bin_systems.py"""
 import inspect, re, textwrap, sys
 import numpy as np, sympy as sp
 import dysts.flows as F
@@ -55,7 +55,7 @@ for name, c in inspect.getmembers(F, inspect.isclass):
 
 import pandas as pd
 d = pd.DataFrame(rows).sort_values(['kind', 'dim', 'system'])
-d.to_csv('../notes/analog/bins.csv', index=False)
+d.to_csv('../notes/later/analog/bins.csv', index=False)
 print(len(d), 'flows')
 print(d.groupby('kind').system.count().to_string())
 print('\nforced (explicit t):', d.forced.sum())

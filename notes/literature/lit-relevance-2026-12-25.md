@@ -135,5 +135,5 @@ Marty wants a zero-shot model in the benchmark: the modern contrast to fitting e
 ## Paper 2: pieces collected so far (2026-12-25)
 - Our own pretraining aimed at local stability: oversample near saddles, a loss on Jacobians and eigenvalues, exact labels from simulation.
 - Paper 1's zero-shot scores (DynaMix, Panda) as baseline and motivation.
-- Hardware: a Rössler board with exactly known injected dynamical noise (`notes/rossler-circuit.md`); scaling circuit data with digital-pot parameter sweeps, plug-in nonlinearities, FPAAs and parallel Picos.
+- Hardware: a Rössler board with exactly known injected dynamical noise (`notes/later/rossler-circuit.md`); scaling circuit data with digital-pot parameter sweeps, plug-in nonlinearities, FPAAs and parallel Picos.
 - Framing: identifiability (Gallo et al. 2026; Vrabel 2026): well-visited versus rarely-visited saddles.

@@ -61,7 +61,7 @@ Marty: finding the fixed point should be the goal we can reach; measuring stabil
 2. Why it is hard, as measurable ratios: (a) contraction time vs smoothing window and sample spacing; (b) spread of the data off the sheet vs noise; (c) number of independent visits; (d) curvature across the neighbourhood.
 3. Confidence per eigenvalue: resample whole VISITS (not samples) for scatter; vary window and k to expose bias, which resampling alone cannot see (smoothing bias gives a tight interval around a wrong value).
 4. Calibrate on development systems: a 90% interval should contain the truth about 90% of the time. Freeze by Jan 4.
-A theoretical limit on any method stays in next-paper.md.
+A theoretical limit on any method stays in `notes/later/next-paper.md`.
 
 ### Estimator fixes found while building the notebook (2026-12-16), development systems only, before Jan 4
 
@@ -124,7 +124,7 @@ Claude's work lands by Mon Dec 28 (review week Dec 29 - Jan 3). Order:
 4. Wild-type check thresholds, tested on development systems.
 5. Laser / ECG / ENSO predictions written before running.
 
-**Decided:** a steady record kicked by random forcing (stable fixed point) is OUT: label it "not our case"; listed in next-paper.md.
+**Decided:** a steady record kicked by random forcing (stable fixed point) is OUT: label it "not our case"; listed in `notes/later/next-paper.md`.
 6. Bench plan (new, Marty 2026-12-21): boards and order, per-board calibration with truth error bars, records per board (count, length, sample rate, settings), replicates, file naming and checksums, rig (powered USB hub into beelink; Pi 5 only if the bench moves), parts check against the Dec 14 DigiKey order.
 7. Tuning log per method (equal effort shown, not claimed); a script for every figure before its data exists.
 8. **Kevrekidis-group model added (Marty, 2026-12-21; reverses the Dec 15 cut of neural ODEs for this one model):** the integrator-embedded network of Rico-Martinez, Kevrekidis and co-workers (Farber, Lapedes, Rico-Martinez, Kevrekidis 1993, arXiv:comp-gas/9305001; Rico-Martinez et al. 1992, Chem. Eng. Comm., with Kube and Hudson). A small network is trained inside a Runge-Kutta step so the model is a vector field; fixed points by Newton on the learned field, eigenvalues from its Jacobian. Lives in stability-from-data like So and Kobayashi (estimator, notebook, cross-check, reproduction report on their van der Pol test with --force). Same equal-effort tuning on development systems. Heavy runs may go to AWS (kiter-claude).

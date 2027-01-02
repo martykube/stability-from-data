@@ -342,7 +342,7 @@ Everything a result depends on is pinned by hash:
 | Wild data | source URL, retrieval date, licence and SHA-256 per file (`data/wild/fetch.py`); redistributable files committed, because agencies revise living series |
 | Board data | manifest of every post-freeze record with SHA-256; firmware hashes reproducible from source |
 
-At submission the data and recordings go to a Zenodo deposit with a DOI.
+The circuit recordings go to a Zenodo deposit with a DOI at the release of the scored run, so every release with results can be reproduced (`data/DATASETS.md` section 5).
 
 ## 7. Expected results [draft; mirrors results/EXPECTED_RESULTS.md, for Marty to edit and sign]
 
@@ -388,7 +388,7 @@ forecasters forecast well and carry poor stability information, from the full st
 - B2. The two boards of each design agree within their resampling ranges. *P = 0.7*
 - B3. LQN finds x* within 0.2 std on every jerk setting, from the full state. *P = 0.6*
 - B4. On the jerk boards, LQN does not beat the straight-line fit: near x* = ±1 the circuit is exactly piecewise
-  linear (`notes/circuit-predictions.md`). ⟨P⟩
+  linear (`notes/history/circuit-predictions.md`). ⟨P⟩
 
 **Wild data** (signed separately in `notes/wild-predictions.md`):
 
@@ -418,7 +418,7 @@ against the signed predictions. 8.4 Deviations from the protocol, if any.
   the freeze in `bench/truth/pretrained_corpus.csv` ("unknown" where it cannot be verified).
 - Limitations: pretrained models may have seen some benchmark systems in training (above); low dimension (mostly 3-D); hyperbolic points only; one circuit topology per design; held-out systems
   seen by early sweeps (the new-parameter set is the cleaner test); few public "should work" wild records.
-- Next: pretraining aimed at fixed points (`notes/next-paper.md`).
+- Next: pretraining aimed at fixed points (`notes/later/next-paper.md`).
 
 ## Use of AI [draft; check the journal's current policy]
 

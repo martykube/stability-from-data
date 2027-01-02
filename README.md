@@ -31,7 +31,7 @@ Every scored run is made from a tagged code release; fixes and additions are new
 | `results/` | `EXPECTED_RESULTS.md`, the predictions written before any scored run; outputs of the evidence scripts, each cited by `bench/METHODS.md`, PROTOCOL or the draft; `results/history/` holds outputs of the history scripts; model caches (`*_cache/`) are regenerated, not committed |
 | `notebooks/` | one explainer per method (the answer-key notebooks live in the board repos); `check.sh` runs them all and checks them against `bench/` |
 | `figures/` | figure and table scripts, written before the data, with fake data to test them |
-| `data/` | `DATASETS.md`, the frozen data sets; `HARDWARE.md`, the circuit boards behind the circuit data; `wild/`, the real records (or their fetch script and hashes); `bench-fake/`, simulated board data for tests |
+| `data/` | `DATASETS.md`, the frozen data sets; `HARDWARE.md`, the circuit boards behind the circuit data; `wild/`, the real records (or their fetch script and hashes) |
 | `notes/` | live notes (wild predictions, schedule, evaluation plan, circuit predictions, pretrained corpus, next paper); `notes/literature/` the literature passes; `notes/history/` dated results notes and the proposal |
 | `paper/` | the draft, the short version, the reference tracker, and `REPRODUCE.md` (the command behind every figure and number) |
 | `reproductions/` | reproductions of published methods that came without code |
@@ -73,4 +73,4 @@ These repositories are parts of one larger project: testing how well the stabili
 
 The circuit repositories make a board, record it, and give its true answer with an uncertainty. The estimators that try to recover that answer from the recording, and the scoring, live in stability-from-data.
 
-**Hardware:** each circuit repository has what you need to have the board made by a PCB fabricator (KiCad design plus JLCPCB Gerber, BOM and placement files; only a few parts to hand-solder, and the next revisions aim for none), its Pico 2 firmware, capture and live-view tools, and the derivation and uncertainty of its true fixed points and eigenvalues. Recordings stay with each board's capture setup and go to Zenodo at submission; the scored ones are hashed here by `bench/make_manifest.py`. (The jerk circuit moved out of this repo on 2026-12-14 with its history.)
+**Hardware:** each circuit repository has what you need to have the board made by a PCB fabricator (KiCad design plus JLCPCB Gerber, BOM and placement files; only a few parts to hand-solder, and the next revisions aim for none), its Pico 2 firmware, capture and live-view tools, and the derivation and uncertainty of its true fixed points and eigenvalues. Recordings stay with each board's capture setup and are deposited on Zenodo at the release of the scored run; the scored ones are hashed here by `bench/make_manifest.py` (`data/DATASETS.md` section 5). (The jerk circuit moved out of this repo on 2026-12-14 with its history.)
