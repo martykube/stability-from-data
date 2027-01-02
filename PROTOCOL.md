@@ -58,6 +58,7 @@ The rule that keeps this honest: **the protocol can be corrected, but not tuned.
 
 - [ ] Code (1): record the tag SHA; create the GitHub releases.
 - [x] Data sets (`data/DATASETS.md`): seeds 11/12/13 and two sessions per board (2026-12-29); `bench/make_manifest.py` written (checked on the bring-up records with `--after 2026-12-27`).
+- [ ] Data sets: the Lorenz board bound (`data/DATASETS.md` section 2): check each board's fitted multiplier offsets against the C+ / C- growth-rate gap, then state the bound.
 - [ ] Expected results (`results/EXPECTED_RESULTS.md`)
 - [ ] Freeze and commit, `bench/METHODS.md`, `data/DATASETS.md`, `results/EXPECTED_RESULTS.md`, `notes/wild-predictions.md` and `data/HARDWARE.md`.
 - [ ] Hardware items: `data/HARDWARE.md` 8.

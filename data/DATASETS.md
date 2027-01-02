@@ -77,9 +77,16 @@ rig: `data/HARDWARE.md`.
 **True answer.** Fitted from each board's own recordings, with an uncertainty, by its board repository at the
 `v1.0.0` tag: `bench/fit_eq.py` in chaotic-jerk-circuit, `bench/fit_cal.py` in chaotic-lorenz-circuit (key rules:
 `data/HARDWARE.md` 5). For the jerk boards, rep 0 of each setting is the key record; the Lorenz boards are keyed from
-their calibration. We take the board answers to be good to 1 % (a bound, not a measurement): for the jerk boards the measured
-spread is about ten times smaller, the key from rep 0 and the mean of reps 1-4 agreeing within 0.11 % in every
-eigenvalue on the bring-up records (`data/HARDWARE.md` 7).
+their calibration. How good the board answers are, per board type:
+- **Jerk:** good to 1 % (a bound, not a measurement). The measured spread is about ten times smaller: on the bring-up
+  records, the key from rep 0 and the mean of reps 1-4 agree within 0.11 % in every eigenvalue (`data/HARDWARE.md` 7).
+- **Lorenz:** each board's repeated calibrations agree within 0.3 %. How close a calibration comes to the true answer is
+  known only from simulation: the growth rate within 0.009 (about 10 % of its size) and the other eigenvalues within
+  0.4 % (the board repository's `notebooks/MATH.md` section 4). Both boards also show C+ growing faster than C-
+  (about 0.090 against 0.077), where the design makes them equal. In the circuit model, a single 5 mV multiplier
+  offset splits them by that much and in that direction (the board repository's `notebooks/math.ipynb`), so the gap
+  may be real and correctly measured; that is not yet confirmed. **Open before the freeze:** check the fitted offsets,
+  then state the Lorenz bound.
 
 **Records: the manifest, with a checksum per record.** Recordings are made once and kept, not regenerated.
 
