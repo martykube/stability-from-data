@@ -27,6 +27,13 @@ first-order station, picked by name before download; Treasury = the Fed's benchm
 The ECG lead and time window, the ENSO column, the GHCN element and the Treasury signal (level or daily change) are
 chosen in the prediction note before running.
 
-Not yet added: Bonn epilepsy EEG (Andrzejak et al. 2001). Its host (now UPF Barcelona) sits behind a browser
-challenge, so it has to be downloaded by hand; NMR laser (Kantz & Schreiber) dropped: no public source found, and it is
+**Bonn epilepsy EEG** (Andrzejak et al., Phys. Rev. E 64, 061907, 2001), added 2027-01-01: sets A (`raw/bonn/Z.zip`,
+healthy volunteers, eyes open) and E (`raw/bonn/S.zip`, during seizures), chosen before download as the paper's
+classic control-against-seizure pair. Each zip holds 100 single-channel segments of 4097 samples (23.6 s at
+173.61 Hz). The host (the nonlinear time series group, now at UPF Barcelona) puts a browser challenge before
+downloads, so the files are fetched by hand from its downloads page for the 2001 paper; redistribution is not
+stated, so they are not committed. All five sets were downloaded; only A and E are pinned. Checked at download:
+SHA-256, 100 files per zip, 4097 lines per file; no values looked at.
+
+Dropped: NMR laser (Kantz & Schreiber) dropped: no public source found, and it is
 stroboscopic (map) data.

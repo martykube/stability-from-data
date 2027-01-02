@@ -40,6 +40,13 @@ MANIFEST = [
     ('fred-DGS10.csv', '02b5ad9efccf4d4dee30896877eb5717284bd39573d1631a540d7020765322ae',
      'https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10', '2026-12-30T22:15Z', True, True,
      'Federal Reserve Board H.15 via FRED (St. Louis Fed); U.S. Government data, public domain; cite FRED'),
+    # Bonn EEG (Andrzejak et al. 2001), sets A (Z.zip, healthy, eyes open) and E (S.zip, seizure). The host (UPF
+    # Barcelona, nonlinear time series group) puts a browser challenge before downloads, so these are fetched by hand
+    # (url None) from its downloads page for the 2001 paper; terms of redistribution not stated, so not committed.
+    ('bonn/Z.zip', '584c7d81a783ef337619574da29fd13f1eecf4ccfdbf18899c8fcde58cd7a0b2', None, '2027-01-01', False, False,
+     'redistribution not stated; cite Andrzejak et al., Phys. Rev. E 64, 061907 (2001)'),
+    ('bonn/S.zip', '6d3880381b687529e2c0651e07368bb32fc1efc84cf69f52c0d6ffd85f86f92b', None, '2027-01-01', False, False,
+     'as bonn/Z.zip'),
 ]
 
 
@@ -60,6 +67,8 @@ def main():
         p = os.path.join(RAW, name)
         if not os.path.exists(p) and in_git:
             print(f'MISSING   {name}  (committed: restore it with git checkout -- data/wild/raw/{name})'); bad += 1; continue
+        if not os.path.exists(p) and url is None:
+            print(f'MISSING   {name}  (download by hand: see data/wild/README.md)'); bad += 1; continue
         if not os.path.exists(p) and fetch:
             # download beside it, check the hash, and only then move it into place: a partial or revised download
             # never sits in raw/ under the pinned name

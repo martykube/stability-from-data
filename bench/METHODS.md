@@ -159,7 +159,7 @@ Each cell: full state / one signal. ✓ all systems · ✓³ the 3-D systems onl
 | SINDy (6), RKNet (7), reservoir pieces and free run (8) | ✓³ / ✓³ | ✓³ / ✓³ | ✓³ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ |
 | DynaMix (10-12), Panda (13-14), restarts (15) | ✓³ / ✓³ | ✓³ / ✓³ | ✓³ / ✓³ | ✓ / ✓ | ✓ / ✓ | – / ✓ᴸ |
 
-On the wild data LQN's predictions are the signed ones (`notes/wild-predictions.md`); every other method is reported as
+On the wild data LQN's predictions are the committed ones (`results/EXPECTED_RESULTS.md` section 3); every other method is reported as
 a comparison.
 
 **Not run, and why:**

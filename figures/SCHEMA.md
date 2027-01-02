@@ -28,7 +28,7 @@ directory is stamped **FAKE DATA** across the plot. Real inputs go in `figures/d
 `lo, hi` the method's 90 % interval or NaN. `circuit_truth.csv`: `board, setting, quantity, truth, lo, hi` (calibrated 95 % band).
 
 ## wild.csv
-`dataset, claim, prediction, outcome, note`; `claim` is the id in `notes/wild-predictions.md` (L1..L6, E1..E4, N1..N3),
+`dataset, claim, prediction, outcome, note`; `claim` is the id in `results/EXPECTED_RESULTS.md` section 3 (L1..L5, E1..E3, N1..N2, SN1..SN3, CP1..CP2, T1..T2, BA1, BE1..BE3),
 `outcome` one of `pass`, `fail`, `no call`.
 
 **Rule for the Jan 15 run (side-agent review, 2026-12-26):** the held-out run is scored once, so the runner must save every `score_run` field, including `eig_true`, `eig_est` and `interval`, so any later figure can be drawn without a rerun.

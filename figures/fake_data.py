@@ -41,7 +41,7 @@ for b in range(1, 6):
                     e = v + rng.normal(0, sd * (abs(v) + .1)); ci.append(dict(method=m, board=b, setting=s, run=run, quantity=k, estimate=e,
                                                                              lo=e - 1.6 * sd * (abs(v) + .1), hi=e + 1.6 * sd * (abs(v) + .1)))
 pd.DataFrame(tr).to_csv(os.path.join(OUT, 'circuit_truth.csv'), index=False); pd.DataFrame(ci).to_csv(os.path.join(OUT, 'circuit.csv'), index=False)
-W = [('laser', f'L{i}') for i in range(1, 7)] + [('ecg', f'E{i}') for i in range(1, 5)] + [('enso', f'N{i}') for i in range(1, 4)]
-pd.DataFrame([dict(dataset=d, claim=c, prediction='(see notes/wild-predictions.md)', outcome=rng.choice(['pass', 'fail', 'no call']),
+W = [(d, f'{p}{i}') for d, p, n in (('laser', 'L', 5), ('ecg', 'E', 3), ('enso', 'N', 2), ('sunspots', 'SN', 3), ('central-park', 'CP', 2), ('treasury', 'T', 2), ('bonn', 'BA', 1), ('bonn', 'BE', 3)) for i in range(1, n + 1)]
+pd.DataFrame([dict(dataset=d, claim=c, prediction='(see results/EXPECTED_RESULTS.md)', outcome=rng.choice(['pass', 'fail', 'no call']),
                    note='fake') for d, c in W]).to_csv(os.path.join(OUT, 'wild.csv'), index=False)
 open(os.path.join(OUT, 'FAKE'), 'w').write('Synthetic data from figures/fake_data.py. Not results.\n'); print('wrote', OUT)
