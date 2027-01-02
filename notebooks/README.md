@@ -25,10 +25,11 @@ Then any of the others, in any order.
 | `tisean_upo.ipynb` | TISEAN `upo`, the classic tool, scored like the others | 5 | runs the built `upo` binary |
 | `rknet.ipynb` | Kevrekidis-group network: learn the vector field, then study it | 7 | runs the evaluation code directly |
 | `kobayashi_reservoir.ipynb` | Kobayashi's reservoir: learn a stand-in, then study it | 8a, 8b | runs the evaluation code directly |
-| `models_review.ipynb` | pretrained forecasters (DynaMix, Panda) and SINDy: who finds the fixed points? | 6, 10-14 | reads the saved results in `results/`; built by `build_models_review.py` |
+| `pretrained_models.ipynb` | pretrained forecasters (DynaMix, Panda): do they know the fixed points? | 10-15 | reads the saved results in `results/`; built by `build_pretrained_models.py` |
+| `fitted_models.ipynb` | fitted models (SINDy, RKNet, the reservoir) and all methods side by side | 6-8 | reads the saved results in `results/`; built by `build_fitted_models.py` |
 | `readouts_explained.ipynb` | how we ask DynaMix and Panda for data: short forecasts, long forecast, restarts | 11-15 | built by `build_readouts_explained.py` |
 
-- **Two notebooks are generated.** `models_review.ipynb` and `readouts_explained.ipynb` are written by their
+- **Three notebooks are generated.** `pretrained_models.ipynb`, `fitted_models.ipynb` and `readouts_explained.ipynb` are written by their
   `build_*.py` scripts; edit the script, not the notebook. `readouts_explained` needs the forecast caches
   (`results/*_cache/`, not in git) for its pictures; without them it prints the summary tables only.
 - **All of them run in CI.** `check.sh` executes every notebook and every cross-check, and fails on any error or an

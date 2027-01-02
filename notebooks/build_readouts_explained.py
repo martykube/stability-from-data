@@ -6,22 +6,23 @@ import os
 import nbformat as nbf
 md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 C = []
-C.append(md(r"""# Three readouts of the pretrained models, explained
+C.append(md(r"""# How the pretrained models are asked for data: three readouts
 
-Three readouts in `bench/METHODS.md` (section 2, rows 12 to 15) are about **how** we ask DynaMix and Panda for data, not about their settings. This notebook shows what each readout does, on one system first and then on all 55 development systems; the choices it led to are in section 4.
+Three readouts in `bench/METHODS.md` (section 2, rows 12 to 15) are about **how** DynaMix and Panda are asked for data, not about their settings. This notebook shows what each readout does, on one system first and then on all 55 development systems; the choices it led to are in section 4.
 
 The thread through all three: LQN fits the velocity $\dot y \approx J (y - y^*)$ in a small patch around a fixed point $y^*$. **Near a fixed point the true velocity goes to zero**, so a forecast that is excellent step by step can still be useless there: a small absolute error is a large error relative to a velocity that is almost zero.
 
 1. Short forecasts in pieces
 2. Panda's 300-turn forecast
 3. Restarts near the candidates
-4. What was decided
+4. The choices made
 
-Example system: **Chen** (Lorenz-like, three fixed points), noise 0 %. Records as everywhere: spp 100, 400 periods, seed 3, stride 4 (25 samples a turn)."""))
+Example system: **Chen** (Lorenz-like, three fixed points), noise 0 %. Records as everywhere: 100 samples per period, 400 periods, seed 3, stride 4 (25 samples a turn)."""))
 C.append(md(r"""**In short.**
 - Near a fixed point the true velocity goes to zero, so a forecast that is excellent step by step is still poor exactly where LQN looks: a small error is large next to an almost-zero velocity.
 - Cutting the true record into pieces costs nothing (53 % against 51 %), so the readout is sound; the models' pieces score 7-13 %.
-- Panda's 300-turn forecast settles to a near-constant that is not a fixed point (0 %). Restarts near the candidates help a little on the true record (56 / 49 %), match it for the reservoir, and leave DynaMix and Panda near 9 %."""))
+- Panda's 300-turn forecast settles to a near-constant that is not a fixed point (0 %).
+- Restarts near the candidates help a little on the true record (56 / 49 %), match it for the reservoir, and leave DynaMix and Panda near 9 %."""))
 C.append(code(r"""import os, sys, glob
 import numpy as np, pandas as pd
 import matplotlib.pyplot as plt
@@ -93,7 +94,7 @@ C.append(code(r"""if HAVE:
         plt.plot([b.mid for b in g.index], g.values * 100, 'o-', label=m, color='C1' if m == 'dynamix' else 'C2')
     plt.axhline(10, color='k', ls=':', label='10 %'); plt.xscale('log'); plt.yscale('log')
     plt.xlabel('distance to the nearest true fixed point (std)'); plt.ylabel('velocity error / true velocity (%)'); plt.legend(); plt.tight_layout(); plt.show()"""))
-C.append(md(r"""That is the whole story of the short-forecast readout: far from the fixed points the velocity error is small, and inside the patch it grows past the size of the velocity itself. **The scores** (all eigenvalues within 10 %):"""))
+C.append(md(r"""This explains the short-forecast result: far from the fixed points the velocity error is small, and inside the patch it grows past the size of the velocity itself. **The scores** (all eigenvalues within 10 %):"""))
 C.append(code(r"""print(table(pd.read_csv(os.path.join(R, 'short_forecast_check.csv')), ['noise', 'source', 'h']).to_string(index=False, float_format=fmt))"""))
 C.append(md(r"""Cutting the true record into pieces costs nothing (53 % against 51 % uncut), so the readout itself is sound; the models' pieces score 7-13 %. The piece length barely matters: DynaMix 13 % at 25 samples and 9 % at 10, Panda 9 % at 10 and 7 % at 25, with overlapping ranges."""))
 
@@ -125,7 +126,7 @@ C.append(code(r"""if HAVE:
     plt.axhline(1, color='0.6', ls=':', label='truth'); plt.xlabel('turns into the forecast'); plt.ylabel('spread / true spread'); plt.legend(); plt.tight_layout(); plt.show()
     gap = np.array(gap); print(f'where the forecast ends up: median {np.median(gap):.2f} std from the nearest true fixed point; within 0.2 std on {(gap < .2).mean():.0%} of systems')"""))
 C.append(code(r"""print(table(pd.read_csv(os.path.join(R, 'panda_trajectory_check.csv')), ['noise', 'source']).to_string(index=False, float_format=fmt))"""))
-C.append(md(r"""Panda's long forecast mostly settles to a near-constant that is **not** a true fixed point, so LQN has nothing to read (0 %). Two fair readings, which is why this is a decision: (a) it is a real finding about what the model's dynamics carry, at a horizon far beyond what Panda was built and evaluated for; (b) it is an unfair use of a short-horizon forecaster, already covered by the short-forecast and restart readouts that ask Panda only for what it is built to do."""))
+C.append(md(r"""Panda's long forecast mostly settles to a near-constant that is **not** a true fixed point, so LQN has nothing to read (0 %). There are two fair readings, which is why a decision was needed: (a) it is a real finding about what the model's dynamics carry, at a horizon far beyond what Panda was built and evaluated for; (b) it is an unfair use of a short-horizon forecaster, already covered by the short-forecast and restart readouts that ask Panda only for what it is built to do."""))
 
 C.append(md(r"""## 3. Restarts near the candidates
 
@@ -155,7 +156,7 @@ C.append(code(r"""if HAVE:
 C.append(code(r"""print(table(pd.read_csv(os.path.join(R, 'restart_check.csv')), ['noise', 'source']).to_string(index=False, float_format=fmt))"""))
 C.append(md(r"""Restarts help a little, not a lot: the true restarts beat the whole record by about 5 points (56 / 49 % against 51 / 45 %, ranges overlapping), because the pieces are only somewhat closer to the fixed points (3b). The reservoir with the frozen recipe (1 % training noise) matches the true record (51 / 50 %; without training noise it was 36 / 51 %, `results/restart_check_tn0.csv`). DynaMix and Panda stay near 9 %: aiming them at the patch does not help, because the patch is exactly where their velocities are worst (1c)."""))
 
-C.append(md(r"""## 4. What was decided
+C.append(md(r"""## 4. The choices made
 
 | # | Decision | Options | Chosen (2026-12-29) |
 |---|---|---|---|

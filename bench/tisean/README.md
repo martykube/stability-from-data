@@ -21,4 +21,6 @@ The maintained version, https://github.com/DynamicsAndNeuralSystems/tisean (comm
 
 **Source (2026-12-17).** `build-upo.sh` now builds from https://github.com/martykube/tisean at commit 51291d1: the Sydney version with the fixes sent there as pull requests (hardening against bad input, a `upo` test, builds with today's compilers and with FORTRAN 77). Its `upo` output is byte-identical to the 9d57fbc build on twelve Henon and Ikeda cases (2000 and 4000 points, widths 0.03, 0.1, 0.2, periods 1 and 2).
 
+**Source (since the fixes were merged upstream).** `build-upo.sh` builds from the Sydney repository itself, https://github.com/DynamicsAndNeuralSystems/tisean, pinned at commit 9677d01 on its `main` (the fork is no longer used). This is the build frozen in `bench/METHODS.md`.
+
 **Correction (2026-12-17).** The table above has one record per setting. With ten Henon records per setting (`notebooks/tisean_upo.ipynb`, section 2), the mean stability is 1.91 to 2.00 for every width from 0.02 to 0.2 (true 1.92); only 0.3 is biased (1.73). The width mainly sets the record-to-record scatter (standard deviation 0.39 at 0.02, 0.06 at 0.2). Most of the swing in the table is that scatter, not a bandwidth bias.
