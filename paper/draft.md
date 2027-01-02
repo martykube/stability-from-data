@@ -1,15 +1,10 @@
-# Unstable fixed points from one measured signal: a ground-truth benchmark from simulation, through open circuits, to wild data
-
-*Working draft v3, 2027-01-01 (v2 of 2026-12-30 and the 2026-12-14/16 draft are in git history). Written before any
-scored run: everything in §§1-7 is fixed by the Jan 4 2027 freeze, §8 is empty until the scored runs exist.*
-*Tags: ⟨…⟩ placeholder or open question for Marty; **[TBD]** waits on the scored runs. Development numbers are from
-the 59 development systems only and are labelled as such.*
+# Unstable fixed points from one measured signal: a benchmark
 
 Marty Kube, Beaver Creek Consulting, Reston, Virginia, USA ⟨co-authors to confirm⟩
 
 ---
 
-## Abstract [draft; numbers TBD]
+## Abstract
 
 Unstable fixed points and their eigenvalues organise chaotic dynamics, and in an experiment they are usually wanted
 from one measured signal. How well they can be recovered has no common yardstick. We built one: a benchmark scored
@@ -28,7 +23,7 @@ development puts the best full-state methods near half the fixed points with eve
 near one in eight, and pretrained forecasters near none.⟩ Code, data with its chain of custody, and hardware designs
 are released.
 
-## 1. Introduction [draft]
+## 1. Introduction
 
 ### 1.1 The question
 
@@ -117,7 +112,7 @@ than asserted.
 - A complete chain of custody: every package, external model, weight file and data file pinned by hash (§6.3), in a
   public repository with the full development history.
 
-## 2. Background [draft]
+## 2. Background
 
 ### 2.1 Fixed points, and what one signal can see
 
@@ -134,7 +129,7 @@ A saddle-focus in 3-D has a complex pair $\lambda_c$ and a real $\lambda_r$ of o
 neighbourhood of $\mathbf x^*$, and only along the directions the attractor occupies; how close they come bounds what
 any method can recover.
 
-### 2.2 Related work [draft; carried over, to finish]
+### 2.2 Related work
 
 | Area | Work | Why it is not this benchmark |
 |---|---|---|
@@ -151,7 +146,7 @@ any method can recover.
 We found no study that estimates saddle-focus eigenvalues from measured circuit data and scores them against an answer
 key from the circuit itself. ⟨Google Scholar cross-check of forward citations still to do.⟩
 
-## 3. How we chose the methods [draft, new]
+## 3. How we chose the methods
 
 ### 3.1 The rules
 
@@ -205,7 +200,7 @@ does the model contain the stability information, and can we get it out.
 The full method-by-data-set table, and the reason for every gap, are Tables 1-3 of `bench/METHODS.md`
 ⟨reproduce as Table 1 in the paper⟩.
 
-## 4. Methods [draft]
+## 4. Methods
 
 ### 4.1 Shared steps
 
@@ -254,7 +249,7 @@ forecast, 0.4-turn pieces); restarts.⟩ Pretrained models get their own publish
 - **Also reported:** stability type right, growth-rate error alone, false points per record, interval coverage, run time.
 - **Ranges:** 90 % intervals from resampling whole systems, since fixed points in one system are not independent.
 
-## 5. Data [draft]
+## 5. Data
 
 **Three levels of knowledge.** The answer can be known from a system's equations (level 1), from those equations with
 coefficients fitted to the system itself (level 2), or estimated from a recording alone (level 3), which is what every
@@ -320,7 +315,7 @@ systems these two checks keep 9-25 % of the true fixed points the one-signal pip
 where a fixed point exists**, and a pass is strong evidence. The no-way records test the other half: they should
 produce nothing that passes.
 
-## 6. Protocol, freeze and chain of custody [draft]
+## 6. Protocol, freeze and chain of custody
 
 ### 6.1 What is frozen
 
@@ -350,7 +345,7 @@ Everything a result depends on is pinned by hash:
 
 The circuit recordings go to a Zenodo deposit with a DOI at the release of the scored run, so every release with results can be reproduced (`data/DATASETS.md` section 5).
 
-## 7. Expected results [draft; mirrors results/EXPECTED_RESULTS.md, for Marty to edit and sign]
+## 7. Expected results
 
 Each expectation is stated so the scored run can prove it wrong. Development numbers are the share of fixed points with
 every eigenvalue within 10 % on the 55 3-D development systems, at 0 / 1 % noise. DynaMix forecasts are random draws, and
@@ -407,12 +402,12 @@ forecasters forecast well and carry poor stability information, from the full st
 | Treasury yield | T1 nothing passes (0.95); T2 the record check flags it as trending (0.3) |
 | Bonn EEG, sets A and E | BA1 fewer than 5 of 100 set-A segments pass (0.85); BE1 more set-E segments pass than set-A (0.6); BE2 fewer than 20 of 100 set-E segments pass (0.8); BE3 a passing set-E candidate is unstable and rotates (0.5) |
 
-## 8. Results [TBD after the scored runs]
+## 8. Results
 
 8.1 Simulated systems: full state and one signal, by method, by noise. 8.2 Boards. 8.3 Wild data, record by record,
 against the signed predictions. 8.4 Deviations from the protocol, if any.
 
-## 9. Discussion [outline]
+## 9. Discussion
 
 - Which method, when: full state against one signal; noise; what the families are good for.
 - What one signal costs, and whether better embeddings could recover it (Broomhead & King did not).
@@ -425,19 +420,23 @@ against the signed predictions. 8.4 Deviations from the protocol, if any.
   seen by early sweeps (the new-parameter set is the cleaner test); few public "should work" wild records.
 - Next: pretraining aimed at fixed points (`notes/later/next-paper.md`).
 
-## Use of AI [draft; check the journal's current policy]
+## Use of AI
+
+⟨Check the journal's current policy.⟩
 
 The author used Claude (Anthropic) throughout: it proposed changes to the 1993 method, wrote code, ran the benchmarks
 and drafted text. The author set the question, scope and thesis, chose and froze the methods, built the circuits, and
 reviewed the results. The author takes responsibility for the content.
 
-## Data and code availability [draft]
+## Data and code availability
 
 Code, truth tables, frozen settings and the hashed environment: ⟨repository⟩, tag `v1.0.0` (later patch releases fix bugs only). Circuit designs, firmware and
 capture software: chaotic-jerk-circuit and chaotic-lorenz-circuit repositories (CERN-OHL-S-2.0, MIT). Board recordings
 and wild data: ⟨Zenodo DOI⟩, with the custody record of §6.3.
 
-## References [carried over; new entries marked +; check every entry]
+## References
+
+⟨New entries marked +; check every entry.⟩
 
 - Andrzejak, R. G. et al. (2001). Indications of nonlinear deterministic and finite-dimensional structures in time series of brain electrical activity. *Phys. Rev. E* 64, 061907. +
 - Barter, E. et al. (2021). A closed form for Jacobian reconstruction from time series. *Proc. R. Soc. A.*

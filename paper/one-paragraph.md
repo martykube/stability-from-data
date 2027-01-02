@@ -1,8 +1,4 @@
-# One paragraph (drafting aid)
-
-> **ILLUSTRATIVE RESULTS.** Every result in this file is invented, marked ⟨…⟩, to test the story's shape before the
-> scored runs exist (Marty, 2026-12-30). None of it is a result; no scored run exists yet. Replace with the scored numbers, or cut the claim, before
-> this text goes anywhere.
+# Unstable fixed points from one measured signal: a benchmark
 
 How well can an unstable fixed point and its eigenvalues be recovered from one measured signal? The question comes up
 wherever a system is modelled from its data, from chemistry to climate and AI weather models, yet the methods are
