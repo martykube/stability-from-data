@@ -5,7 +5,7 @@ md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 C = []
 C.append(md(r"""# Pretrained forecasters and SINDy: who finds the fixed points?
 
-**DynaMix** (Hemmer & Durstewitz, NeurIPS 2025) is a pretrained model of dynamical systems: a mixture of almost-linear RNN experts trained on 34 chaotic systems. Given a stretch of a recording as *context*, it forecasts the rest **zero-shot**, with no training on the new system. The question for paper 1: does a model that forecasts well also know the system's fixed points and their stability?
+**DynaMix** (Hemmer & Durstewitz, NeurIPS 2025) is a pretrained model of dynamical systems: a mixture of almost-linear RNN experts trained on 34 chaotic systems. Given a stretch of a recording as *context*, it forecasts the rest **zero-shot**, with no training on the new system. The question here: does a model that forecasts well also know the system's fixed points and their stability?
 
 We read it two ways (both reported; decided by Marty 2026-12-26):
 
@@ -27,6 +27,11 @@ Everything here is on the **55 development systems** (3-D, 86 fixed points), nev
 11. Restarts: asking each model for data near the fixed points
 12. Decisions for the freeze
 13. Which systems the pretrained models have seen"""))
+C.append(md(r"""**In short.**
+- **Pretrained forecasters carry little stability information.** DynaMix's own slow points: 0 % at every setting. LQN on its 300-turn forecast: 5 %. Panda's long forecast dies out to a near-constant that is not a fixed point: 0 %. Short forecast pieces: 7-13 %; restarts near the candidates: about 9 %.
+- **Forecasting well is not knowing the fixed points.** One-turn forecast skill says little about the fixed points; the long-run shape of the attractor says more.
+- **The fitted models do well from the full state:** SINDy 59 / 60 % at 0 / 1 % noise, the reservoir's free run read by SINDy 56 / 52 %, RKNet 41 / 39 %, against LQN's 51 / 45 %.
+- Of the learned models, only the one trained on the record itself supplies data good enough for LQN."""))
 C.append(code(r"""import os, sys
 import numpy as np, pandas as pd
 import matplotlib.pyplot as plt
@@ -220,9 +225,9 @@ q = X[X.noise == 0.01]; y = np.arange(len(q))[::-1]
 plt.figure(figsize=(7, 2.8)); plt.barh(y, q.within10 * 100, xerr=[(q.within10 - q.lo) * 100, (q.hi - q.within10) * 100])
 plt.yticks(y, q.source); plt.xlabel('all eigenvalues within 10 % (%), noise 1 %'); plt.tight_layout(); plt.show()"""))
 C.append(md(r"""Restarting near the candidates helps a little on the true record (56 / 49 % against 51 / 45 %). The reservoir's restarts (frozen recipe, with 1 % training noise; rerun 2026-12-28) match the true record at both noise levels (51 / 50 %); DynaMix's and Panda's stay near 9 %. The run without training noise is kept as `results/restart_check_tn0.csv` (36 / 51 %). Of the learned models, only the one trained on the record itself supplies data good enough for LQN."""))
-C.append(md(r"""## 12. Decisions for the freeze
+C.append(md(r"""## 12. Decisions made for the freeze
 
-| # | Decision | Options | Proposed |
+| # | Decision | Options | Chosen |
 |---|---|---|---|
 | 1 | Readouts reported | slow points, trajectory + LQN | **both** (decided 2026-12-26) |
 | 2 | Slow-point threshold | 0.05, 0.1, 0.2, 0.5 × median step | 0.2: finds the most at the lowest false-point rate; nothing scores at any value |

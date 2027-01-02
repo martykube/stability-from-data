@@ -18,6 +18,10 @@ The thread through all three: LQN fits the velocity $\dot y \approx J (y - y^*)$
 4. What was decided
 
 Example system: **Chen** (Lorenz-like, three fixed points), noise 0 %. Records as everywhere: spp 100, 400 periods, seed 3, stride 4 (25 samples a turn)."""))
+C.append(md(r"""**In short.**
+- Near a fixed point the true velocity goes to zero, so a forecast that is excellent step by step is still poor exactly where LQN looks: a small error is large next to an almost-zero velocity.
+- Cutting the true record into pieces costs nothing (53 % against 51 %), so the readout is sound; the models' pieces score 7-13 %.
+- Panda's 300-turn forecast settles to a near-constant that is not a fixed point (0 %). Restarts near the candidates help a little on the true record (56 / 49 %), match it for the reservoir, and leave DynaMix and Panda near 9 %."""))
 C.append(code(r"""import os, sys, glob
 import numpy as np, pandas as pd
 import matplotlib.pyplot as plt
