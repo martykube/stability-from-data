@@ -85,8 +85,10 @@ their calibration. How good the board answers are, per board type:
   0.4 % (the board repository's `notebooks/MATH.md` section 4). Both boards also show C+ growing faster than C-
   (about 0.090 against 0.077), where the design makes them equal. In the circuit model, a single 5 mV multiplier
   offset splits them by that much and in that direction (the board repository's `notebooks/math.ipynb`), so the gap
-  may be real and correctly measured; that is not yet confirmed. **Open before the freeze:** check the fitted offsets,
-  then state the Lorenz bound.
+  may be real and correctly measured; that is not yet confirmed. **Bound (stated 2027-01-02, conservative):** growth
+  rate within 0.016 (about 20 %), the simulated calibration error (0.009) plus half the C+ / C- gap (0.0065) in case
+  the gap is an artefact; other eigenvalues within 1 %. Checking the fitted offsets against the gap may tighten it
+  before `v1.0.0`; it cannot loosen it.
 
 **Records: the manifest, with a checksum per record.** Recordings are made once and kept, not regenerated.
 

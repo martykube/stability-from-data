@@ -65,7 +65,8 @@ growth rates and 0.2 % on the rest.
 **How tight the keys are.** Jerk: the key from rep 0 and the mean of reps 1-4 agree within 0.11 % in every eigenvalue
 (both boards, all 8 settings, bring-up records); the bound is 1 %. Lorenz: repeated calibrations agree within 0.3 %; a
 simulated calibration puts the growth rate within 0.009 (about 10 %) and the other eigenvalues within 0.4 %. The
-Lorenz bound is stated once the fitted offsets are checked (section 7).
+Lorenz bound, stated conservatively: growth rate within 0.016 (about 20 %), other eigenvalues within 1 %
+(`data/DATASETS.md` section 2); the offset check may tighten it (section 7).
 
 ## 3. Boards and firmware
 
@@ -92,7 +93,11 @@ Capture runs on pi5, a Raspberry Pi 5, from clones of the board repositories. Pe
 | Discard | first 2 s of every run (settling) | first 2 s |
 | Length | about 42 min | about 15 min |
 
-Warm-up: at least 10 minutes powered before a session.
+Warm-up: at least 10 minutes powered before a session (confirmed 2027-01-02 from the bring-up records). After the
+farm's move on 2026-12-30, the jerk boards' integrator offsets (RST held) moved by at most 1.9 mV between 1 and 33 min
+after power-up, under 0.1 % of the signal range; the first Lorenz session, started 11 min after power-up, gave opening
+and closing calibrations that agree within 2 % on the growth rates and 0.2 % on the rest. A cold start was not
+logged minute by minute, so 10 minutes is a margin, not a measured settling time.
 
 **Where the data go.** `data/bench/board<N>/` in each repository's pi5 clone, one `.npz` per record with a JSON
 `meta` field (board, Pico ID, firmware, rates, switch events, notes). Nightly at 02:30, beelink pulls everything into
@@ -150,11 +155,12 @@ These decide how each board's true answer is made and which records count. They 
 
 ## 7. Open before the freeze (hardware)
 
-- [ ] Rebuild both firmware images from source and confirm the hashes (section 3).
+- [x] Rebuild both firmware images from source and confirm the hashes (section 3): both byte-identical to `firmware/FROZEN`
+      (jerk 95e22d69, Lorenz 2f8afbf1; Pico SDK 2.2.0, arm-none-eabi-gcc 13.2.1, 2027-01-02).
 - [ ] Tag `v1.0.0` in both board repositories; update the pi5 clones to that tag (section 4).
-- [ ] Check the Lorenz fitted offsets against the multiplier-offset explanation for the $`C_\pm`$ gap, then state the
-      Lorenz bound (section 2).
-- [ ] Confirm the warm-up time from the bring-up drift (section 4).
+- [x] Lorenz bound stated conservatively (2027-01-02, section 2). Optional before `v1.0.0`: check the fitted offsets
+      against the multiplier-offset explanation for the $`C_\pm`$ gap, which may tighten it.
+- [x] Confirm the warm-up time from the bring-up drift (section 4): 10 minutes stands (2027-01-02).
 - [ ] SHT45 installed on pi5 (expected Jan 5, after the freeze; declared in section 5).
 - [ ] Not needed for scoring: DMM the Pico 3V3 on each jerk board, to tell circuit from ADC for the jerk $`V_0`$ reading
       1.8 % high (chaotic-jerk-circuit `doc/results/ripple-and-equation-fit.md`); look into jerk 0004's low growth rate
