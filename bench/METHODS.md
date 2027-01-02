@@ -127,7 +127,7 @@ is why the signed wild-data predictions are LQN's.
 |---|---|---|---|
 | Where to look: patch detector | k 480, Gaussian weights, local quadratic, derivative window 5 (at 25 samples a turn), Theiler gap 7, settle 'hover', 40 starts, >= 3 votes | 2026-12-16 | `bench/scan.py` `find_candidates`; `notebooks/patch_detector.ipynb` |
 | Neighbourhood size: the k rule | target radius 0.75 + 400 sigma (std units), k from the grid, capped at a fifth of the record | 2026-12-21 | `bench/krule.py`; `results/k_rule*.csv` |
-| Confidence per eigenvalue | scatter + neighbourhood parts, widened by 1.5 | 2026-12-21 | `bench/confidence.py`; `notebooks/confidence.ipynb` |
+| Confidence per eigenvalue | scatter + bias + neighbourhood parts, widened by 1.5 (with the k rule) | 2026-12-21 | `bench/confidence.py`; `notebooks/confidence.ipynb` |
 | One signal only: delay embedding | m = 3, lag 0.25 tau0 (first autocorrelation minimum) | 2026-12-26 | `bench/embed_rule.py`; `results/embed_rule.txt` |
 | "Not our case" check | steady / trending / periodic thresholds | 2026-12-18 | `bench/scan.py` `record_check`; `bench/not_our_case.py` |
 
