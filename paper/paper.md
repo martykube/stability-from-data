@@ -122,7 +122,7 @@ and new-parameter systems), Figure 2 (the same by family and noise), boards, and
 Until then, what development shows and what was predicted:⟩
 
 **Development (59 systems, 0 / 1 % noise).** With the full state, SINDy (59 / 60 %) and the reservoir's free run read by
-SINDy (56 / 52 %) match or beat LQN (51 / 45 %); RKNet is lower (41 / 39 %). From one signal
+SINDy (56 / 53 %) match or beat LQN (51 / 45 %); RKNet is lower (41 / 39 %). From one signal
 every method drops to 17 % or less (LQN 12 / 3 %). Pretrained forecasters score 0-13 % however they are read, though
 they forecast well.
 

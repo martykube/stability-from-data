@@ -361,7 +361,7 @@ inside its range, and left every row of the table below unchanged.
 | LQN | 51 / 45 % | 12-13 / 3-6 % |
 | SINDy | 59 / 60 % (44 % at 3 %) | 10 / 9 % |
 | RKNet | 41 / 39 % (20 % at 3 %) | 17 / 9 % |
-| Reservoir, free run read by SINDy | 56 / 52 % | 10 / 9 % |
+| Reservoir, free run read by SINDy | 56 / 53 % | 10 / 9 % |
 | Reservoir, pieces read by LQN | ⟨check at frozen settings⟩ | 7 / 5 % |
 | DynaMix: slow points / forecast / 1-turn pieces | 0 / 5 / 12 % (clean) | pieces 2 / 1 % |
 | Panda: forecast / 0.4-turn pieces | 0 / 10 % (clean) | not run in development |
@@ -369,7 +369,7 @@ inside its range, and left every row of the table below unchanged.
 | So et al.; TISEAN `upo` | growth rate within 10 %: 24 / 24 %; about 10 % | `upo` is one-signal by design |
 
 Three things stand out before any scored run: (1) one signal costs most of the accuracy, for every method; (2) on the
-full state SINDy (59 / 60 %) and the reservoir's free run read by SINDy (56 / 52 %) match or beat LQN (51 / 45 %), while
+full state SINDy (59 / 60 %) and the reservoir's free run read by SINDy (56 / 53 %) match or beat LQN (51 / 45 %), while
 RKNet scores lower (41 / 39 %), and nobody beats LQN clearly on one signal; (3) the pretrained
 forecasters forecast well and carry poor stability information, from the full state and from one signal alike.
 
