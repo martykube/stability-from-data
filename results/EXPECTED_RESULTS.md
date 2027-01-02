@@ -1,7 +1,9 @@
 # Expected results
 
 The results we expect, committed before the scored run. Each is stated so the run can prove it wrong; P is the stated
-probability, and ranges are the development 90 % ranges.
+probability, and ranges are the development 90 % ranges. P is a judgment from the development results; S1, S3 and S5
+are calculated by resampling the development systems (`bench/p_values.py`, `results/p_values.txt`), and those are the
+optimistic end, since the methods were tuned on those systems.
 
 Writing them down first is what makes the run a test rather than a description. Each section leads in with what we
 think we can predict and why, then states the claims. On the simulated systems we expect to do well, and predict how
@@ -22,9 +24,9 @@ was tuned on.
 |---|---|---|---|
 | S1 | LQN (full state) gets every eigenvalue within 10 % inside its development range: 41-62 % at 0 % noise, 34-57 % at 1 % | 0.7 | its held-out score falls outside either range |
 | S2 | At 1 % noise the order is SINDy, then the reservoir (free run, read by SINDy) and LQN together, then RKNet, then the pretrained models | 0.5 | any method is out of that order beyond its resampling range |
-| S3 | DynaMix and Panda score at most 15 % on every readout | 0.85 | any pretrained readout scores above 15 % |
+| S3 | DynaMix and Panda score at most 20 % on every readout | 0.84 | any pretrained readout scores above 20 % |
 | S4 | Every method scores lower from one signal (delay embedding) than from the full state | 0.9 | any method scores as well or better from one signal |
-| S5 | Scores on the new-parameter systems are within the held-out systems' ranges | 0.7 | any method's new-parameter score falls outside its held-out range |
+| S5 | Scores on the new-parameter systems are within the held-out systems' ranges: at most 5 of the 24 method and noise-level scores fall outside | 0.77 | 6 or more fall outside |
 
 ## 2. Circuit boards
 

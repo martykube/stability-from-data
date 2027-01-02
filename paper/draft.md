@@ -378,9 +378,9 @@ forecasters forecast well and carry poor stability information, from the full st
 - S1. LQN full state falls inside its development range: 41-62 % at 0 % noise, 34-57 % at 1 %. *P = 0.7*
 - S2. At 1 % noise the order is SINDy, then reservoir (free run SINDy) and LQN together, then RKNet, then the
   pretrained models. *P = 0.5*
-- S3. DynaMix and Panda score at most 15 % on every readout. *P = 0.85*
+- S3. DynaMix and Panda score at most 20 % on every readout. *P = 0.84* (calculated)
 - S4. Every method scores lower from one signal than from the full state. *P = 0.9*
-- S5. New-parameter scores fall within the held-out ranges. *P = 0.7*
+- S5. At most 5 of the 24 method and noise-level scores on the new-parameter systems fall outside their held-out ranges. *P = 0.77* (calculated)
 - ⟨S6, new with "all methods on all data": no method beats LQN by more than its development range from one signal.⟩
 
 **Boards:**

@@ -1,0 +1,8 @@
+55 development systems; 4000 draws of 31 (held-out size) and 90 (new-parameter size)
+S1  noise 0%: held-out-sized score inside [41%, 62%] in 76% of draws
+S1  noise 1%: held-out-sized score inside [34%, 57%] in 80% of draws
+S1  both noise levels: P = 0.70
+S3  every pretrained readout <= 15 % on both sets: P = 0.41
+    development scores: DynaMix slow points 0% (0%), DynaMix slow points 0% (1%), DynaMix forecast 5% (0%), DynaMix forecast 6% (1%), DynaMix short forecasts 12% (0%), DynaMix short forecasts 13% (1%), Panda forecast 0% (0%), Panda forecast 0% (1%), Panda short forecasts 10% (0%), Panda short forecasts 7% (1%), DynaMix restarts 6% (0%), DynaMix restarts 10% (1%), Panda restarts 8% (0%), Panda restarts 9% (1%)
+S5  every method with development data, both noise levels: P = 0.10
+S5  one method at a time (LQN, both noise levels): P = 0.74
