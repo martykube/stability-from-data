@@ -16,7 +16,7 @@ is not.
 **Going in.** On the 55 three-dimensional development systems, LQN on the full state gets every eigenvalue within 10 %
 for 51 % of fixed points at 0 % noise (90 % range 41-62 %) and 45 % at 1 % noise (34-57 %); SINDy does a little better
 (59 % and 60 %). The pretrained models forecast well, but their forecasts carry almost no stability information: LQN on
-a DynaMix forecast scores 5 %, on a Panda forecast 0 % (`notebooks/models_review.ipynb`). From one signal every method
+a DynaMix forecast scores 5 %, on a Panda forecast 0 % (`notebooks/pretrained_models.ipynb`). From one signal every method
 does worse. The held-out and new-parameter systems test whether those development numbers hold on systems no choice
 was tuned on.
 

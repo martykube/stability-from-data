@@ -104,15 +104,15 @@ is why the signed wild-data predictions are LQN's.
 | 2 | LQN | the shared steps (section 3) | frozen since 2026-12-16 | `bench/lqn.py` (the one implementation every script calls); `notebooks/lqn.ipynb` |
 | 3 | So et al. transform | lag 3, 60 neighbours, kappa 0.03, top 8 piles; no surrogate filter (it changes nothing: `results/so-surrogates.txt`) | 2026-12-29 | `results/so-flow-tune.txt`, `notes/history/results-rematch-2026-12-16.md` |
 | 5 | TISEAN `upo` | step 10, m 5, v 0.1 (best of the tuning grid); build pinned at 9677d01 | 2026-12-29 | `results/upo-tune.txt`; `notebooks/tisean_upo.ipynb` |
-| 6 | SINDy | polynomial degree 3, STLSQ threshold 0.01, alpha 0.05, derivative window 5, 40 Newton starts, >= 3 votes, merge 0.2 | 2026-12-28 | `results/sindy_tune.txt`; `notebooks/models_review.ipynb` 6 |
-| 7 | RKNet | stride 5, width 32, 150 epochs (steadiest of the 12-setting grid: 41 / 39 / 20 % at 0 / 1 / 3 % noise) | 2026-12-28 | `results/rknet_tune.txt`; `models_review` 9 |
-| 8 | Kobayashi reservoir | N 2000, rho 0.99, leak 0.3, ridge 0.002; input (state, state 0.15 turn back), input scale from (0.03, 0.1, 0.3, 1) by valid time on the last 20 %; training noise 1 % of std on the driving inputs, targets clean (free run SINDy 14 % -> 56 % on clean records). Readouts: **pieces** (LQN on 25-sample pieces of driven one-step predictions) and **free run SINDy** (SINDy as 6 on a 300-turn free run). The reservoir's own fixed points ('exact', 2-3 %) are reported as a negative result | 2026-12-28 | `bench/estimators/reservoir.py`; `results/reservoir_check.txt`, `results/reservoir_trainnoise.txt`; `models_review` 10 |
-| 10 | DynaMix, slow points | stride 4, context 2000, eigenvalue rule 'observed', threshold 0.2, gate noise off; every setting scored 0 % in development | 2026-12-29 | `bench/estimators/dynamix.py`; `results/dynamix_tune.txt`; `models_review` 1 |
+| 6 | SINDy | polynomial degree 3, STLSQ threshold 0.01, alpha 0.05, derivative window 5, 40 Newton starts, >= 3 votes, merge 0.2 | 2026-12-28 | `results/sindy_tune.txt`; `notebooks/fitted_models.ipynb` 1 |
+| 7 | RKNet | stride 5, width 32, 150 epochs (steadiest of the 12-setting grid: 41 / 39 / 20 % at 0 / 1 / 3 % noise) | 2026-12-28 | `results/rknet_tune.txt`; `fitted_models` 2 |
+| 8 | Kobayashi reservoir | N 2000, rho 0.99, leak 0.3, ridge 0.002; input (state, state 0.15 turn back), input scale from (0.03, 0.1, 0.3, 1) by valid time on the last 20 %; training noise 1 % of std on the driving inputs, targets clean (free run SINDy 14 % -> 56 % on clean records). Readouts: **pieces** (LQN on 25-sample pieces of driven one-step predictions) and **free run SINDy** (SINDy as 6 on a 300-turn free run). The reservoir's own fixed points ('exact', 2-3 %) are reported as a negative result | 2026-12-28 | `bench/estimators/reservoir.py`; `results/reservoir_check.txt`, `results/reservoir_trainnoise.txt`; `fitted_models` 3 |
+| 10 | DynaMix, slow points | stride 4, context 2000, eigenvalue rule 'observed', threshold 0.2, gate noise off; every setting scored 0 % in development | 2026-12-29 | `bench/estimators/dynamix.py`; `results/dynamix_tune.txt`; `pretrained_models` 1 |
 | 11 | DynaMix forecast | 300-turn free run from 2000 points of context; read by LQN as 2 | 2026-12-26 (design: report both the model and its forecast) | `results/dynamix_trajectory_check.txt` |
 | 12 | DynaMix short forecasts | pieces of 1 turn (25 samples) from 2000 points of context; read by LQN | 2026-12-29 | `results/short_forecast_check.txt` |
 | 13 | Panda forecast | panda-72M, 512 points of context, 300-turn forecast; read by LQN as 2. Collapse reported: median end 0.92 std from the nearest fixed point (seeded rerun 2026-12-30) | 2026-12-29 | `results/panda_trajectory_check.txt` |
 | 14 | Panda short forecasts | pieces of 0.4 turn (10 samples) from 512 points of context; read by LQN | 2026-12-29 | `results/short_forecast_check.txt` |
-| 15 | Restarts | for each patch-detector candidate on the true record, up to 60 closest passes; start 12 samples before closest approach, keep 25 samples; sources: true record, DynaMix, Panda, reservoir. Helps a little in development (true record 51 -> 56 %) | 2026-12-29 | `bench/restart_check.py`; `results/restart_check.txt`; `models_review` 11 |
+| 15 | Restarts | for each patch-detector candidate on the true record, up to 60 closest passes; start 12 samples before closest approach, keep 25 samples; sources: true record, DynaMix, Panda, reservoir. Helps a little in development (true record 51 -> 56 %) | 2026-12-29 | `bench/restart_check.py`; `results/restart_check.txt`; `pretrained_models` 7 |
 
 **Pretrained models** use fixed external code and weights, fetched by `bench/ext/fetch.sh` and checked by `bench/pinned.py`:
 
@@ -127,7 +127,7 @@ is why the signed wild-data predictions are LQN's.
 |---|---|---|---|
 | Where to look: patch detector | k 480, Gaussian weights, local quadratic, derivative window 5 (at 25 samples a turn), Theiler gap 7, settle 'hover', 40 starts, >= 3 votes | 2026-12-16 | `bench/scan.py` `find_candidates`; `notebooks/patch_detector.ipynb` |
 | Neighbourhood size: the k rule | target radius 0.75 + 400 sigma (std units), k from the grid, capped at a fifth of the record | 2026-12-21 | `bench/krule.py`; `results/k_rule*.csv` |
-| Confidence per eigenvalue | scatter + neighbourhood parts, widened by 1.5 | 2026-12-21 | `bench/confidence.py`; `notebooks/confidence.ipynb` |
+| Confidence per eigenvalue | scatter + bias + neighbourhood parts, widened by 1.5 (with the k rule) | 2026-12-21 | `bench/confidence.py`; `notebooks/confidence.ipynb` |
 | One signal only: delay embedding | m = 3, lag 0.25 tau0 (first autocorrelation minimum) | 2026-12-26 | `bench/embed_rule.py`; `results/embed_rule.txt` |
 | "Not our case" check | steady / trending / periodic thresholds | 2026-12-18 | `bench/scan.py` `record_check`; `bench/not_our_case.py` |
 
