@@ -86,21 +86,22 @@ to about 1 %, except one board's growth rate, 3-4 % low, which we report; repeat
 **Figure 1.** ⟨State diagrams of the two boards with their fitted fixed points (`data/hardware/state-diagrams.png`),
 and design against measured eigenvalues.⟩
 
-**Real recordings.** Seven public records, from easy to hard (Table 2). On the low-dimensional ones the methods
-should find something; on the high-dimensional ones we expect, and want to see, a negative answer: a method that
-declines rather than invents a fixed point.
+**Real recordings.** Seven public records, from easy to hard (Table 2). Where the record suggests a low-dimensional
+system, a method should find a candidate and bound it; the checks on real data are strict enough that even there a
+miss is the likelier outcome. Everywhere else we expect, and want to see, a negative answer: a method that declines
+rather than invents a fixed point. The expected results for each record were signed before it was opened (S7).
 
 **Table 2.** The real recordings, from easy to hard.
 
-| Record | Description | Source | Expectation |
+| Record | Description | Source | Expected |
 |---|---|---|---|
-| Santa Fe laser | far-infrared NH3 laser intensity | Weigend & Gershenfeld 1994 | low-dimensional; the best case |
-| ECG | human heart, normal sinus rhythm | Goldberger et al. 2000 | strong rhythm; a fixed point possible near the baseline |
-| Bonn EEG | healthy (set A) and seizure (set E) segments | Andrzejak et al. 2001 | high-dimensional; seizures more structured |
-| Sunspots | monthly mean sunspot number | SILSO | irregular cycle, few cycles on record |
-| ENSO | monthly Niño 3.4 sea-surface temperature | NOAA Climate Prediction Center | high-dimensional; negative expected |
-| Central Park temperature | daily maximum | Menne et al. 2012 | control; negative expected |
-| 10-year Treasury yield | daily | Federal Reserve, via FRED | control; negative expected |
+| Santa Fe laser | far-infrared NH3 laser intensity | Weigend & Gershenfeld 1994 | the best case: one saddle-focus candidate; passing both checks less likely than not |
+| ECG | human heart, normal sinus rhythm | Goldberger et al. 2000 | candidates at the quiet baseline between beats; none passes |
+| Sunspots | monthly mean sunspot number | SILSO | at the edge: candidates near solar minimum; none passes |
+| Bonn EEG | healthy (set A) and seizure (set E) segments | Andrzejak et al. 2001 | at the edge: more seizure than healthy segments pass, still fewer than 20 of 100 |
+| ENSO | monthly Niño 3.4 sea-surface temperature | NOAA Climate Prediction Center | none passes |
+| Central Park temperature | daily maximum | Menne et al. 2012 | control: none passes |
+| 10-year Treasury yield | daily | Federal Reserve, via FRED | control: none passes |
 
 On real data a candidate must also pass two checks, against surrogate records and between the record's two halves
 (S5).
