@@ -2,6 +2,8 @@
 
 Marty Kube, Beaver Creek Consulting, Reston, Virginia, USA ⟨co-authors to confirm⟩
 
+*Release candidate (`v1.0.0-rc1`): the freeze and the scored run are pending; until `v1.0.0`, conclusions are from development and the stated predictions.*
+
 How well can an unstable fixed point and its eigenvalues be recovered from one measured signal? The question comes up
 wherever a system is modelled from its data, from chemistry to climate and AI weather models, yet the methods are
 rarely scored against a known answer. We survey them, local fits, global model fits and pretrained forecasters, on
@@ -30,9 +32,11 @@ circuits give real noise and drift with an answer key measured on each board. Re
 there the test is honesty: a method should answer where the record supports it and decline everywhere else. A claim on
 real data is trusted only if the same frozen method passed the first two steps. The methods are tuned on a development set of
 simulated systems only, and then applied to the evaluation data sets: held-out simulated
-systems, the boards and the wild recordings.
+systems, the boards and the wild recordings. The held-out split protects every choice made after 2026-12-15; LQN's
+quadratic form was chosen earlier, with all 90 systems in view, and the same 90 systems at new parameters test that
+choice on unseen trajectories of the same equations.
 
-The main conclusions of the benchmark:
+The main conclusions, from development:
 - **One signal is hard:** it costs most of the accuracy, for every method.
 - **The full state is not the problem:** the best global model fits match or beat the local fits, each recovering
   about half the fixed points.
@@ -133,7 +137,7 @@ passes on the temperature and bond records (0.95). The 29 claims and their proba
 
 ## 6. Discussion
 
-The benchmark supports the conclusions stated at the outset.
+Development supports the conclusions stated at the outset; the scored run tests them.
 
 **One signal is hard.** Every method loses most of its accuracy when it sees one signal instead of the full state. The
 loss is in the embedding, not the fit: the same methods do well from the full state. Better embeddings, not better
@@ -150,8 +154,10 @@ a model's stability is right.
 **Declining is an answer.** On records that cannot support a fixed point, a method that reports nothing is right, and
 one that reports a confident point is wrong. The checks on real data are built to make declining the default.
 
-Limitations: mostly 3-D systems, hyperbolic fixed points only, one circuit design per type, and pretrained models that
-may have seen some benchmark systems in training (reported separately, S8).
+Limitations: mostly 3-D systems, hyperbolic fixed points only, one circuit design per type, pretrained models that
+may have seen some benchmark systems in training (reported separately, S8), held-out systems seen by LQN's earliest
+sweeps (the new-parameter set is the cleaner test), and a one-signal embedding assumed, not verified, to be one-to-one
+near each fixed point.
 
 ## Data and code availability
 

@@ -2,6 +2,8 @@
 
 Marty Kube, Beaver Creek Consulting, Reston, Virginia, USA ⟨co-authors to confirm⟩
 
+*Release candidate (`v1.0.0-rc1`): the freeze and the scored run are pending; until `v1.0.0`, conclusions are from development and the stated predictions.*
+
 ---
 
 ## Abstract
@@ -11,7 +13,8 @@ from one measured signal. How well they can be recovered has no common yardstick
 against known answers at three levels of realism, each with less ground truth than the last. 90 published chaotic
 flows (144 saddle and saddle-focus fixed points) give exact truth. Two open-hardware chaotic circuits, a jerk circuit
 and a Lorenz circuit with two boards each, give real noise and drift, with an answer key fitted to each board's own
-recordings; the circuit algebra predicts it, and the boards agree to about 1 %. Seven wild records, from a laser to
+recordings; the circuit algebra predicts it, and the keys are bounded per board type (jerk within 1 %; Lorenz growth
+rate within 0.016, about 20 %, other eigenvalues within 1 %). Seven wild records, from a laser to
 epileptic EEG and bond yields, have no answer key. There a candidate counts only if it beats surrogate records and
 agrees between the record's two halves, and the test is honesty: a method should answer where the record supports it
 and decline everywhere else. Thirteen methods from four families (local fits, fitted global models, reservoir
@@ -68,8 +71,9 @@ The comparison climbs three steps, each with less ground truth than the last:
 1. **Crawl, simulation.** Published chaotic flows with exact truth, where we control noise.
 2. **Walk, open circuits.** Two chaotic circuits, two boards each, built to be clean and well characterised. Their
    answer key is fitted to each board's own recordings, not assumed from the schematic, and it can be checked: the
-   circuit algebra predicts the eigenvalues from the parts, and the fitted keys agree to about 1 % (one board's growth
-   rate runs 3-4 % low, and we report it). The boards are the bridge: real hardware, like wild data, with a known
+   circuit algebra predicts the eigenvalues from the parts, and the fitted keys agree with it to about 1 % (one board's
+   growth rate runs 3-4 % low, and we report it). How close a key is to the truth is bounded per board type: jerk
+   within 1 %; Lorenz growth rate within 0.016 (about 20 %), other eigenvalues within 1 % (`data/DATASETS.md` section 2). The boards are the bridge: real hardware, like wild data, with a known
    answer, like simulations.
 3. **Run, wild data.** Seven records as nature supplies them, from "should work" to "no way". No answer key: each gets
    predictions that could fail, written and signed before its data were opened.
@@ -84,8 +88,10 @@ or a pass, can be believed.
 
 ### 1.4 What is fixed in advance
 
-Every method was tuned on 59 development systems only. On 2027-01-04 the methods, their settings, the data sets, the
-scoring and the expected results were frozen and signed (`bench/METHODS.md`, `PROTOCOL.md`, git tag `v1.0.0`).
+Every method was tuned on 59 development systems only, with one exception: LQN's quadratic form was chosen before the
+split (2026-12-15), with all 90 systems in view; the new-parameter set tests it on unseen trajectories. On 2027-01-04
+the methods, their settings, the data sets, the scoring and the expected results are frozen and signed
+(`bench/METHODS.md`, `PROTOCOL.md`, git tag `v1.0.0`).
 Each expected result carries a stated probability: most are judgments from the development results, three are
 calculated by resampling the development systems. After the run they are scored as a set, a test of our own
 calibration next to the test of the methods.
@@ -106,7 +112,8 @@ than asserted.
 **Contributions.**
 - A benchmark for unstable fixed points from data: systems, exact truth, protocol, metrics, released.
 - Two open chaotic circuits as reusable physical ground truth, with an answer key measured per board.
-- A frozen, pre-registered comparison of 13 methods in four families, each from the full state and from one signal.
+- A frozen, pre-registered comparison of 13 methods in four families (the Kobayashi reservoir is one method with two
+  readouts, 8a and 8b in `bench/METHODS.md`), each from the full state and from one signal.
 - Signed predictions on seven wild records, from easy to hopeless, each with a stated probability, reported whatever
   happens; the hopeless ones test that the methods decline rather than invent an answer.
 - A complete chain of custody: every package, external model, weight file and data file pinned by hash (§6.3), in a
@@ -121,8 +128,9 @@ $\lambda_i$ of the Jacobian $D\mathbf f(\mathbf x^*)$ are unchanged by any smoot
 embedding $(y(t), y(t-\tau), y(t-2\tau))$ of one generic observable $y$ is such a change when it is one-to-one
 (Takens 1981); Sauer, Yorke & Casdagli (1991) guarantee it for embedding dimension above twice the attractor's
 box-counting dimension, about 5 for the 3-D flows here. We use 3, below the guarantee, because it did best in
-development (§4.1): the eigenvalues carry over wherever the embedding is one-to-one near the fixed point, and
-self-intersections elsewhere cost neighbours, not correctness. A smoothing alternative, a long delay window reduced by
+development (§4.1): the eigenvalues carry over where the embedding is one-to-one near the fixed point, and
+self-intersections elsewhere cost neighbours, not correctness. That local condition is assumed, not verified for each
+fixed point; a failure of it would show as a one-signal miss. A smoothing alternative, a long delay window reduced by
 singular value decomposition (Broomhead & King 1986), was tested and did no better (§3.3).
 
 A saddle-focus in 3-D has a complex pair $\lambda_c$ and a real $\lambda_r$ of opposite sign. The data visit only a
@@ -321,7 +329,7 @@ produce nothing that passes.
 
 Methods and settings (`bench/METHODS.md`), hardware, firmware, capture and rig (`data/HARDWARE.md` sections 3-5), board
 analysis rules (§5), data sets and seeds (§9), expected results (§11), wild predictions (`notes/wild-predictions.md`,
-tag `v1.0.0`). Signed by the author on 2027-01-04 at commit ⟨…⟩.
+tag `v1.0.0`). To be signed by the author on 2027-01-04 at commit ⟨…⟩.
 
 ### 6.2 Run once
 
@@ -417,7 +425,8 @@ against the signed predictions. 8.4 Deviations from the protocol, if any.
   in a model's training corpus, the same systems at unseen parameters, and systems out of its corpus, labelled before
   the freeze in `bench/truth/pretrained_corpus.csv` ("unknown" where it cannot be verified).
 - Limitations: pretrained models may have seen some benchmark systems in training (above); low dimension (mostly 3-D); hyperbolic points only; one circuit topology per design; held-out systems
-  seen by early sweeps (the new-parameter set is the cleaner test); few public "should work" wild records.
+  seen by early sweeps (the new-parameter set is the cleaner test); the one-signal embedding assumed one-to-one near each
+  fixed point; few public "should work" wild records.
 - Next: pretraining aimed at fixed points (`notes/later/next-paper.md`).
 
 ## Use of AI
