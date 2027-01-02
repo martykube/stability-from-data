@@ -13,7 +13,6 @@ Every scored run is made from a tagged code release; fixes and additions are new
 ## Running it
 
 ```
-git clone https://github.com/martykube/stability-from-data.git && cd stability-from-data
 python3 -m venv .venv && . .venv/bin/activate
 pip install --require-hashes -r requirements.lock
 pip install -r requirements-notebooks.txt      # JupyterLab, to open the notebooks
@@ -35,7 +34,7 @@ editing one notebook at once).
 
 | If you want to | Read |
 |---|---|
-| the paper | `paper/draft.md` (full draft), `paper/one-paragraph.md` and `paper/one-page.md` (short versions) |
+| the paper | `paper/draft.md` (full draft), `paper/short.md` (short version) |
 | what is fixed before any scored run, and the rules | `PROTOCOL.md` (the index: methods, data sets, expected results, rules); `data/DATASETS.md`; `results/EXPECTED_RESULTS.md`; the circuit boards' detail in `data/HARDWARE.md` |
 | every method and setting that runs in the scored runs, with the evidence for each | `bench/METHODS.md` (the methods, their locked settings, the shared steps, scoring, where each runs) |
 | the predictions for the real (wild) records, written before they are opened | `results/EXPECTED_RESULTS.md` section 3 |
