@@ -13,6 +13,7 @@ Every scored run is made from a tagged code release; fixes and additions are new
 ## Running it
 
 ```
+git clone https://github.com/martykube/stability-from-data.git && cd stability-from-data
 python3 -m venv .venv && . .venv/bin/activate
 pip install --require-hashes -r requirements.lock
 pip install -r requirements-notebooks.txt      # JupyterLab, to open the notebooks
