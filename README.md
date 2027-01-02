@@ -34,7 +34,7 @@ editing one notebook at once).
 
 | If you want to | Read |
 |---|---|
-| the paper | `paper/draft.md` (full draft), `paper/short.md` (short version) |
+| the paper | `paper/draft.md` (full draft), `paper/one-paragraph.md` and `paper/one-page.md` (short versions) |
 | what is fixed before any scored run, and the rules | `PROTOCOL.md` (the index: methods, data sets, expected results, rules); `data/DATASETS.md`; `results/EXPECTED_RESULTS.md`; the circuit boards' detail in `data/HARDWARE.md` |
 | every method and setting that runs in the scored runs, with the evidence for each | `bench/METHODS.md` (the methods, their locked settings, the shared steps, scoring, where each runs) |
 | the predictions for the real (wild) records, written before they are opened | `results/EXPECTED_RESULTS.md` section 3 |
