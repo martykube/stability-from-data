@@ -20,7 +20,7 @@ The ladder (Marty, 2026-12-26): **laser works, ECG maybe, ENSO no way.** The poi
 
 **Physics prior: Lorenz-Haken.** E, P, D obey the Lorenz equations with sigma = kappa / gamma_perp, b = gamma_par / gamma_perp, rho = pump / threshold + 1 (Haken 1975). Values:
 
-- **sigma = 2, b = 0.25**: measured for the sister 15NH3 laser (Tin Win, Li, Malos & Heckenberg, Opt. Commun. 103, 479 (1993), as used by Dykstra, Li & Heckenberg, arXiv chao-dyn/9708012, Fig. 1). **Gap:** the fit for the 14NH3 laser of data set A is in Hübner, Weiss, Abraham & Tang, "Lorenz-like chaos in NH3-FIR lasers", in Weigend & Gershenfeld (eds.), *Time Series Prediction* (1994), not open access. If Marty or a library can get it, its values replace these before signing.
+- **sigma = 2, b = 0.25**: measured for the sister 15NH3 laser (Tin Win, Li, Malos & Heckenberg, Opt. Commun. 103, 479 (1993), as used by Dykstra, Li & Heckenberg, arXiv chao-dyn/9708012, Fig. 1). **Decided 2027-01-02: these values stand.** The fit for the 14NH3 laser of data set A is in Hübner, Weiss, Abraham & Tang, "Lorenz-like chaos in NH3-FIR lasers", in Weigend & Gershenfeld (eds.), *Time Series Prediction* (1994), not open access and not found, so the sister laser's values are the prior.
 - **rho**: chaos needs rho > rho_H = sigma (sigma + b + 3) / (sigma - b - 1) = 14.0 for these values; the operating point is not known, so predictions span rho = 14.5-25.
 - Dimension 2.0-2.3 was measured for this laser's chaos (Hübner, Abraham & Weiss, Phys. Rev. A 40, 6354 (1989)), consistent with Lorenz-Haken.
 
