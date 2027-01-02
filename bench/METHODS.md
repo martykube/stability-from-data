@@ -25,6 +25,7 @@ Two more columns explain how each result is produced and used:
   - **SINDy** reads the reservoir's 300-turn free run (8b): one polynomial fit to the whole trajectory, which is
     Kobayashi et al.'s own route (a cubic fit to the model's trajectory). In development it read the free run better
     than LQN did: 14 against 10 % within 10 % at 0 % noise, 52 against 44 % at 1 % (`results/reservoir_check.txt`).
+  - 8a and 8b are one method, the reservoir, with two readouts, so the paper counts 13 methods.
 - **Role.** LQN is the primary method, the straight-line fit is the baseline, and the rest are comparisons, one or two
   of each kind. Why each plays its part is set out below the table.
 
