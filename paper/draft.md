@@ -1,6 +1,6 @@
 # Unstable fixed points from one measured signal: a ground-truth benchmark from simulation, through open circuits, to wild data
 
-*Working draft v2, 2026-12-30 (replaces the 2026-12-14/16 draft; that one is in git history). Written before any
+*Working draft v3, 2027-01-01 (v2 of 2026-12-30 and the 2026-12-14/16 draft are in git history). Written before any
 scored run: everything in §§1-7 is fixed by the Jan 4 2027 freeze, §8 is empty until the scored runs exist.*
 *Tags: ⟨…⟩ placeholder or open question for Marty; **[TBD]** waits on the scored runs. Development numbers are from
 the 59 development systems only and are labelled as such.*
@@ -12,20 +12,21 @@ Marty Kube, Beaver Creek Consulting, Reston, Virginia, USA ⟨co-authors to conf
 ## Abstract [draft; numbers TBD]
 
 Unstable fixed points and their eigenvalues organise chaotic dynamics, and in an experiment they are usually wanted
-from a single measured signal. How well that can be done has no common yardstick. We built one: a benchmark scored
-against known answers at three levels of realism. 90 published chaotic flows (144 saddle and saddle-focus fixed points)
-give exact truth; two open-hardware chaotic circuits, a jerk circuit and a Lorenz circuit with two boards each, give
-real noise and drift with an answer key measured on each board; and six wild records, from a laser to bond yields,
-have no answer key and are met with predictions signed before the data were opened. There the test is honesty: a
-candidate counts only if it beats surrogate records and agrees between the record's two halves, checks that on
-development systems keep a minority of real fixed points and pass almost none that are false. A method should answer
-where a record supports it and decline everywhere else. Thirteen methods from four
-families (local fits, fitted global models, reservoir computing, and pretrained forecasters) were tuned on development
-systems only, frozen, and then run once on everything, from the full state where it exists and from one signal through
-a frozen delay embedding everywhere. The full state shows what a method can do at best; the gap to one signal is the
-price of a single measurement. ⟨Headline results TBD: development scores put the best full-state methods near half the
-fixed points with every eigenvalue within 10 %, and one signal near one in eight.⟩ Code, data with its chain of
-custody, and hardware designs are released.
+from one measured signal. How well they can be recovered has no common yardstick. We built one: a benchmark scored
+against known answers at three levels of realism, each with less ground truth than the last. 90 published chaotic
+flows (144 saddle and saddle-focus fixed points) give exact truth. Two open-hardware chaotic circuits, a jerk circuit
+and a Lorenz circuit with two boards each, give real noise and drift, with an answer key fitted to each board's own
+recordings; the circuit algebra predicts it, and the boards agree to about 1 %. Seven wild records, from a laser to
+epileptic EEG and bond yields, have no answer key. There a candidate counts only if it beats surrogate records and
+agrees between the record's two halves, and the test is honesty: a method should answer where the record supports it
+and decline everywhere else. Thirteen methods from four families (local fits, fitted global models, reservoir
+computing, pretrained forecasters) were tuned on development systems only, frozen, and run once, from the full state
+where it exists and from one signal through a frozen delay embedding. The full state shows the best a method can do;
+the gap to one signal is the price of a single measurement. Every expected result was written down before the run,
+with a stated probability, so our own predictions are scored alongside the methods. ⟨Headline results TBD:
+development puts the best full-state methods near half the fixed points with every eigenvalue within 10 %, one signal
+near one in eight, and pretrained forecasters near none.⟩ Code, data with its chain of custody, and hardware designs
+are released.
 
 ## 1. Introduction [draft]
 
@@ -71,8 +72,10 @@ The comparison climbs three steps, each with less ground truth than the last:
 
 1. **Crawl, simulation.** Published chaotic flows with exact truth, where we control noise.
 2. **Walk, open circuits.** Two chaotic circuits, two boards each, built to be clean and well characterised. Their
-   answer key is measured on each board, not assumed from the schematic. The boards are the bridge: real hardware, like
-   wild data, with a known answer, like simulations.
+   answer key is fitted to each board's own recordings, not assumed from the schematic, and it can be checked: the
+   circuit algebra predicts the eigenvalues from the parts, and the fitted keys agree to about 1 % (one board's growth
+   rate runs 3-4 % low, and we report it). The boards are the bridge: real hardware, like wild data, with a known
+   answer, like simulations.
 3. **Run, wild data.** Seven records as nature supplies them, from "should work" to "no way". No answer key: each gets
    predictions that could fail, written and signed before its data were opened.
 
@@ -88,6 +91,9 @@ or a pass, can be believed.
 
 Every method was tuned on 59 development systems only. On 2027-01-04 the methods, their settings, the data sets, the
 scoring and the expected results were frozen and signed (`bench/METHODS.md`, `PROTOCOL.md`, git tag `v1.0.0`).
+Each expected result carries a stated probability: most are judgments from the development results, three are
+calculated by resampling the development systems. After the run they are scored as a set, a test of our own
+calibration next to the test of the methods.
 After that, each method runs once on the held-out systems, on 90 systems at new parameter values, on board recordings
 taken after the freeze, and on the wild data. Anything changed afterwards is reported as a deviation (PROTOCOL.md, rules).
 
@@ -106,8 +112,8 @@ than asserted.
 - A benchmark for unstable fixed points from data: systems, exact truth, protocol, metrics, released.
 - Two open chaotic circuits as reusable physical ground truth, with an answer key measured per board.
 - A frozen, pre-registered comparison of 13 methods in four families, each from the full state and from one signal.
-- Signed predictions on six wild records, from easy to hopeless, reported whatever happens; the hopeless ones test
-  that the methods decline rather than invent an answer.
+- Signed predictions on seven wild records, from easy to hopeless, each with a stated probability, reported whatever
+  happens; the hopeless ones test that the methods decline rather than invent an answer.
 - A complete chain of custody: every package, external model, weight file and data file pinned by hash (§6.3), in a
   public repository with the full development history.
 
@@ -384,11 +390,10 @@ forecasters forecast well and carry poor stability information, from the full st
 - ⟨S6, new with "all methods on all data": no method beats LQN by more than its development range from one signal.⟩
 
 **Boards:**
-- B1. ⟨Rewritten 2026-12-30 for the clean rig, PROTOCOL PR #26: reconcile before signing.⟩
+- B1. On clean records, the global fits (SINDy, RKNet, reservoir) do as well on jerk as on the simulated jerk-like
+  systems at matched noise. *P = 0.5*
 - B2. The two boards of each design agree within their resampling ranges. *P = 0.7*
 - B3. LQN finds x* within 0.2 std on every jerk setting, from the full state. *P = 0.6*
-- B4. On the jerk boards, LQN does not beat the straight-line fit: near x* = ±1 the circuit is exactly piecewise
-  linear (`notes/history/circuit-predictions.md`). ⟨P⟩
 
 **Wild data** (`results/EXPECTED_RESULTS.md` section 3):
 
