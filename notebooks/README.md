@@ -7,7 +7,7 @@ things; the evaluations themselves run from `bench/`, and `bench/METHODS.md` say
 ## Where to start
 
 1. `scoring.ipynb`: what every method hands in (candidate points with eigenvalues) and how it is marked.
-2. `lqn_step_by_step.ipynb`: LQN, the primary method, built one equation at a time.
+2. `lqn.ipynb`: LQN, the primary method, built one equation at a time.
 3. `patch_detector.ipynb`: where LQN looks first on a record nobody has labelled.
 4. `confidence.ipynb`: a 90 % radius for every LQN eigenvalue, checked on the development systems.
 
@@ -18,7 +18,7 @@ Then any of the others, in any order.
 | Notebook | What it shows | Method (`bench/METHODS.md`) | Checked against `bench/` by |
 |---|---|---|---|
 | `scoring.ipynb` | the scoring rules, written out | all | `bench/crosscheck_scoring.py` |
-| `lqn_step_by_step.ipynb` | LQN step by step (data and plots from `lqn_helpers.py`) | 2 | `bench/crosscheck_notebook.py` |
+| `lqn.ipynb` | LQN step by step (data and plots from `lqn_helpers.py`) | 2 | `bench/crosscheck_notebook.py` |
 | `patch_detector.ipynb` | the search for starting points | 2 (search) | `bench/crosscheck_patch.py` |
 | `confidence.ipynb` | confidence radius for LQN eigenvalues | 2 | runs the evaluation code directly |
 | `so_transform.ipynb` | So's transform: make the fixed points pile up | 3 | runs the evaluation code directly |
