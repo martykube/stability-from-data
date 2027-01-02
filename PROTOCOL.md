@@ -37,7 +37,7 @@ All of these are signed together and frozen by the one tag.
   - Hardware revisions keep their own tags (`board-v1.1` jerk, `board-v1.0` Lorenz).
 - **Environment:** Python 3.12 with `requirements.txt` (exact versions, CPU torch); Panda in its own environment from its `uv.lock` at c229e7c. Pretrained weights at the Hugging Face revisions in `bench/METHODS.md`. Records are made by the main environment only.
 - **Boards:** firmware, capture code and the answer-key fits (`bench/fit_eq.py` jerk, `bench/fit_cal.py` Lorenz, each explained in its repo's `notebooks/`) as in `data/HARDWARE.md` 2, 3 and 5, under the same tag name in both board repos, with GitHub releases carrying the `.uf2` images and their SHA-256.
-- **Archive (proposed):** a GitHub release of all three repos at the tag, archived with a DOI (Zenodo), so a reader can fetch exactly what ran.
+- **Archive (approved 2027-01-01):** a GitHub release of all three repos at the tag, archived with a DOI (Zenodo), so a reader can fetch exactly what ran.
 
 # Rules after the freeze
 

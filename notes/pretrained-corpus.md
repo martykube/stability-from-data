@@ -1,6 +1,6 @@
 # Pretrained models: what they were trained on (2026-12-26)
 
-Needed to label each benchmark system in-corpus / unseen parameters / out-of-corpus before the Jan 4 freeze (see scope-and-schedule.md). Facts below are from the papers; gaps are marked as gaps.
+Needed to label each benchmark system in-corpus / unseen parameters / out-of-corpus before the Jan 4 freeze (see history/scope-and-schedule.md). Facts below are from the papers; gaps are marked as gaps.
 
 ## DynaMix (Hemmer & Durstewitz, NeurIPS 2025, arXiv 2505.13192v2)
 

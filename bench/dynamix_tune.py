@@ -1,8 +1,8 @@
 """Tune and characterize DynaMix (estimators/dynamix.py) on the 59 DEVELOPMENT systems, full state, noise
 0 / 1 / 3 %, 300 turns, 100 samples per period, seed 3. Grid (logged here as the tuning budget, same effort as the
 other methods): stride 1 / 4 x context 512 / 2000. Each run keeps every slow point up to residual 1.0 x the median
-step and both eigenvalue rules ('slowest', 'observed'), so Marty's open decisions (threshold, rule) are scored
-after the fact from one run: thresholds 0.05 / 0.1 / 0.2 / 0.5. Gate noise off (decision 3 is a separate run).
+step and both eigenvalue rules ('slowest', 'observed'), so the adapter's choices (threshold, rule) were scored
+after the fact from one run: thresholds 0.05 / 0.1 / 0.2 / 0.5. Gate noise off (a separate run).
 -> results/dynamix_tune.csv, summary results/dynamix_tune.txt."""
 import os, sys, itertools, warnings, time
 for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[v] = '1'

@@ -14,12 +14,12 @@ slow-point analysis (Sussillo & Barak 2013, Neural Comput. 25, 626), the standar
 |F(z) - z| (Levenberg-Marquardt, exact Jacobian by autodiff) from states on the model's own free run, keep minima
 whose residual is below slow_frac times the model's median step size, and linearize there.
 
-OPEN DECISIONS for Marty's review before the Jan 4 freeze (each is a parameter; development-system results for
-every option go in the review notebook, nothing is frozen yet):
-  1. slow_frac: how slow counts as a fixed point (default 0.1 of the median step).
+Parameters (frozen 2026-12-29 as `bench/METHODS.md` section 2, row 10: stride 4, context 2000, select 'observed',
+slow_frac 0.2, gate noise off; every setting scored 0 % in development):
+  1. slow_frac: how slow counts as a fixed point, as a fraction of the model's median step.
   2. select: which N of the M eigenvalues count: 'slowest' (largest |mu|) or 'observed' (eigenvectors with the
      largest share in the observed coordinates).
-  3. gate_noise: the gate's training noise off (deterministic, default) or averaged over draws.
+  3. gate_noise: the gate's training noise off (deterministic) or averaged over draws.
 Eigenvalues: mu of DF at the slow point; continuous time lambda = log(mu) / dt, dt the step the model takes.
 Uncertainty: the spread over n_windows context windows from the record (each its own zero-shot run)."""
 import copy, os, sys

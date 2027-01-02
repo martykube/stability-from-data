@@ -26,7 +26,7 @@ def record_check(Y, period, noise):
     steady: noise is half the spread or more. trending: a straight line in time explains most of the variance of a
     coordinate or more (0.65; margin is narrow: Arneodo over 100 turns scores 0.53, the made-up trends 0.74+). periodic: almost all the power sits in narrow lines at multiples of the dominant frequency
     (broadband share below PERIODIC_BROADBAND, median over coordinates); chaos always has a broadband part between
-    the lines, white noise adds only about noise**2 of it. The scan stops there (out of scope, see notes/scope-and-schedule.md)."""
+    the lines, white noise adds only about noise**2 of it. The scan stops there (out of scope, see notes/history/scope-and-schedule.md)."""
     Z = (Y - Y.mean(0)) / Y.std(0); n = len(Z); t = np.arange(n) - (n - 1) / 2
     r2 = float(max(np.corrcoef(t, z)[0, 1] ** 2 for z in Z.T))
     w = np.hanning(n); bb = []
