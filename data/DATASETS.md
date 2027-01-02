@@ -107,7 +107,7 @@ simulated development systems.
 
 - Scored: sessions taken after the freeze under the capture protocol (`data/HARDWARE.md` 3); for the jerk boards, reps
   1-4 of each setting (rep 0 is the key).
-- Excluded: all bring-up records (2026-12-27/28, `data/HARDWARE.md` rule 5.4).
+- Excluded: all bring-up records (2026-12-27/28, `data/HARDWARE.md` rule 3).
 - Two sessions per board, on different days, so day-to-day drift is measured, not assumed; drift within a session:
   `data/HARDWARE.md` 7.
 
