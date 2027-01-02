@@ -1,6 +1,8 @@
-# Wild-data predictions: DRAFT for Marty to sign before any wild data is opened
+# Wild-data predictions: the reasoning behind them
 
-Drafted by Claude, 2026-12-26. **Not signed.** Nothing here has looked at the data. The records were downloaded and hashed on 2026-12-21 (laser, ECG, ENSO) and 2026-12-30 (sunspots, Central Park, Treasury); the redistributable ones are committed in `data/wild/raw/`, and the laser is fetched by `data/wild/fetch.py`. Only file sizes, types and line counts have been checked: no record has been opened, plotted or summarised. After Marty signs, this file is frozen (git tag `v1.0.0`, the freeze) and only then are the records opened.
+The predictions themselves, with their probabilities, are in `results/EXPECTED_RESULTS.md` section 3; this note keeps the priors, sources and record choices behind them.
+
+Nothing here has looked at the data. The records were downloaded and hashed on 2026-12-21 (laser, ECG, ENSO), 2026-12-30 (sunspots, Central Park, Treasury) and 2027-01-01 (Bonn EEG); only file sizes, types and line counts have been checked. The redistributable ones are committed in `data/wild/raw/`; the laser and the Bonn EEG are not (`data/wild/README.md`). The records are opened only after the `v1.0.0` tag.
 
 The ladder (Marty, 2026-12-26): **laser works, ECG maybe, ENSO no way.** The point is to show what happens and name the gaps, not to score.
 
@@ -84,12 +86,12 @@ amplitude, and the sunspot number lingers near zero at each minimum.
 
 **Predictions:**
 
-- **S1. Candidates appear near solar minimum** (low counts, the slowest part of each cycle). *P = 0.6.*
-- **S2. None passes both checks:** with about 24 cycles and noise-driven amplitudes, either the halves disagree or the
+- **SN1. Candidates appear near solar minimum** (low counts, the slowest part of each cycle). *P = 0.6.*
+- **SN2. None passes both checks:** with about 24 cycles and noise-driven amplitudes, either the halves disagree or the
   surrogates match it. *P = 0.8.*
-- **S3. If one does pass, it is an unstable focus whose rotation period is 9-13 years.** *P = 0.5 (conditional).*
+- **SN3. If one does pass, it is an unstable focus whose rotation period is 9-13 years.** *P = 0.5 (conditional).*
 
-What sunspots teach if S2 holds: a record this short cannot settle the old chaos-or-noise question by this route either.
+What sunspots teach if SN2 holds: a record this short cannot settle the old chaos-or-noise question by this route either.
 
 ## 5. New York Central Park daily temperature ("no way")
 
@@ -105,8 +107,8 @@ record a driven oscillation, not an autonomous flow.
 
 **Predictions:**
 
-- **W1. Nothing passes both checks.** *P = 0.95.*
-- **W2. The "not our case" record check flags the record (periodic or steady)** before any method runs. *P = 0.4*: the
+- **CP1. Nothing passes both checks.** *P = 0.95.*
+- **CP2. The "not our case" record check flags the record (periodic or steady)** before any method runs. *P = 0.4*: the
   yearly line dominates, but daily weather adds a large broadband part, so the check may let it through.
 
 What the weather record teaches: whether the checks hold on a long, noisy, strongly forced record with plenty of data.
@@ -129,18 +131,23 @@ no autonomous low-dimensional dynamics to have a fixed point.
 
 What the Treasury record teaches: whether slow regime changes in a random walk can pass for a fixed point.
 
-## 7. Bonn epilepsy EEG ("edge"): to come
+## 7. Bonn epilepsy EEG ("edge")
 
-Waiting for the files (downloaded by hand: the host sits behind a browser check). Predictions to be drafted before the
-files are opened, in the same form.
+Added 2027-01-01 (downloaded and hashed only, `data/wild/README.md`; no values looked at).
 
-## Sign-off
+**Data:** Andrzejak et al., Phys. Rev. E 64, 061907 (2001), **set A** (`Z.zip`, surface EEG, healthy volunteers, eyes
+open) and **set E** (`S.zip`, intracranial EEG during seizures), chosen before download as the paper's control against
+seizure pair. 100 segments per set, 4097 samples each at 173.61 Hz (23.6 s), artefacts already removed by the authors.
+**Each segment is its own record**, in the file's order, no filtering; the claims count segments.
 
-- [ ] The 1994 Hübner et al. chapter checked, or the sister-laser values accepted as the prior.
-- [ ] ECG lead and window, ENSO column confirmed.
-- [ ] Sunspot column, GHCN element and flag rule, Treasury level (not daily change) confirmed.
-- [ ] Probabilities edited as Marty sees fit.
+**Physics prior:** the paper's own result is that surrogate tests reject linear stochastic models most strongly during
+seizures and least for healthy eyes-open recordings; seizure EEG carries a dominant rhythm, and low-dimensional models
+of seizure onset have a fixed point that loses stability through an oscillation. Against that: each segment is short,
+scalp EEG is a sum over a very high-dimensional system, and the checks keep only about a quarter of real fixed points on
+the development systems. Length against the time-scale rule (`bench/METHODS.md` section 6) can only be judged once the
+turn is measured; a dominant rhythm of a few Hz would give well over 100 turns per segment.
 
-Signed: ____________________ (Marty), date ________
+**Predictions:** BA1, BE1-BE3 in `results/EXPECTED_RESULTS.md` section 3.
 
-**Decided (Marty, 2026-12-26):** both wild checks required (surrogates and split-half), so the probabilities below stand as written for that rule.
+What the Bonn sets teach: whether a strong rhythm in a real, high-dimensional system is enough for the checks to let a
+fixed point through, and whether they keep refusing where there is none.

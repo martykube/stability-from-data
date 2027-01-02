@@ -16,7 +16,7 @@ Status: **DRAFT until the freeze** (first draft 2026-12-28). The freeze date and
 |---|---|---|
 | Methods and models | [`bench/METHODS.md`](bench/METHODS.md) | every method and model, its settings, the shared steps, how each is run and scored, the failure rule, the external pins |
 | Data sets | [`data/DATASETS.md`](data/DATASETS.md) | which records are scored: simulated systems (splits, seeds, noise), circuit boards (sessions, manifest), wild records (sources, hashes) |
-| Expected results | [`results/EXPECTED_RESULTS.md`](results/EXPECTED_RESULTS.md) | predictions with probabilities, each stated so the scored run can prove it wrong; wild-data predictions in [`notes/wild-predictions.md`](notes/wild-predictions.md) |
+| Expected results | [`results/EXPECTED_RESULTS.md`](results/EXPECTED_RESULTS.md) | predictions with probabilities, each stated so the scored run can prove it wrong, the wild records included; the reasoning behind the wild priors in [`notes/wild-predictions.md`](notes/wild-predictions.md) |
 | Code and versions | this file, [1](#1-code-versions-and-environment) | the tag that runs, version numbers, environment, archive |
 | Rules | this file, [2](#2-rules-bugs-deviations-and-diagnostics) | what may change after the freeze, and how |
 | Circuit hardware | [`data/HARDWARE.md`](data/HARDWARE.md) | boards, firmware, capture, rig, key rules (detail behind the circuit data set) |
@@ -59,8 +59,8 @@ The rule that keeps this honest: **the protocol can be corrected, but not tuned.
 - [ ] Code (1): record the tag SHA; create the GitHub releases.
 - [x] Data sets (`data/DATASETS.md`): seeds 11/12/13 and two sessions per board (2026-12-29); `bench/make_manifest.py` written (checked on the bring-up records with `--after 2026-12-27`).
 - [ ] Data sets: the Lorenz board bound (`data/DATASETS.md` section 2): check each board's fitted multiplier offsets against the C+ / C- growth-rate gap, then state the bound.
-- [ ] Expected results (`results/EXPECTED_RESULTS.md`)
-- [ ] Freeze and commit, `bench/METHODS.md`, `data/DATASETS.md`, `results/EXPECTED_RESULTS.md`, `notes/wild-predictions.md` and `data/HARDWARE.md`.
+- [ ] Expected results (`results/EXPECTED_RESULTS.md`): probabilities accepted 2027-01-01. Before the tag: the laser prior (the sister laser's values stand unless the 1994 Hübner et al. chapter is found, `notes/wild-predictions.md` section 1), and the record choices confirmed (ECG lead 1, hour 2; ENSO anomaly column; sunspot column 4; GHCN TMAX and its flag rule; Treasury level, not daily change; Bonn sets A and E, segment by segment).
+- [ ] Freeze and commit, `bench/METHODS.md`, `data/DATASETS.md`, `results/EXPECTED_RESULTS.md` and `data/HARDWARE.md`.
 - [ ] Hardware items: `data/HARDWARE.md` 8.
 
 ## Deviations after the freeze

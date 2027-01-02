@@ -5,7 +5,7 @@ it links; these notes explain how it got that way, and some are cited from the f
 
 | File or folder | What it is |
 |---|---|
-| `wild-predictions.md` | predictions for the wild records, written and signed before any of them is opened (part of the freeze) |
+| `wild-predictions.md` | the reasoning behind the wild-record predictions (priors, sources, record choices); the predictions are in `results/EXPECTED_RESULTS.md` section 3 |
 | `pretrained-corpus.md` | what DynaMix and Panda were trained on, from their papers; the basis of `bench/truth/pretrained_corpus.csv` |
 | `evaluation-plan.md` | what is tuned on what: the development / held-out split and the new-parameter systems (2026-12-15) |
 | `scope-and-schedule.md` | the scope decisions of 2026-12-15 and the wild-data rules; cited by the wild-data code |

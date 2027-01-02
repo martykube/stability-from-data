@@ -113,7 +113,7 @@ simulated development systems.
 
 ## 3. Wild records
 
-**Systems.** Six real records, from an easy case to hard ones:
+**Systems.** Seven real records, from an easy case to hard ones:
 
 | Record | What it is | Source |
 |---|---|---|
@@ -123,9 +123,10 @@ simulated development systems.
 | Sunspots | monthly mean total sunspot number | SILSO, Royal Observatory of Belgium |
 | Central Park temperature | daily maximum, GHCN-Daily USW00094728 | NOAA NCEI |
 | 10-year Treasury yield | daily, FRED DGS10 | Federal Reserve Board H.15, via FRED |
+| Bonn EEG, sets A and E | 100 segments each: healthy volunteers eyes open (A), during seizures (E) | Andrzejak et al. 2001, via the UPF Barcelona nonlinear time series group (downloaded by hand) |
 
 **True answer.** None. Instead, predictions are written and signed before the records are opened
-(`notes/wild-predictions.md`), and a candidate counts only if it passes both checks of `bench/wild_checks.py`: it beats
+(`results/EXPECTED_RESULTS.md` section 3), and a candidate counts only if it passes both checks of `bench/wild_checks.py`: it beats
 19 of 20 IAAFT surrogates, and the two halves of the record agree on it within 0.3 std with the same stability type
 (2026-12-26).
 
@@ -134,9 +135,7 @@ simulated development systems.
 minimum record lengths: `bench/METHODS.md` section 6.
 
 **Split between tuning and scoring.** All scored, none used for tuning; the records stay unopened until the
-predictions are signed and tagged `v1.0.0`. The Bonn EEG is not part of `v1.0.0` unless it is downloaded, hashed and
-predicted before the tag; otherwise it can come in a minor release (`v1.1.0`) with its own predictions signed before it
-is opened.
+predictions are signed and tagged `v1.0.0`.
 
 ## 4. How scores are broken down
 

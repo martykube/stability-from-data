@@ -73,7 +73,7 @@ The comparison climbs three steps, each with less ground truth than the last:
 2. **Walk, open circuits.** Two chaotic circuits, two boards each, built to be clean and well characterised. Their
    answer key is measured on each board, not assumed from the schematic. The boards are the bridge: real hardware, like
    wild data, with a known answer, like simulations.
-3. **Run, wild data.** Six records as nature supplies them, from "should work" to "no way". No answer key: each gets
+3. **Run, wild data.** Seven records as nature supplies them, from "should work" to "no way". No answer key: each gets
    predictions that could fail, written and signed before its data were opened.
 
 The ordering is the argument. A claim on wild data is trusted only if the same method, with the same frozen settings,
@@ -298,7 +298,7 @@ floors after the move are 0.3-2.9 mV.
 | Should work | Santa Fe laser A (Hübner et al.; Weigend & Gershenfeld 1994) | a far-infrared laser with Lorenz-Haken physics and measured dimension about 2 | predictions drafted (L1-L5) |
 | Edge | Human ECG, MIT-BIH normal sinus rhythm 16265 | a noisy limit cycle; slow regions that are not fixed points | predictions drafted (E1-E3) |
 | Edge | Sunspots, SILSO monthly, 1749 onward | the classic contested case | predictions drafted |
-| Edge | Bonn epilepsy EEG (Andrzejak et al. 2001), sets A and E | the standard nonlinear-analysis EEG | ⟨to download by hand; predictions to draft⟩ |
+| Edge | Bonn epilepsy EEG (Andrzejak et al. 2001), sets A and E | the standard nonlinear-analysis EEG | downloaded by hand and hashed 2027-01-01; predictions in `results/EXPECTED_RESULTS.md` |
 | No way | ENSO, Niño 3.4 monthly | about 20 cycles, noise-driven, seasonally forced | predictions drafted (N1-N2) |
 | No way | New York Central Park daily temperature (GHCN-Daily) | dominated by the yearly cycle | predictions drafted |
 | No way | 10-year Treasury yield, daily (Federal Reserve H.15) | noise-like | predictions drafted |
@@ -378,9 +378,9 @@ forecasters forecast well and carry poor stability information, from the full st
 - S1. LQN full state falls inside its development range: 41-62 % at 0 % noise, 34-57 % at 1 %. *P = 0.7*
 - S2. At 1 % noise the order is SINDy, then reservoir (free run SINDy) and LQN together, then RKNet, then the
   pretrained models. *P = 0.5*
-- S3. DynaMix and Panda score at most 15 % on every readout. *P = 0.85*
+- S3. DynaMix and Panda score at most 20 % on every readout. *P = 0.84* (calculated)
 - S4. Every method scores lower from one signal than from the full state. *P = 0.9*
-- S5. New-parameter scores fall within the held-out ranges. *P = 0.7*
+- S5. At most 5 of the 24 method and noise-level scores on the new-parameter systems fall outside their held-out ranges. *P = 0.77* (calculated)
 - ⟨S6, new with "all methods on all data": no method beats LQN by more than its development range from one signal.⟩
 
 **Boards:**
@@ -390,17 +390,17 @@ forecasters forecast well and carry poor stability information, from the full st
 - B4. On the jerk boards, LQN does not beat the straight-line fit: near x* = ±1 the circuit is exactly piecewise
   linear (`notes/history/circuit-predictions.md`). ⟨P⟩
 
-**Wild data** (signed separately in `notes/wild-predictions.md`):
+**Wild data** (`results/EXPECTED_RESULTS.md` section 3):
 
 | Record | Predictions |
 |---|---|
 | Laser | L1 one saddle-focus candidate, not two (P 0.8); L2 it passes both checks (0.3); L3-L5 its type, rotation-to-decay ratio and growth per turn, conditional on L2 |
 | ECG | E1 candidates near the baseline (0.8); E2 none passes both checks (0.7); E3 if one does, it is stable or a slow node (0.7) |
 | ENSO | N1 nothing passes both checks (0.85); N2 if something does, its period is 2-7 years (0.6) |
-| Sunspots | S1 candidates near solar minimum (0.6); S2 none passes both checks (0.8); S3 if one does, an unstable focus with a 9-13 year period (0.5) |
-| Central Park temperature | W1 nothing passes (0.95); W2 the record check flags it before any method runs (0.4) |
+| Sunspots | SN1 candidates near solar minimum (0.6); SN2 none passes both checks (0.8); SN3 if one does, an unstable focus with a 9-13 year period (0.5) |
+| Central Park temperature | CP1 nothing passes (0.95); CP2 the record check flags it before any method runs (0.4) |
 | Treasury yield | T1 nothing passes (0.95); T2 the record check flags it as trending (0.3) |
-| Bonn EEG | ⟨to draft once downloaded⟩ |
+| Bonn EEG, sets A and E | BA1 fewer than 5 of 100 set-A segments pass (0.85); BE1 more set-E segments pass than set-A (0.6); BE2 fewer than 20 of 100 set-E segments pass (0.8); BE3 a passing set-E candidate is unstable and rotates (0.5) |
 
 ## 8. Results [TBD after the scored runs]
 

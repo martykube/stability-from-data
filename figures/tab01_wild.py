@@ -1,4 +1,4 @@
-"""Table 1 (Results III, wild data): each pre-registered claim from notes/wild-predictions.md and what happened. Markdown."""
+"""Table 1 (Results III, wild data): each pre-registered claim from results/EXPECTED_RESULTS.md section 3 and what happened. Markdown."""
 import os
 from common import load, HERE, is_fake
 w = load('wild.csv'); out = os.path.join(HERE, 'out' + ('-fake' if is_fake() else ''), 'tab01_wild.md'); os.makedirs(os.path.dirname(out), exist_ok=True)
