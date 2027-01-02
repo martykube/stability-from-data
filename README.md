@@ -4,7 +4,7 @@ A survey and benchmark for recovering unstable fixed points and their eigenvalue
 systems with exact answers, two open-hardware chaotic circuits whose answers follow from their own recordings, and real
 records where the answer is unknown.
 
-A modern approach: all of the work and its results are self-contained and reproducible in this repository. The methods are chosen, and their settings tuned, on a development set of simulated systems. The locked-down methods are then evaluated across simulated and experimental data sets, some with known answers and some without.
+All of the work and its results are self-contained and reproducible in this repository. The methods are chosen, and their settings tuned, on a development set of simulated systems. The locked-down methods are then evaluated across simulated and experimental data sets, some with known answers and some without.
 
 The rules are in `PROTOCOL.md`, which links the methods (`bench/METHODS.md`), the data sets (`data/DATASETS.md`) and the expected results (`results/EXPECTED_RESULTS.md`).
 
@@ -19,22 +19,6 @@ Every scored run is made from a tagged code release; fixes and additions are new
 | every method and setting that runs in the scored runs, with the evidence for each | `bench/METHODS.md` (the methods, their locked settings, the shared steps, scoring, where each runs) |
 | the predictions for the real (wild) records, written before they are opened | `notes/wild-predictions.md` |
 | how each number and figure in the paper is reproduced | `paper/REPRODUCE.md` |
-
-## Folders
-
-| Folder | What is there |
-|---|---|
-| `bench/` | the frozen methods and shared steps, and the development evidence for every frozen choice; `bench/history/` holds the development scripts nothing frozen relies on |
-| `bench/estimators/` | one file per method family |
-| `bench/truth/` | exact fixed points and eigenvalues of the simulated systems, the benchmark set, the held-out split |
-| `bench/ext/`, `bench/tisean/` | pinned external code (DynaMix, Panda) and the TISEAN `upo` build |
-| `results/` | `EXPECTED_RESULTS.md`, the predictions written before any scored run; outputs of the evidence scripts, each cited by `bench/METHODS.md`, PROTOCOL or the draft; `results/history/` holds outputs of the history scripts; model caches (`*_cache/`) are regenerated, not committed |
-| `notebooks/` | one explainer per method (the answer-key notebooks live in the board repos); `check.sh` runs them all and checks them against `bench/` |
-| `figures/` | figure and table scripts, written before the data, with fake data to test them |
-| `data/` | `DATASETS.md`, the frozen data sets; `HARDWARE.md`, the circuit boards behind the circuit data; `wild/`, the real records (or their fetch script and hashes) |
-| `notes/` | live notes (wild predictions, schedule, evaluation plan, circuit predictions, pretrained corpus, next paper); `notes/literature/` the literature passes; `notes/history/` dated results notes and the proposal |
-| `paper/` | the draft, the short version, the reference tracker, and `REPRODUCE.md` (the command behind every figure and number) |
-| `reproductions/` | reproductions of published methods that came without code |
 
 ## Running it
 
@@ -56,6 +40,22 @@ MB each. Each script's docstring gives its steps and settings; the long ones tak
 `requirements-notebooks.txt` adds JupyterLab with real-time collaboration (several people, or a person and an assistant,
 editing one notebook at once).
 
+## Folders
+
+| Folder | What is there |
+|---|---|
+| `bench/` | the frozen methods and shared steps, and the development evidence for every frozen choice; `bench/history/` holds the development scripts nothing frozen relies on |
+| `bench/estimators/` | one file per method family |
+| `bench/truth/` | exact fixed points and eigenvalues of the simulated systems, the benchmark set, the held-out split |
+| `bench/ext/`, `bench/tisean/` | pinned external code (DynaMix, Panda) and the TISEAN `upo` build |
+| `results/` | `EXPECTED_RESULTS.md`, the predictions written before any scored run; outputs of the evidence scripts, each cited by `bench/METHODS.md`, PROTOCOL or the draft; `results/history/` holds outputs of the history scripts; model caches (`*_cache/`) are regenerated, not committed |
+| `notebooks/` | one explainer per method (the answer-key notebooks live in the board repos); `check.sh` runs them all and checks them against `bench/` |
+| `figures/` | figure and table scripts, written before the data, with fake data to test them |
+| `data/` | `DATASETS.md`, the frozen data sets; `HARDWARE.md`, the circuit boards behind the circuit data; `wild/`, the real records (or their fetch script and hashes) |
+| `notes/` | live notes (wild predictions, schedule, evaluation plan, circuit predictions, pretrained corpus, next paper); `notes/literature/` the literature passes; `notes/history/` dated results notes and the proposal |
+| `paper/` | the draft, the short version, the reference tracker, and `REPRODUCE.md` (the command behind every figure and number) |
+| `reproductions/` | reproductions of published methods that came without code |
+
 ## Related repositories
 
 These repositories are parts of one larger project: testing how well the stability of a system can be estimated from its data. Each is useful on its own. All are work in progress: the boards are built and recording, the methods are frozen, and the paper is a draft.
@@ -73,4 +73,4 @@ These repositories are parts of one larger project: testing how well the stabili
 
 The circuit repositories make a board, record it, and give its true answer with an uncertainty. The estimators that try to recover that answer from the recording, and the scoring, live in stability-from-data.
 
-**Hardware:** each circuit repository has what you need to have the board made by a PCB fabricator (KiCad design plus JLCPCB Gerber, BOM and placement files; only a few parts to hand-solder, and the next revisions aim for none), its Pico 2 firmware, capture and live-view tools, and the derivation and uncertainty of its true fixed points and eigenvalues. Recordings stay with each board's capture setup and are deposited on Zenodo at the release of the scored run; the scored ones are hashed here by `bench/make_manifest.py` (`data/DATASETS.md` section 5). (The jerk circuit moved out of this repo on 2026-12-14 with its history.)
+**Hardware:** each circuit repository has what you need to have the board made by a PCB fabricator (KiCad design plus JLCPCB Gerber, BOM and placement files; only a few parts to hand-solder, and the next revisions aim for none), its Pico 2 firmware, capture and live-view tools, and the derivation and uncertainty of its true fixed points and eigenvalues. Recordings stay with each board's capture setup and are deposited on Zenodo at the release of the scored run; the scored ones are hashed here by `bench/make_manifest.py` (`data/DATASETS.md` section 5).
