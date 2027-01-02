@@ -10,16 +10,6 @@ The rules are in `PROTOCOL.md`, which links the methods (`bench/METHODS.md`), th
 
 Every scored run is made from a tagged code release; fixes and additions are new releases under semantic versioning (`PROTOCOL.md`).
 
-## Where to start
-
-| If you want to | Read |
-|---|---|
-| the paper | `paper/draft.md` (full draft), `paper/short.md` (short version) |
-| what is fixed before any scored run, and the rules | `PROTOCOL.md` (the index: methods, data sets, expected results, rules); `data/DATASETS.md`; `results/EXPECTED_RESULTS.md`; the circuit boards' detail in `data/HARDWARE.md` |
-| every method and setting that runs in the scored runs, with the evidence for each | `bench/METHODS.md` (the methods, their locked settings, the shared steps, scoring, where each runs) |
-| the predictions for the real (wild) records, written before they are opened | `results/EXPECTED_RESULTS.md` section 3 |
-| how each number and figure in the paper is reproduced | `paper/REPRODUCE.md` |
-
 ## Running it
 
 ```
@@ -39,6 +29,16 @@ MB each. Each script's docstring gives its steps and settings; the long ones tak
 
 `requirements-notebooks.txt` adds JupyterLab with real-time collaboration (several people, or a person and an assistant,
 editing one notebook at once).
+
+## Where to start
+
+| If you want to | Read |
+|---|---|
+| the paper | `paper/draft.md` (full draft), `paper/short.md` (short version) |
+| what is fixed before any scored run, and the rules | `PROTOCOL.md` (the index: methods, data sets, expected results, rules); `data/DATASETS.md`; `results/EXPECTED_RESULTS.md`; the circuit boards' detail in `data/HARDWARE.md` |
+| every method and setting that runs in the scored runs, with the evidence for each | `bench/METHODS.md` (the methods, their locked settings, the shared steps, scoring, where each runs) |
+| the predictions for the real (wild) records, written before they are opened | `results/EXPECTED_RESULTS.md` section 3 |
+| how each number and figure in the paper is reproduced | `paper/REPRODUCE.md` |
 
 ## Folders
 
