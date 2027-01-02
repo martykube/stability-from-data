@@ -2,7 +2,7 @@
 
 **So + surrogates** (`bench/so_surrogates.py`, 20 surrogates per record): the filter barely helps. False points per run 6.0 -> 4.3 (no noise), 6.2 -> 4.0 (1 %), 6.1 -> 3.7 (3 %), while found drops 92 -> 90 %, 86 -> 82 %, 81 -> 77 %. Eigenvalues unchanged (20 / 17 / 5 % all within 10 %). Most false piles beat every surrogate, so the scrambled copies are too easy to beat on flows. Keeping only piles at 60 % of the tallest does more (0.5-1.0 false per run).
 
-**upo vs LQN vs So, first coordinate only** (`bench/upo_rematch.py`; upo sees one signal, the others the full state):
+**upo vs LQN vs So, first coordinate only** (`bench/history/upo_rematch.py`; upo sees one signal, the others the full state):
 
 | Noise | Method | Found (chance) | Growth rate within 10 % | False per run |
 |---|---|---|---|---|

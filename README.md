@@ -1,49 +1,76 @@
 # stability-from-data
 
-Working repo for a paper on recovering unstable fixed points and their eigenvalues
-from time series, benchmarked against systems with known equations, two open-hardware chaotic
-circuits, and real-world records. Goal: a paper of peer-reviewed journal quality.
+A survey and benchmark for recovering unstable fixed points and their eigenvalues from time series data: simulated
+systems with exact answers, two open-hardware chaotic circuits whose answers follow from their own recordings, and real
+records where the answer is unknown.
 
-- `notes/`: proposal, literature notes
-- `bench/`: benchmark code (systems, truth, observation protocol, estimators)
-- `data/`: experimental and climate data (large files not committed)
-- `paper/`: manuscript
-- `reproductions/`: reports reproducing published methods that came without code ([So et al. 1996](reproductions/so-1996.md), [Kobayashi et al. 2021](reproductions/kobayashi-2021.md))
-- `notebooks/`: `lqn_step_by_step.ipynb`, the LQN method built one equation at a time, and how it can mislead
+A modern approach: all of the work and its results are self-contained and reproducible in this repository. The methods are chosen, and their settings tuned, on a development set of simulated systems. The locked-down methods are then evaluated across simulated and experimental data sets, some with known answers and some without.
 
-To run the notebooks:
+The rules are in `PROTOCOL.md`, which links the methods (`bench/METHODS.md`), the data sets (`data/DATASETS.md`) and the expected results (`results/EXPECTED_RESULTS.md`).
+
+Every scored run is made from a tagged code release; fixes and additions are new releases under semantic versioning (`PROTOCOL.md`).
+
+## Where to start
+
+| If you want to | Read |
+|---|---|
+| the paper | `paper/draft.md` (full draft), `paper/short.md` (short version) |
+| what is fixed before any scored run, and the rules | `PROTOCOL.md` (the index: methods, data sets, expected results, rules); `data/DATASETS.md`; `results/EXPECTED_RESULTS.md`; the circuit boards' detail in `data/HARDWARE.md` |
+| every method and setting that runs in the scored runs, with the evidence for each | `bench/METHODS.md` (the methods, their locked settings, the shared steps, scoring, where each runs) |
+| the predictions for the real (wild) records, written before they are opened | `notes/wild-predictions.md` |
+| how each number and figure in the paper is reproduced | `paper/REPRODUCE.md` |
+
+## Folders
+
+| Folder | What is there |
+|---|---|
+| `bench/` | the frozen methods and shared steps, and the development evidence for every frozen choice; `bench/history/` holds the development scripts nothing frozen relies on |
+| `bench/estimators/` | one file per method family |
+| `bench/truth/` | exact fixed points and eigenvalues of the simulated systems, the benchmark set, the held-out split |
+| `bench/ext/`, `bench/tisean/` | pinned external code (DynaMix, Panda) and the TISEAN `upo` build |
+| `results/` | `EXPECTED_RESULTS.md`, the predictions written before any scored run; outputs of the evidence scripts, each cited by `bench/METHODS.md`, PROTOCOL or the draft; `results/history/` holds outputs of the history scripts; model caches (`*_cache/`) are regenerated, not committed |
+| `notebooks/` | one explainer per method (the answer-key notebooks live in the board repos); `check.sh` runs them all and checks them against `bench/` |
+| `figures/` | figure and table scripts, written before the data, with fake data to test them |
+| `data/` | `DATASETS.md`, the frozen data sets; `HARDWARE.md`, the circuit boards behind the circuit data; `wild/`, the real records (or their fetch script and hashes) |
+| `notes/` | live notes (wild predictions, schedule, evaluation plan, circuit predictions, pretrained corpus, next paper); `notes/literature/` the literature passes; `notes/history/` dated results notes and the proposal |
+| `paper/` | the draft, the short version, the reference tracker, and `REPRODUCE.md` (the command behind every figure and number) |
+| `reproductions/` | reproductions of published methods that came without code |
+
+## Running it
 
 ```
 python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt -r requirements-notebooks.txt
-jupyter lab notebooks/
+pip install --require-hashes -r requirements.lock
+pip install -r requirements-notebooks.txt      # JupyterLab, to open the notebooks
+bench/ext/fetch.sh                             # DynaMix and Panda at their pinned commits and weights (only for those methods)
+python data/wild/fetch.py --fetch              # the wild records from their pinned sources, checked against their SHA-256
+./check.sh                                     # every notebook and cross-check; run before any evaluation and before pushing
 ```
 
-`requirements-notebooks.txt` adds JupyterLab and real-time collaboration (several people, or a person and an assistant, editing one notebook at once; changes made to the file on disk show up in the open notebook).
+Time and space: `check.sh` takes about 10 minutes on a GitHub runner. `bench/ext/fetch.sh`
+needs `uv` and downloads about 8 GB, nearly all of it Panda's own PyTorch environment (weights 274 MB; DynaMix is small);
+skip it unless you run the pretrained models. The evidence scripts write regenerable caches under `results/*_cache/`, 40-100
+MB each. Each script's docstring gives its steps and settings; the long ones take `WORKERS` and `FIRST`
+(run on the first few systems only) from the environment.
 
-Before any evaluation run, and before pushing: `./check.sh`. It runs every notebook and checks each method's notebook against the evaluation code in `bench/`.
+`requirements-notebooks.txt` adds JupyterLab with real-time collaboration (several people, or a person and an assistant,
+editing one notebook at once).
 
 ## Related repositories
 
-These repositories are parts of one larger project: testing how well the stability of a system can be estimated from its data. Each is useful on its own. All are work in progress: the boards have just arrived and are not yet brought up, and the paper is a draft.
+These repositories are parts of one larger project: testing how well the stability of a system can be estimated from its data. Each is useful on its own. All are work in progress: the boards are built and recording, the methods are frozen, and the paper is a draft.
 
 **Who might want this:**
 - **Researchers** working on data-driven dynamics (system identification, fixed-point and eigenvalue estimation, pretrained dynamics models) who want real, noisy data with a known answer.
 - **Teachers** of nonlinear dynamics, control or circuits who want a bench demo of chaos where every equation follows from the parts.
 - **Students and hobbyists** who want to build a chaotic circuit and follow it from schematic to eigenvalues.
-- **Anyone reproducing** older nonlinear time-series results with TISEAN.
 
 | Repository | What it gives you |
 |---|---|
 | [stability-from-data](https://github.com/martykube/stability-from-data) | The benchmark: test systems with exact answers, estimators (classical, fitted-modern, pretrained zero-shot), scoring and calibration checks, and the paper draft |
 | [chaotic-jerk-circuit](https://github.com/martykube/chaotic-jerk-circuit) | A chaotic circuit whose saddle focus and eigenvalues follow from its component values |
 | [chaotic-lorenz-circuit](https://github.com/martykube/chaotic-lorenz-circuit) | An analog Lorenz system that measures its own equations |
-| [tisean](https://github.com/martykube/tisean) | TISEAN 3.0.1, the classical nonlinear time-series toolkit, with fixes, modern builds and tests |
-| [tisean-archive](https://github.com/martykube/tisean-archive) | Every TISEAN version since 2007, buildable today, for reproducing published results |
-| [backprop-1993](https://github.com/martykube/backprop-1993) | The 1993 neural-network modelling of copper electrodissolution, rebuilt with today's tools |
 
 The circuit repositories make a board, record it, and give its true answer with an uncertainty. The estimators that try to recover that answer from the recording, and the scoring, live in stability-from-data.
 
-**Hardware:** each circuit repository has what you need to have the board made by a PCB fabricator (KiCad design plus JLCPCB Gerber, BOM and placement files; only a few parts to hand-solder, and the next revisions aim for none), its Pico 2 firmware, capture and live-view tools, and the derivation and uncertainty of its true fixed points and eigenvalues. Recordings land in `data/bench/` here. (The jerk circuit moved out of this repo on 2026-12-14 with its history.)
-
-**Planned:** a Rössler circuit with controlled noise injection (see `notes/rossler-circuit.md`); not needed for the first paper.
+**Hardware:** each circuit repository has what you need to have the board made by a PCB fabricator (KiCad design plus JLCPCB Gerber, BOM and placement files; only a few parts to hand-solder, and the next revisions aim for none), its Pico 2 firmware, capture and live-view tools, and the derivation and uncertainty of its true fixed points and eigenvalues. Recordings stay with each board's capture setup and are deposited on Zenodo at the release of the scored run; the scored ones are hashed here by `bench/make_manifest.py` (`data/DATASETS.md` section 5). (The jerk circuit moved out of this repo on 2026-12-14 with its history.)

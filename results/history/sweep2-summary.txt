@@ -1,0 +1,178 @@
+32256 rows, 90 systems, 144 points, seeds [np.int64(0), np.int64(1)], errors 0
+
+Overall, all conditions pooled
+  map-T16              found 0.82  ok10 0.128 [0.090, 0.173]  ok25 0.276
+  map-T32              found 0.81  ok10 0.113 [0.083, 0.144]  ok25 0.259
+  naive-ols            found 0.79  ok10 0.139 [0.106, 0.174]  ok25 0.300
+  sg-ols-gauss-k120    found 0.86  ok10 0.181 [0.130, 0.240]  ok25 0.387
+  sg-ols-gauss-k30     found 0.85  ok10 0.149 [0.112, 0.187]  ok25 0.314
+  sg-ols-gauss-k60     found 0.87  ok10 0.170 [0.126, 0.216]  ok25 0.351
+  sg-tls-gauss-k60     found 0.81  ok10 0.157 [0.115, 0.200]  ok25 0.298
+
+ok10: share of all points, by estimator and noise (rows) x samples per period (cols)
+spp                       25    50    100   200
+estimator         noise                        
+map-T16           0.000  0.25  0.24  0.22  0.24
+                  0.003  0.18  0.20  0.19  0.19
+                  0.010  0.09  0.11  0.07  0.04
+                  0.030  0.00  0.01  0.01  0.00
+map-T32           0.000  0.25  0.30  0.26  0.25
+                  0.003  0.18  0.13  0.14  0.13
+                  0.010  0.09  0.04  0.02  0.02
+                  0.030  0.00  0.00  0.00  0.00
+naive-ols         0.000  0.25  0.33  0.34  0.32
+                  0.003  0.19  0.20  0.15  0.07
+                  0.010  0.12  0.11  0.05  0.02
+                  0.030  0.06  0.02  0.01  0.00
+sg-ols-gauss-k120 0.000  0.25  0.28  0.28  0.29
+                  0.003  0.23  0.25  0.26  0.27
+                  0.010  0.17  0.13  0.15  0.14
+                  0.030  0.08  0.04  0.03  0.03
+sg-ols-gauss-k30  0.000  0.26  0.35  0.36  0.38
+                  0.003  0.19  0.17  0.18  0.20
+                  0.010  0.10  0.06  0.05  0.04
+                  0.030  0.02  0.01  0.01  0.01
+sg-ols-gauss-k60  0.000  0.26  0.33  0.32  0.31
+                  0.003  0.23  0.23  0.26  0.27
+                  0.010  0.16  0.08  0.09  0.10
+                  0.030  0.04  0.01  0.02  0.01
+sg-tls-gauss-k60  0.000  0.27  0.35  0.31  0.32
+                  0.003  0.21  0.20  0.22  0.25
+                  0.010  0.11  0.06  0.08  0.09
+                  0.030  0.02  0.00  0.01  0.01
+
+ok25: share of all points, by estimator and noise (rows) x samples per period (cols)
+spp                       25    50    100   200
+estimator         noise                        
+map-T16           0.000  0.44  0.44  0.39  0.38
+                  0.003  0.34  0.33  0.31  0.34
+                  0.010  0.25  0.27  0.28  0.27
+                  0.030  0.08  0.13  0.10  0.07
+map-T32           0.000  0.44  0.45  0.45  0.41
+                  0.003  0.34  0.35  0.36  0.32
+                  0.010  0.25  0.20  0.23  0.18
+                  0.030  0.08  0.02  0.04  0.02
+naive-ols         0.000  0.49  0.57  0.54  0.53
+                  0.003  0.42  0.41  0.31  0.21
+                  0.010  0.36  0.30  0.18  0.08
+                  0.030  0.20  0.16  0.05  0.00
+sg-ols-gauss-k120 0.000  0.44  0.47  0.45  0.44
+                  0.003  0.43  0.44  0.42  0.44
+                  0.010  0.41  0.43  0.41  0.42
+                  0.030  0.26  0.25  0.24  0.23
+sg-ols-gauss-k30  0.000  0.44  0.52  0.52  0.54
+                  0.003  0.39  0.39  0.38  0.39
+                  0.010  0.26  0.26  0.25  0.27
+                  0.030  0.16  0.07  0.09  0.09
+sg-ols-gauss-k60  0.000  0.44  0.50  0.48  0.49
+                  0.003  0.43  0.41  0.45  0.43
+                  0.010  0.35  0.34  0.32  0.34
+                  0.030  0.18  0.14  0.14  0.17
+sg-tls-gauss-k60  0.000  0.47  0.53  0.50  0.48
+                  0.003  0.41  0.36  0.38  0.44
+                  0.010  0.27  0.20  0.22  0.26
+                  0.030  0.09  0.04  0.06  0.07
+
+found: share of all points, by estimator and noise (rows) x samples per period (cols)
+spp                       25    50    100   200
+estimator         noise                        
+map-T16           0.000  0.85  0.85  0.84  0.85
+                  0.003  0.85  0.83  0.82  0.83
+                  0.010  0.85  0.83  0.84  0.83
+                  0.030  0.75  0.81  0.77  0.79
+map-T32           0.000  0.85  0.86  0.84  0.84
+                  0.003  0.85  0.87  0.83  0.85
+                  0.010  0.85  0.85  0.82  0.84
+                  0.030  0.75  0.66  0.73  0.70
+naive-ols         0.000  0.88  0.88  0.88  0.87
+                  0.003  0.88  0.92  0.86  0.76
+                  0.010  0.85  0.85  0.77  0.62
+                  0.030  0.80  0.74  0.62  0.46
+sg-ols-gauss-k120 0.000  0.85  0.89  0.87  0.89
+                  0.003  0.85  0.88  0.88  0.87
+                  0.010  0.84  0.88  0.86  0.86
+                  0.030  0.82  0.84  0.85  0.84
+sg-ols-gauss-k30  0.000  0.88  0.91  0.89  0.91
+                  0.003  0.87  0.89  0.89  0.86
+                  0.010  0.87  0.86  0.84  0.83
+                  0.030  0.81  0.74  0.81  0.80
+sg-ols-gauss-k60  0.000  0.88  0.89  0.88  0.89
+                  0.003  0.88  0.89  0.88  0.89
+                  0.010  0.87  0.87  0.87  0.88
+                  0.030  0.81  0.85  0.83  0.85
+sg-tls-gauss-k60  0.000  0.85  0.90  0.88  0.89
+                  0.003  0.88  0.87  0.88  0.89
+                  0.010  0.82  0.77  0.81  0.84
+                  0.030  0.75  0.58  0.71  0.72
+
+Real vs complex eigenvalue, paired within the same estimate (saddle-foci, found)
+  map-T16              noise 0.0   real 0.158  complex 0.076  real worse in 0.72
+  map-T16              noise 0.003 real 0.243  complex 0.079  real worse in 0.74
+  map-T16              noise 0.01  real 0.324  complex 0.137  real worse in 0.72
+  map-T16              noise 0.03  real 0.568  complex 0.269  real worse in 0.68
+  map-T32              noise 0.0   real 0.125  complex 0.069  real worse in 0.68
+  map-T32              noise 0.003 real 0.235  complex 0.106  real worse in 0.70
+  map-T32              noise 0.01  real 0.387  complex 0.195  real worse in 0.68
+  map-T32              noise 0.03  real 0.777  complex 0.430  real worse in 0.66
+  naive-ols            noise 0.0   real 0.085  complex 0.074  real worse in 0.55
+  naive-ols            noise 0.003 real 0.211  complex 0.123  real worse in 0.62
+  naive-ols            noise 0.01  real 0.347  complex 0.164  real worse in 0.66
+  naive-ols            noise 0.03  real 0.559  complex 0.275  real worse in 0.65
+  sg-ols-gauss-k120    noise 0.0   real 0.117  complex 0.083  real worse in 0.59
+  sg-ols-gauss-k120    noise 0.003 real 0.133  complex 0.081  real worse in 0.64
+  sg-ols-gauss-k120    noise 0.01  real 0.176  complex 0.095  real worse in 0.68
+  sg-ols-gauss-k120    noise 0.03  real 0.334  complex 0.158  real worse in 0.73
+  sg-ols-gauss-k30     noise 0.0   real 0.093  complex 0.055  real worse in 0.62
+  sg-ols-gauss-k30     noise 0.003 real 0.195  complex 0.100  real worse in 0.68
+  sg-ols-gauss-k30     noise 0.01  real 0.337  complex 0.168  real worse in 0.65
+  sg-ols-gauss-k30     noise 0.03  real 0.490  complex 0.304  real worse in 0.60
+  sg-ols-gauss-k60     noise 0.0   real 0.098  complex 0.065  real worse in 0.60
+  sg-ols-gauss-k60     noise 0.003 real 0.133  complex 0.083  real worse in 0.65
+  sg-ols-gauss-k60     noise 0.01  real 0.246  complex 0.125  real worse in 0.69
+  sg-ols-gauss-k60     noise 0.03  real 0.410  complex 0.214  real worse in 0.67
+  sg-tls-gauss-k60     noise 0.0   real 0.095  complex 0.067  real worse in 0.61
+  sg-tls-gauss-k60     noise 0.003 real 0.170  complex 0.096  real worse in 0.62
+  sg-tls-gauss-k60     noise 0.01  real 0.360  complex 0.187  real worse in 0.64
+  sg-tls-gauss-k60     noise 0.03  real 1.118  complex 0.590  real worse in 0.63
+
+What predicts error (Spearman with worst-eigenvalue error, one value per point)
+  map-T16              noise 0.0   stiffness +0.41  distance +0.31
+  map-T16              noise 0.003 stiffness +0.50  distance +0.12
+  map-T16              noise 0.01  stiffness +0.49  distance -0.02
+  map-T16              noise 0.03  stiffness +0.46  distance -0.10
+  map-T32              noise 0.0   stiffness +0.39  distance +0.31
+  map-T32              noise 0.003 stiffness +0.51  distance +0.12
+  map-T32              noise 0.01  stiffness +0.48  distance -0.00
+  map-T32              noise 0.03  stiffness +0.36  distance -0.14
+  naive-ols            noise 0.0   stiffness +0.47  distance +0.38
+  naive-ols            noise 0.003 stiffness +0.56  distance +0.07
+  naive-ols            noise 0.01  stiffness +0.51  distance -0.17
+  naive-ols            noise 0.03  stiffness +0.46  distance -0.40
+  sg-ols-gauss-k120    noise 0.0   stiffness +0.43  distance +0.25
+  sg-ols-gauss-k120    noise 0.003 stiffness +0.54  distance +0.15
+  sg-ols-gauss-k120    noise 0.01  stiffness +0.55  distance +0.05
+  sg-ols-gauss-k120    noise 0.03  stiffness +0.53  distance -0.21
+  sg-ols-gauss-k30     noise 0.0   stiffness +0.48  distance +0.32
+  sg-ols-gauss-k30     noise 0.003 stiffness +0.59  distance +0.15
+  sg-ols-gauss-k30     noise 0.01  stiffness +0.55  distance -0.09
+  sg-ols-gauss-k30     noise 0.03  stiffness +0.56  distance -0.37
+  sg-ols-gauss-k60     noise 0.0   stiffness +0.48  distance +0.32
+  sg-ols-gauss-k60     noise 0.003 stiffness +0.58  distance +0.17
+  sg-ols-gauss-k60     noise 0.01  stiffness +0.58  distance -0.05
+  sg-ols-gauss-k60     noise 0.03  stiffness +0.59  distance -0.35
+  sg-tls-gauss-k60     noise 0.0   stiffness +0.48  distance +0.30
+  sg-tls-gauss-k60     noise 0.003 stiffness +0.52  distance +0.06
+  sg-tls-gauss-k60     noise 0.01  stiffness +0.43  distance -0.13
+  sg-tls-gauss-k60     noise 0.03  stiffness +0.36  distance -0.37
+
+Seed repeatability: share of point/condition pairs where both seeds agree on ok25
+estimator
+map-T16              0.856
+map-T32              0.875
+naive-ols            0.853
+sg-ols-gauss-k120    0.886
+sg-ols-gauss-k30     0.836
+sg-ols-gauss-k60     0.862
+sg-tls-gauss-k60     0.901
+
+Hard set: 33 of 144 points never get every eigenvalue within 10 %

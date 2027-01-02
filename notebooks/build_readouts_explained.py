@@ -8,7 +8,7 @@ md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 C = []
 C.append(md(r"""# Three open decisions on the pretrained models, explained
 
-Decisions 6, 7 and 8 of `bench/FROZEN_METHODS.md` are about **how** we ask DynaMix and Panda for data, not about their settings. This notebook shows what each readout does, on one system first and then on all 55 development systems, so the choice can be made by looking.
+Decisions 6, 7 and 8 of `bench/METHODS.md` are about **how** we ask DynaMix and Panda for data, not about their settings. This notebook shows what each readout does, on one system first and then on all 55 development systems, so the choice can be made by looking.
 
 The thread through all three: LQN fits the velocity $\dot y \approx J (y - y^*)$ in a small patch around a fixed point $y^*$. **Near a fixed point the true velocity goes to zero**, so a forecast that is excellent step by step can still be useless there: a small absolute error is a large error relative to a velocity that is almost zero.
 

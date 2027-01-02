@@ -1,4 +1,4 @@
-"""Manifest of the scored board records (PROTOCOL.md section 9).
+"""Manifest of the scored board records (data/DATASETS.md, circuit boards).
 
 Lists every record taken on or after the freeze date under the board data folder, with its board, session, setting, rep,
 firmware, use and SHA-256, and writes data/bench/MANIFEST.csv. The manifest is committed before any method runs on those
@@ -8,8 +8,9 @@ records; --check later confirms that every listed file is still there with the s
   python bench/make_manifest.py --check              # verify the committed manifest against the files
   python bench/make_manifest.py --after 2026-12-27 --out /tmp/m.csv   # dry run on the bring-up records
 
-Rules, from PROTOCOL.md section 9:
-- Only records started on or after --after (default 2027-01-04, UTC) are listed; bring-up records are earlier and only counted.
+Rules, from data/DATASETS.md:
+- Only records started on or after --after are listed; by default that is the freeze, the time the annotated v1.0.0 tag
+  was made (the script stops if there is no such tag yet). Bring-up records are earlier and only counted.
 - Firmware filter: jerk fw 0.3, Lorenz fw 0.2. Any other version, a record with frames missing a channel (have not all true)
   or a record that does not load is listed with use 'excluded' and the reason.
 - Jerk runs: rep 0 of each setting is the key record ('key'), reps 1-4 are 'scored', any further rep is excluded.
@@ -90,10 +91,22 @@ def check(path, root):
     print(f'{n} records checked, {bad} missing or changed'); return bad == 0
 
 
+def freeze_time(tag='v1.0.0'):
+    """The freeze: the time the annotated tag was made (not the time of the commit it points to, which can be older)."""
+    import subprocess
+    r = subprocess.run(['git', '-C', HERE, 'for-each-ref', f'refs/tags/{tag}', '--format=%(objecttype) %(taggerdate:iso-strict)'],
+                       capture_output=True, text=True)
+    out = r.stdout.strip()
+    if r.returncode or not out: sys.exit(f'no {tag} tag yet: the freeze has not happened, so there are no scored records (pass --after for a dry run)')
+    kind, _, when_ = out.partition(' ')
+    if kind != 'tag' or not when_: sys.exit(f'{tag} is a lightweight tag: make the freeze tag annotated (git tag -a), so it carries its own time')
+    return when_
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--root', default=os.environ.get('BENCH_DATA', '/data/marty/bench-data'))
-    ap.add_argument('--after', default='2027-01-04', help='first UTC date (or time) whose records are listed')
+    ap.add_argument('--after', default=None, help='first UTC date (or ISO time) whose records are listed; default: the v1.0.0 tag')
     ap.add_argument('--gap', type=float, default=30, help='minutes between records that start a new session')
     ap.add_argument('--out', default=os.path.join(HERE, 'data', 'bench', 'MANIFEST.csv'))
     ap.add_argument('--force', action='store_true', help='overwrite an existing manifest')
@@ -101,7 +114,9 @@ def main():
     a = ap.parse_args()
     if a.check: sys.exit(0 if check(a.out, a.root) else 1)
     if os.path.exists(a.out) and not a.force: sys.exit(f'{a.out} exists; the committed manifest is not rewritten (use --force)')
+    if a.after is None: a.after = freeze_time()
     cut = when(a.after if 'T' in a.after else a.after + 'T00:00:00+00:00')
+    print(f'listing records started on or after {a.after}')
     files = sorted(glob.glob(os.path.join(a.root, '*', '*', '*.npz')))
     rows = [read(p, a.root) for p in files]
     early = [r for r in rows if when(r['started']) < cut]; rows = [r for r in rows if when(r['started']) >= cut]

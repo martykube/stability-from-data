@@ -1,6 +1,6 @@
 # Sweep 1 (first accuracy pass), 2026-12-14
 
-**Setup.** `bench/sweep.py`, commit after 420742c; data in `results/sweep1.csv`.
+**Setup.** `bench/history/sweep.py`, commit after 420742c; data in `results/history/sweep1.csv`.
 - **Scope:** 144 benchmark fixed points in 90 systems; full-state observation.
 - **Conditions:** noise 0 / 1 %; 50 / 200 samples per period; 300 periods; seed 0.
 - **Estimators:** 4 untuned local estimators, all with k = 60 neighbours.

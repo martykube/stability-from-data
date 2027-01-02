@@ -1,6 +1,6 @@
 # Sweep 2: extra checks, 2026-12-15
 
-Supplements `results-sweep2-2026-12-15.md`. Script: `bench/sweep2_checks.py`; output: `results/sweep2-checks.txt`.
+Supplements `results-sweep2-2026-12-15.md`. Script: `bench/history/sweep2_checks.py`; output: `results/history/sweep2-checks.txt`.
 Intervals are bootstrap 95 % over systems, because points in one system and the two seeds aren't independent.
 
 1. **The real-eigenvalue gap is not just an artifact of relative error.**

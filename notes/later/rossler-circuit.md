@@ -1,6 +1,6 @@
 # A third board: Rössler circuit with controlled noise (proposal, 2026-12-25)
 
-Status: idea, worth starting. **Not a blocker** for paper 1 (draft 2026-01-29). Would become the repo `chaotic-rossler-circuit`, built like the other two.
+Status: idea, worth starting. **Not a blocker** for paper 1 (draft 2027-01-29). Would become the repo `chaotic-rossler-circuit`, built like the other two.
 
 ## Why a third board
 

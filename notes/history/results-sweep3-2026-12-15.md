@@ -1,6 +1,6 @@
 # Sweep 3: curvature correction and spurious fixed points, 2026-12-15
 
-**Setup.** `bench/sweep.py sweep3`, commit 42d1cdb.
+**Setup.** `bench/history/sweep.py sweep3`, commit 42d1cdb.
 - **Scope:** 144 benchmark fixed points in 90 systems; full state; 300 periods.
 - **Conditions:** noise 0 / 1 %; 50 / 100 samples per period; seeds 0–2.
 - **Estimators:** Savitzky–Golay derivatives with Gaussian weights. Affine (ols) or local quadratic (quad) fit; k = 120 or 240.
@@ -62,7 +62,7 @@
 
 ## Correction: the pooled 74 % is inflated by exactly quadratic systems
 
-`bench/quadratic_check.py`, output `results/quadratic-check.txt`. 44 of 90 systems (79 of 144 fixed points) have exactly quadratic vector fields; a local quadratic fit has no truncation bias there.
+`bench/history/quadratic_check.py`, output `results/history/quadratic-check.txt`. 44 of 90 systems (79 of 144 fixed points) have exactly quadratic vector fields; a local quadratic fit has no truncation bias there.
 
 | Class (noise 0, k120) | Fixed points | Affine | Quadratic fit (LQN) |
 |---|---|---|---|

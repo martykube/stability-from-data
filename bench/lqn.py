@@ -1,4 +1,4 @@
-"""LQN, the primary method (bench/FROZEN_METHODS.md, method 2): the one definition every script calls.
+"""LQN, the primary method (bench/METHODS.md, method 2): the one definition every script calls.
 
   1. Where to look: the patch detector (scan.find_candidates), k0 neighbours, `starts` Newton starts, Gaussian weights,
      local quadratic, settle 'hover'; keep candidates with at least `votes` agreeing starts.

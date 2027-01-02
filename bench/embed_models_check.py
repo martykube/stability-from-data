@@ -2,7 +2,7 @@
 55 3-D development systems, first coordinate only, same records as the full-state checks (spp 100, 400 periods,
 seed 3), embedded with the frozen rule (m 3, lag 0.25 tau0: bench/embed_rule.py). Truth in delay space is the first
 coordinate repeated 3 times; eigenvalues are coordinate-free, so they carry over unchanged.
-Every model uses its frozen settings (bench/FROZEN_METHODS.md), with nothing retuned for the embedding:
+Every model uses its frozen settings (bench/METHODS.md), with nothing retuned for the embedding:
   LQN            : as the full-state 'true record' readout (stride 4, last 7500 samples)
   SINDy          : degree 3, threshold 0.01, on the same samples
   RKNet          : stride 5, width 32, 150 epochs, 3 models, on the full-rate embedding

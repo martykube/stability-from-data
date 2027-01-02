@@ -1,7 +1,16 @@
-# Reproduce every number and figure
+# Reproduce every number and figure in the paper
 
 One line per figure or number: command, settings, data, expected value, run time. Lines marked TBD are filled in
-when the final runs exist (held-out run Jan 15; circuit and wild data after).
+when the scored runs exist.
+
+The paper and this file are released together. The scored runs are made from a tagged release; the paper is written
+afterwards and released as a new minor version that cites the tag whose run produced its numbers. In semantic
+versioning terms a new paper version is a non-breaking enhancement (minor: it adds, and changes no frozen result), not a bug fix
+(patch) and not a change to a method (major) (`PROTOCOL.md`, Versions).
+
+On other hardware a rerun can flip a point that sits right at a pass/fail threshold (tiny floating-point differences
+between processors), while the totals agree: rerunning the wild checks on a second machine flipped a few points and left
+every summary number unchanged. The scored-run harness records the CPU, OS and `requirements.lock` hash next to `scores.csv`.
 
 | item | command | settings / data | expected | run time |
 |---|---|---|---|---|

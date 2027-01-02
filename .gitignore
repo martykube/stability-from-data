@@ -43,3 +43,5 @@ figures/fake/
 results/panda_cache/
 results/short_cache/
 results/restart_cache/
+results/embed_dynamix_cache/
+results/embed_dynamix_raw_cache/

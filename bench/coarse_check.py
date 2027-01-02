@@ -1,7 +1,7 @@
 """The wild time-scale rule on coarsely sampled records, tested on DEVELOPMENT systems before any wild record is opened.
 
 The Santa Fe laser has about 8 samples per pulsation (published), against 100 per turn on the simulated records. The
-rule (bench/FROZEN_METHODS.md): one turn = 2 tau0 measured on the record, resample to 100 samples a turn
+rule (bench/METHODS.md): one turn = 2 tau0 measured on the record, resample to 100 samples a turn
 (scipy.signal.resample_poly), then run the frozen one-signal pipeline unchanged. Here the instrument samples each
 development system at S samples per period (S = 8, 12, 16, and 100 as the reference), the rule is applied, and the
 frozen pipeline runs on the resampled first coordinate:
