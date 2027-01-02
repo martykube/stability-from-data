@@ -1,33 +1,29 @@
-# Unstable fixed points from one measured signal: a ground-truth benchmark from simulation, through open circuits, to wild data
-
-*Working draft v2, 2026-12-30 (replaces the 2026-12-14/16 draft; that one is in git history). Written before any
-scored run: everything in §§1-7 is fixed by the Jan 4 2027 freeze, §8 is empty until the scored runs exist.*
-*Tags: ⟨…⟩ placeholder or open question for Marty; **[TBD]** waits on the scored runs. Development numbers are from
-the 59 development systems only and are labelled as such.*
+# Unstable fixed points from one measured signal: a benchmark
 
 Marty Kube, Beaver Creek Consulting, Reston, Virginia, USA ⟨co-authors to confirm⟩
 
 ---
 
-## Abstract [draft; numbers TBD]
+## Abstract
 
 Unstable fixed points and their eigenvalues organise chaotic dynamics, and in an experiment they are usually wanted
-from a single measured signal. How well that can be done has no common yardstick. We built one: a benchmark scored
-against known answers at three levels of realism. 90 published chaotic flows (144 saddle and saddle-focus fixed points)
-give exact truth; two open-hardware chaotic circuits, a jerk circuit and a Lorenz circuit with two boards each, give
-real noise and drift with an answer key measured on each board; and six wild records, from a laser to bond yields,
-have no answer key and are met with predictions signed before the data were opened. There the test is honesty: a
-candidate counts only if it beats surrogate records and agrees between the record's two halves, checks that on
-development systems keep a minority of real fixed points and pass almost none that are false. A method should answer
-where a record supports it and decline everywhere else. Thirteen methods from four
-families (local fits, fitted global models, reservoir computing, and pretrained forecasters) were tuned on development
-systems only, frozen, and then run once on everything, from the full state where it exists and from one signal through
-a frozen delay embedding everywhere. The full state shows what a method can do at best; the gap to one signal is the
-price of a single measurement. ⟨Headline results TBD: development scores put the best full-state methods near half the
-fixed points with every eigenvalue within 10 %, and one signal near one in eight.⟩ Code, data with its chain of
-custody, and hardware designs are released.
+from one measured signal. How well they can be recovered has no common yardstick. We built one: a benchmark scored
+against known answers at three levels of realism, each with less ground truth than the last. 90 published chaotic
+flows (144 saddle and saddle-focus fixed points) give exact truth. Two open-hardware chaotic circuits, a jerk circuit
+and a Lorenz circuit with two boards each, give real noise and drift, with an answer key fitted to each board's own
+recordings; the circuit algebra predicts it, and the boards agree to about 1 %. Seven wild records, from a laser to
+epileptic EEG and bond yields, have no answer key. There a candidate counts only if it beats surrogate records and
+agrees between the record's two halves, and the test is honesty: a method should answer where the record supports it
+and decline everywhere else. Thirteen methods from four families (local fits, fitted global models, reservoir
+computing, pretrained forecasters) were tuned on development systems only, frozen, and run once, from the full state
+where it exists and from one signal through a frozen delay embedding. The full state shows the best a method can do;
+the gap to one signal is the price of a single measurement. Every expected result was written down before the run,
+with a stated probability, so our own predictions are scored alongside the methods. ⟨Headline results TBD:
+development puts the best full-state methods near half the fixed points with every eigenvalue within 10 %, one signal
+near one in eight, and pretrained forecasters near none.⟩ Code, data with its chain of custody, and hardware designs
+are released.
 
-## 1. Introduction [draft]
+## 1. Introduction
 
 ### 1.1 The question
 
@@ -71,8 +67,10 @@ The comparison climbs three steps, each with less ground truth than the last:
 
 1. **Crawl, simulation.** Published chaotic flows with exact truth, where we control noise.
 2. **Walk, open circuits.** Two chaotic circuits, two boards each, built to be clean and well characterised. Their
-   answer key is measured on each board, not assumed from the schematic. The boards are the bridge: real hardware, like
-   wild data, with a known answer, like simulations.
+   answer key is fitted to each board's own recordings, not assumed from the schematic, and it can be checked: the
+   circuit algebra predicts the eigenvalues from the parts, and the fitted keys agree to about 1 % (one board's growth
+   rate runs 3-4 % low, and we report it). The boards are the bridge: real hardware, like wild data, with a known
+   answer, like simulations.
 3. **Run, wild data.** Seven records as nature supplies them, from "should work" to "no way". No answer key: each gets
    predictions that could fail, written and signed before its data were opened.
 
@@ -88,6 +86,9 @@ or a pass, can be believed.
 
 Every method was tuned on 59 development systems only. On 2027-01-04 the methods, their settings, the data sets, the
 scoring and the expected results were frozen and signed (`bench/METHODS.md`, `PROTOCOL.md`, git tag `v1.0.0`).
+Each expected result carries a stated probability: most are judgments from the development results, three are
+calculated by resampling the development systems. After the run they are scored as a set, a test of our own
+calibration next to the test of the methods.
 After that, each method runs once on the held-out systems, on 90 systems at new parameter values, on board recordings
 taken after the freeze, and on the wild data. Anything changed afterwards is reported as a deviation (PROTOCOL.md, rules).
 
@@ -106,12 +107,12 @@ than asserted.
 - A benchmark for unstable fixed points from data: systems, exact truth, protocol, metrics, released.
 - Two open chaotic circuits as reusable physical ground truth, with an answer key measured per board.
 - A frozen, pre-registered comparison of 13 methods in four families, each from the full state and from one signal.
-- Signed predictions on six wild records, from easy to hopeless, reported whatever happens; the hopeless ones test
-  that the methods decline rather than invent an answer.
+- Signed predictions on seven wild records, from easy to hopeless, each with a stated probability, reported whatever
+  happens; the hopeless ones test that the methods decline rather than invent an answer.
 - A complete chain of custody: every package, external model, weight file and data file pinned by hash (§6.3), in a
   public repository with the full development history.
 
-## 2. Background [draft]
+## 2. Background
 
 ### 2.1 Fixed points, and what one signal can see
 
@@ -128,7 +129,7 @@ A saddle-focus in 3-D has a complex pair $\lambda_c$ and a real $\lambda_r$ of o
 neighbourhood of $\mathbf x^*$, and only along the directions the attractor occupies; how close they come bounds what
 any method can recover.
 
-### 2.2 Related work [draft; carried over, to finish]
+### 2.2 Related work
 
 | Area | Work | Why it is not this benchmark |
 |---|---|---|
@@ -145,7 +146,7 @@ any method can recover.
 We found no study that estimates saddle-focus eigenvalues from measured circuit data and scores them against an answer
 key from the circuit itself. ⟨Google Scholar cross-check of forward citations still to do.⟩
 
-## 3. How we chose the methods [draft, new]
+## 3. How we chose the methods
 
 ### 3.1 The rules
 
@@ -199,7 +200,7 @@ does the model contain the stability information, and can we get it out.
 The full method-by-data-set table, and the reason for every gap, are Tables 1-3 of `bench/METHODS.md`
 ⟨reproduce as Table 1 in the paper⟩.
 
-## 4. Methods [draft]
+## 4. Methods
 
 ### 4.1 Shared steps
 
@@ -248,7 +249,7 @@ forecast, 0.4-turn pieces); restarts.⟩ Pretrained models get their own publish
 - **Also reported:** stability type right, growth-rate error alone, false points per record, interval coverage, run time.
 - **Ranges:** 90 % intervals from resampling whole systems, since fixed points in one system are not independent.
 
-## 5. Data [draft]
+## 5. Data
 
 **Three levels of knowledge.** The answer can be known from a system's equations (level 1), from those equations with
 coefficients fitted to the system itself (level 2), or estimated from a recording alone (level 3), which is what every
@@ -314,7 +315,7 @@ systems these two checks keep 9-25 % of the true fixed points the one-signal pip
 where a fixed point exists**, and a pass is strong evidence. The no-way records test the other half: they should
 produce nothing that passes.
 
-## 6. Protocol, freeze and chain of custody [draft]
+## 6. Protocol, freeze and chain of custody
 
 ### 6.1 What is frozen
 
@@ -344,7 +345,7 @@ Everything a result depends on is pinned by hash:
 
 The circuit recordings go to a Zenodo deposit with a DOI at the release of the scored run, so every release with results can be reproduced (`data/DATASETS.md` section 5).
 
-## 7. Expected results [draft; mirrors results/EXPECTED_RESULTS.md, for Marty to edit and sign]
+## 7. Expected results
 
 Each expectation is stated so the scored run can prove it wrong. Development numbers are the share of fixed points with
 every eigenvalue within 10 % on the 55 3-D development systems, at 0 / 1 % noise. DynaMix forecasts are random draws, and
@@ -360,7 +361,7 @@ inside its range, and left every row of the table below unchanged.
 | LQN | 51 / 45 % | 12-13 / 3-6 % |
 | SINDy | 59 / 60 % (44 % at 3 %) | 10 / 9 % |
 | RKNet | 41 / 39 % (20 % at 3 %) | 17 / 9 % |
-| Reservoir, free run read by SINDy | 56 / 52 % | 10 / 9 % |
+| Reservoir, free run read by SINDy | 56 / 53 % | 10 / 9 % |
 | Reservoir, pieces read by LQN | ⟨check at frozen settings⟩ | 7 / 5 % |
 | DynaMix: slow points / forecast / 1-turn pieces | 0 / 5 / 12 % (clean) | pieces 2 / 1 % |
 | Panda: forecast / 0.4-turn pieces | 0 / 10 % (clean) | not run in development |
@@ -368,7 +369,7 @@ inside its range, and left every row of the table below unchanged.
 | So et al.; TISEAN `upo` | growth rate within 10 %: 24 / 24 %; about 10 % | `upo` is one-signal by design |
 
 Three things stand out before any scored run: (1) one signal costs most of the accuracy, for every method; (2) on the
-full state SINDy (59 / 60 %) and the reservoir's free run read by SINDy (56 / 52 %) match or beat LQN (51 / 45 %), while
+full state SINDy (59 / 60 %) and the reservoir's free run read by SINDy (56 / 53 %) match or beat LQN (51 / 45 %), while
 RKNet scores lower (41 / 39 %), and nobody beats LQN clearly on one signal; (3) the pretrained
 forecasters forecast well and carry poor stability information, from the full state and from one signal alike.
 
@@ -384,11 +385,10 @@ forecasters forecast well and carry poor stability information, from the full st
 - ⟨S6, new with "all methods on all data": no method beats LQN by more than its development range from one signal.⟩
 
 **Boards:**
-- B1. ⟨Rewritten 2026-12-30 for the clean rig, PROTOCOL PR #26: reconcile before signing.⟩
+- B1. On clean records, the global fits (SINDy, RKNet, reservoir) do as well on jerk as on the simulated jerk-like
+  systems at matched noise. *P = 0.5*
 - B2. The two boards of each design agree within their resampling ranges. *P = 0.7*
 - B3. LQN finds x* within 0.2 std on every jerk setting, from the full state. *P = 0.6*
-- B4. On the jerk boards, LQN does not beat the straight-line fit: near x* = ±1 the circuit is exactly piecewise
-  linear (`notes/history/circuit-predictions.md`). ⟨P⟩
 
 **Wild data** (`results/EXPECTED_RESULTS.md` section 3):
 
@@ -402,12 +402,12 @@ forecasters forecast well and carry poor stability information, from the full st
 | Treasury yield | T1 nothing passes (0.95); T2 the record check flags it as trending (0.3) |
 | Bonn EEG, sets A and E | BA1 fewer than 5 of 100 set-A segments pass (0.85); BE1 more set-E segments pass than set-A (0.6); BE2 fewer than 20 of 100 set-E segments pass (0.8); BE3 a passing set-E candidate is unstable and rotates (0.5) |
 
-## 8. Results [TBD after the scored runs]
+## 8. Results
 
 8.1 Simulated systems: full state and one signal, by method, by noise. 8.2 Boards. 8.3 Wild data, record by record,
 against the signed predictions. 8.4 Deviations from the protocol, if any.
 
-## 9. Discussion [outline]
+## 9. Discussion
 
 - Which method, when: full state against one signal; noise; what the families are good for.
 - What one signal costs, and whether better embeddings could recover it (Broomhead & King did not).
@@ -420,19 +420,23 @@ against the signed predictions. 8.4 Deviations from the protocol, if any.
   seen by early sweeps (the new-parameter set is the cleaner test); few public "should work" wild records.
 - Next: pretraining aimed at fixed points (`notes/later/next-paper.md`).
 
-## Use of AI [draft; check the journal's current policy]
+## Use of AI
+
+⟨Check the journal's current policy.⟩
 
 The author used Claude (Anthropic) throughout: it proposed changes to the 1993 method, wrote code, ran the benchmarks
 and drafted text. The author set the question, scope and thesis, chose and froze the methods, built the circuits, and
 reviewed the results. The author takes responsibility for the content.
 
-## Data and code availability [draft]
+## Data and code availability
 
 Code, truth tables, frozen settings and the hashed environment: ⟨repository⟩, tag `v1.0.0` (later patch releases fix bugs only). Circuit designs, firmware and
 capture software: chaotic-jerk-circuit and chaotic-lorenz-circuit repositories (CERN-OHL-S-2.0, MIT). Board recordings
 and wild data: ⟨Zenodo DOI⟩, with the custody record of §6.3.
 
-## References [carried over; new entries marked +; check every entry]
+## References
+
+⟨New entries marked +; check every entry.⟩
 
 - Andrzejak, R. G. et al. (2001). Indications of nonlinear deterministic and finite-dimensional structures in time series of brain electrical activity. *Phys. Rev. E* 64, 061907. +
 - Barter, E. et al. (2021). A closed form for Jacobian reconstruction from time series. *Proc. R. Soc. A.*
